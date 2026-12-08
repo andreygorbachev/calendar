@@ -84,7 +84,7 @@ namespace gregorian
 				{
 					2010y / December / 31d, // New Year's Day
 					2011y / January / 17d, // Birthday of Martin Luther King, Jr.
-					2011y / February / 21d, // Washington’s Birthday
+					2011y / February / 21d, // Washingtonâ€™s Birthday
 					2011y / May / 30d, // Memorial Day
 					2011y / July / 4d, // Independence Day
 					2011y / September / 5d, // Labor Day
@@ -98,7 +98,7 @@ namespace gregorian
 				{
 					2012y / January / 2d, // New Year's Day
 					2012y / January / 16d, // Birthday of Martin Luther King, Jr.
-					2012y / February / 20d, // Washington’s Birthday
+					2012y / February / 20d, // Washingtonâ€™s Birthday
 					2012y / May / 28d, // Memorial Day
 					2012y / July / 4d, // Independence Day
 					2012y / September / 3d, // Labor Day
@@ -112,7 +112,7 @@ namespace gregorian
 				{
 					2013y / January / 1d, // New Year's Day
 					2013y / January / 21d, // Birthday of Martin Luther King, Jr.
-					2013y / February / 18d, // Washington’s Birthday
+					2013y / February / 18d, // Washingtonâ€™s Birthday
 					2013y / May / 27d, // Memorial Day
 					2013y / July / 4d, // Independence Day
 					2013y / September / 2d, // Labor Day
@@ -126,7 +126,7 @@ namespace gregorian
 				{
 					2014y / January / 1d, // New Year's Day
 					2014y / January / 20d, // Birthday of Martin Luther King, Jr.
-					2014y / February / 17d, // Washington’s Birthday
+					2014y / February / 17d, // Washingtonâ€™s Birthday
 					2014y / May / 26d, // Memorial Day
 					2014y / July / 4d, // Independence Day
 					2014y / September / 1d, // Labor Day
@@ -140,7 +140,7 @@ namespace gregorian
 				{
 					2015y / January / 1d, // New Year's Day
 					2015y / January / 19d, // Birthday of Martin Luther King, Jr.
-					2015y / February / 16d, // Washington’s Birthday
+					2015y / February / 16d, // Washingtonâ€™s Birthday
 					2015y / May / 25d, // Memorial Day
 					2015y / July / 3d, // Independence Day
 					2015y / September / 7d, // Labor Day
@@ -154,7 +154,7 @@ namespace gregorian
 				{
 					2016y / January / 1d, // New Year's Day
 					2016y / January / 18d, // Birthday of Martin Luther King, Jr.
-					2016y / February / 15d, // Washington’s Birthday
+					2016y / February / 15d, // Washingtonâ€™s Birthday
 					2016y / May / 30d, // Memorial Day
 					2016y / July / 4d, // Independence Day
 					2016y / September / 5d, // Labor Day
@@ -168,7 +168,7 @@ namespace gregorian
 				{
 					2017y / January / 2d, // New Year's Day
 					2017y / January / 16d, // Birthday of Martin Luther King, Jr.
-					2017y / February / 20d, // Washington’s Birthday
+					2017y / February / 20d, // Washingtonâ€™s Birthday
 					2017y / May / 29d, // Memorial Day
 					2017y / July / 4d, // Independence Day
 					2017y / September / 4d, // Labor Day
@@ -182,7 +182,7 @@ namespace gregorian
 				{
 					2018y / January / 1d, // New Year's Day
 					2018y / January / 15d, // Birthday of Martin Luther King, Jr.
-					2018y / February / 19d, // Washington’s Birthday
+					2018y / February / 19d, // Washingtonâ€™s Birthday
 					2018y / May / 28d, // Memorial Day
 					2018y / July / 4d, // Independence Day
 					2018y / September / 3d, // Labor Day
@@ -196,7 +196,7 @@ namespace gregorian
 				{
 					2019y / January / 1d, // New Year's Day
 					2019y / January / 21d, // Birthday of Martin Luther King, Jr.
-					2019y / February / 18d, // Washington’s Birthday
+					2019y / February / 18d, // Washingtonâ€™s Birthday
 					2019y / May / 27d, // Memorial Day
 					2019y / July / 4d, // Independence Day
 					2019y / September / 2d, // Labor Day
@@ -210,7 +210,7 @@ namespace gregorian
 				{
 					2020y / January / 1d, // New Year's Day
 					2020y / January / 20d, // Birthday of Martin Luther King, Jr.
-					2020y / February / 17d, // Washington’s Birthday
+					2020y / February / 17d, // Washingtonâ€™s Birthday
 					2020y / May / 25d, // Memorial Day
 					2020y / July / 3d, // Independence Day
 					2020y / September / 7d, // Labor Day
@@ -224,7 +224,7 @@ namespace gregorian
 				{
 					2021y / January / 1d, // New Year's Day
 					2021y / January / 18d, // Birthday of Martin Luther King, Jr.
-					2021y / February / 15d, // Washington’s Birthday
+					2021y / February / 15d, // Washingtonâ€™s Birthday
 					2021y / May / 31d, // Memorial Day
 					2021y / June / 18d, // Juneteenth National Independence Day
 					2021y / July / 5d, // Independence Day
@@ -239,7 +239,7 @@ namespace gregorian
 				{
 					2021y / December / 31d, // New Year's Day
 					2022y / January / 17d, // Birthday of Martin Luther King, Jr.
-					2022y / February / 21d, // Washington’s Birthday
+					2022y / February / 21d, // Washingtonâ€™s Birthday
 					2022y / May / 30d, // Memorial Day
 					2022y / June / 20d, // Juneteenth National Independence Day
 					2022y / July / 4d, // Independence Day
@@ -254,7 +254,7 @@ namespace gregorian
 				{
 					2023y / January / 2d, // New Year's Day
 					2023y / January / 16d, // Birthday of Martin Luther King, Jr.
-					2023y / February / 20d, // Washington’s Birthday
+					2023y / February / 20d, // Washingtonâ€™s Birthday
 					2023y / May / 29d, // Memorial Day
 					2023y / June / 19d, // Juneteenth National Independence Day
 					2023y / July / 4d, // Independence Day
@@ -269,7 +269,7 @@ namespace gregorian
 				{
 					2024y / January / 1d, // New Year's Day
 					2024y / January / 15d, // Birthday of Martin Luther King, Jr.
-					2024y / February / 19d, // Washington’s Birthday
+					2024y / February / 19d, // Washingtonâ€™s Birthday
 					2024y / May / 27d, // Memorial Day
 					2024y / June / 19d, // Juneteenth National Independence Day
 					2024y / July / 4d, // Independence Day
@@ -284,7 +284,7 @@ namespace gregorian
 				{
 					2025y / January / 1d, // New Year's Day
 					2025y / January / 20d, // Birthday of Martin Luther King, Jr.
-					2025y / February / 17d, // Washington’s Birthday
+					2025y / February / 17d, // Washingtonâ€™s Birthday
 					2025y / May / 26d, // Memorial Day
 					2025y / June / 19d, // Juneteenth National Independence Day
 					2025y / July / 4d, // Independence Day
@@ -299,7 +299,7 @@ namespace gregorian
 				{
 					2026y / January / 1d, // New Year's Day
 					2026y / January / 19d, // Birthday of Martin Luther King, Jr.
-					2026y / February / 16d, // Washington’s Birthday
+					2026y / February / 16d, // Washingtonâ€™s Birthday
 					2026y / May / 25d, // Memorial Day
 					2026y / June / 19d, // Juneteenth National Independence Day
 					2026y / July / 3d, // Independence Day
@@ -314,7 +314,7 @@ namespace gregorian
 				{
 					2027y / January / 1d, // New Year's Day
 					2027y / January / 18d, // Birthday of Martin Luther King, Jr.
-					2027y / February / 15d, // Washington’s Birthday
+					2027y / February / 15d, // Washingtonâ€™s Birthday
 					2027y / May / 31d, // Memorial Day
 					2027y / June / 18d, // Juneteenth National Independence Day
 					2027y / July / 5d, // Independence Day
@@ -329,7 +329,7 @@ namespace gregorian
 				{
 					2027y / December / 31d, // New Year's Day
 					2028y / January / 17d, // Birthday of Martin Luther King, Jr.
-					2028y / February / 21d, // Washington’s Birthday
+					2028y / February / 21d, // Washingtonâ€™s Birthday
 					2028y / May / 29d, // Memorial Day
 					2028y / June / 19d, // Juneteenth National Independence Day
 					2028y / July / 4d, // Independence Day
@@ -344,7 +344,7 @@ namespace gregorian
 				{
 					2029y / January / 1d, // New Year's Day
 					2029y / January / 15d, // Birthday of Martin Luther King, Jr.
-					2029y / February / 19d, // Washington’s Birthday
+					2029y / February / 19d, // Washingtonâ€™s Birthday
 					2029y / May / 28d, // Memorial Day
 					2029y / June / 19d, // Juneteenth National Independence Day
 					2029y / July / 4d, // Independence Day
@@ -359,7 +359,7 @@ namespace gregorian
 				{
 					2030y / January / 1d, // New Year's Day
 					2030y / January / 21d, // Birthday of Martin Luther King, Jr.
-					2030y / February / 18d, // Washington’s Birthday
+					2030y / February / 18d, // Washingtonâ€™s Birthday
 					2030y / May / 27d, // Memorial Day
 					2030y / June / 19d, // Juneteenth National Independence Day
 					2030y / July / 4d, // Independence Day
@@ -412,7 +412,7 @@ namespace gregorian
 
 				// from the same documentation:
 				// 
-				// *This holiday is designated as "Washington’s Birthday" in section 6103(a)of title 5 of the United States Code,
+				// *This holiday is designated as "Washingtonâ€™s Birthday" in section 6103(a)of title 5 of the United States Code,
 				// which is the law that specifies holidays for Federal employees.Though other institutions such as state and
 				// local governments and private businesses may use other names, it is our policy to always refer to holidays
 				// by the names designated in the law.
@@ -421,7 +421,7 @@ namespace gregorian
 				// for pay and leave purposes. (See 5 U.S.C. 6103(b).) If a holiday falls on a Sunday, for most Federal employees,
 				// the following Monday will be treated as a holiday for pay and leave purposes.
 				// (See Section 3(a)of Executive Order 11582, February 11, 1971.)
-				// See also our Federal Holidays – "In Lieu Of" Determination Fact Sheet at
+				// See also our Federal Holidays â€“ "In Lieu Of" Determination Fact Sheet at
 				// https ://www.opm.gov/policy-data-oversight/pay-leave/work-schedules/fact-sheets/Federal-Holidays-In-Lieu-Of-Determination.
 
 
@@ -685,7 +685,7 @@ namespace gregorian
 				{
 					2015y / January / 1d, // New Year's Day 2015
 					2015y / January / 19d, // Martin Luther King Day
-					2015y / February / 16d, // President’s Day
+					2015y / February / 16d, // Presidentâ€™s Day
 					// 2015 April 2 Recommended Early Close (2pm EST)
 					2015y / April / 3d, // Good Friday
 					// 2015 May 22 Recommended Early Close (2pm EST)
@@ -706,7 +706,7 @@ namespace gregorian
 				{
 					2016y / January / 1d, // New Year's Day 2016
 					2016y / January / 18d, // Martin Luther King Day
-					2016y / February / 15d, // President’s Day
+					2016y / February / 15d, // Presidentâ€™s Day
 					// 2016 March 24 Recommended Early Close (2pm EST)
 					2016y / March / 25d, // Good Friday
 					// 2016 May 27 Recommended Early Close (2pm EST)
@@ -835,7 +835,7 @@ namespace gregorian
 					2021y / January / 1d, // New Year's Day 2020/2021
 					2021y / January / 18d, // Martin Luther King Day
 					2021y / February / 15d, // Presidents Day
-					// Early Close Only (12:00 p.m.Eastern Time): Friday, April 2, 2021 – Confirmed based on the BLS Employment Situation Release Schedule
+					// Early Close Only (12:00 p.m.Eastern Time): Friday, April 2, 2021 â€“ Confirmed based on the BLS Employment Situation Release Schedule
 					2021y / May / 31d, // Memorial Day
 					// Early Close (2:00 p.m. Eastern Time): Friday, May 28, 2021
 					2021y / July / 5d, // U.S. Independence Day
@@ -916,7 +916,7 @@ namespace gregorian
 
 				const auto _2024 = schedule::dates
 				{
-					2024y / January / 1d, // New Year’s Day 2023/2024
+					2024y / January / 1d, // New Yearâ€™s Day 2023/2024
 					2024y / January / 15d, // Martin Luther King Day
 					2024y / February / 19d, // Presidents Day
 					2024y / March / 29d, // Good Friday
@@ -938,7 +938,7 @@ namespace gregorian
 
 				const auto _2025 = schedule::dates
 				{
-					2025y / January / 1d, // New Year’s Day 2024/2025
+					2025y / January / 1d, // New Yearâ€™s Day 2024/2025
 					2025y / January / 20d, // Martin Luther King Day
 					2025y / February / 17d, // Presidents Day
 					2025y / April / 18d, // Good Friday
@@ -960,7 +960,7 @@ namespace gregorian
 
 				const auto _2026 = schedule::dates
 				{
-					2026y / January / 1d, // New Year’s Day 2025/2026
+					2026y / January / 1d, // New Yearâ€™s Day 2025/2026
 					2026y / January / 19d, // Martin Luther King Day
 					2026y / February / 16d, // Presidents Day
 					// Good Friday Early Close (12:00 p.m. Eastern Time): Friday,
@@ -981,7 +981,7 @@ namespace gregorian
 
 				const auto _2027 = schedule::dates
 				{
-					2027y / January / 1d, // New Year’s Day 2026/2027
+					2027y / January / 1d, // New Yearâ€™s Day 2026/2027
 					2027y / January / 18d, // Martin Luther King Day
 					2027y / February / 15d, // Presidents Day
 					2027y / March / 26d, // Good Friday
@@ -1004,9 +1004,9 @@ namespace gregorian
 				const auto _2028 = schedule::dates
 				{
 					// temporary workaround for 2028y / January / 1d being a Sunday, and thus needing Nearest adjustment which currently would not work accross the start of the generated section
-					// No New Year’s Day
+					// No New Yearâ€™s Day
 					2028y / January / 17d, // Birthday of Martin Luther King, Jr.
-					2028y / February / 21d, // Washington’s Birthday
+					2028y / February / 21d, // Washingtonâ€™s Birthday
 					2028y / April / 14d, // Good Friday
 					2028y / May / 29d, // Memorial Day
 					2028y / June / 19d, // Juneteenth National Independence Day
@@ -1311,6 +1311,23 @@ namespace gregorian
 					2026y / December / 4d
 				};
 
+				// https://www.bls.gov/schedule/news_release/empsit.htm
+				const auto _2027 = schedule::dates
+				{
+					2027y / January / 8d,
+					2027y / February / 5d,
+					2027y / March / 5d,
+					2027y / April / 2d,
+					2027y / May / 7d,
+					2027y / June / 4d,
+					2027y / July / 2d,
+					2027y / August / 6d,
+					2027y / September / 3d,
+					2027y / October / 8d,
+					2027y / November / 5d,
+					2027y / December / 3d
+				};
+
 
 				static auto _make_known_schedule_part0a() -> schedule
 				{
@@ -1345,10 +1362,19 @@ namespace gregorian
 					};
 				}
 
-				static auto _make_generated_schedule_part0() -> schedule
+				static auto _make_known_schedule_part1() -> schedule
 				{
-					const auto period = years_period{ 2027y, Epoch.get_until().year() };
-						
+					auto holidays = schedule::dates{};
+					holidays.insert(_2027.cbegin(), _2027.cend());
+
+					return schedule{
+						days_period{ 2027y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
+						std::move(holidays)
+					};
+				}
+
+				static auto _make_generated_schedule(const years_period& period) -> schedule
+				{
 					const auto s = make_holiday_schedule(
 						period,
 						_EmploymentSituationRules
@@ -1364,6 +1390,16 @@ namespace gregorian
 						days_period{ period.get_from() / FirstDayOfJanuary, period.get_until() / LastDayOfDecember },
 						std::move(adjusted_s)
 					};
+				}
+
+				static auto _make_generated_schedule_part0() -> schedule
+				{
+					return _make_generated_schedule(years_period{ 2027y, Epoch.get_until().year() });
+				}
+
+				static auto _make_generated_schedule_part1() -> schedule
+				{
+					return _make_generated_schedule(years_period{ 2028y, Epoch.get_until().year() });
 				}
 
 			}
@@ -1457,7 +1493,7 @@ namespace gregorian
 				{
 					2015y / January / 1d, // New Year's Day 2015
 					2015y / January / 19d, // Martin Luther King Day
-					2015y / February / 16d, // President’s Day
+					2015y / February / 16d, // Presidentâ€™s Day
 					// 2015 April 2 Recommended Early Close (2pm EST)
 					2015y / April / 3d, // Good Friday
 					// 2015 May 22 Recommended Early Close (2pm EST)
@@ -1478,7 +1514,7 @@ namespace gregorian
 				{
 					2016y / January / 1d, // New Year's Day 2016
 					2016y / January / 18d, // Martin Luther King Day
-					2016y / February / 15d, // President’s Day
+					2016y / February / 15d, // Presidentâ€™s Day
 					// 2016 March 24 Recommended Early Close (2pm EST)
 					2016y / March / 25d, // Good Friday
 					// 2016 May 27 Recommended Early Close (2pm EST)
@@ -1688,7 +1724,7 @@ namespace gregorian
 
 				const auto _2024 = schedule::dates
 				{
-					2024y / January / 1d, // New Year’s Day 2023/2024
+					2024y / January / 1d, // New Yearâ€™s Day 2023/2024
 					2024y / January / 15d, // Martin Luther King Day
 					2024y / February / 19d, // Presidents Day
 					2024y / March / 29d, // Good Friday
@@ -1710,7 +1746,7 @@ namespace gregorian
 
 				const auto _2025 = schedule::dates
 				{
-					2025y / January / 1d, // New Year’s Day 2024/2025
+					2025y / January / 1d, // New Yearâ€™s Day 2024/2025
 					2025y / January / 20d, // Martin Luther King Day
 					2025y / February / 17d, // Presidents Day
 					2025y / April / 18d, // Good Friday
@@ -1732,7 +1768,7 @@ namespace gregorian
 
 				const auto _2026 = schedule::dates
 				{
-					2026y / January / 1d, // New Year’s Day 2025/2026
+					2026y / January / 1d, // New Yearâ€™s Day 2025/2026
 					2026y / January / 19d, // Martin Luther King Day
 					2026y / February / 16d, // Presidents Day
 					2026y / April / 3d, // Good Friday
@@ -1753,7 +1789,7 @@ namespace gregorian
 
 				const auto _2027 = schedule::dates
 				{
-					2027y / January / 1d, // New Year’s Day 2026/2027
+					2027y / January / 1d, // New Yearâ€™s Day 2026/2027
 					2027y / January / 18d, // Martin Luther King Day
 					2027y / February / 15d, // Presidents Day
 					2027y / March / 26d, // Good Friday
@@ -1776,9 +1812,9 @@ namespace gregorian
 				const auto _2028 = schedule::dates
 				{
 					// temporary workaround for 2028y / January / 1d being a Sunday, and thus needing Nearest adjustment which currently would not work accross the start of the generated section
-					// No New Year’s Day
+					// No New Yearâ€™s Day
 					2028y / January / 17d, // Birthday of Martin Luther King, Jr.
-					2028y / February / 21d, // Washington’s Birthday
+					2028y / February / 21d, // Washingtonâ€™s Birthday
 					2028y / April / 14d, // Good Friday
 					2028y / May / 29d, // Memorial Day
 					2028y / June / 19d, // Juneteenth National Independence Day
@@ -2061,7 +2097,7 @@ namespace gregorian
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-					{ 2021y / June / 17d, std::move(cal1) }, // President Joe Biden signed the bill (Pub. L. 117–17) on June 17, 2021, making Juneteenth the eleventh American federal holiday
+					{ 2021y / June / 17d, std::move(cal1) }, // President Joe Biden signed the bill (Pub. L. 117â€“17) on June 17, 2021, making Juneteenth the eleventh American federal holiday
 				};
 			}
 
@@ -2083,7 +2119,7 @@ namespace gregorian
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-					{ 2021y / June / 17d, std::move(cal1) }, // President Joe Biden signed the bill (Pub. L. 117–17) on June 17, 2021, making Juneteenth the eleventh American federal holiday
+					{ 2021y / June / 17d, std::move(cal1) }, // President Joe Biden signed the bill (Pub. L. 117â€“17) on June 17, 2021, making Juneteenth the eleventh American federal holiday
 				};
 			}
 
@@ -2163,7 +2199,8 @@ namespace gregorian
 
 				const auto NFP_dates2 =
 					NFP::_make_known_schedule_part0c() +
-					NFP::_make_generated_schedule_part0();
+					NFP::_make_known_schedule_part1() +
+					NFP::_make_generated_schedule_part1();
 
 				auto cal2 = calendar{ NoWeekend, ~NFP_dates2 };
 
@@ -2190,7 +2227,7 @@ namespace gregorian
 			// Due to data availability limits in transaction - level repo matching, they could only model it back to late August 2014.
 			// 2. Historical Proxy Data(Extended History)
 			// Start Date : February 1998
-			// Details : Because a 3.5 - year history(2014–2018) wasn't enough for risk managers to stress-test their models or calculate backward-looking fallback spreads over long horizons, the Fed separately released a much longer historical proxy series.
+			// Details : Because a 3.5 - year history(2014â€“2018) wasn't enough for risk managers to stress-test their models or calculate backward-looking fallback spreads over long horizons, the Fed separately released a much longer historical proxy series.
 			// This data goes back to February 1998 and is based on a morning survey of primary dealers' overnight Treasury general collateral repo borrowing activity conducted by the Fed's Open Market Trading Desk. 
 			auto make_SOFR_calendar_versions() -> _calendar_versions
 			{
