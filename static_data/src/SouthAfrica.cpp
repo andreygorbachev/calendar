@@ -114,6 +114,18 @@ namespace gregorian
 				2025y / December / 25d, // Christmas Day
 				2025y / December / 26d, // Day of Goodwill
 
+			};
+
+			return schedule{
+				days_period{ 2022y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		// part1a - 2026 before Local Government Elections public holiday was declared
+		static auto _make_Johannesburg_known_schedule_part1a() -> schedule
+		{
+			auto holidays = schedule::dates{
 				2026y / January / 1d, // New Year's Day
 				2026y / March / 21d, // Human Rights Day
 				2026y / April / 3d, // Good Friday
@@ -129,7 +141,32 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2022y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
+				days_period{ 2026y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		// part1b - 2026 after Local Government Elections public holiday was declared
+		static auto _make_Johannesburg_known_schedule_part1b() -> schedule
+		{
+			auto holidays = schedule::dates{
+				2026y / January / 1d, // New Year's Day
+				2026y / March / 21d, // Human Rights Day
+				2026y / April / 3d, // Good Friday
+				2026y / April / 6d, // Family Day
+				2026y / April / 27d, // Freedom Day
+				2026y / May / 1d, // Workers' Day
+				2026y / June / 16d, // Youth Day
+				2026y / August / 10d, // Public holiday (Women's Day observed)
+				2026y / September / 24d, // Heritage Day
+				2026y / November / 4d, // Local Government Elections // https://www.gov.za/documents/notices/public-holidays-act-declaration-fourth-day-november-2026-public-holiday
+				2026y / December / 16d, // Day of Reconciliation
+				2026y / December / 25d, // Christmas Day
+				2026y / December / 26d, // Day of Goodwill
+			};
+
+			return schedule{
+				days_period{ 2026y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
@@ -171,6 +208,14 @@ namespace gregorian
 			auto cal0 = calendar{
 				SaturdaySundayWeekend,
 				_make_Johannesburg_known_schedule_part0() +
+				_make_Johannesburg_known_schedule_part1a() +
+				_make_Johannesburg_generated_schedule_part0()
+			};
+
+			auto cal1 = calendar{
+				SaturdaySundayWeekend,
+				_make_Johannesburg_known_schedule_part0() +
+				_make_Johannesburg_known_schedule_part1b() +
 				_make_Johannesburg_generated_schedule_part0()
 			};
 
@@ -178,6 +223,7 @@ namespace gregorian
 				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
 				// 23 (20?) February 2024 https://www.thepresidency.gov.za/president-proclaims-election-date-and-public-holiday#:~:text=The%20proclamation%20on%20the%20election,public%20holiday%20throughout%20the%20Republic.
 				// 28 (22?) November 2023 PROCLAMATION 143 OF 2023, or should it be October 30, 2023 (announcement by the president)
+				{ 2026y / September / 8d, std::move(cal1) }, // Proclamation 346 of 2026, Government Gazette 55352, 8 September 2026 https://www.gov.za/sites/default/files/gcis_document/202609/55352-rg12046pr346.pdf (Presidency statement on 15 September)
 			};
 		}
 
