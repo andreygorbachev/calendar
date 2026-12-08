@@ -286,7 +286,7 @@ namespace gregorian
 
 			return {
 				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-				{ 2024y / December / 6d, std::move(cal1) }, // Sejm accepted the Senate's amendments - final passage of the Act of 6 December 2024 (Dz. U. 2024 poz. 1965)
+				{ 2024y / December / 27d, std::move(cal1) }, // President's office announced that the Act of 6 December 2024 (Dz. U. 2024 poz. 1965) was signed (on 24 December 2024)
 			};
 		}
 
