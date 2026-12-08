@@ -96,7 +96,7 @@ namespace gregorian
 				2026y / October / 12d, // Thanksgiving Day
 				2026y / November / 11d, // Remembrance Day
 				2026y / December / 25d, // Christmas Day
-				2026y / December / 26d, // Boxing Day
+				2026y / December / 28d, // Boxing Day (observed) // https://www.bankofcanada.ca/2026/12/boxing-day-2/
 			};
 
 			return schedule{
@@ -116,11 +116,13 @@ namespace gregorian
 				2025y / August / 4d, // Civic Holiday
 
 				2026y / August / 3d, // Civic Holiday
+
+				2027y / August / 2d, // Civic Holiday // https://www.bankofcanada.ca/2027/08/civic-holiday/
 			};
 
 			return schedule{
 //				days_period{ Epoch.get_from(), 2030y / LastDayOfDecember },
-				days_period{ 2023 / FirstDayOfJanuary, 2026y / LastDayOfDecember },
+				days_period{ 2023 / FirstDayOfJanuary, 2027y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
