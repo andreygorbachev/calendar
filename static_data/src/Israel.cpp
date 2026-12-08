@@ -135,10 +135,23 @@ namespace gregorian
 				2026y / October / 27d, // General Election day
 				2026y / December / 25d, // Holiday abroad
 				2026y / December / 28d, // Holiday abroad
+
+				// from "The dates in 2026-2027, when SHIR will not be published" (Bank of Israel, 2 July 2026)
+				// (no "Holiday abroad" dates are listed for 2027 yet)
+				2027y / March / 23d, // Purim
+				2027y / March / 24d, // Shushan Purim
+				2027y / April / 21d, // Eve of Passover
+				2027y / April / 22d, // Passover 1st day
+				2027y / April / 28d, // Last day of Passover
+				2027y / May / 12d, // Israel Independence Day
+				2027y / June / 11d, // Shavout (Pentecost)
+				2027y / August / 12d, // Fast of Ninth of Av
+				2027y / October / 1d, // Eve of Rosh Hashanah (New Year)
+				2027y / October / 11d, // Day of Atonement (Yom Kippur)
 			};
 
 			return schedule{
-				days_period{ 2022y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
+				days_period{ 2022y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
