@@ -60,7 +60,9 @@ namespace gregorian
 		{
 			auto holidays = schedule::dates{ // should we include day of the week into comments?
 
-				// Implied from PolSTR history
+				// Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy, art. 1 pkt 1 (consolidated text Dz. U. 2020 poz. 1920)
+				// https://eli.gov.pl/eli/DU/2020/1920/ogl
+				// (originally implied from PolSTR history; all dates match the Act)
 
 				2021y / January / 1d, // New Year's Day
 				2021y / January / 6d, // Epiphany
@@ -133,7 +135,11 @@ namespace gregorian
 		{
 			auto holidays = schedule::dates{
 
-				// Implied from PolSTR history
+				// Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy, art. 1 pkt 1 (consolidated text Dz. U. 2020 poz. 1920),
+				// as amended by Ustawa z dnia 6 grudnia 2024 r. (Dz. U. 2024 poz. 1965, 24 December from 2025) - consolidated text Dz. U. 2025 poz. 296
+				// https://eli.gov.pl/eli/DU/2020/1920/ogl
+				// https://eli.gov.pl/eli/DU/2024/1965/ogl
+				// (originally implied from PolSTR history; all dates match the Act)
 
 				2021y / January / 1d, // New Year's Day
 				2021y / January / 6d, // Epiphany
@@ -194,11 +200,25 @@ namespace gregorian
 				2025y / November / 11d, // Independence Day
 				2025y / December / 24d, // Christmas Eve
 				2025y / December / 25d, // Christmas Day
-				2025y / December / 26d // St.Stephen's Day
+				2025y / December / 26d, // St.Stephen's Day
+
+				// https://zielonalinia.gov.pl/swieta-wolne-od-pracy-w-2026-roku/
+				2026y / January / 1d, // New Year's Day
+				2026y / January / 6d, // Epiphany
+				2026y / April / 6d, // Easter Monday
+				2026y / May / 1d, // Labor Day
+				2026y / May / 3d, // Constitution Day
+				2026y / June / 4d, // Corpus Christi
+				2026y / August / 15d, // Assumption of the Blessed Virgin Mary
+				2026y / November / 1d, // All Saints' Day
+				2026y / November / 11d, // Independence Day
+				2026y / December / 24d, // Christmas Eve
+				2026y / December / 25d, // Christmas Day
+				2026y / December / 26d // St.Stephen's Day
 			};
 
 			return schedule{
-				days_period{ 2021y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
+				days_period{ 2021y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
@@ -244,7 +264,7 @@ namespace gregorian
 			}; // we can make it from part0
 
 			return make_holiday_schedule(
-				util::years_period{ 2026y, Epoch.get_until().year() },
+				util::years_period{ 2027y, Epoch.get_until().year() },
 				rules
 			);
 		}
@@ -266,7 +286,7 @@ namespace gregorian
 
 			return {
 				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-				{ 2024y / December / 4d, std::move(cal1) },
+				{ 2024y / December / 6d, std::move(cal1) }, // Sejm accepted the Senate's amendments - final passage of the Act of 6 December 2024 (Dz. U. 2024 poz. 1965)
 			};
 		}
 
