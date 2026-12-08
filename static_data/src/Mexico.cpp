@@ -409,10 +409,26 @@ namespace gregorian
 				2026y / November / 16d,
 				2026y / December / 12d, // VIII. El 12 y 25 de diciembre.
 				2026y / December / 25d,
+
+				// from "DISPOSICIONES de carácter general que señalan los días del año 2027 ..."
+				// (signed 11 November 2026, published in DOF on 26 November 2026, in force the following day)
+				// https://sidof.segob.gob.mx/notas/5805364
+
+				2027y / January / 1d, // I. El 1o. de enero.
+				2027y / February / 1d, // II. El primer lunes de febrero en conmemoración del 5 de febrero.
+				2027y / March / 15d, // III. El tercer lunes de marzo en conmemoración del 21 de marzo.
+				2027y / March / 25d, // IV. El 25 y 26 de marzo.
+				2027y / March / 26d,
+				2027y / May / 1d, // V. El 1o. de mayo.
+				2027y / September / 16d, // VI. El 16 de septiembre.
+				2027y / November / 2d, // VII. El 2 de noviembre y el tercer lunes de dicho mes, este último en conmemoración del 20 de noviembre.
+				2027y / November / 15d,
+				2027y / December / 12d, // VIII. El 12 y 25 de diciembre.
+				2027y / December / 25d,
 			};
 
 			return schedule{
-				days_period{ 2006y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
+				days_period{ 2006y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
@@ -436,7 +452,7 @@ namespace gregorian
 			};
 
 			return make_holiday_schedule(
-				util::years_period{ 2027y, Epoch.get_until().year() },
+				util::years_period{ 2028y, Epoch.get_until().year() },
 				rules
 			);
 		}
