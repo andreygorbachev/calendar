@@ -201,6 +201,7 @@ namespace gregorian
 			const auto EasterSunday = offset_holiday{ &_Easter, days{ 0 } };
 			const auto AnzacDay = named_holiday{ April / 25d }; // https://en.wikipedia.org/wiki/Anzac_Day - national day of remembrance, marks the anniversary of the 1915 landing at Gallipoli
 			const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[2] }; // https://en.wikipedia.org/wiki/King's_Official_Birthday - most Australian states and territories (but not Western Australia and Queensland) observe it on the second Monday in June // was Queen's Birthday until the accession of King Charles III in September 2022
+			const auto LabourDay = weekday_indexed_holiday{ October / Monday[1] }; // https://en.wikipedia.org/wiki/Labour_Day#Australia - date varies between states and territories, it is the first Monday in October in New South Wales (as well as in Australian Capital Territory and South Australia) // the original celebration of the eight-hour day in NSW was on 1 October 1855 (https://en.wikipedia.org/wiki/Eight-hour_day_movement)
 
 			const auto rules_not_moved = annual_holiday_storage{
 				&GoodFriday, // (c) the Friday publicly observed as Good Friday
@@ -212,6 +213,7 @@ namespace gregorian
 				// ("there are currently no additional public holiday arrangements in place in NSW when Anzac Day falls on a weekend"),
 				// which also said that a permanent change might be considered - if so, Anzac Day would move to rules_with_additional_day (in a new calendar version)
 				&KingsBirthday, // (h) the second Monday in June - always a Monday, so never on a weekend
+				&LabourDay, // (i) the first Monday in October - always a Monday, so never on a weekend
 			};
 
 			const auto s3 = make_holiday_schedule(
