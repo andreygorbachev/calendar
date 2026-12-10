@@ -1,0 +1,126 @@
+// The MIT License (MIT)
+//
+// Copyright (c) 2023 Andrey Gorbachev
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+
+#include "static_data.h"
+#include "makers.h"
+
+#include <period.h>
+#include <schedule.h>
+#include <calendar.h>
+#include <annual_holiday_interface.h>
+#include <annual_holidays.h>
+#include <weekend.h>
+#include <business_day_adjusters.h>
+
+#include <utility>
+#include <chrono>
+
+using namespace std;
+
+
+namespace gregorian
+{
+
+	using namespace util;
+
+	namespace static_data
+	{
+
+		// Sydney (New South Wales)
+		//
+		// from https://www.nsw.gov.au/about-nsw/public-holidays
+		// (Bank Holiday - first Monday in August - is from Part 3A of the Retail Trading Act 2008, it is not a public holiday, but banks are closed)
+		// (history from https://data.nsw.gov.au/data/dataset/nsw-2-school-and-public-holidays)
+		//
+		// Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115) commenced on 31 December 2011,
+		// before that Banks and Bank Holidays Act 1912 applied
+
+		static auto _make_Sydney_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
+		{
+			auto holidays = schedule::dates{
+				// to be populated (from 2011 to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
+			};
+
+			return schedule{
+				days_period{ 2011y / FirstDayOfJanuary, Epoch.get_until() }, // to be split into known and generated parts
+				std::move(holidays)
+			};
+		}
+
+		auto make_Sydney_calendar_versions() -> _calendar_versions
+		{
+			auto cal0 = calendar{
+				SaturdaySundayWeekend,
+				_make_Sydney_known_schedule_part0()
+			};
+
+			return {
+				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+			};
+		}
+
+
+
+		// Melbourne (Victoria)
+		//
+		// from https://business.vic.gov.au/business-information/public-holidays
+		// (Easter Sunday and Grand Final Friday were introduced in 2015 - https://www.premier.vic.gov.au/another-labor-promise-delivered-new-public-holidays)
+		//
+		// Public Holidays Act 1993 (Vic)
+
+		static auto _make_Melbourne_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
+		{
+			auto holidays = schedule::dates{
+				// to be populated (from 2011 to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
+			};
+
+			return schedule{
+				days_period{ 2011y / FirstDayOfJanuary, Epoch.get_until() }, // to be split into known and generated parts
+				std::move(holidays)
+			};
+		}
+
+		auto make_Melbourne_calendar_versions() -> _calendar_versions
+		{
+			auto cal0 = calendar{
+				SaturdaySundayWeekend,
+				_make_Melbourne_known_schedule_part0()
+			};
+
+			return {
+				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+			};
+		}
+
+
+
+		// to be added later:
+		// Australia/Brisbane (Queensland)
+		// Australia/Adelaide (South Australia)
+		// Australia/Perth (Western Australia)
+		// Australia/Hobart (Tasmania)
+		// Australia/Darwin (Northern Territory)
+		// Canberra (Australian Capital Territory) - Australia/Canberra and Australia/ACT are just links to Australia/Sydney in tzdata, but ACT has its own holidays, so it would need a different name
+
+	}
+
+}

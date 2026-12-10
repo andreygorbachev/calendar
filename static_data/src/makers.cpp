@@ -81,6 +81,10 @@ namespace gregorian
 				{ "Asia/SHIR", make_SHIR_calendar_versions() }, // is this a correct name?
 
 				{ "Africa/Johannesburg", make_Johannesburg_calendar_versions() },
+
+				{ "Australia/Sydney", make_Sydney_calendar_versions() }, // Australia/NSW is a link to Australia/Sydney in tzdata
+				{ "Australia/Melbourne", make_Melbourne_calendar_versions() }, // Australia/Victoria is a link to Australia/Melbourne in tzdata
+				// to be added later: Australia/Brisbane, Australia/Adelaide, Australia/Perth, Australia/Hobart, Australia/Darwin and Canberra (Australia/Canberra is a link to Australia/Sydney in tzdata, but ACT has its own holidays)
 			};
 		}
 
