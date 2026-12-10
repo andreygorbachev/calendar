@@ -161,9 +161,11 @@ namespace gregorian
 			util::years_period period
 		) -> schedule
 		{
-			// holidays with an additional public holiday on the following Monday if they fall on a Saturday or Sunday
+			// holidays with an additional public holiday on the following business day if they fall on a Saturday or Sunday
 			const auto rules_with_additional_day = annual_holiday_storage{
 				&NewYearsDay, // (a) 1 January - if it falls on a Saturday or Sunday, the following Monday is an additional public holiday
+				&ChristmasDay, // (j) 25 December - if it falls on a Saturday, the following Monday is an additional public holiday, if it falls on a Sunday, the following Tuesday is an additional public holiday
+				&BoxingDay, // (k) 26 December - if it falls on a Saturday, the following Monday is an additional public holiday, if it falls on a Sunday, the following Tuesday is an additional public holiday
 			};
 
 			const auto s1 = make_holiday_schedule(
@@ -178,7 +180,7 @@ namespace gregorian
 				s1
 			};
 			cal1.substitute(Following);
-			// careful: substitute(Following) does not produce 2 additional days when Christmas Day is on Saturday and Boxing Day is on Sunday
+			// careful: substitute(Following) does not produce 2 additional days when Christmas Day is on Saturday and Boxing Day is on Sunday (e.g. in 2032 Tuesday 28 December is missing) - to be fixed separately (it also affects UK and Canada calendars)
 
 			// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
 			const auto AustraliaDay = named_holiday{ January / 26d }; // https://en.wikipedia.org/wiki/Australia_Day - official national day of Australia, marks the 1788 landing of the First Fleet at Sydney Cove
