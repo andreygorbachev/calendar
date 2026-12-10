@@ -221,6 +221,9 @@ namespace gregorian
 				rules_not_moved
 			);
 
+			// s1 (before substitution) and cal1 (after substitution) are both included, because in NSW an additional public holiday is created
+			// (the weekend day remains a public holiday), unlike in the UK, where the bank holiday is moved to the substitute day
+			// (so for UK calendars only the schedule after substitution is used)
 			return s1 | cal1.get_schedule() | cal2.get_schedule() | s3;
 		}
 
