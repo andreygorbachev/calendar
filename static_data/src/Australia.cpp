@@ -101,6 +101,10 @@ namespace gregorian
 		}
 
 		// rules from section 4 of Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/whole/pdf/inforce/2023-01-13/act-2010-115)
+		// (overview of all states and territories, including substitute holidays for holidays falling on a weekend: https://en.wikipedia.org/wiki/Public_holidays_in_Australia)
+		// (version in force from 13 January 2023 - the Act was amended since 2010, so earlier versions might have different rules,
+		// for example in the Act as passed (https://legacy.legislation.nsw.gov.au/acts/2010-115.pdf) Boxing Day on Sunday was moved to Monday rather than getting an additional day;
+		// other versions are available by changing the date in the link, which matters when extending the known part back to 2011)
 		//
 		// some holidays get an additional public holiday when they fall on a weekend (the original day remains a public holiday),
 		// while Australia Day is moved (26 January is not a public holiday if it falls on a weekend)
@@ -128,7 +132,23 @@ namespace gregorian
 			cal1.substitute(Following);
 			// careful: substitute(Following) does not produce 2 additional days when Christmas Day is on Saturday and Boxing Day is on Sunday
 
-			return s1 | cal1.get_schedule();
+			// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
+			const auto AustraliaDay = named_holiday{ January / 26d }; // https://en.wikipedia.org/wiki/Australia_Day - official national day of Australia, marks the 1788 landing of the First Fleet at Sydney Cove
+
+			const auto rules_moved = annual_holiday_storage{
+				&AustraliaDay, // (b) 26 January - if it falls on a Saturday or Sunday, it is not a public holiday and the following Monday is a public holiday instead
+			};
+
+			auto cal2 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_moved
+				)
+			};
+			cal2.substitute(Following);
+
+			return s1 | cal1.get_schedule() | cal2.get_schedule();
 		}
 
 		auto make_Sydney_calendar_versions() -> _calendar_versions
