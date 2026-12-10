@@ -100,11 +100,43 @@ namespace gregorian
 			};
 		}
 
+		// rules from section 4 of Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/whole/pdf/inforce/2023-01-13/act-2010-115)
+		//
+		// some holidays get an additional public holiday when they fall on a weekend (the original day remains a public holiday),
+		// while Australia Day is moved (26 January is not a public holiday if it falls on a weekend)
+
+		static auto _make_Sydney_generated_schedule(
+			util::years_period period
+		) -> schedule
+		{
+			// holidays with an additional public holiday on the following Monday if they fall on a Saturday or Sunday
+			const auto rules_with_additional_day = annual_holiday_storage{
+				&NewYearsDay, // (a) 1 January - if it falls on a Saturday or Sunday, the following Monday is an additional public holiday
+			};
+
+			const auto s1 = make_holiday_schedule(
+				period,
+				rules_with_additional_day
+			);
+
+			// substitute moves weekend holidays to the following business day,
+			// so the original (weekend) holidays are added back to keep them as holidays
+			auto cal1 = calendar{
+				SaturdaySundayWeekend,
+				s1
+			};
+			cal1.substitute(Following);
+			// careful: substitute(Following) does not produce 2 additional days when Christmas Day is on Saturday and Boxing Day is on Sunday
+
+			return s1 | cal1.get_schedule();
+		}
+
 		auto make_Sydney_calendar_versions() -> _calendar_versions
 		{
 			auto cal0 = calendar{
 				SaturdaySundayWeekend,
-				_make_Sydney_known_schedule_part0()
+				_make_Sydney_known_schedule_part0() +
+				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			return {
