@@ -151,6 +151,37 @@ namespace gregorian
 		EXPECT_THROW(c.substitute(Nearest), out_of_range); // stepping outside of the schedule period
 	}
 
+	TEST(calendar, substitute3)
+	{
+		// Christmas Day on Saturday and Boxing Day on Sunday - both need to be substituted (and to different days)
+		const auto expected = calendar{
+			SaturdaySundayWeekend,
+			schedule{
+				period{ 2027y / December / 1d, 2027y / December / 31d },
+				schedule::dates{
+					2027y / December / 27d, // Christmas Day (substitute day)
+					2027y / December / 28d, // Boxing Day (substitute day)
+				}
+			}
+		};
+
+		auto c = calendar{
+			SaturdaySundayWeekend,
+			schedule{
+				period{ 2027y / December / 1d, 2027y / December / 31d },
+				schedule::dates{
+					2027y / December / 25d, // Christmas Day (Saturday)
+					2027y / December / 26d, // Boxing Day (Sunday)
+				}
+			}
+		};
+		c.substitute(Following);
+
+		EXPECT_TRUE(c.is_non_business_day(2027y / December / 27d));
+		EXPECT_TRUE(c.is_non_business_day(2027y / December / 28d));
+		EXPECT_EQ(expected, c);
+	}
+
 	TEST(calendar, get_weekend)
 	{
 		const auto s = schedule{
