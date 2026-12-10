@@ -51,7 +51,7 @@ namespace gregorian
 			// this could be changed to lazy creation if needed, but we'll have to deal with synchronization then
 			return _calendar_registry{
 				{ "Europe/London", make_England_calendar_versions() }, // from UK, only London is in tzdata
-				{ "Europe/Cardif", make_Wales_calendar_versions() },
+				{ "Europe/Cardiff", make_Wales_calendar_versions() },
                 { "Europe/Edinburgh", make_Scotland_calendar_versions() },
 				{ "Europe/Belfast", make_Northern_Ireland_calendar_versions() },
 				{ "Europe/MPC", make_MPC_calendar_versions() }, // or should it be Europe/UK/MPC? or should it be in etcetera?
