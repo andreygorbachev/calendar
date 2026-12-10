@@ -148,7 +148,23 @@ namespace gregorian
 			};
 			cal2.substitute(Following);
 
-			return s1 | cal1.get_schedule() | cal2.get_schedule();
+			// holidays which are never on a weekend or are not moved from a weekend
+			const auto EasterSaturday = offset_holiday{ &_Easter, days{ -1 } };
+			const auto EasterSunday = offset_holiday{ &_Easter, days{ 0 } };
+
+			const auto rules_not_moved = annual_holiday_storage{
+				&GoodFriday, // (c) the Friday publicly observed as Good Friday
+				&EasterSaturday, // (d) the day after Good Friday
+				&EasterSunday, // (e) the Sunday following Good Friday
+				&EasterMonday, // (f) the Monday following Good Friday
+			};
+
+			const auto s3 = make_holiday_schedule(
+				period,
+				rules_not_moved
+			);
+
+			return s1 | cal1.get_schedule() | cal2.get_schedule() | s3;
 		}
 
 		auto make_Sydney_calendar_versions() -> _calendar_versions
