@@ -55,6 +55,11 @@ namespace gregorian
 		// Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115) commenced on 31 December 2011,
 		// before that Banks and Bank Holidays Act 1912 applied
 
+		// part0 - before additional days for Anzac Day in 2026 and 2027
+		// (which were announced on 15 February 2026 - https://www.nsw.gov.au/ministerial-releases/minns-labor-government-announces-extra-public-holiday-year)
+		//
+		// part1 - after additional days for Anzac Day in 2026 and 2027
+
 		static auto _make_Sydney_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
 		{
 			auto holidays = schedule::dates{ // should we include day of the week into comments?
@@ -69,7 +74,6 @@ namespace gregorian
 				2026y / April / 5d, // Easter Sunday
 				2026y / April / 6d, // Easter Monday
 				2026y / April / 25d, // Anzac Day
-				2026y / April / 27d, // Additional Day (for Anzac Day) // one-off, announced by NSW government for 2026 and 2027 only
 				2026y / June / 8d, // King's Birthday
 				//2026y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
 				2026y / October / 5d, // Labour Day
@@ -84,7 +88,51 @@ namespace gregorian
 				2027y / March / 28d, // Easter Sunday
 				2027y / March / 29d, // Easter Monday
 				2027y / April / 25d, // Anzac Day
-				2027y / April / 26d, // Additional Day (for Anzac Day) // one-off, announced by NSW government for 2026 and 2027 only
+				2027y / June / 14d, // King's Birthday
+				//2027y / August / 2d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				2027y / October / 4d, // Labour Day
+				2027y / December / 25d, // Christmas Day
+				2027y / December / 26d, // Boxing Day
+				2027y / December / 27d, // Additional Day (for Christmas Day)
+				2027y / December / 28d, // Additional Day (for Boxing Day)
+			};
+
+			return schedule{
+				days_period{ 2026y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_Sydney_known_schedule_part1() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from https://www.nsw.gov.au/about-nsw/public-holidays (as of 10 December 2026)
+				// to be extended back to 2011 (to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
+
+				2026y / January / 1d, // New Year's Day
+				2026y / January / 26d, // Australia Day
+				2026y / April / 3d, // Good Friday
+				2026y / April / 4d, // Easter Saturday
+				2026y / April / 5d, // Easter Sunday
+				2026y / April / 6d, // Easter Monday
+				2026y / April / 25d, // Anzac Day
+				2026y / April / 27d, // Additional Day (for Anzac Day) // one-off, declared by Public Holidays Amendment (Anzac Day) Order 2026 (not a change to the rules in the Act)
+				2026y / June / 8d, // King's Birthday
+				//2026y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				2026y / October / 5d, // Labour Day
+				2026y / December / 25d, // Christmas Day
+				2026y / December / 26d, // Boxing Day
+				2026y / December / 28d, // Additional Day (for Boxing Day)
+
+				2027y / January / 1d, // New Year's Day
+				2027y / January / 26d, // Australia Day
+				2027y / March / 26d, // Good Friday
+				2027y / March / 27d, // Easter Saturday
+				2027y / March / 28d, // Easter Sunday
+				2027y / March / 29d, // Easter Monday
+				2027y / April / 25d, // Anzac Day
+				2027y / April / 26d, // Additional Day (for Anzac Day) // one-off, declared by Public Holidays Amendment (Anzac Day) Order 2026 (not a change to the rules in the Act)
 				2027y / June / 14d, // King's Birthday
 				//2027y / August / 2d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
 				2027y / October / 4d, // Labour Day
@@ -151,12 +199,17 @@ namespace gregorian
 			// holidays which are never on a weekend or are not moved from a weekend
 			const auto EasterSaturday = offset_holiday{ &_Easter, days{ -1 } };
 			const auto EasterSunday = offset_holiday{ &_Easter, days{ 0 } };
+			const auto AnzacDay = named_holiday{ April / 25d }; // https://en.wikipedia.org/wiki/Anzac_Day - national day of remembrance, marks the anniversary of the 1915 landing at Gallipoli
 
 			const auto rules_not_moved = annual_holiday_storage{
 				&GoodFriday, // (c) the Friday publicly observed as Good Friday
 				&EasterSaturday, // (d) the day after Good Friday
 				&EasterSunday, // (e) the Sunday following Good Friday
 				&EasterMonday, // (f) the Monday following Good Friday
+				&AnzacDay, // (g) 25 April - not moved if it falls on a Saturday or Sunday (additional days for 2026 and 2027 were one-off declarations, so they are in the known part only)
+				// confirmed in https://www.nsw.gov.au/ministerial-releases/minns-labor-government-announces-extra-public-holiday-year
+				// ("there are currently no additional public holiday arrangements in place in NSW when Anzac Day falls on a weekend"),
+				// which also said that a permanent change might be considered - if so, Anzac Day would move to rules_with_additional_day (in a new calendar version)
 			};
 
 			const auto s3 = make_holiday_schedule(
@@ -175,8 +228,15 @@ namespace gregorian
 				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
+			auto cal1 = calendar{
+				SaturdaySundayWeekend,
+				_make_Sydney_known_schedule_part1() +
+				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
+			};
+
 			return {
 				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+				{ 2026y / February / 15d, std::move(cal1) }, // so the new calendar is available from the day of announcement (as for UK calendars)
 			};
 		}
 
