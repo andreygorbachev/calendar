@@ -180,7 +180,6 @@ namespace gregorian
 				s1
 			};
 			cal1.substitute(Following);
-			// careful: substitute(Following) does not produce 2 additional days when Christmas Day is on Saturday and Boxing Day is on Sunday (e.g. in 2032 Tuesday 28 December is missing) - to be fixed separately (it also affects UK and Canada calendars)
 
 			// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
 			const auto AustraliaDay = named_holiday{ January / 26d }; // https://en.wikipedia.org/wiki/Australia_Day - official national day of Australia, marks the 1788 landing of the First Fleet at Sydney Cove

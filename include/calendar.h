@@ -181,7 +181,7 @@ namespace gregorian // should the namespace be called civil?
 			sub_cal._hols -= holiday;
 			if (sub_cal._is_non_business_day(holiday))
 			{
-				const auto substitute_day = a.adjust(holiday, *this);
+				const auto substitute_day = a.adjust(holiday, sub_cal);
 				sub_cal._hols += substitute_day;
 				sub_cal._cch.substitute(holiday, substitute_day, _we);
 			}
