@@ -35,6 +35,7 @@
 #include <chrono>
 
 using namespace std;
+using namespace std::chrono;
 
 
 namespace gregorian
@@ -48,7 +49,7 @@ namespace gregorian
 		// Sydney (New South Wales)
 		//
 		// from https://www.nsw.gov.au/about-nsw/public-holidays
-		// (Bank Holiday - first Monday in August - is from Part 3A of the Retail Trading Act 2008, it is not a public holiday, but banks are closed)
+		// (Bank Holiday - first Monday in August - is from Part 3A of the Retail Trading Act 2008, it is not a public holiday, so it is not included)
 		// (history from https://data.nsw.gov.au/data/dataset/nsw-2-school-and-public-holidays)
 		//
 		// Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115) commenced on 31 December 2011,
@@ -56,12 +57,45 @@ namespace gregorian
 
 		static auto _make_Sydney_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
 		{
-			auto holidays = schedule::dates{
-				// to be populated (from 2011 to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
+			auto holidays = schedule::dates{ // should we include day of the week into comments?
+
+				// from https://www.nsw.gov.au/about-nsw/public-holidays (as of 10 December 2026)
+				// to be extended back to 2011 (to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
+
+				2026y / January / 1d, // New Year's Day
+				2026y / January / 26d, // Australia Day
+				2026y / April / 3d, // Good Friday
+				2026y / April / 4d, // Easter Saturday
+				2026y / April / 5d, // Easter Sunday
+				2026y / April / 6d, // Easter Monday
+				2026y / April / 25d, // Anzac Day
+				2026y / April / 27d, // Additional Day (for Anzac Day) // one-off, announced by NSW government for 2026 and 2027 only
+				2026y / June / 8d, // King's Birthday
+				//2026y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				2026y / October / 5d, // Labour Day
+				2026y / December / 25d, // Christmas Day
+				2026y / December / 26d, // Boxing Day
+				2026y / December / 28d, // Additional Day (for Boxing Day)
+
+				2027y / January / 1d, // New Year's Day
+				2027y / January / 26d, // Australia Day
+				2027y / March / 26d, // Good Friday
+				2027y / March / 27d, // Easter Saturday
+				2027y / March / 28d, // Easter Sunday
+				2027y / March / 29d, // Easter Monday
+				2027y / April / 25d, // Anzac Day
+				2027y / April / 26d, // Additional Day (for Anzac Day) // one-off, announced by NSW government for 2026 and 2027 only
+				2027y / June / 14d, // King's Birthday
+				//2027y / August / 2d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				2027y / October / 4d, // Labour Day
+				2027y / December / 25d, // Christmas Day
+				2027y / December / 26d, // Boxing Day
+				2027y / December / 27d, // Additional Day (for Christmas Day)
+				2027y / December / 28d, // Additional Day (for Boxing Day)
 			};
 
 			return schedule{
-				days_period{ 2011y / FirstDayOfJanuary, Epoch.get_until() }, // to be split into known and generated parts
+				days_period{ 2026y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}

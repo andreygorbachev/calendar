@@ -144,7 +144,7 @@ namespace gregorian
 
 
 		// from https://www.nsw.gov.au/about-nsw/public-holidays
-		// (Bank Holiday - first Monday in August - is from Part 3A of the Retail Trading Act 2008, not a public holiday)
+		// (Bank Holiday - first Monday in August - is from Part 3A of the Retail Trading Act 2008, not a public holiday, so not included)
 		// (history from https://data.nsw.gov.au/data/dataset/nsw-2-school-and-public-holidays)
 
 		[[nodiscard]] auto make_Sydney_calendar_versions() -> _calendar_versions;
