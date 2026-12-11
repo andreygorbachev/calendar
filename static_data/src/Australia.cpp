@@ -55,7 +55,7 @@ namespace gregorian
 		// Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115) commenced on 31 December 2011,
 		// before that Banks and Bank Holidays Act 1912 applied
 
-		// part0 - 2020 and 2021 (common for all versions)
+		// part0 - 2019 to 2021 (common for all versions)
 		//
 		// part1a - 2022 before National Day of Mourning for Queen Elizabeth II
 		// (which was announced by the Prime Minister on 11 September 2022 - https://www.pm.gov.au/media/commemorating-her-majesty-queen-elizabeth-ii
@@ -74,13 +74,26 @@ namespace gregorian
 		{
 			auto holidays = schedule::dates{ // should we include day of the week into comments?
 
-				// 2020 from https://opendata.transport.nsw.gov.au/data/dataset/963e4946-46c0-4c9c-b4dc-5033c9e61f5c/resource/15c69970-8fa3-4fe3-ac35-0f3cbe10447e/download/public_holiday-2019-2023.csv
+				// 2019 and 2020 from https://opendata.transport.nsw.gov.au/data/dataset/963e4946-46c0-4c9c-b4dc-5033c9e61f5c/resource/15c69970-8fa3-4fe3-ac35-0f3cbe10447e/download/public_holiday-2019-2023.csv
 				// (NSW public holidays from 2019 to 2023 - matches all other sources for 2021 to 2023, but does not include one-off public holidays, e.g. National Day of Mourning in 2022)
 				// 2021 from https://opendata.transport.nsw.gov.au/dataset/963e4946-46c0-4c9c-b4dc-5033c9e61f5c/resource/db789f49-2591-48fb-9219-3815ad0176cb/download/nsw-public-holidays-2021-2023.pdf
-				// (no whole-State one-off public holidays were declared for 2020 or 2021, only regional ones,
-				// e.g. by Public Holidays Amendment Order 2021 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2021-58)
+				// (no whole-State one-off public holidays were declared for 2019, 2020 or 2021, only regional ones,
+				// e.g. by Public Holidays Amendment Order 2018 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2018-786
+				// and Public Holidays Amendment Order 2021 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2021-58)
 				// (Public Holidays Act 2010 before 13 January 2023 - Queen's Birthday rather than King's Birthday)
 				// to be extended back to 2011 (to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
+
+				2019y / January / 1d, // New Year's Day
+				2019y / January / 28d, // Australia Day (26 January is on Saturday, so there is no public holiday on that day)
+				2019y / April / 19d, // Good Friday
+				2019y / April / 20d, // Easter Saturday
+				2019y / April / 21d, // Easter Sunday
+				2019y / April / 22d, // Easter Monday
+				2019y / April / 25d, // Anzac Day
+				2019y / June / 10d, // Queen's Birthday
+				2019y / October / 7d, // Labour Day
+				2019y / December / 25d, // Christmas Day
+				2019y / December / 26d, // Boxing Day
 
 				2020y / January / 1d, // New Year's Day
 				2020y / January / 27d, // Australia Day (26 January is on Sunday, so there is no public holiday on that day)
@@ -90,7 +103,6 @@ namespace gregorian
 				2020y / April / 13d, // Easter Monday
 				2020y / April / 25d, // Anzac Day
 				2020y / June / 8d, // Queen's Birthday
-				//2020y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
 				2020y / October / 5d, // Labour Day
 				2020y / December / 25d, // Christmas Day
 				2020y / December / 26d, // Boxing Day
@@ -113,7 +125,7 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2020y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
+				days_period{ 2019y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
@@ -210,7 +222,6 @@ namespace gregorian
 				2024y / April / 1d, // Easter Monday
 				2024y / April / 25d, // Anzac Day
 				2024y / June / 10d, // King's Birthday
-				//2024y / August / 5d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
 				2024y / October / 7d, // Labour Day
 				2024y / December / 25d, // Christmas Day
 				2024y / December / 26d, // Boxing Day
@@ -223,7 +234,7 @@ namespace gregorian
 				2025y / April / 21d, // Easter Monday
 				2025y / April / 25d, // Anzac Day
 				2025y / June / 9d, // King's Birthday
-				//2025y / August / 4d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2025y / August / 4d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed) // from https://education.nsw.gov.au/schooling/calendars/nsw-public-holidays
 				2025y / October / 6d, // Labour Day
 				2025y / December / 25d, // Christmas Day
 				2025y / December / 26d, // Boxing Day
