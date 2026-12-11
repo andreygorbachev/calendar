@@ -55,17 +55,46 @@ namespace gregorian
 		// Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115) commenced on 31 December 2011,
 		// before that Banks and Bank Holidays Act 1912 applied
 
-		// part0 - before additional days for Anzac Day in 2026 and 2027
+		// part0 - 2025 (common for all versions)
+		//
+		// part1a - 2026 and 2027 before additional days for Anzac Day in 2026 and 2027
 		// (which were announced on 15 February 2026 - https://www.nsw.gov.au/ministerial-releases/minns-labor-government-announces-extra-public-holiday-year)
 		//
-		// part1 - after additional days for Anzac Day in 2026 and 2027
+		// part1b - 2026 and 2027 after additional days for Anzac Day in 2026 and 2027
 
 		static auto _make_Sydney_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
 		{
 			auto holidays = schedule::dates{ // should we include day of the week into comments?
 
-				// from https://www.nsw.gov.au/about-nsw/public-holidays (as of 10 December 2026)
+				// from https://www.fairwork.gov.au/employment-conditions/public-holidays/2025-public-holidays (no whole-State one-off public holidays were declared for 2025,
+				// only regional ones, e.g. by Public Holidays Amendment Order 2023 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2023-705)
 				// to be extended back to 2011 (to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
+
+				2025y / January / 1d, // New Year's Day
+				2025y / January / 27d, // Australia Day (26 January is on Sunday, so there is no public holiday on that day)
+				2025y / April / 18d, // Good Friday
+				2025y / April / 19d, // Easter Saturday
+				2025y / April / 20d, // Easter Sunday
+				2025y / April / 21d, // Easter Monday
+				2025y / April / 25d, // Anzac Day
+				2025y / June / 9d, // King's Birthday
+				//2025y / August / 4d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				2025y / October / 6d, // Labour Day
+				2025y / December / 25d, // Christmas Day
+				2025y / December / 26d, // Boxing Day
+			};
+
+			return schedule{
+				days_period{ 2025y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_Sydney_known_schedule_part1a() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from https://www.nsw.gov.au/about-nsw/public-holidays (as of 10 December 2026)
 
 				2026y / January / 1d, // New Year's Day
 				2026y / January / 26d, // Australia Day
@@ -103,12 +132,11 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Sydney_known_schedule_part1() -> schedule
+		static auto _make_Sydney_known_schedule_part1b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
 				// from https://www.nsw.gov.au/about-nsw/public-holidays (as of 10 December 2026)
-				// to be extended back to 2011 (to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
 
 				2026y / January / 1d, // New Year's Day
 				2026y / January / 26d, // Australia Day
@@ -230,21 +258,23 @@ namespace gregorian
 
 		auto make_Sydney_calendar_versions() -> _calendar_versions
 		{
-			auto cal0 = calendar{
+			auto cal1a = calendar{
 				SaturdaySundayWeekend,
 				_make_Sydney_known_schedule_part0() +
+				_make_Sydney_known_schedule_part1a() +
 				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
-			auto cal1 = calendar{
+			auto cal1b = calendar{
 				SaturdaySundayWeekend,
-				_make_Sydney_known_schedule_part1() +
+				_make_Sydney_known_schedule_part0() +
+				_make_Sydney_known_schedule_part1b() +
 				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			return {
-				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-				{ 2026y / February / 15d, std::move(cal1) }, // so the new calendar is available from the day of announcement (as for UK calendars)
+				{ cal1a.get_schedule().get_period().get_from(), std::move(cal1a) },
+				{ 2026y / February / 15d, std::move(cal1b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
 			};
 		}
 
