@@ -55,25 +55,58 @@ namespace gregorian
 		// Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115) commenced on 31 December 2011,
 		// before that Banks and Bank Holidays Act 1912 applied
 
-		// part0a - 2022 before National Day of Mourning for Queen Elizabeth II
+		// part0 - 2021 (common for all versions)
+		//
+		// part1a - 2022 before National Day of Mourning for Queen Elizabeth II
 		// (which was announced by the Prime Minister on 11 September 2022 - https://www.pm.gov.au/media/commemorating-her-majesty-queen-elizabeth-ii
 		// and declared in NSW on 12 September 2022 by Public Holidays Amendment (National Day of Mourning for Queen Elizabeth II) Order 2022 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2022-550)
 		//
-		// part0b - 2022 after National Day of Mourning for Queen Elizabeth II
+		// part1b - 2022 after National Day of Mourning for Queen Elizabeth II
 		//
-		// part1 - 2023 to 2025 (common for all versions)
+		// part2 - 2023 to 2025 (common for all versions)
 		//
-		// part2a - 2026 and 2027 before additional days for Anzac Day in 2026 and 2027
+		// part3a - 2026 and 2027 before additional days for Anzac Day in 2026 and 2027
 		// (which were announced on 15 February 2026 - https://www.nsw.gov.au/ministerial-releases/minns-labor-government-announces-extra-public-holiday-year)
 		//
-		// part2b - 2026 and 2027 after additional days for Anzac Day in 2026 and 2027
+		// part3b - 2026 and 2027 after additional days for Anzac Day in 2026 and 2027
 
-		static auto _make_Sydney_known_schedule_part0a() -> schedule // or should it be a "proper" function (without _)?
+		static auto _make_Sydney_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
 		{
 			auto holidays = schedule::dates{ // should we include day of the week into comments?
 
 				// from https://opendata.transport.nsw.gov.au/dataset/963e4946-46c0-4c9c-b4dc-5033c9e61f5c/resource/db789f49-2591-48fb-9219-3815ad0176cb/download/nsw-public-holidays-2021-2023.pdf
+				// (no whole-State one-off public holidays were declared for 2021, only regional ones,
+				// e.g. by Public Holidays Amendment Order 2021 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2021-58)
+				// (Public Holidays Act 2010 before 13 January 2023 - Queen's Birthday rather than King's Birthday)
 				// to be extended back to 2011 (to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
+
+				2021y / January / 1d, // New Year's Day
+				2021y / January / 26d, // Australia Day
+				2021y / April / 2d, // Good Friday
+				2021y / April / 3d, // Easter Saturday
+				2021y / April / 4d, // Easter Sunday
+				2021y / April / 5d, // Easter Monday
+				2021y / April / 25d, // Anzac Day
+				2021y / June / 14d, // Queen's Birthday
+				//2021y / August / 2d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				2021y / October / 4d, // Labour Day
+				2021y / December / 25d, // Christmas Day
+				2021y / December / 26d, // Boxing Day
+				2021y / December / 27d, // Additional Day (for Christmas Day)
+				2021y / December / 28d, // Additional Day (for Boxing Day)
+			};
+
+			return schedule{
+				days_period{ 2021y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_Sydney_known_schedule_part1a() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from https://opendata.transport.nsw.gov.au/dataset/963e4946-46c0-4c9c-b4dc-5033c9e61f5c/resource/db789f49-2591-48fb-9219-3815ad0176cb/download/nsw-public-holidays-2021-2023.pdf
 				// (Public Holidays Act 2010 before 13 January 2023 - Queen's Birthday rather than King's Birthday)
 
 				2022y / January / 1d, // New Year's Day
@@ -98,7 +131,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Sydney_known_schedule_part0b() -> schedule
+		static auto _make_Sydney_known_schedule_part1b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -128,7 +161,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Sydney_known_schedule_part1() -> schedule
+		static auto _make_Sydney_known_schedule_part2() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -186,7 +219,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Sydney_known_schedule_part2a() -> schedule
+		static auto _make_Sydney_known_schedule_part3a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -228,7 +261,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Sydney_known_schedule_part2b() -> schedule
+		static auto _make_Sydney_known_schedule_part3b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -354,34 +387,37 @@ namespace gregorian
 
 		auto make_Sydney_calendar_versions() -> _calendar_versions
 		{
-			auto cal0a = calendar{
+			auto cal1a = calendar{
 				SaturdaySundayWeekend,
-				_make_Sydney_known_schedule_part0a() +
-				_make_Sydney_known_schedule_part1() +
-				_make_Sydney_known_schedule_part2a() +
+				_make_Sydney_known_schedule_part0() +
+				_make_Sydney_known_schedule_part1a() +
+				_make_Sydney_known_schedule_part2() +
+				_make_Sydney_known_schedule_part3a() +
 				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
-			auto cal0b = calendar{
+			auto cal1b = calendar{
 				SaturdaySundayWeekend,
-				_make_Sydney_known_schedule_part0b() +
-				_make_Sydney_known_schedule_part1() +
-				_make_Sydney_known_schedule_part2a() +
+				_make_Sydney_known_schedule_part0() +
+				_make_Sydney_known_schedule_part1b() +
+				_make_Sydney_known_schedule_part2() +
+				_make_Sydney_known_schedule_part3a() +
 				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
-			auto cal2b = calendar{
+			auto cal3b = calendar{
 				SaturdaySundayWeekend,
-				_make_Sydney_known_schedule_part0b() +
-				_make_Sydney_known_schedule_part1() +
-				_make_Sydney_known_schedule_part2b() +
+				_make_Sydney_known_schedule_part0() +
+				_make_Sydney_known_schedule_part1b() +
+				_make_Sydney_known_schedule_part2() +
+				_make_Sydney_known_schedule_part3b() +
 				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			return {
-				{ cal0a.get_schedule().get_period().get_from(), std::move(cal0a) },
-				{ 2022y / September / 11d, std::move(cal0b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
-				{ 2026y / February / 15d, std::move(cal2b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
+				{ cal1a.get_schedule().get_period().get_from(), std::move(cal1a) },
+				{ 2022y / September / 11d, std::move(cal1b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
+				{ 2026y / February / 15d, std::move(cal3b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
 			};
 		}
 
