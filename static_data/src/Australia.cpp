@@ -662,18 +662,50 @@ namespace gregorian
 		// Melbourne (Victoria)
 		//
 		// from https://business.vic.gov.au/business-information/public-holidays
-		// (Easter Sunday and Grand Final Friday were introduced in 2015 - https://www.premier.vic.gov.au/another-labor-promise-delivered-new-public-holidays)
 		//
 		// Public Holidays Act 1993 (Vic)
 
 		static auto _make_Melbourne_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
 		{
-			auto holidays = schedule::dates{
-				// to be populated (from 2011 to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
+			auto holidays = schedule::dates{ // should we include day of the week into comments?
+
+				// from https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
+				// and https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027 (as of 12 December 2026)
+
+				2026y / January / 1d, // New Year's Day
+				2026y / January / 26d, // Australia Day
+				2026y / March / 9d, // Labour Day
+				2026y / April / 3d, // Good Friday
+				2026y / April / 4d, // Saturday before Easter Sunday
+				2026y / April / 5d, // Easter Sunday
+				2026y / April / 6d, // Easter Monday
+				2026y / April / 25d, // Anzac Day (no replacement holiday when Anzac Day falls on a weekend)
+				2026y / June / 8d, // King's Birthday
+				2026y / September / 25d, // Friday before the AFL Grand Final
+				2026y / November / 3d, // Melbourne Cup
+				2026y / December / 25d, // Christmas Day
+				2026y / December / 26d, // Boxing Day
+				2026y / December / 28d, // Additional Day (for Boxing Day)
+
+				2027y / January / 1d, // New Year's Day
+				2027y / January / 26d, // Australia Day
+				2027y / March / 8d, // Labour Day
+				2027y / March / 26d, // Good Friday
+				2027y / March / 27d, // Saturday before Easter Sunday
+				2027y / March / 28d, // Easter Sunday
+				2027y / March / 29d, // Easter Monday
+				2027y / April / 25d, // Anzac Day (no replacement holiday when Anzac Day falls on a weekend)
+				2027y / June / 14d, // King's Birthday
+				// Friday before the AFL Grand Final - subject to AFL schedule (not yet announced, typically the last Friday in September)
+				2027y / November / 2d, // Melbourne Cup
+				2027y / December / 25d, // Christmas Day
+				2027y / December / 26d, // Boxing Day
+				2027y / December / 27d, // Additional Day (for Christmas Day)
+				2027y / December / 28d, // Additional Day (for Boxing Day)
 			};
 
 			return schedule{
-				days_period{ 2011y / FirstDayOfJanuary, Epoch.get_until() }, // to be split into known and generated parts
+				days_period{ 2026y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
