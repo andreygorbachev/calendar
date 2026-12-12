@@ -45,6 +45,11 @@ namespace gregorian
 	namespace static_data
 	{
 
+		// NOTE: not yet compliant with what the schedule of a calendar of a place should contain (see static_data.h) - to be fixed later:
+		// public holidays in Zurich are not moved when they fall on a weekend, so they remain public holidays (as in the generated part from 2027),
+		// but the known part (1999 to 2026) is implied from SARON history (which only has business days), so holidays falling on a Saturday or Sunday
+		// are missing there (e.g. 1 August 2026)
+
 		// https://www.zuerich.com/en/inform-plan/useful-information-and-services/opening-hours-and-public-holidays/feiertage
 
 		// should these be in their own namespace?

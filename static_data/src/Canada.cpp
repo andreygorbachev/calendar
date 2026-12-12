@@ -47,6 +47,15 @@ namespace gregorian
 	namespace static_data
 	{
 
+		// NOTE: not yet compliant with what the schedule of a calendar of a place should contain (see static_data.h) - to be decided and fixed later:
+		// these calendars (Canada, Ontario and Quebec) look like the closing days of the Bank of Canada / financial markets rather than public holidays by law
+		// - Canada: holidays falling on a weekend are moved to the following Monday (e.g. 3 July 2023 is included, Saturday 1 July 2023 - Canada Day - is not),
+		//   except Remembrance Day (Saturday 11 November 2023 is included, with no Monday), while by law (Holidays Act, Interpretation Act) the holiday stays on its day
+		//   (Canada Day only moves to 2 July when 1 July is a Sunday), and any day off in lieu is an employment matter
+		// - Ontario: includes Remembrance Day and the Civic Holiday, which are not public holidays under Ontario law (Employment Standards Act, 2000)
+		// - Quebec: Saint-Jean-Baptiste Day is kept on Saturday 24 June 2023 (by law it moves only from a Sunday, to 25 June), but the federal holidays are as for Canada above
+		// so either they should be treated (and named) as financial market calendars, or rebuilt to follow federal and provincial law
+
 		static auto _Canada_Federal_schedule() -> schedule // or should it be a "proper" function (without _)?
 		{
 			auto holidays = schedule::dates{

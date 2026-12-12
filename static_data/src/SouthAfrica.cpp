@@ -46,6 +46,14 @@ namespace gregorian
 	namespace static_data
 	{
 
+		// NOTE: not yet compliant with what the schedule of a calendar of a place should contain (see static_data.h) - to be fixed later:
+		// under the Public Holidays Act (Act 36 of 1994) a public holiday falling on a Sunday remains a public holiday and the following Monday
+		// is an additional public holiday, but
+		// - holidays falling on a Sunday are missing everywhere (e.g. 25 December 2022, 9 August 2026) - the known parts list only the Monday,
+		//   and the generated part moves the holiday to the Monday (SundayWeekend and substitute) rather than adding the Monday
+		// - holidays falling on a Saturday are missing in 2022 to 2025 (e.g. 16 December 2023, 9 August 2025), as these years are implied from ZARONIA history
+		//   (which only has business days)
+
 		// https://www.openhr.co.za/blog/1092-south-africa-s-2026-public-holidays
 
 		// * Good Friday and Easter Sunday are determined by the ecclesiastical moon, falling between late March and late April.
