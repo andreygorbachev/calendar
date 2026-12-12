@@ -688,31 +688,61 @@ namespace gregorian
 		// - version 027 (6 April 2020) - not checked yet what changed (the rules used for the generated part below are from this version)
 
 		// known part is split into (one part per year, each before and after the AFL Grand Final date for that year was announced)
-		// part0a/part0b/part0c - 2015 (part0a - before Easter Sunday was announced as a public holiday on 17 February 2015,
-		// part0b - before the Friday before the AFL Grand Final was made a public holiday on 18 August 2015, part0c - after)
-		// part1 - 2016 (common for all versions - the AFL Grand Final date was announced in 2015)
-		// part2 - 2017 (common for all versions - the AFL Grand Final date was announced in 2016)
-		// part3 - 2018 (common for all versions - the AFL Grand Final date was announced in 2017)
-		// part4 - 2019 (common for all versions - the AFL Grand Final date was announced in 2018)
-		// part5a/part5b - 2020 (part5a - the Grand Final as in the original fixture, part5b - after the AFL announced the new date of the Grand Final on 2 September 2020)
-		// part6a/part6b - 2021 (announced on or before 10 March 2021 - see make_Melbourne_calendar_versions)
-		// part7a/part7b/part7c - 2022 (part7b - after the AFL Grand Final date was announced, on or before 20 May 2022,
-		// part7c - after National Day of Mourning for Queen Elizabeth II, which was announced by the Prime Minister on 11 September 2022 - https://www.pm.gov.au/media/commemorating-her-majesty-queen-elizabeth-ii
+		// part0 - 2014 (common for all versions)
+		// part1a/part1b/part1c - 2015 (part1a - before Easter Sunday was announced as a public holiday on 17 February 2015,
+		// part1b - before the Friday before the AFL Grand Final was made a public holiday on 18 August 2015, part1c - after)
+		// part2 - 2016 (common for all versions - the AFL Grand Final date was announced in 2015)
+		// part3 - 2017 (common for all versions - the AFL Grand Final date was announced in 2016)
+		// part4 - 2018 (common for all versions - the AFL Grand Final date was announced in 2017)
+		// part5 - 2019 (common for all versions - the AFL Grand Final date was announced in 2018)
+		// part6a/part6b - 2020 (part6a - the Grand Final as in the original fixture, part6b - after the AFL announced the new date of the Grand Final on 2 September 2020)
+		// part7a/part7b - 2021 (announced on or before 10 March 2021 - see make_Melbourne_calendar_versions)
+		// part8a/part8b/part8c - 2022 (part8b - after the AFL Grand Final date was announced, on or before 20 May 2022,
+		// part8c - after National Day of Mourning for Queen Elizabeth II, which was announced by the Prime Minister on 11 September 2022 - https://www.pm.gov.au/media/commemorating-her-majesty-queen-elizabeth-ii
 		// and by the Premier of Victoria on 12 September 2022 - https://www.premier.vic.gov.au/national-day-mourning-public-holiday,
 		// and appointed in Victoria under section 7 by a notice published in the Victoria Government Gazette on 14 September 2022 -
 		// https://www.parliament.vic.gov.au/parliamentary-activity/hansard/hansard-details/HANSARD-974425065-19205)
-		// part8a/part8b - 2023 (announced on or before 17 May 2023)
-		// part9a/part9b - 2024 (announced on or before 1 August 2024)
-		// part10a/part10b - 2025 (announced on or before 12 June 2025)
-		// part11a/part11b - 2026 (announced on or before 21 May 2026)
-		// part12a/part12b - 2027 (announced on 2 September 2026)
+		// part9a/part9b - 2023 (announced on or before 17 May 2023)
+		// part10a/part10b - 2024 (announced on or before 1 August 2024)
+		// part11a/part11b - 2025 (announced on or before 12 June 2025)
+		// part12a/part12b - 2026 (announced on or before 21 May 2026)
+		// part13a/part13b - 2027 (announced on 2 September 2026)
 		// (under section 6(ia) the holiday follows the Grand Final, so its date is known only from the AFL announcement -
 		// before the announcement the last Friday in September is assumed, as in the generated part;
 		// a new version is created for each announcement, even if the announced date is the same as assumed, to show that the date was not known before)
 
-		static auto _make_Melbourne_known_schedule_part0a() -> schedule // or should it be a "proper" function (without _)?
+		static auto _make_Melbourne_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
 		{
 			auto holidays = schedule::dates{ // should we include day of the week into comments?
+
+				// 2014 from https://data.gov.au/data/dataset/b1bc6077-dadd-4f61-9f8c-002ab2cdff10/resource/56a5ee91-8e94-416e-81f7-3fe626958f7e/download/australianpublicholidays-201415.csv-australianpublicholidays.csv.csv
+				// (NAT or VIC rows, except for Easter Sunday 20 April 2014, which that file lists for Victoria by mistake - Easter Sunday was not a public holiday in Victoria before 2015:
+				// "The previous Liberal Government removed the Easter Sunday trading restrictions in 2011 but did not make it a public holiday" - https://www.premier.vic.gov.au/election-promise-new-public-holidays-confirmed)
+				// (Business Victoria does not have a page for 2014 - its pages start from 2018)
+				// (Queen's Birthday rather than King's Birthday)
+
+				2014y / January / 1d, // New Year's Day
+				2014y / January / 27d, // Australia Day (26 January is on Sunday, so there is no public holiday on that day)
+				2014y / March / 10d, // Labour Day
+				2014y / April / 18d, // Good Friday
+				2014y / April / 19d, // Saturday before Easter Sunday
+				2014y / April / 21d, // Easter Monday
+				2014y / April / 25d, // Anzac Day
+				2014y / June / 9d, // Queen's Birthday
+				2014y / November / 4d, // Melbourne Cup
+				2014y / December / 25d, // Christmas Day
+				2014y / December / 26d, // Boxing Day
+			};
+
+			return schedule{
+				days_period{ 2014y / FirstDayOfJanuary, 2014y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_Melbourne_known_schedule_part1a() -> schedule
+		{
+			auto holidays = schedule::dates{
 
 				// 2015 from https://data.gov.au/data/dataset/b1bc6077-dadd-4f61-9f8c-002ab2cdff10/resource/13ca6df3-f6c9-42a1-bb20-6e2c12fe9d94/download/australianpublicholidays-201516.csv
 				// (NAT or VIC rows; the same dates are in https://data.gov.au/data/dataset/b1bc6077-dadd-4f61-9f8c-002ab2cdff10/resource/56a5ee91-8e94-416e-81f7-3fe626958f7e/download/australianpublicholidays-201415.csv-australianpublicholidays.csv.csv)
@@ -741,7 +771,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part0b() -> schedule
+		static auto _make_Melbourne_known_schedule_part1b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -773,7 +803,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part0c() -> schedule
+		static auto _make_Melbourne_known_schedule_part1c() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -808,7 +838,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part1() -> schedule
+		static auto _make_Melbourne_known_schedule_part2() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -842,7 +872,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part2() -> schedule
+		static auto _make_Melbourne_known_schedule_part3() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -875,7 +905,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part3() -> schedule
+		static auto _make_Melbourne_known_schedule_part4() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -909,7 +939,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part4() -> schedule
+		static auto _make_Melbourne_known_schedule_part5() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -943,7 +973,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part5a() -> schedule
+		static auto _make_Melbourne_known_schedule_part6a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -976,7 +1006,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part5b() -> schedule
+		static auto _make_Melbourne_known_schedule_part6b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1008,7 +1038,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part6a() -> schedule
+		static auto _make_Melbourne_known_schedule_part7a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1039,7 +1069,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part6b() -> schedule
+		static auto _make_Melbourne_known_schedule_part7b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1074,7 +1104,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part7a() -> schedule
+		static auto _make_Melbourne_known_schedule_part8a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1106,7 +1136,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part7b() -> schedule
+		static auto _make_Melbourne_known_schedule_part8b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1139,7 +1169,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part7c() -> schedule
+		static auto _make_Melbourne_known_schedule_part8c() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1173,7 +1203,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part8a() -> schedule
+		static auto _make_Melbourne_known_schedule_part9a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1202,7 +1232,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part8b() -> schedule
+		static auto _make_Melbourne_known_schedule_part9b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1232,7 +1262,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part9a() -> schedule
+		static auto _make_Melbourne_known_schedule_part10a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1261,7 +1291,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part9b() -> schedule
+		static auto _make_Melbourne_known_schedule_part10b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1290,7 +1320,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part10a() -> schedule
+		static auto _make_Melbourne_known_schedule_part11a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1320,7 +1350,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part10b() -> schedule
+		static auto _make_Melbourne_known_schedule_part11b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1350,7 +1380,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part11a() -> schedule
+		static auto _make_Melbourne_known_schedule_part12a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1379,7 +1409,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part11b() -> schedule
+		static auto _make_Melbourne_known_schedule_part12b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1407,7 +1437,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part12a() -> schedule
+		static auto _make_Melbourne_known_schedule_part13a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1437,7 +1467,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part12b() -> schedule
+		static auto _make_Melbourne_known_schedule_part13b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1561,12 +1591,12 @@ namespace gregorian
 		{
 			auto cal0 = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0a() +
-				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1a() +
 				_make_Melbourne_known_schedule_part2() +
 				_make_Melbourne_known_schedule_part3() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5a() +
+				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6a() +
 				_make_Melbourne_known_schedule_part7a() +
 				_make_Melbourne_known_schedule_part8a() +
@@ -1574,17 +1604,18 @@ namespace gregorian
 				_make_Melbourne_known_schedule_part10a() +
 				_make_Melbourne_known_schedule_part11a() +
 				_make_Melbourne_known_schedule_part12a() +
+				_make_Melbourne_known_schedule_part13a() +
 				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			auto cal1 = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0b() +
-				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1b() +
 				_make_Melbourne_known_schedule_part2() +
 				_make_Melbourne_known_schedule_part3() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5a() +
+				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6a() +
 				_make_Melbourne_known_schedule_part7a() +
 				_make_Melbourne_known_schedule_part8a() +
@@ -1592,17 +1623,18 @@ namespace gregorian
 				_make_Melbourne_known_schedule_part10a() +
 				_make_Melbourne_known_schedule_part11a() +
 				_make_Melbourne_known_schedule_part12a() +
+				_make_Melbourne_known_schedule_part13a() +
 				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			auto cal2 = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0c() +
-				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1c() +
 				_make_Melbourne_known_schedule_part2() +
 				_make_Melbourne_known_schedule_part3() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5a() +
+				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6a() +
 				_make_Melbourne_known_schedule_part7a() +
 				_make_Melbourne_known_schedule_part8a() +
@@ -1610,35 +1642,18 @@ namespace gregorian
 				_make_Melbourne_known_schedule_part10a() +
 				_make_Melbourne_known_schedule_part11a() +
 				_make_Melbourne_known_schedule_part12a() +
+				_make_Melbourne_known_schedule_part13a() +
 				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			auto cal3 = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0c() +
-				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1c() +
 				_make_Melbourne_known_schedule_part2() +
 				_make_Melbourne_known_schedule_part3() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5b() +
-				_make_Melbourne_known_schedule_part6a() +
-				_make_Melbourne_known_schedule_part7a() +
-				_make_Melbourne_known_schedule_part8a() +
-				_make_Melbourne_known_schedule_part9a() +
-				_make_Melbourne_known_schedule_part10a() +
-				_make_Melbourne_known_schedule_part11a() +
-				_make_Melbourne_known_schedule_part12a() +
-				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
-			};
-
-			auto cal4 = calendar{
-				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0c() +
-				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2() +
-				_make_Melbourne_known_schedule_part3() +
-				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5b() +
+				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6b() +
 				_make_Melbourne_known_schedule_part7a() +
 				_make_Melbourne_known_schedule_part8a() +
@@ -1646,17 +1661,18 @@ namespace gregorian
 				_make_Melbourne_known_schedule_part10a() +
 				_make_Melbourne_known_schedule_part11a() +
 				_make_Melbourne_known_schedule_part12a() +
+				_make_Melbourne_known_schedule_part13a() +
 				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
-			auto cal5 = calendar{
+			auto cal4 = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0c() +
-				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1c() +
 				_make_Melbourne_known_schedule_part2() +
 				_make_Melbourne_known_schedule_part3() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5b() +
+				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6b() +
 				_make_Melbourne_known_schedule_part7b() +
 				_make_Melbourne_known_schedule_part8a() +
@@ -1664,114 +1680,140 @@ namespace gregorian
 				_make_Melbourne_known_schedule_part10a() +
 				_make_Melbourne_known_schedule_part11a() +
 				_make_Melbourne_known_schedule_part12a() +
+				_make_Melbourne_known_schedule_part13a() +
+				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
+			};
+
+			auto cal5 = calendar{
+				SaturdaySundayWeekend,
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1c() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3() +
+				_make_Melbourne_known_schedule_part4() +
+				_make_Melbourne_known_schedule_part5() +
+				_make_Melbourne_known_schedule_part6b() +
+				_make_Melbourne_known_schedule_part7b() +
+				_make_Melbourne_known_schedule_part8b() +
+				_make_Melbourne_known_schedule_part9a() +
+				_make_Melbourne_known_schedule_part10a() +
+				_make_Melbourne_known_schedule_part11a() +
+				_make_Melbourne_known_schedule_part12a() +
+				_make_Melbourne_known_schedule_part13a() +
 				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			auto cal6 = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0c() +
-				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1c() +
 				_make_Melbourne_known_schedule_part2() +
 				_make_Melbourne_known_schedule_part3() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5b() +
+				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6b() +
-				_make_Melbourne_known_schedule_part7c() +
-				_make_Melbourne_known_schedule_part8a() +
+				_make_Melbourne_known_schedule_part7b() +
+				_make_Melbourne_known_schedule_part8c() +
 				_make_Melbourne_known_schedule_part9a() +
 				_make_Melbourne_known_schedule_part10a() +
 				_make_Melbourne_known_schedule_part11a() +
 				_make_Melbourne_known_schedule_part12a() +
+				_make_Melbourne_known_schedule_part13a() +
 				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			auto cal7 = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0c() +
-				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1c() +
 				_make_Melbourne_known_schedule_part2() +
 				_make_Melbourne_known_schedule_part3() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5b() +
+				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6b() +
-				_make_Melbourne_known_schedule_part7c() +
-				_make_Melbourne_known_schedule_part8b() +
-				_make_Melbourne_known_schedule_part9a() +
+				_make_Melbourne_known_schedule_part7b() +
+				_make_Melbourne_known_schedule_part8c() +
+				_make_Melbourne_known_schedule_part9b() +
 				_make_Melbourne_known_schedule_part10a() +
 				_make_Melbourne_known_schedule_part11a() +
 				_make_Melbourne_known_schedule_part12a() +
+				_make_Melbourne_known_schedule_part13a() +
 				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			auto cal8 = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0c() +
-				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1c() +
 				_make_Melbourne_known_schedule_part2() +
 				_make_Melbourne_known_schedule_part3() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5b() +
+				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6b() +
-				_make_Melbourne_known_schedule_part7c() +
-				_make_Melbourne_known_schedule_part8b() +
+				_make_Melbourne_known_schedule_part7b() +
+				_make_Melbourne_known_schedule_part8c() +
 				_make_Melbourne_known_schedule_part9b() +
-				_make_Melbourne_known_schedule_part10a() +
+				_make_Melbourne_known_schedule_part10b() +
 				_make_Melbourne_known_schedule_part11a() +
 				_make_Melbourne_known_schedule_part12a() +
+				_make_Melbourne_known_schedule_part13a() +
 				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			auto cal9 = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0c() +
-				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1c() +
 				_make_Melbourne_known_schedule_part2() +
 				_make_Melbourne_known_schedule_part3() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5b() +
+				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6b() +
-				_make_Melbourne_known_schedule_part7c() +
-				_make_Melbourne_known_schedule_part8b() +
+				_make_Melbourne_known_schedule_part7b() +
+				_make_Melbourne_known_schedule_part8c() +
 				_make_Melbourne_known_schedule_part9b() +
 				_make_Melbourne_known_schedule_part10b() +
-				_make_Melbourne_known_schedule_part11a() +
+				_make_Melbourne_known_schedule_part11b() +
 				_make_Melbourne_known_schedule_part12a() +
+				_make_Melbourne_known_schedule_part13a() +
 				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			auto cal10 = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0c() +
-				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1c() +
 				_make_Melbourne_known_schedule_part2() +
 				_make_Melbourne_known_schedule_part3() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5b() +
+				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6b() +
-				_make_Melbourne_known_schedule_part7c() +
-				_make_Melbourne_known_schedule_part8b() +
+				_make_Melbourne_known_schedule_part7b() +
+				_make_Melbourne_known_schedule_part8c() +
 				_make_Melbourne_known_schedule_part9b() +
 				_make_Melbourne_known_schedule_part10b() +
 				_make_Melbourne_known_schedule_part11b() +
-				_make_Melbourne_known_schedule_part12a() +
+				_make_Melbourne_known_schedule_part12b() +
+				_make_Melbourne_known_schedule_part13a() +
 				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			auto cal11 = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0c() +
-				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1c() +
 				_make_Melbourne_known_schedule_part2() +
 				_make_Melbourne_known_schedule_part3() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5b() +
+				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6b() +
-				_make_Melbourne_known_schedule_part7c() +
-				_make_Melbourne_known_schedule_part8b() +
+				_make_Melbourne_known_schedule_part7b() +
+				_make_Melbourne_known_schedule_part8c() +
 				_make_Melbourne_known_schedule_part9b() +
 				_make_Melbourne_known_schedule_part10b() +
 				_make_Melbourne_known_schedule_part11b() +
 				_make_Melbourne_known_schedule_part12b() +
+				_make_Melbourne_known_schedule_part13b() +
 				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
