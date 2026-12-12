@@ -696,38 +696,33 @@ namespace gregorian
 		//   http://www.gazette.vic.gov.au/gazette/Gazettes2019/GG2019G034.pdf; Easter Sunday was gazetted at the same time - https://en.wikipedia.org/wiki/Public_holidays_in_Australia),
 		//   so the first Friday before the AFL Grand Final public holiday was on 2 October 2015
 
-		// known part is split into (one part per year, each before and after the AFL Grand Final date for that year was announced)
-		// (the calendar versions before 18 August 2015 use the known parts up to 2015 only, and the versions from 18 August 2015 to 10 September 2019
-		// up to 2019 only - the later years are generated with the rules known at the time, see the generated parts below)
-		// part0 - 2011 to 2013 (common for all versions - created from the legislation, see the note there)
-		// part1 - 2014 (common for all versions)
-		// part2a/part2b/part2c - 2015 (part2a - before Easter Sunday was announced as a public holiday on 17 February 2015,
-		// part2b - before the Friday before the AFL Grand Final was made a public holiday on 18 August 2015, part2c - after)
-		// part3 - 2016 (common for all versions - the AFL Grand Final date was announced in 2015)
-		// part4 - 2017 (common for all versions - the AFL Grand Final date was announced in 2016)
-		// part5 - 2018 (common for all versions - the AFL Grand Final date was announced in 2017)
-		// part6 - 2019 (common for all versions - the AFL Grand Final date was announced in 2018)
-		// part7a/part7b - 2020 (part7a - the Grand Final as in the original fixture, part7b - after the AFL announced the new date of the Grand Final on 2 September 2020)
-		// part8a/part8b - 2021 (announced on or before 10 March 2021 - see make_Melbourne_calendar_versions)
-		// part9a/part9b/part9c - 2022 (part9b - after the AFL Grand Final date was announced, on or before 20 May 2022,
-		// part9c - after National Day of Mourning for Queen Elizabeth II, which was announced by the Prime Minister on 11 September 2022 - https://www.pm.gov.au/media/commemorating-her-majesty-queen-elizabeth-ii
+		// known parts - one part per year (or per year and announcement, when a known date changed during the year)
+		// part0 - 2011 (created from the legislation, see the note there)
+		// part1 - 2012 and 2013 (created from the legislation, as part0)
+		// part2 - 2014
+		// part3a/part3b - 2015 (part3a - after Easter Sunday was announced as a public holiday on 17 February 2015,
+		// part3b - after the Friday before the AFL Grand Final was made a public holiday on 18 August 2015)
+		// part4 - 2016, part5 - 2017, part6 - 2018, part7 - 2019
+		// part8a/part8b - 2020 (part8a - the Grand Final as in the original fixture, part8b - after the AFL announced the new date of the Grand Final on 2 September 2020)
+		// part9 - 2021
+		// part10a/part10b - 2022 (part10a - after the AFL Grand Final date was announced, part10b - after National Day of Mourning for Queen Elizabeth II,
+		// which was announced by the Prime Minister on 11 September 2022 - https://www.pm.gov.au/media/commemorating-her-majesty-queen-elizabeth-ii
 		// and by the Premier of Victoria on 12 September 2022 - https://www.premier.vic.gov.au/national-day-mourning-public-holiday,
 		// and appointed in Victoria under section 7 by a notice published in the Victoria Government Gazette on 14 September 2022 -
 		// https://www.parliament.vic.gov.au/parliamentary-activity/hansard/hansard-details/HANSARD-974425065-19205)
-		// part10a/part10b - 2023 (announced on or before 17 May 2023)
-		// part11a/part11b - 2024 (announced on or before 1 August 2024)
-		// part12a/part12b - 2025 (announced on or before 12 June 2025)
-		// part13a/part13b - 2026 (announced on or before 21 May 2026)
-		// part14a/part14b - 2027 (announced on 2 September 2026)
-		// (under section 6(ia) the holiday follows the Grand Final, so its date is known only from the AFL announcement -
-		// before the announcement the last Friday in September is assumed, as in the generated part;
-		// a new version is created for each announcement, even if the announced date is the same as assumed, to show that the date was not known before)
+		// part11 - 2023, part12 - 2024, part13 - 2025, part14 - 2026, part15 - 2027
+		//
+		// each calendar version uses the known parts only as far as they were known (with a dated source) at the time - for later years the generated part is used
+		// with the rules in force at the time (see the generated parts below); so there are 2 kinds of new calendar versions:
+		// - a known date is announced or changed (e.g. the AFL Grand Final date, or a one-off public holiday) - the known parts change, the generated part stays the same
+		// - the rules change (e.g. a new public holiday) - both the known parts and the generated part change
+		// (before the AFL Grand Final date is announced, the generated part assumes the last Friday in September)
 
 		static auto _make_Melbourne_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
 		{
 			auto holidays = schedule::dates{ // should we include day of the week into comments?
 
-				// NOTE: 2011, 2012 and 2013 are created from the legislation, not from a published list of public holidays -
+				// NOTE: 2011 (and 2012 and 2013 in part1 below) are created from the legislation, not from a published list of public holidays -
 				// no official list was found for these years (Business Victoria pages start from 2018, its archived old page from 2014,
 				// and the data.gov.au files from 2014), so the dates are from section 6 of Public Holidays Act 1993
 				// (version 024 to 7 June 2011 - https://www.legislation.vic.gov.au/in-force/acts/public-holidays-act-1993/024 - and version 025 from 8 June 2011 - https://www.legislation.vic.gov.au/in-force/acts/public-holidays-act-1993/025 -
@@ -749,6 +744,19 @@ namespace gregorian
 				2011y / November / 1d, // Melbourne Cup - (j)
 				2011y / December / 26d, // Boxing Day - (l)
 				2011y / December / 27d, // Christmas Day (25 December is on Sunday, so there is no public holiday on that day) - (k)
+			};
+
+			return schedule{
+				days_period{ 2011y / FirstDayOfJanuary, 2011y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_Melbourne_known_schedule_part1() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// created from the legislation - see the NOTE in part0 above
 
 				2012y / January / 1d, // New Year's Day - (a)
 				2012y / January / 2d, // Additional Day (for New Year's Day) - (b)
@@ -777,12 +785,12 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2011y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
+				days_period{ 2012y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part1() -> schedule
+		static auto _make_Melbourne_known_schedule_part2() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -811,38 +819,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part2a() -> schedule
-		{
-			auto holidays = schedule::dates{
-
-				// 2015 from https://data.gov.au/data/dataset/b1bc6077-dadd-4f61-9f8c-002ab2cdff10/resource/13ca6df3-f6c9-42a1-bb20-6e2c12fe9d94/download/australianpublicholidays-201516.csv
-				// (NAT or VIC rows; the same dates are in https://data.gov.au/data/dataset/b1bc6077-dadd-4f61-9f8c-002ab2cdff10/resource/56a5ee91-8e94-416e-81f7-3fe626958f7e/download/australianpublicholidays-201415.csv-australianpublicholidays.csv.csv)
-				// (both files list Boxing Day only on Monday 28 December, but Saturday 26 December remained a public holiday - section 6 in version 025 of the Act
-				// (https://www.legislation.vic.gov.au/in-force/acts/public-holidays-act-1993/025) has (l) 26 December (Boxing Day) and (m) the Monday after 26 December (Boxing Day) when Boxing Day is a Saturday)
-				// (Business Victoria does not have a page for 2015 - its pages start from 2018)
-				// (Queen's Birthday rather than King's Birthday)
-
-				2015y / January / 1d, // New Year's Day
-				2015y / January / 26d, // Australia Day
-				2015y / March / 9d, // Labour Day
-				2015y / April / 3d, // Good Friday
-				2015y / April / 4d, // Saturday before Easter Sunday
-				2015y / April / 6d, // Easter Monday
-				2015y / April / 25d, // Anzac Day (no replacement holiday when Anzac Day falls on a weekend)
-				2015y / June / 8d, // Queen's Birthday
-				2015y / November / 3d, // Melbourne Cup
-				2015y / December / 25d, // Christmas Day
-				2015y / December / 26d, // Boxing Day
-				2015y / December / 28d, // Additional Day (for Boxing Day)
-			};
-
-			return schedule{
-				days_period{ 2015y / FirstDayOfJanuary, 2015y / LastDayOfDecember },
-				std::move(holidays)
-			};
-		}
-
-		static auto _make_Melbourne_known_schedule_part2b() -> schedule
+		static auto _make_Melbourne_known_schedule_part3a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -874,7 +851,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part2c() -> schedule
+		static auto _make_Melbourne_known_schedule_part3b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -909,7 +886,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part3() -> schedule
+		static auto _make_Melbourne_known_schedule_part4() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -944,7 +921,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part4() -> schedule
+		static auto _make_Melbourne_known_schedule_part5() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -977,7 +954,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part5() -> schedule
+		static auto _make_Melbourne_known_schedule_part6() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1011,7 +988,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part6() -> schedule
+		static auto _make_Melbourne_known_schedule_part7() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1045,7 +1022,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part7a() -> schedule
+		static auto _make_Melbourne_known_schedule_part8a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1078,7 +1055,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part7b() -> schedule
+		static auto _make_Melbourne_known_schedule_part8b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1110,38 +1087,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part8a() -> schedule
-		{
-			auto holidays = schedule::dates{
-
-				// 2021 from https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2021
-				// (matches https://data.gov.au/data/dataset/b1bc6077-dadd-4f61-9f8c-002ab2cdff10/resource/33673aca-0857-42e5-b8f0-9981b4755686/download/australian-public-holidays-combined-2021-2025.csv)
-				// (Queen's Birthday rather than King's Birthday)
-
-				2021y / January / 1d, // New Year's Day
-				2021y / January / 26d, // Australia Day
-				2021y / March / 8d, // Labour Day
-				2021y / April / 2d, // Good Friday
-				2021y / April / 3d, // Saturday before Easter Sunday
-				2021y / April / 4d, // Easter Sunday
-				2021y / April / 5d, // Easter Monday
-				2021y / April / 25d, // Anzac Day (no replacement holiday when Anzac Day falls on a weekend)
-				2021y / June / 14d, // Queen's Birthday
-				2021y / September / 24d, // Friday before the AFL Grand Final - not announced yet, the last Friday in September is used (as for the generated part below)
-				2021y / November / 2d, // Melbourne Cup
-				2021y / December / 25d, // Christmas Day
-				2021y / December / 26d, // Boxing Day
-				2021y / December / 27d, // Additional Day (for Christmas Day)
-				2021y / December / 28d, // Additional Day (for Boxing Day)
-			};
-
-			return schedule{
-				days_period{ 2021y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
-				std::move(holidays)
-			};
-		}
-
-		static auto _make_Melbourne_known_schedule_part8b() -> schedule
+		static auto _make_Melbourne_known_schedule_part9() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1176,39 +1122,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part9a() -> schedule
-		{
-			auto holidays = schedule::dates{
-
-				// 2022 from https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2022
-				// (matches https://data.gov.au/data/dataset/b1bc6077-dadd-4f61-9f8c-002ab2cdff10/resource/33673aca-0857-42e5-b8f0-9981b4755686/download/australian-public-holidays-combined-2021-2025.csv,
-				// which does not include one-off public holidays, e.g. National Day of Mourning)
-				// (Queen's Birthday rather than King's Birthday)
-
-				2022y / January / 1d, // New Year's Day
-				2022y / January / 3d, // Additional Day (for New Year's Day)
-				2022y / January / 26d, // Australia Day
-				2022y / March / 14d, // Labour Day
-				2022y / April / 15d, // Good Friday
-				2022y / April / 16d, // Saturday before Easter Sunday
-				2022y / April / 17d, // Easter Sunday
-				2022y / April / 18d, // Easter Monday
-				2022y / April / 25d, // Anzac Day
-				2022y / June / 13d, // Queen's Birthday
-				2022y / September / 30d, // Friday before the AFL Grand Final - not announced yet, the last Friday in September is used (as for the generated part below)
-				2022y / November / 1d, // Melbourne Cup
-				2022y / December / 25d, // Christmas Day
-				2022y / December / 26d, // Boxing Day
-				2022y / December / 27d, // Additional Day (for Christmas Day)
-			};
-
-			return schedule{
-				days_period{ 2022y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
-				std::move(holidays)
-			};
-		}
-
-		static auto _make_Melbourne_known_schedule_part9b() -> schedule
+		static auto _make_Melbourne_known_schedule_part10a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1241,7 +1155,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part9c() -> schedule
+		static auto _make_Melbourne_known_schedule_part10b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1275,36 +1189,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part10a() -> schedule
-		{
-			auto holidays = schedule::dates{
-
-				// 2023 from https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2023
-				// (matches https://data.gov.au/data/dataset/b1bc6077-dadd-4f61-9f8c-002ab2cdff10/resource/33673aca-0857-42e5-b8f0-9981b4755686/download/australian-public-holidays-combined-2021-2025.csv)
-
-				2023y / January / 1d, // New Year's Day
-				2023y / January / 2d, // Additional Day (for New Year's Day)
-				2023y / January / 26d, // Australia Day
-				2023y / March / 13d, // Labour Day
-				2023y / April / 7d, // Good Friday
-				2023y / April / 8d, // Saturday before Easter Sunday
-				2023y / April / 9d, // Easter Sunday
-				2023y / April / 10d, // Easter Monday
-				2023y / April / 25d, // Anzac Day
-				2023y / June / 12d, // King's Birthday
-				2023y / September / 29d, // Friday before the AFL Grand Final - not announced yet, the last Friday in September is used (as for the generated part below)
-				2023y / November / 7d, // Melbourne Cup
-				2023y / December / 25d, // Christmas Day
-				2023y / December / 26d, // Boxing Day
-			};
-
-			return schedule{
-				days_period{ 2023y / FirstDayOfJanuary, 2023y / LastDayOfDecember },
-				std::move(holidays)
-			};
-		}
-
-		static auto _make_Melbourne_known_schedule_part10b() -> schedule
+		static auto _make_Melbourne_known_schedule_part11() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1334,36 +1219,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part11a() -> schedule
-		{
-			auto holidays = schedule::dates{
-
-				// 2024 from https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2024
-				// (matches https://data.gov.au/data/dataset/b1bc6077-dadd-4f61-9f8c-002ab2cdff10/resource/33673aca-0857-42e5-b8f0-9981b4755686/download/australian-public-holidays-combined-2021-2025.csv)
-
-				2024y / January / 1d, // New Year's Day
-				2024y / January / 26d, // Australia Day
-				2024y / March / 11d, // Labour Day
-				2024y / March / 29d, // Good Friday
-				2024y / March / 30d, // Saturday before Easter Sunday
-				2024y / March / 31d, // Easter Sunday
-				2024y / April / 1d, // Easter Monday
-				2024y / April / 25d, // Anzac Day
-				2024y / June / 10d, // King's Birthday
-				2024y / September / 27d, // Friday before the AFL Grand Final - not announced yet, the last Friday in September is used (as for the generated part below)
-				// ("Friday before AFL Grand Final typically falls on the last Friday in September" - Business Victoria page for 2024)
-				2024y / November / 5d, // Melbourne Cup
-				2024y / December / 25d, // Christmas Day
-				2024y / December / 26d, // Boxing Day
-			};
-
-			return schedule{
-				days_period{ 2024y / FirstDayOfJanuary, 2024y / LastDayOfDecember },
-				std::move(holidays)
-			};
-		}
-
-		static auto _make_Melbourne_known_schedule_part11b() -> schedule
+		static auto _make_Melbourne_known_schedule_part12() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1392,37 +1248,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part12a() -> schedule
-		{
-			auto holidays = schedule::dates{
-
-				// 2025 from https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2025
-				// (matches https://data.gov.au/data/dataset/b1bc6077-dadd-4f61-9f8c-002ab2cdff10/resource/33673aca-0857-42e5-b8f0-9981b4755686/download/australian-public-holidays-combined-2021-2025.csv,
-				// which does not have a date for the Friday before the AFL Grand Final, as it was not announced yet)
-
-				2025y / January / 1d, // New Year's Day
-				2025y / January / 27d, // Australia Day (26 January is on Sunday, so there is no public holiday on that day)
-				2025y / March / 10d, // Labour Day
-				2025y / April / 18d, // Good Friday
-				2025y / April / 19d, // Saturday before Easter Sunday
-				2025y / April / 20d, // Easter Sunday
-				2025y / April / 21d, // Easter Monday
-				2025y / April / 25d, // Anzac Day
-				2025y / June / 9d, // King's Birthday
-				2025y / September / 26d, // Friday before the AFL Grand Final - not announced yet, the last Friday in September is used (as for the generated part below)
-				// ("Friday before AFL Grand Final typically falls on the last Friday in September" - Business Victoria page for 2025, before it was updated with the date)
-				2025y / November / 4d, // Melbourne Cup
-				2025y / December / 25d, // Christmas Day
-				2025y / December / 26d, // Boxing Day
-			};
-
-			return schedule{
-				days_period{ 2025y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
-				std::move(holidays)
-			};
-		}
-
-		static auto _make_Melbourne_known_schedule_part12b() -> schedule
+		static auto _make_Melbourne_known_schedule_part13() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1452,36 +1278,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part13a() -> schedule
-		{
-			auto holidays = schedule::dates{
-
-				// from https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026 (as of 12 December 2026)
-
-				2026y / January / 1d, // New Year's Day
-				2026y / January / 26d, // Australia Day
-				2026y / March / 9d, // Labour Day
-				2026y / April / 3d, // Good Friday
-				2026y / April / 4d, // Saturday before Easter Sunday
-				2026y / April / 5d, // Easter Sunday
-				2026y / April / 6d, // Easter Monday
-				2026y / April / 25d, // Anzac Day (no replacement holiday when Anzac Day falls on a weekend)
-				2026y / June / 8d, // King's Birthday
-				2026y / September / 25d, // Friday before the AFL Grand Final - not announced yet, the last Friday in September is used (as for the generated part below)
-				// ("Friday before AFL Grand Final typically falls on the last Friday in September" - Business Victoria page for 2026, before it was updated with the date)
-				2026y / November / 3d, // Melbourne Cup
-				2026y / December / 25d, // Christmas Day
-				2026y / December / 26d, // Boxing Day
-				2026y / December / 28d, // Additional Day (for Boxing Day)
-			};
-
-			return schedule{
-				days_period{ 2026y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
-				std::move(holidays)
-			};
-		}
-
-		static auto _make_Melbourne_known_schedule_part13b() -> schedule
+		static auto _make_Melbourne_known_schedule_part14() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1509,37 +1306,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Melbourne_known_schedule_part14a() -> schedule
-		{
-			auto holidays = schedule::dates{
-
-				// from https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027 (as of 12 December 2026)
-
-				2027y / January / 1d, // New Year's Day
-				2027y / January / 26d, // Australia Day
-				2027y / March / 8d, // Labour Day
-				2027y / March / 26d, // Good Friday
-				2027y / March / 27d, // Saturday before Easter Sunday
-				2027y / March / 28d, // Easter Sunday
-				2027y / March / 29d, // Easter Monday
-				2027y / April / 25d, // Anzac Day (no replacement holiday when Anzac Day falls on a weekend)
-				2027y / June / 14d, // King's Birthday
-				2027y / September / 24d, // Friday before the AFL Grand Final - not announced yet, the last Friday in September is used (as for the generated part below)
-				// ("Friday before AFL Grand Final typically falls on the last Friday in September" - Business Victoria page for 2027)
-				2027y / November / 2d, // Melbourne Cup
-				2027y / December / 25d, // Christmas Day
-				2027y / December / 26d, // Boxing Day
-				2027y / December / 27d, // Additional Day (for Christmas Day)
-				2027y / December / 28d, // Additional Day (for Boxing Day)
-			};
-
-			return schedule{
-				days_period{ 2027y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
-				std::move(holidays)
-			};
-		}
-
-		static auto _make_Melbourne_known_schedule_part14b() -> schedule
+		static auto _make_Melbourne_known_schedule_part15() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -1853,16 +1620,15 @@ namespace gregorian
 			auto cal0 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
-				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2a() +
-				_make_Melbourne_generated_schedule_part0(years_period{ 2016y, Epoch.get_until().year() })
+				_make_Melbourne_generated_schedule_part0(years_period{ 2012y, Epoch.get_until().year() })
 			};
 
 			auto cal1 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2b() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3a() +
 				_make_Melbourne_generated_schedule_part0(years_period{ 2016y, Epoch.get_until().year() })
 			};
 
@@ -1870,231 +1636,265 @@ namespace gregorian
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2c() +
-				_make_Melbourne_known_schedule_part3() +
-				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5() +
-				_make_Melbourne_known_schedule_part6() +
-				_make_Melbourne_generated_schedule_part1(years_period{ 2020y, Epoch.get_until().year() })
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
+				_make_Melbourne_generated_schedule_part1(years_period{ 2016y, Epoch.get_until().year() })
 			};
 
 			auto cal3 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2c() +
-				_make_Melbourne_known_schedule_part3() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
 				_make_Melbourne_known_schedule_part4() +
-				_make_Melbourne_known_schedule_part5() +
-				_make_Melbourne_known_schedule_part6() +
-				_make_Melbourne_known_schedule_part7a() +
-				_make_Melbourne_known_schedule_part8a() +
-				_make_Melbourne_known_schedule_part9a() +
-				_make_Melbourne_known_schedule_part10a() +
-				_make_Melbourne_known_schedule_part11a() +
-				_make_Melbourne_known_schedule_part12a() +
-				_make_Melbourne_known_schedule_part13a() +
-				_make_Melbourne_known_schedule_part14a() +
-				_make_Melbourne_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+				_make_Melbourne_generated_schedule_part1(years_period{ 2017y, Epoch.get_until().year() })
 			};
 
 			auto cal4 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2c() +
-				_make_Melbourne_known_schedule_part3() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
 				_make_Melbourne_known_schedule_part4() +
 				_make_Melbourne_known_schedule_part5() +
-				_make_Melbourne_known_schedule_part6() +
-				_make_Melbourne_known_schedule_part7b() +
-				_make_Melbourne_known_schedule_part8a() +
-				_make_Melbourne_known_schedule_part9a() +
-				_make_Melbourne_known_schedule_part10a() +
-				_make_Melbourne_known_schedule_part11a() +
-				_make_Melbourne_known_schedule_part12a() +
-				_make_Melbourne_known_schedule_part13a() +
-				_make_Melbourne_known_schedule_part14a() +
-				_make_Melbourne_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+				_make_Melbourne_generated_schedule_part1(years_period{ 2018y, Epoch.get_until().year() })
 			};
 
 			auto cal5 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2c() +
-				_make_Melbourne_known_schedule_part3() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
 				_make_Melbourne_known_schedule_part4() +
 				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6() +
-				_make_Melbourne_known_schedule_part7b() +
-				_make_Melbourne_known_schedule_part8b() +
-				_make_Melbourne_known_schedule_part9a() +
-				_make_Melbourne_known_schedule_part10a() +
-				_make_Melbourne_known_schedule_part11a() +
-				_make_Melbourne_known_schedule_part12a() +
-				_make_Melbourne_known_schedule_part13a() +
-				_make_Melbourne_known_schedule_part14a() +
-				_make_Melbourne_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+				_make_Melbourne_generated_schedule_part1(years_period{ 2019y, Epoch.get_until().year() })
 			};
 
 			auto cal6 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2c() +
-				_make_Melbourne_known_schedule_part3() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
 				_make_Melbourne_known_schedule_part4() +
 				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6() +
-				_make_Melbourne_known_schedule_part7b() +
-				_make_Melbourne_known_schedule_part8b() +
-				_make_Melbourne_known_schedule_part9b() +
-				_make_Melbourne_known_schedule_part10a() +
-				_make_Melbourne_known_schedule_part11a() +
-				_make_Melbourne_known_schedule_part12a() +
-				_make_Melbourne_known_schedule_part13a() +
-				_make_Melbourne_known_schedule_part14a() +
-				_make_Melbourne_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+				_make_Melbourne_known_schedule_part7() +
+				_make_Melbourne_generated_schedule_part1(years_period{ 2020y, Epoch.get_until().year() })
 			};
 
 			auto cal7 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2c() +
-				_make_Melbourne_known_schedule_part3() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
 				_make_Melbourne_known_schedule_part4() +
 				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6() +
-				_make_Melbourne_known_schedule_part7b() +
-				_make_Melbourne_known_schedule_part8b() +
-				_make_Melbourne_known_schedule_part9c() +
-				_make_Melbourne_known_schedule_part10a() +
-				_make_Melbourne_known_schedule_part11a() +
-				_make_Melbourne_known_schedule_part12a() +
-				_make_Melbourne_known_schedule_part13a() +
-				_make_Melbourne_known_schedule_part14a() +
-				_make_Melbourne_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+				_make_Melbourne_known_schedule_part7() +
+				_make_Melbourne_generated_schedule_part2(years_period{ 2020y, Epoch.get_until().year() })
 			};
 
 			auto cal8 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2c() +
-				_make_Melbourne_known_schedule_part3() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
 				_make_Melbourne_known_schedule_part4() +
 				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6() +
-				_make_Melbourne_known_schedule_part7b() +
-				_make_Melbourne_known_schedule_part8b() +
-				_make_Melbourne_known_schedule_part9c() +
-				_make_Melbourne_known_schedule_part10b() +
-				_make_Melbourne_known_schedule_part11a() +
-				_make_Melbourne_known_schedule_part12a() +
-				_make_Melbourne_known_schedule_part13a() +
-				_make_Melbourne_known_schedule_part14a() +
-				_make_Melbourne_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+				_make_Melbourne_known_schedule_part7() +
+				_make_Melbourne_known_schedule_part8a() +
+				_make_Melbourne_generated_schedule_part2(years_period{ 2021y, Epoch.get_until().year() })
 			};
 
 			auto cal9 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2c() +
-				_make_Melbourne_known_schedule_part3() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
 				_make_Melbourne_known_schedule_part4() +
 				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6() +
-				_make_Melbourne_known_schedule_part7b() +
+				_make_Melbourne_known_schedule_part7() +
 				_make_Melbourne_known_schedule_part8b() +
-				_make_Melbourne_known_schedule_part9c() +
-				_make_Melbourne_known_schedule_part10b() +
-				_make_Melbourne_known_schedule_part11b() +
-				_make_Melbourne_known_schedule_part12a() +
-				_make_Melbourne_known_schedule_part13a() +
-				_make_Melbourne_known_schedule_part14a() +
-				_make_Melbourne_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+				_make_Melbourne_generated_schedule_part2(years_period{ 2021y, Epoch.get_until().year() })
 			};
 
 			auto cal10 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2c() +
-				_make_Melbourne_known_schedule_part3() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
 				_make_Melbourne_known_schedule_part4() +
 				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6() +
-				_make_Melbourne_known_schedule_part7b() +
+				_make_Melbourne_known_schedule_part7() +
 				_make_Melbourne_known_schedule_part8b() +
-				_make_Melbourne_known_schedule_part9c() +
-				_make_Melbourne_known_schedule_part10b() +
-				_make_Melbourne_known_schedule_part11b() +
-				_make_Melbourne_known_schedule_part12b() +
-				_make_Melbourne_known_schedule_part13a() +
-				_make_Melbourne_known_schedule_part14a() +
-				_make_Melbourne_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+				_make_Melbourne_known_schedule_part9() +
+				_make_Melbourne_generated_schedule_part2(years_period{ 2022y, Epoch.get_until().year() })
 			};
 
 			auto cal11 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2c() +
-				_make_Melbourne_known_schedule_part3() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
 				_make_Melbourne_known_schedule_part4() +
 				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6() +
-				_make_Melbourne_known_schedule_part7b() +
+				_make_Melbourne_known_schedule_part7() +
 				_make_Melbourne_known_schedule_part8b() +
-				_make_Melbourne_known_schedule_part9c() +
-				_make_Melbourne_known_schedule_part10b() +
-				_make_Melbourne_known_schedule_part11b() +
-				_make_Melbourne_known_schedule_part12b() +
-				_make_Melbourne_known_schedule_part13b() +
-				_make_Melbourne_known_schedule_part14a() +
-				_make_Melbourne_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+				_make_Melbourne_known_schedule_part9() +
+				_make_Melbourne_known_schedule_part10a() +
+				_make_Melbourne_generated_schedule_part2(years_period{ 2023y, Epoch.get_until().year() })
 			};
 
 			auto cal12 = calendar{
 				SaturdaySundayWeekend,
 				_make_Melbourne_known_schedule_part0() +
 				_make_Melbourne_known_schedule_part1() +
-				_make_Melbourne_known_schedule_part2c() +
-				_make_Melbourne_known_schedule_part3() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
 				_make_Melbourne_known_schedule_part4() +
 				_make_Melbourne_known_schedule_part5() +
 				_make_Melbourne_known_schedule_part6() +
-				_make_Melbourne_known_schedule_part7b() +
+				_make_Melbourne_known_schedule_part7() +
 				_make_Melbourne_known_schedule_part8b() +
-				_make_Melbourne_known_schedule_part9c() +
+				_make_Melbourne_known_schedule_part9() +
 				_make_Melbourne_known_schedule_part10b() +
-				_make_Melbourne_known_schedule_part11b() +
-				_make_Melbourne_known_schedule_part12b() +
-				_make_Melbourne_known_schedule_part13b() +
-				_make_Melbourne_known_schedule_part14b() +
+				_make_Melbourne_generated_schedule_part2(years_period{ 2023y, Epoch.get_until().year() })
+			};
+
+			auto cal13 = calendar{
+				SaturdaySundayWeekend,
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
+				_make_Melbourne_known_schedule_part4() +
+				_make_Melbourne_known_schedule_part5() +
+				_make_Melbourne_known_schedule_part6() +
+				_make_Melbourne_known_schedule_part7() +
+				_make_Melbourne_known_schedule_part8b() +
+				_make_Melbourne_known_schedule_part9() +
+				_make_Melbourne_known_schedule_part10b() +
+				_make_Melbourne_known_schedule_part11() +
+				_make_Melbourne_generated_schedule_part2(years_period{ 2024y, Epoch.get_until().year() })
+			};
+
+			auto cal14 = calendar{
+				SaturdaySundayWeekend,
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
+				_make_Melbourne_known_schedule_part4() +
+				_make_Melbourne_known_schedule_part5() +
+				_make_Melbourne_known_schedule_part6() +
+				_make_Melbourne_known_schedule_part7() +
+				_make_Melbourne_known_schedule_part8b() +
+				_make_Melbourne_known_schedule_part9() +
+				_make_Melbourne_known_schedule_part10b() +
+				_make_Melbourne_known_schedule_part11() +
+				_make_Melbourne_known_schedule_part12() +
+				_make_Melbourne_generated_schedule_part2(years_period{ 2025y, Epoch.get_until().year() })
+			};
+
+			auto cal15 = calendar{
+				SaturdaySundayWeekend,
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
+				_make_Melbourne_known_schedule_part4() +
+				_make_Melbourne_known_schedule_part5() +
+				_make_Melbourne_known_schedule_part6() +
+				_make_Melbourne_known_schedule_part7() +
+				_make_Melbourne_known_schedule_part8b() +
+				_make_Melbourne_known_schedule_part9() +
+				_make_Melbourne_known_schedule_part10b() +
+				_make_Melbourne_known_schedule_part11() +
+				_make_Melbourne_known_schedule_part12() +
+				_make_Melbourne_known_schedule_part13() +
+				_make_Melbourne_generated_schedule_part2(years_period{ 2026y, Epoch.get_until().year() })
+			};
+
+			auto cal16 = calendar{
+				SaturdaySundayWeekend,
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
+				_make_Melbourne_known_schedule_part4() +
+				_make_Melbourne_known_schedule_part5() +
+				_make_Melbourne_known_schedule_part6() +
+				_make_Melbourne_known_schedule_part7() +
+				_make_Melbourne_known_schedule_part8b() +
+				_make_Melbourne_known_schedule_part9() +
+				_make_Melbourne_known_schedule_part10b() +
+				_make_Melbourne_known_schedule_part11() +
+				_make_Melbourne_known_schedule_part12() +
+				_make_Melbourne_known_schedule_part13() +
+				_make_Melbourne_known_schedule_part14() +
+				_make_Melbourne_generated_schedule_part2(years_period{ 2027y, Epoch.get_until().year() })
+			};
+
+			auto cal17 = calendar{
+				SaturdaySundayWeekend,
+				_make_Melbourne_known_schedule_part0() +
+				_make_Melbourne_known_schedule_part1() +
+				_make_Melbourne_known_schedule_part2() +
+				_make_Melbourne_known_schedule_part3b() +
+				_make_Melbourne_known_schedule_part4() +
+				_make_Melbourne_known_schedule_part5() +
+				_make_Melbourne_known_schedule_part6() +
+				_make_Melbourne_known_schedule_part7() +
+				_make_Melbourne_known_schedule_part8b() +
+				_make_Melbourne_known_schedule_part9() +
+				_make_Melbourne_known_schedule_part10b() +
+				_make_Melbourne_known_schedule_part11() +
+				_make_Melbourne_known_schedule_part12() +
+				_make_Melbourne_known_schedule_part13() +
+				_make_Melbourne_known_schedule_part14() +
+				_make_Melbourne_known_schedule_part15() +
 				_make_Melbourne_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
+			// for 2021, 2022, 2023, 2024, 2025 and 2026 the day of the announcement of the AFL Grand Final date is not known yet, so temporary days are used (the date was announced on or before these days) -
+			// to be replaced with the days of the announcements (or the days the Business Victoria pages were updated, from archived copies);
+			// they do not change any dates, as the announced dates are the same as assumed, except for 2022 (23 September rather than 30 September)
 			return {
 				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-				{ 2015y / February / 17d, std::move(cal1) }, // the day Easter Sunday 2015 was announced as a public holiday
-				{ 2015y / August / 18d, std::move(cal2) }, // the day the Friday before the AFL Grand Final (and Easter Sunday) were made annual public holidays (notice of decision)
-				{ 2019y / September / 11d, std::move(cal3) }, // the day Public Holidays Amendment Act 2019 commenced (Easter Sunday and the Friday before the AFL Grand Final in the Act, Christmas Day gets an additional day)
-				{ 2020y / September / 2d, std::move(cal4) }, // the day the AFL announced the new date of the 2020 Grand Final (and the Victorian Government confirmed the public holiday)
-				{ 2021y / March / 10d, std::move(cal5) }, // temporary - the AFL announced the 2021 Grand Final start time (with its date) on this day (https://www.afl.com.au/news/560906/statement-2021-toyota-afl-grand-final-start-time)
-				{ 2022y / May / 20d, std::move(cal6) }, // temporary - the AFL announced the 2022 Grand Final start time (with its date) on this day (https://www.abc.net.au/news/2022-05-20/afl-grand-final-start-time-goes-back-to-afternoon-slot/101084386)
+				{ 2015y / February / 17d, std::move(cal1) }, // the day Easter Sunday 2015 was announced as a public holiday (a one-off, so the rules stay the same)
+				{ 2015y / August / 18d, std::move(cal2) }, // the day the Friday before the AFL Grand Final and Easter Sunday were made annual public holidays (notice of decision) - the rules change
+				{ 2015y / October / 29d, std::move(cal3) }, // the day the 2016 fixture was released, with the 2016 AFL Grand Final date (https://www.afl.com.au/news/114174/afl-fixture-no-games-week-before-finals-in-fixture-stunner)
+				{ 2016y / October / 27d, std::move(cal4) }, // the day the 2017 fixture was released, with the 2017 AFL Grand Final date (https://www.afl.com.au/news/152153/afl-releases-fixture-for-2017-toyota-afl-premiership-season) - the date was also in the earlier (undated) key dates for 2017
+				{ 2017y / October / 31d, std::move(cal5) }, // the day the 2018 fixture was released, with the 2018 AFL Grand Final date (https://www.sbs.com.au/news/article/premiership-tigers-rewarded-in-afl-fixture/e57cj3a99) - the date was also in the earlier (undated) key dates for 2018
+				{ 2018y / November / 1d, std::move(cal6) }, // the day the 2019 fixture was released, with the 2019 AFL Grand Final date (https://www.sbs.com.au/news/article/facts-and-figures-from-the-afl-fixture/gtx14r7re) - the date was also in the earlier (undated) key dates for 2019
+				{ 2019y / September / 11d, std::move(cal7) }, // the day Public Holidays Amendment Act 2019 commenced (Easter Sunday and the Friday before the AFL Grand Final in the Act, Christmas Day gets an additional day) - the rules change
+				{ 2019y / October / 31d, std::move(cal8) }, // the day the 2020 fixture was released, with the 2020 AFL Grand Final date (https://mcg.org.au/AFL2020)
+				{ 2020y / September / 2d, std::move(cal9) }, // the day the AFL announced the new date of the 2020 Grand Final (and the Victorian Government confirmed the public holiday)
+				{ 2021y / March / 10d, std::move(cal10) }, // temporary - the AFL announced the 2021 Grand Final start time (with its date) on this day (https://www.afl.com.au/news/560906/statement-2021-toyota-afl-grand-final-start-time)
+				{ 2022y / May / 20d, std::move(cal11) }, // temporary - the AFL announced the 2022 Grand Final start time (with its date) on this day (https://www.abc.net.au/news/2022-05-20/afl-grand-final-start-time-goes-back-to-afternoon-slot/101084386)
 				// NOTE: unlike the other temporary days, this one matters - it changes the Friday before the AFL Grand Final from 30 September (assumed) to 23 September 2022,
 				// and we do not know when the date was actually announced (it is not in the 2022 fixture released in December 2021, which only covered rounds 1 to 9;
 				// 20 May 2022 is the earliest dated announcement found), so calendars as of earlier days might have the wrong date for the holiday
-				{ 2022y / September / 11d, std::move(cal7) }, // the day National Day of Mourning was announced by the Prime Minister (as for Sydney)
-				{ 2023y / May / 17d, std::move(cal8) }, // temporary - the AFL announced the 2023 Grand Final start time (with its date) on or before this day (https://www.espn.ph/afl/story/_/id/37667543/afl-sticks-day-grand-final-another-season)
-				{ 2024y / August / 1d, std::move(cal9) }, // temporary - the AFL announced the 2024 Grand Final start time (with its date) on this day (https://www.afl.com.au/news/1185171/2024-toyota-afl-grand-final-start-time)
-				{ 2025y / June / 12d, std::move(cal10) }, // temporary - the AFL announced the 2025 Grand Final start time (with its date) on this day (https://www.afl.com.au/news/1341785/2025-toyota-afl-grand-final-start-time-confirmed)
-				{ 2026y / May / 21d, std::move(cal11) }, // temporary - "Last updated" date of the Business Victoria page for 2026 (as of 12 December 2026)
-				{ 2026y / September / 2d, std::move(cal12) }, // the day the 2027 AFL Grand Final date was announced (so the new calendar is available from the day of announcement, as for UK calendars)
+				{ 2022y / September / 11d, std::move(cal12) }, // the day National Day of Mourning was announced by the Prime Minister (as for Sydney)
+				{ 2023y / May / 17d, std::move(cal13) }, // temporary - the AFL announced the 2023 Grand Final start time (with its date) on or before this day (https://www.espn.ph/afl/story/_/id/37667543/afl-sticks-day-grand-final-another-season)
+				{ 2024y / August / 1d, std::move(cal14) }, // temporary - the AFL announced the 2024 Grand Final start time (with its date) on this day (https://www.afl.com.au/news/1185171/2024-toyota-afl-grand-final-start-time)
+				{ 2025y / June / 12d, std::move(cal15) }, // temporary - the AFL announced the 2025 Grand Final start time (with its date) on this day (https://www.afl.com.au/news/1341785/2025-toyota-afl-grand-final-start-time-confirmed)
+				{ 2026y / May / 21d, std::move(cal16) }, // temporary - "Last updated" date of the Business Victoria page for 2026 (as of 12 December 2026)
+				{ 2026y / September / 2d, std::move(cal17) }, // the day the 2027 AFL Grand Final date was announced
 			};
 		}
 
