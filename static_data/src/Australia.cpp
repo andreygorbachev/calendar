@@ -665,7 +665,14 @@ namespace gregorian
 		//
 		// Public Holidays Act 1993 (Vic)
 
-		static auto _make_Melbourne_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
+		// known part is split into
+		// part0a - 2026-2027 before the 2027 AFL Grand Final date was announced (2 September 2026)
+		// part0b - 2026-2027 after the 2027 AFL Grand Final date was announced
+		// (under section 6(ia) the holiday follows the Grand Final, so its date is known only from the AFL announcement -
+		// a new version is needed only when the announced date differs from the last Friday in September, which is assumed before the announcement;
+		// for 2026 the announced date was the last Friday in September, so no new version is needed)
+
+		static auto _make_Melbourne_known_schedule_part0a() -> schedule // or should it be a "proper" function (without _)?
 		{
 			auto holidays = schedule::dates{ // should we include day of the week into comments?
 
@@ -696,7 +703,8 @@ namespace gregorian
 				2027y / March / 29d, // Easter Monday
 				2027y / April / 25d, // Anzac Day (no replacement holiday when Anzac Day falls on a weekend)
 				2027y / June / 14d, // King's Birthday
-				// Friday before the AFL Grand Final - subject to AFL schedule (not yet announced, typically the last Friday in September)
+				2027y / September / 24d, // Friday before the AFL Grand Final - not announced yet, the last Friday in September is used (as for the generated part below)
+				// ("Friday before AFL Grand Final typically falls on the last Friday in September" - Business Victoria page for 2027)
 				2027y / November / 2d, // Melbourne Cup
 				2027y / December / 25d, // Christmas Day
 				2027y / December / 26d, // Boxing Day
@@ -710,15 +718,156 @@ namespace gregorian
 			};
 		}
 
+		static auto _make_Melbourne_known_schedule_part0b() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
+				// and https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027 (as of 12 December 2026)
+
+				2026y / January / 1d, // New Year's Day
+				2026y / January / 26d, // Australia Day
+				2026y / March / 9d, // Labour Day
+				2026y / April / 3d, // Good Friday
+				2026y / April / 4d, // Saturday before Easter Sunday
+				2026y / April / 5d, // Easter Sunday
+				2026y / April / 6d, // Easter Monday
+				2026y / April / 25d, // Anzac Day (no replacement holiday when Anzac Day falls on a weekend)
+				2026y / June / 8d, // King's Birthday
+				2026y / September / 25d, // Friday before the AFL Grand Final
+				2026y / November / 3d, // Melbourne Cup
+				2026y / December / 25d, // Christmas Day
+				2026y / December / 26d, // Boxing Day
+				2026y / December / 28d, // Additional Day (for Boxing Day)
+
+				2027y / January / 1d, // New Year's Day
+				2027y / January / 26d, // Australia Day
+				2027y / March / 8d, // Labour Day
+				2027y / March / 26d, // Good Friday
+				2027y / March / 27d, // Saturday before Easter Sunday
+				2027y / March / 28d, // Easter Sunday
+				2027y / March / 29d, // Easter Monday
+				2027y / April / 25d, // Anzac Day (no replacement holiday when Anzac Day falls on a weekend)
+				2027y / June / 14d, // King's Birthday
+				2027y / October / 1d, // Friday before the AFL Grand Final - the AFL announced the 2027 Grand Final for Saturday 2 October 2027
+				// (https://www.afl.com.au/news/1600446/afl-confirms-start-date-for-the-2027-toyota-afl-premiership-season, published 2 September 2026,
+				// the later start of the season is to accommodate the 150th anniversary Test match at the MCG; not yet on the Business Victoria page for 2027 as of 12 December 2026)
+				2027y / November / 2d, // Melbourne Cup
+				2027y / December / 25d, // Christmas Day
+				2027y / December / 26d, // Boxing Day
+				2027y / December / 27d, // Additional Day (for Christmas Day)
+				2027y / December / 28d, // Additional Day (for Boxing Day)
+			};
+
+			return schedule{
+				days_period{ 2026y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		// rules from section 6 of Public Holidays Act 1993 (https://www.legislation.vic.gov.au/in-force/acts/public-holidays-act-1993/027)
+		// (overview of all states and territories, including substitute holidays for holidays falling on a weekend: https://en.wikipedia.org/wiki/Public_holidays_in_Australia)
+		// (version in force from 6 April 2020 - Easter Sunday (fa), the Friday before the AFL Grand Final (ia) and the current Christmas Day rule (k), (ka)
+		// were inserted by Public Holidays Amendment Act 2019, see the known part above for earlier years)
+		//
+		// as in NSW some holidays get an additional public holiday when they fall on a weekend (the original day remains a public holiday),
+		// while Australia Day is moved (26 January is not a public holiday if it falls on a weekend)
+
+		static auto _make_Melbourne_generated_schedule(
+			util::years_period period
+		) -> schedule
+		{
+			// holidays with an additional public holiday on the following business day if they fall on a Saturday or Sunday
+			const auto rules_with_additional_day = annual_holiday_storage{
+				&NewYearsDay, // (a) 1 January, (b) the Monday after New Year's Day when New Year's Day is a Saturday or Sunday
+				&ChristmasDay, // (k) 25 December, (ka) the Monday after Christmas Day when Christmas Day is a Saturday or the Tuesday after Christmas Day when Christmas Day is a Sunday
+				&BoxingDay, // (l) 26 December, (m) the Monday after Boxing Day when Boxing Day is a Saturday or the Tuesday after Boxing Day when Boxing Day is a Sunday
+			};
+
+			const auto s1 = make_holiday_schedule(
+				period,
+				rules_with_additional_day
+			);
+
+			// substitute moves weekend holidays to the following business day,
+			// so the original (weekend) holidays are added back to keep them as holidays
+			auto cal1 = calendar{
+				SaturdaySundayWeekend,
+				s1
+			};
+			cal1.substitute(Following);
+
+			// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
+			const auto AustraliaDay = named_holiday{ January / 26d }; // https://en.wikipedia.org/wiki/Australia_Day - official national day of Australia, marks the 1788 landing of the First Fleet at Sydney Cove
+
+			const auto rules_moved = annual_holiday_storage{
+				&AustraliaDay, // (c) 26 January (Australia Day) or the Monday after Australia Day when Australia Day is a Saturday or Sunday
+			};
+
+			auto cal2 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_moved
+				)
+			};
+			cal2.substitute(Following);
+
+			// holidays which are never on a weekend or are not moved from a weekend
+			const auto LabourDay = weekday_indexed_holiday{ March / Monday[2] }; // https://en.wikipedia.org/wiki/Labour_Day#Australia - date varies between states and territories, it is the second Monday in March in Victoria (as well as in Tasmania, where it is called Eight Hours Day) // Melbourne stonemasons won the eight-hour day in 1856 (https://en.wikipedia.org/wiki/Eight-hour_day_movement)
+			const auto EasterSaturday = offset_holiday{ &_Easter, days{ -1 } };
+			const auto EasterSunday = offset_holiday{ &_Easter, days{ 0 } };
+			const auto AnzacDay = named_holiday{ April / 25d }; // https://en.wikipedia.org/wiki/Anzac_Day - national day of remembrance, marks the anniversary of the 1915 landing at Gallipoli
+			const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[2] }; // https://en.wikipedia.org/wiki/King's_Official_Birthday - most Australian states and territories (but not Western Australia and Queensland) observe it on the second Monday in June // was Queen's Birthday until the accession of King Charles III in September 2022
+			const auto GrandFinalFriday = weekday_last_holiday{ September / Friday[last] }; // https://en.wikipedia.org/wiki/AFL_Grand_Final - the Grand Final is traditionally played on the last Saturday in September at the MCG
+			// the Act has no rule for the date (it follows the AFL schedule, which is published one season at a time, and the date cannot be accurately predicted -
+			// https://en.wikipedia.org/wiki/Public_holidays_in_Australia), so the last Friday in September is used as an approximation:
+			// "Friday before AFL Grand Final typically falls on the last Friday in September" (https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2028,
+			// the same note is on the Business Victoria pages for 2018, 2019, 2024, 2025, 2026 and 2027);
+			// the actual date replaces the approximation in the known part when announced
+			const auto MelbourneCup = weekday_indexed_holiday{ November / Tuesday[1] }; // https://en.wikipedia.org/wiki/Melbourne_Cup - "the race that stops the nation", run at Flemington Racecourse // a non-metropolitan council can arrange a local holiday instead, but this calendar is for Melbourne
+
+			const auto rules_not_moved = annual_holiday_storage{
+				&LabourDay, // (d) the second Monday in March - always a Monday, so never on a weekend
+				&GoodFriday, // (e) Good Friday
+				&EasterSaturday, // (f) the Saturday before Easter Sunday
+				&EasterSunday, // (fa) Easter Sunday
+				&EasterMonday, // (g) Easter Monday
+				&AnzacDay, // (h) 25 April - not moved if it falls on a Saturday or Sunday
+				// (Business Victoria: "ANZAC Day is commemorated on the day it falls. There is no replacement holiday when ANZAC Day falls on a weekend.")
+				&KingsBirthday, // (i) the second Monday in June - always a Monday, so never on a weekend
+				&GrandFinalFriday, // (ia) the Friday before the Australian Football League Grand Final - an approximation, see above
+				&MelbourneCup, // (j) the first Tuesday in November - always a Tuesday, so never on a weekend
+			};
+
+			const auto s3 = make_holiday_schedule(
+				period,
+				rules_not_moved
+			);
+
+			// s1 (before substitution) and cal1 (after substitution) are both included, because in Victoria an additional public holiday is created
+			// (the weekend day remains a public holiday), unlike in the UK, where the bank holiday is moved to the substitute day
+			// (so for UK calendars only the schedule after substitution is used)
+			return s1 | cal1.get_schedule() | cal2.get_schedule() | s3;
+		}
+
 		auto make_Melbourne_calendar_versions() -> _calendar_versions
 		{
-			auto cal0 = calendar{
+			auto cal0a = calendar{
 				SaturdaySundayWeekend,
-				_make_Melbourne_known_schedule_part0()
+				_make_Melbourne_known_schedule_part0a() +
+				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
+			};
+
+			auto cal0b = calendar{
+				SaturdaySundayWeekend,
+				_make_Melbourne_known_schedule_part0b() +
+				_make_Melbourne_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			return {
-				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+				{ cal0a.get_schedule().get_period().get_from(), std::move(cal0a) },
+				{ 2026y / September / 2d, std::move(cal0b) }, // the day the 2027 AFL Grand Final date was announced (so the new calendar is available from the day of announcement, as for UK calendars)
 			};
 		}
 
