@@ -48,12 +48,23 @@ namespace gregorian // should the namespace be called civil?
 
 	public:
 
+		// equality - calendars are equal if they have the same weekend and the same schedule (so they are substitutable for each other,
+		// including get_weekend() and get_schedule()), as for std::strong_ordering::equal
 #ifdef _MSC_BUILD 
 		[[nodiscard]] friend auto operator==(const calendar& cal1, const calendar& cal2) noexcept -> bool;
 		[[nodiscard]] friend auto operator<=>(const calendar& cal1, const calendar& cal2) noexcept -> std::strong_ordering = delete;
 #else
 		friend auto operator==(const calendar& cal1, const calendar& cal2) noexcept -> bool;
 		friend auto operator<=>(const calendar& cal1, const calendar& cal2) noexcept -> std::strong_ordering = delete;
+#endif
+
+		// equivalence - calendars are equivalent if they have the same business days (and non-business days) over the same period,
+		// even if their weekends or schedules are different (e.g. a holiday on a weekend), as for std::weak_ordering::equivalent;
+		// equal calendars are always equivalent, but not the other way around
+#ifdef _MSC_BUILD 
+		[[nodiscard]] friend auto equivalent(const calendar& cal1, const calendar& cal2) noexcept -> bool;
+#else
+		friend auto equivalent(const calendar& cal1, const calendar& cal2) noexcept -> bool;
 #endif
 
 	public:
@@ -130,6 +141,16 @@ namespace gregorian // should the namespace be called civil?
 	[[nodiscard]] inline auto operator==(const calendar& cal1, const calendar& cal2) noexcept -> bool
 #else
 	inline auto operator==(const calendar& cal1, const calendar& cal2) noexcept -> bool
+#endif
+	{
+		return cal1._we == cal2._we && cal1._hols == cal2._hols;
+		// _cch is derived from _we and _hols (and substitute keeps them consistent), so it does not need to be compared
+	}
+
+#ifdef _MSC_BUILD 
+	[[nodiscard]] inline auto equivalent(const calendar& cal1, const calendar& cal2) noexcept -> bool
+#else
+	inline auto equivalent(const calendar& cal1, const calendar& cal2) noexcept -> bool
 #endif
 	{
 		return cal1._cch.non_business_days == cal2._cch.non_business_days;

@@ -796,6 +796,117 @@ namespace gregorian
 		EXPECT_TRUE(c1 != c2);
 	}
 
+	TEST(calendar, operator_not_equal_to_4)
+	{
+		// 1 January 2023 is a Sunday, so both calendars have the same business days, but different schedules
+
+		const auto s1 = schedule{
+			period{ 2023y / January / 1d, 2023y / January / 31d },
+			schedule::dates{
+				2023y / January / 1d,
+			}
+		};
+
+		const auto c1 = calendar{
+			SaturdaySundayWeekend,
+			s1
+		};
+
+		const auto s2 = schedule{
+			period{ 2023y / January / 1d, 2023y / January / 31d },
+			schedule::dates{}
+		};
+
+		const auto c2 = calendar{
+			SaturdaySundayWeekend,
+			s2
+		};
+
+		EXPECT_TRUE(c1 != c2);
+		EXPECT_TRUE(equivalent(c1, c2));
+	}
+
+	TEST(calendar, equivalent_1)
+	{
+		const auto s = schedule{
+			period{ 2023y / January / 1d, 2023y / January / 31d },
+			schedule::dates{
+				2023y / January / 1d,
+			}
+		};
+
+		const auto c1 = calendar{
+			SaturdaySundayWeekend,
+			s
+		};
+
+		const auto c2 = calendar{
+			SaturdaySundayWeekend,
+			s
+		};
+
+		EXPECT_TRUE(c1 == c2);
+		EXPECT_TRUE(equivalent(c1, c2));
+	}
+
+	TEST(calendar, equivalent_2)
+	{
+		// a Sunday only weekend with all Saturdays as holidays has the same business days as a Saturday and Sunday weekend without holidays
+
+		const auto c1 = calendar{
+			SaturdaySundayWeekend,
+			schedule{
+				period{ 2023y / January / 1d, 2023y / January / 31d },
+				schedule::dates{}
+			}
+		};
+
+		const auto c2 = calendar{
+			SundayWeekend,
+			schedule{
+				period{ 2023y / January / 1d, 2023y / January / 31d },
+				schedule::dates{
+					2023y / January / 7d,
+					2023y / January / 14d,
+					2023y / January / 21d,
+					2023y / January / 28d,
+				}
+			}
+		};
+
+		EXPECT_TRUE(c1 != c2);
+		EXPECT_TRUE(equivalent(c1, c2));
+	}
+
+	TEST(calendar, equivalent_3)
+	{
+		const auto s1 = schedule{
+			period{ 2023y / January / 1d, 2023y / January / 31d },
+			schedule::dates{
+				2023y / January / 2d,
+			}
+		};
+
+		const auto c1 = calendar{
+			SaturdaySundayWeekend,
+			s1
+		};
+
+		const auto s2 = schedule{
+			period{ 2023y / January / 1d, 2023y / January / 31d },
+			schedule::dates{
+				2023y / January / 3d,
+			}
+		};
+
+		const auto c2 = calendar{
+			SaturdaySundayWeekend,
+			s2
+		};
+
+		EXPECT_FALSE(equivalent(c1, c2));
+	}
+
 	TEST(calendar, operator_bitwise_and)
 	{
 		const auto s_expected = schedule{
