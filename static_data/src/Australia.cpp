@@ -55,24 +55,94 @@ namespace gregorian
 		// Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115) commenced on 31 December 2011,
 		// before that Banks and Bank Holidays Act 1912 applied
 
-		// part0 - 2012 to 2021 (common for all versions)
+		// part0a - 2011 before additional public holiday for Sunday 25 December 2011
+		// (which was declared by Public Holidays Order 2011, published on 18 February 2011 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2011-81)
 		//
-		// part1a - 2022 before National Day of Mourning for Queen Elizabeth II
+		// part0b - 2011 after additional public holiday for Sunday 25 December 2011
+		//
+		// part1 - 2012 to 2021 (common for all versions)
+		//
+		// part2a - 2022 before National Day of Mourning for Queen Elizabeth II
 		// (which was announced by the Prime Minister on 11 September 2022 - https://www.pm.gov.au/media/commemorating-her-majesty-queen-elizabeth-ii
 		// and declared in NSW on 12 September 2022 by Public Holidays Amendment (National Day of Mourning for Queen Elizabeth II) Order 2022 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2022-550)
 		//
-		// part1b - 2022 after National Day of Mourning for Queen Elizabeth II
+		// part2b - 2022 after National Day of Mourning for Queen Elizabeth II
 		//
-		// part2 - 2023 to 2025 (common for all versions)
+		// part3 - 2023 to 2025 (common for all versions)
 		//
-		// part3a - 2026 and 2027 before additional days for Anzac Day in 2026 and 2027
+		// part4a - 2026 and 2027 before additional days for Anzac Day in 2026 and 2027
 		// (which were announced on 15 February 2026 - https://www.nsw.gov.au/ministerial-releases/minns-labor-government-announces-extra-public-holiday-year)
 		//
-		// part3b - 2026 and 2027 after additional days for Anzac Day in 2026 and 2027
+		// part4b - 2026 and 2027 after additional days for Anzac Day in 2026 and 2027
 
-		static auto _make_Sydney_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
+		static auto _make_Sydney_known_schedule_part0a() -> schedule // or should it be a "proper" function (without _)?
 		{
 			auto holidays = schedule::dates{ // should we include day of the week into comments?
+
+				// from NSW Public Holidays 2011-2012 (NSW Industrial Relations, no longer online, archived copy from the Wayback Machine)
+				// (Public Holidays Act 2010 in the version for 1 January 2011 to 30 December 2011 - https://legislation.nsw.gov.au/view/whole/pdf/inforce/2011-01-01/act-2010-115,
+				// holidays falling on a weekend were moved rather than getting an additional day, with additional public holidays for 3 January 2011 and 26 April 2011
+				// declared in Schedule 1 of the Act; the Christmas and New Year holidays are also confirmed by Premier's Memoranda
+				// M2010-14 - https://arp.nsw.gov.au/node/11496 and M2011-20 - https://arp.nsw.gov.au/m2011-20-christmas-closedown-2011-2012)
+				// (Queen's Birthday rather than King's Birthday)
+
+				2011y / January / 1d, // New Year's Day
+				2011y / January / 3d, // Additional Day (for New Year's Day) // declared in Schedule 1 of the Act
+				2011y / January / 26d, // Australia Day
+				2011y / April / 22d, // Good Friday
+				2011y / April / 23d, // Easter Saturday
+				2011y / April / 24d, // Easter Sunday
+				2011y / April / 25d, // Anzac Day (not Easter Monday)
+				2011y / April / 26d, // Easter Monday (substituted, as Monday 25 April is Anzac Day) // declared in Schedule 1 of the Act
+				2011y / June / 13d, // Queen's Birthday
+				//2011y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				2011y / October / 3d, // Labour Day
+				2011y / December / 26d, // Christmas Day (moved from Sunday 25 December)
+				2011y / December / 27d, // Boxing Day (moved from Monday 26 December)
+			};
+
+			return schedule{
+				days_period{ 2011y / FirstDayOfJanuary, 2011y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_Sydney_known_schedule_part0b() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from NSW Public Holidays 2011-2012 (NSW Industrial Relations, no longer online, archived copy from the Wayback Machine)
+				// (Public Holidays Act 2010 in the version for 1 January 2011 to 30 December 2011 - https://legislation.nsw.gov.au/view/whole/pdf/inforce/2011-01-01/act-2010-115,
+				// holidays falling on a weekend were moved rather than getting an additional day, with additional public holidays for 3 January 2011 and 26 April 2011
+				// declared in Schedule 1 of the Act; the Christmas and New Year holidays are also confirmed by Premier's Memoranda
+				// M2010-14 - https://arp.nsw.gov.au/node/11496 and M2011-20 - https://arp.nsw.gov.au/m2011-20-christmas-closedown-2011-2012)
+				// (Queen's Birthday rather than King's Birthday)
+
+				2011y / January / 1d, // New Year's Day
+				2011y / January / 3d, // Additional Day (for New Year's Day) // declared in Schedule 1 of the Act
+				2011y / January / 26d, // Australia Day
+				2011y / April / 22d, // Good Friday
+				2011y / April / 23d, // Easter Saturday
+				2011y / April / 24d, // Easter Sunday
+				2011y / April / 25d, // Anzac Day (not Easter Monday)
+				2011y / April / 26d, // Easter Monday (substituted, as Monday 25 April is Anzac Day) // declared in Schedule 1 of the Act
+				2011y / June / 13d, // Queen's Birthday
+				//2011y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				2011y / October / 3d, // Labour Day
+				2011y / December / 25d, // Additional Day (Christmas Day is on Sunday) // one-off, declared by Public Holidays Order 2011
+				2011y / December / 26d, // Christmas Day (moved from Sunday 25 December)
+				2011y / December / 27d, // Boxing Day (moved from Monday 26 December)
+			};
+
+			return schedule{
+				days_period{ 2011y / FirstDayOfJanuary, 2011y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_Sydney_known_schedule_part1() -> schedule
+		{
+			auto holidays = schedule::dates{
 
 				// 2012 and 2013 (and Bank Holiday for 2014) from http://www.industrialrelations.nsw.gov.au/oirwww/NSW_public_holidays/NSW_Public_Holidays_2012-2014.page
 				// (NSW Public Holidays 2012-2014, NSW Industrial Relations, last updated 18 February 2011 - no longer online, archived copy from the Wayback Machine;
@@ -107,7 +177,6 @@ namespace gregorian
 				// Public Holidays Amendment Order 2018 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2018-786
 				// and Public Holidays Amendment Order 2021 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2021-58)
 				// (Public Holidays Act 2010 before 13 January 2023 - Queen's Birthday rather than King's Birthday)
-				// to be extended back to 2011 (to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
 
 				2012y / January / 1d, // New Year's Day
 				2012y / January / 2d, // Additional Day (for New Year's Day)
@@ -253,7 +322,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Sydney_known_schedule_part1a() -> schedule
+		static auto _make_Sydney_known_schedule_part2a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -282,7 +351,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Sydney_known_schedule_part1b() -> schedule
+		static auto _make_Sydney_known_schedule_part2b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -312,7 +381,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Sydney_known_schedule_part2() -> schedule
+		static auto _make_Sydney_known_schedule_part3() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -372,7 +441,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Sydney_known_schedule_part3a() -> schedule
+		static auto _make_Sydney_known_schedule_part4a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -414,7 +483,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_Sydney_known_schedule_part3b() -> schedule
+		static auto _make_Sydney_known_schedule_part4b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -462,7 +531,7 @@ namespace gregorian
 		// (overview of all states and territories, including substitute holidays for holidays falling on a weekend: https://en.wikipedia.org/wiki/Public_holidays_in_Australia)
 		// (version in force from 13 January 2023 - the same rules apply from 31 December 2011, when the revised standard public holidays commenced;
 		// in the version for 1 January 2011 to 30 December 2011 (https://legislation.nsw.gov.au/view/whole/pdf/inforce/2011-01-01/act-2010-115)
-		// holidays falling on a weekend were moved rather than getting an additional day, which matters when extending the known part back to 2011)
+		// holidays falling on a weekend were moved rather than getting an additional day, see 2011 in the known part above)
 		//
 		// some holidays get an additional public holiday when they fall on a weekend (the original day remains a public holiday),
 		// while Australia Day is moved (26 January is not a public holiday if it falls on a weekend)
@@ -540,37 +609,51 @@ namespace gregorian
 
 		auto make_Sydney_calendar_versions() -> _calendar_versions
 		{
-			auto cal1a = calendar{
+			auto cal0a = calendar{
 				SaturdaySundayWeekend,
-				_make_Sydney_known_schedule_part0() +
-				_make_Sydney_known_schedule_part1a() +
-				_make_Sydney_known_schedule_part2() +
-				_make_Sydney_known_schedule_part3a() +
+				_make_Sydney_known_schedule_part0a() +
+				_make_Sydney_known_schedule_part1() +
+				_make_Sydney_known_schedule_part2a() +
+				_make_Sydney_known_schedule_part3() +
+				_make_Sydney_known_schedule_part4a() +
 				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
-			auto cal1b = calendar{
+			auto cal0b = calendar{
 				SaturdaySundayWeekend,
-				_make_Sydney_known_schedule_part0() +
-				_make_Sydney_known_schedule_part1b() +
-				_make_Sydney_known_schedule_part2() +
-				_make_Sydney_known_schedule_part3a() +
+				_make_Sydney_known_schedule_part0b() +
+				_make_Sydney_known_schedule_part1() +
+				_make_Sydney_known_schedule_part2a() +
+				_make_Sydney_known_schedule_part3() +
+				_make_Sydney_known_schedule_part4a() +
 				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
-			auto cal3b = calendar{
+			auto cal2b = calendar{
 				SaturdaySundayWeekend,
-				_make_Sydney_known_schedule_part0() +
-				_make_Sydney_known_schedule_part1b() +
-				_make_Sydney_known_schedule_part2() +
-				_make_Sydney_known_schedule_part3b() +
+				_make_Sydney_known_schedule_part0b() +
+				_make_Sydney_known_schedule_part1() +
+				_make_Sydney_known_schedule_part2b() +
+				_make_Sydney_known_schedule_part3() +
+				_make_Sydney_known_schedule_part4a() +
+				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
+			};
+
+			auto cal4b = calendar{
+				SaturdaySundayWeekend,
+				_make_Sydney_known_schedule_part0b() +
+				_make_Sydney_known_schedule_part1() +
+				_make_Sydney_known_schedule_part2b() +
+				_make_Sydney_known_schedule_part3() +
+				_make_Sydney_known_schedule_part4b() +
 				_make_Sydney_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			return {
-				{ cal1a.get_schedule().get_period().get_from(), std::move(cal1a) },
-				{ 2022y / September / 11d, std::move(cal1b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
-				{ 2026y / February / 15d, std::move(cal3b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
+				{ cal0a.get_schedule().get_period().get_from(), std::move(cal0a) },
+				{ 2011y / February / 18d, std::move(cal0b) }, // the day Public Holidays Order 2011 was published (and commenced)
+				{ 2022y / September / 11d, std::move(cal2b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
+				{ 2026y / February / 15d, std::move(cal4b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
 			};
 		}
 
