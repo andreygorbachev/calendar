@@ -21,6 +21,7 @@
 // SOFTWARE.
 
 #include <static_data.h>
+#include <makers.h>
 
 #include <gtest/gtest.h>
 
@@ -28,6 +29,7 @@
 
 #include <chrono>
 #include <stdexcept>
+#include <iterator>
 
 using namespace std;
 using namespace std::chrono;
@@ -66,6 +68,32 @@ namespace gregorian
 			// holiday exists after it was announced (but starting from 2024)
 			EXPECT_TRUE(cal_ver2.is_business_day(2023y / November / 20d));
 			EXPECT_FALSE(cal_ver2.is_business_day(2024y / November / 20d));
+		}
+
+
+		TEST(static, no_duplicate_versions)
+		{
+			// a calendar version equal to the previous version is removed from the registry
+			for (const auto& [tz_name, versions] : _get_calendar_registry())
+				for (auto it = versions.begin(); it != versions.end(); ++it)
+					if (it != versions.begin())
+						EXPECT_FALSE(std::prev(it)->second == it->second) << tz_name << " " << it->first;
+		}
+
+		TEST(static, duplicate_versions_removed)
+		{
+			// the 2023 AFL Grand Final date (announced on or before 17 May 2023) confirmed the assumed date,
+			// so the calendar is the same as the version from 11 September 2022 (National Day of Mourning) and is shared
+			const auto& cal1 = locate_calendar("Australia/Melbourne", 2023y / May / 16d);
+			const auto& cal2 = locate_calendar("Australia/Melbourne", 2023y / May / 17d);
+			EXPECT_EQ(&cal1, &cal2);
+
+			// while the 2027 AFL Grand Final date (announced on 2 September 2026) changed the date, so it is a different version
+			const auto& cal3 = locate_calendar("Australia/Melbourne", 2026y / September / 1d);
+			const auto& cal4 = locate_calendar("Australia/Melbourne", 2026y / September / 2d);
+			EXPECT_NE(&cal3, &cal4);
+			EXPECT_TRUE(cal3.is_non_business_day(2027y / September / 24d));
+			EXPECT_TRUE(cal4.is_non_business_day(2027y / October / 1d));
 		}
 
 	}

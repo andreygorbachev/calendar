@@ -45,11 +45,26 @@ namespace gregorian
 	namespace static_data
 	{
 
+		// removes the calendar versions which are equal to the previous version (e.g. an announcement which confirms what was already there),
+		// as locate_calendar gives the same answer for any as of date without them
+		// (the make_..._calendar_versions functions still have all the versions explicitly, so it is clear from the code when what was known;
+		// later we might keep all the versions and share the storage of the equal calendars instead)
+		static void _remove_duplicate_versions(_calendar_versions& versions)
+		{
+			for (auto it = versions.begin(); it != versions.end();)
+			{
+				if (it != versions.begin() && std::prev(it)->second == it->second)
+					it = versions.erase(it);
+				else
+					++it;
+			}
+		}
+
 		static auto _make_calendar_registry() -> _calendar_registry
 		{
 			// at the moment we create all calendars (needed or not), which might or might not be what we want
 			// this could be changed to lazy creation if needed, but we'll have to deal with synchronization then
-			return _calendar_registry{
+			auto registry = _calendar_registry{
 				{ "Europe/London", make_England_calendar_versions() }, // from UK, only London is in tzdata
 				{ "Europe/Cardiff", make_Wales_calendar_versions() },
                 { "Europe/Edinburgh", make_Scotland_calendar_versions() },
@@ -86,6 +101,11 @@ namespace gregorian
 				{ "Australia/Melbourne", make_Melbourne_calendar_versions() }, // Australia/Victoria is a link to Australia/Melbourne in tzdata
 				// to be added later: Australia/Brisbane, Australia/Adelaide, Australia/Perth, Australia/Hobart, Australia/Darwin and Canberra (Australia/Canberra is a link to Australia/Sydney in tzdata, but ACT has its own holidays)
 			};
+
+			for (auto& [tz_name, versions] : registry)
+				_remove_duplicate_versions(versions);
+
+			return registry;
 		}
 
 		auto _get_calendar_registry() -> const _calendar_registry&
