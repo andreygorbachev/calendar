@@ -55,7 +55,7 @@ namespace gregorian
 		// Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115) commenced on 31 December 2011,
 		// before that Banks and Bank Holidays Act 1912 applied
 
-		// part0 - 2016 to 2021 (common for all versions)
+		// part0 - 2015 to 2021 (common for all versions)
 		//
 		// part1a - 2022 before National Day of Mourning for Queen Elizabeth II
 		// (which was announced by the Prime Minister on 11 September 2022 - https://www.pm.gov.au/media/commemorating-her-majesty-queen-elizabeth-ii
@@ -74,6 +74,13 @@ namespace gregorian
 		{
 			auto holidays = schedule::dates{ // should we include day of the week into comments?
 
+				// 2015 from https://data.gov.au/data/dataset/australian-holidays-machine-readable-dataset/resource/13ca6df3-f6c9-42a1-bb20-6e2c12fe9d94
+				// (Public Holidays 2015 - 2016, australianpublicholidays-201516.csv - all states and territories, holidays applicable to NSW are marked NAT or NSW,
+				// matches the 2016 - 2017 file for public holidays in 2016, does not include Bank Holiday, so there is no Bank Holiday for 2015 below;
+				// it lists only Monday 28 December 2015 as a "substitute" for Boxing Day, but Saturday 26 December 2015 remained a public holiday
+				// under section 4 (k) of the Act, as confirmed in the second reading speech for the Public Holidays Bill 2010:
+				// "Boxing Day in 2015 coincides with a Saturday and under this bill will result in an additional holiday on the following Monday"
+				// - https://www.parliament.nsw.gov.au/bill/files/1729/LA%20114%20and11510.pdf)
 				// 2016 from https://data.gov.au/data/dataset/australian-holidays-machine-readable-dataset/resource/a24ecaf2-044a-4e66-989c-eacc81ded62f
 				// (Public Holidays 2016 - 2017, australianpublicholidays-201617.csv - all states and territories, holidays applicable to NSW are marked NAT or NSW,
 				// matches the 2017 - 2018 file for public holidays in 2017, but does not include Bank Holiday, so there is no Bank Holiday for 2016 below)
@@ -85,12 +92,25 @@ namespace gregorian
 				// and https://data.gov.au/data/dataset/australian-holidays-machine-readable-dataset/resource/c4163dc4-4f5a-4cae-b787-43ef0fcf8d8b (australian_public_holidays_2020.csv)
 				// (both match the other sources for public holidays in 2019 and 2020)
 				// 2021 from https://opendata.transport.nsw.gov.au/dataset/963e4946-46c0-4c9c-b4dc-5033c9e61f5c/resource/db789f49-2591-48fb-9219-3815ad0176cb/download/nsw-public-holidays-2021-2023.pdf
-				// (no whole-State one-off public holidays were declared for 2016 to 2021, only regional ones,
+				// (no whole-State one-off public holidays were declared for 2015 to 2021, only regional ones,
 				// e.g. by Public Holidays Amendment Order 2017 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2017-41,
 				// Public Holidays Amendment Order 2018 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2018-786
 				// and Public Holidays Amendment Order 2021 - https://legislation.nsw.gov.au/view/pdf/asmade/sl-2021-58)
 				// (Public Holidays Act 2010 before 13 January 2023 - Queen's Birthday rather than King's Birthday)
 				// to be extended back to 2011 (to be able to replicate the Cash Rate Total Return Index from its base date of 4 January 2011)
+
+				2015y / January / 1d, // New Year's Day
+				2015y / January / 26d, // Australia Day
+				2015y / April / 3d, // Good Friday
+				2015y / April / 4d, // Easter Saturday
+				2015y / April / 5d, // Easter Sunday
+				2015y / April / 6d, // Easter Monday
+				2015y / April / 25d, // Anzac Day
+				2015y / June / 8d, // Queen's Birthday
+				2015y / October / 5d, // Labour Day
+				2015y / December / 25d, // Christmas Day
+				2015y / December / 26d, // Boxing Day
+				2015y / December / 28d, // Additional Day (for Boxing Day)
 
 				2016y / January / 1d, // New Year's Day
 				2016y / January / 26d, // Australia Day
@@ -176,7 +196,7 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2016y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
+				days_period{ 2015y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
@@ -388,9 +408,9 @@ namespace gregorian
 
 		// rules from section 4 of Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/whole/pdf/inforce/2023-01-13/act-2010-115)
 		// (overview of all states and territories, including substitute holidays for holidays falling on a weekend: https://en.wikipedia.org/wiki/Public_holidays_in_Australia)
-		// (version in force from 13 January 2023 - the Act was amended since 2010, so earlier versions might have different rules,
-		// for example in the Act as passed (https://legacy.legislation.nsw.gov.au/acts/2010-115.pdf) Boxing Day on Sunday was moved to Monday rather than getting an additional day;
-		// other versions are available by changing the date in the link, which matters when extending the known part back to 2011)
+		// (version in force from 13 January 2023 - the same rules apply from 31 December 2011, when the revised standard public holidays commenced;
+		// in the version for 1 January 2011 to 30 December 2011 (https://legislation.nsw.gov.au/view/whole/pdf/inforce/2011-01-01/act-2010-115)
+		// holidays falling on a weekend were moved rather than getting an additional day, which matters when extending the known part back to 2011)
 		//
 		// some holidays get an additional public holiday when they fall on a weekend (the original day remains a public holiday),
 		// while Australia Day is moved (26 January is not a public holiday if it falls on a weekend)
