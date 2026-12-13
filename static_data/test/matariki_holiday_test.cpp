@@ -23,6 +23,7 @@
 #include <gtest/gtest.h>
 
 #include <chrono>
+#include <cmath>
 #include <vector>
 
 using namespace std::chrono;
@@ -40,6 +41,57 @@ namespace gregorian
 			minutes time; // in UT
 			minutes delta_t; // TD - UT
 		};
+
+		TEST(static, last_quarter_moon_example_49a)
+		{
+			// Meeus, Example 49.a - the New Moon of February 1977 (used here for the parts shared by all phases)
+			const auto k = std::round(_k_approximate(1977.13)); // a new moon, so an integer
+			EXPECT_EQ(-283.0, k);
+
+			const auto T = _T(k);
+			EXPECT_NEAR(-0.22881, T, 0.000005);
+
+			EXPECT_NEAR(2'443'192.94102, _JDE0(k, T), 0.000005);
+
+			EXPECT_NEAR(1.0005753, _E(T), 0.00000005);
+			EXPECT_NEAR(45.7375, _M(k, T), 0.00005);
+			EXPECT_NEAR(95.3722, _M_prime(k, T), 0.00005);
+			EXPECT_NEAR(120.9584, _F(k, T), 0.00005);
+			EXPECT_NEAR(207.3176, _Omega(k, T), 0.00005);
+
+			EXPECT_NEAR(-0.00068, _additional_corrections(k, T), 0.000005);
+		}
+
+		TEST(static, last_quarter_moon_example_49b)
+		{
+			// Meeus, Example 49.b - the first Last Quarter of A.D. 2044
+			EXPECT_NEAR(544.21, _k_approximate(2044.0), 0.005);
+
+			// the first Last Quarter of the year is the one after k = 544.21, so k = 544.75 is used in the example
+			// (_k_last_quarter gives the nearest one instead, 543.75, which is the last quarter in December 2043)
+			EXPECT_EQ(543.75, _k_last_quarter(_k_approximate(2044.0)));
+			const auto k = 544.75;
+
+			const auto T = _T(k);
+			EXPECT_NEAR(2'467'636.88597, _JDE0(k, T), 0.000005);
+
+			const auto E = _E(T);
+			const auto M = _M(k, T);
+			const auto M_prime = _M_prime(k, T);
+			const auto F = _F(k, T);
+			const auto Omega = _Omega(k, T);
+			EXPECT_NEAR(-0.39153, _quarter_periodic_terms(E, M, M_prime, F, Omega), 0.000005);
+			EXPECT_NEAR(-0.00251, -_W(E, M, M_prime, F), 0.000005);
+			EXPECT_NEAR(-0.00007, _additional_corrections(k, T), 0.000005);
+
+			EXPECT_NEAR(2'467'636.49186, _last_quarter_JDE(k), 0.000005);
+
+			// "which corresponds to 2044 January 21, at 23h48m17s TD"
+			const auto expected = sys_seconds{ sys_days{ 2044y / January / 21d } + 23h + 48min + 17s };
+			const auto actual = _last_quarter_moon(sys_days{ 2044y / January / 21d });
+			const auto difference = actual > expected ? actual - expected : expected - actual;
+			EXPECT_LE(difference, seconds{ 1 });
+		}
 
 		TEST(static, last_quarter_moon)
 		{
@@ -1489,8 +1541,9 @@ namespace gregorian
 
 			EXPECT_EQ(1237u, rows.size());
 
-			// both the time and delta T are rounded to the minute, so allow for that
-			const auto tolerance = seconds{ 90 };
+			// both the time and delta T are rounded to the minute (so up to 30 seconds each), and Meeus is within 13 seconds
+			// (but all 1237 last quarters are within 60 seconds, so that is used)
+			const auto tolerance = seconds{ 60 };
 
 			for (const auto& r : rows)
 			{
