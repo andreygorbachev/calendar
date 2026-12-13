@@ -77,7 +77,9 @@ namespace gregorian
 			for (const auto& [tz_name, versions] : _get_calendar_registry())
 				for (auto it = versions.begin(); it != versions.end(); ++it)
 					if (it != versions.begin())
+					{
 						EXPECT_FALSE(std::prev(it)->second == it->second) << tz_name << " " << it->first;
+					}
 		}
 
 		TEST(static, duplicate_versions_removed)
