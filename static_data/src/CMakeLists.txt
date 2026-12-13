@@ -29,6 +29,7 @@ target_sources(${PROJECT_NAME} PRIVATE
   ../include/cyclical_holiday.h
   ../include/victoria_day_holiday.h
   ../include/employment_situation_publication_day_holiday.h
+  ../include/matariki_holiday.h
 )
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
