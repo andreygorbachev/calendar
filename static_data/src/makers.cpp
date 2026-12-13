@@ -101,6 +101,11 @@ namespace gregorian
 				{ "Australia/NSWBankHoliday", make_NSW_Bank_Holiday_calendar_versions() }, // only NSW Bank Holidays (not public holidays) - to be combined with Australia/Sydney
 				{ "Australia/Melbourne", make_Melbourne_calendar_versions() }, // Australia/Victoria is a link to Australia/Melbourne in tzdata
 				// to be added later: Australia/Brisbane, Australia/Adelaide, Australia/Perth, Australia/Hobart, Australia/Darwin and Canberra (Australia/Canberra is a link to Australia/Sydney in tzdata, but ACT has its own holidays)
+
+				{ "Pacific/NewZealand", make_New_Zealand_calendar_versions() }, // national public holidays (as America/USA has federal holidays), not a tzdata zone (NZ is a link to Pacific/Auckland in tzdata)
+				// to be added later: Pacific/Auckland and Pacific/Wellington (national public holidays and their regional anniversary days),
+				// and the other regions with their own anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland
+				// and Chatham Islands (Pacific/Chatham in tzdata, the only other New Zealand zone; the others are not tzdata zones)
 			};
 
 			for (auto& [tz_name, versions] : registry)
