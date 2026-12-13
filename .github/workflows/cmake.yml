@@ -72,9 +72,11 @@ jobs:
     - uses: actions/checkout@v5
 
     - name: Configure CMake
+      # (-fno-var-tracking-assignments avoids a GCC note for very large test functions, e.g. UK_test.cpp, when building with -g;
+      # sanitizer reports still have file and line numbers)
       run: >
         cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=RelWithDebInfo
-        "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+        "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-var-tracking-assignments"
 
     - name: Build
       run: cmake --build ${{github.workspace}}/build --config RelWithDebInfo
