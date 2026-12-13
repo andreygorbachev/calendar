@@ -59,7 +59,40 @@ jobs:
       # Execute tests defined by the CMake configuration.
       # See https://cmake.org/cmake/help/latest/manual/ctest.1.html for more detail
       run: ctest -C ${{env.BUILD_TYPE}}
-      
+
+  linux-sanitizers:
+    # The same as linux-build, but built with AddressSanitizer and UndefinedBehaviorSanitizer,
+    # which stop a program at the first invalid memory access (e.g. a dangling reference) or undefined behaviour,
+    # and it also runs the examples (which are not ctest tests)
+    runs-on: ubuntu-26.04
+
+    steps:
+    - uses: actions/checkout@v5
+
+    - name: Configure CMake
+      run: >
+        cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+        "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+
+    - name: Build
+      run: cmake --build ${{github.workspace}}/build --config RelWithDebInfo
+
+    - name: Test
+      working-directory: ${{github.workspace}}/build
+      run: ctest -C RelWithDebInfo --output-on-failure
+
+    - name: Run examples
+      # each example is run from its own directory, where its data files are copied by CMake
+      working-directory: ${{github.workspace}}/build/example
+      run: |
+        status=0
+        for exe in $(find . -type f -executable -name 'calendar_example_*'); do
+          echo "::group::$exe"
+          (cd "$(dirname "$exe")" && "./$(basename "$exe")") || status=1
+          echo "::endgroup::"
+        done
+        exit $status
+
   macos-build:
     # The CMake configure and build commands are platform agnostic and should work equally well on Windows or Mac.
     # You can convert this to a matrix build if you need cross-platform coverage.
