@@ -39,6 +39,9 @@ namespace gregorian
 
 		// a point in time of a period, e.g. std::chrono::year_month_day, std::chrono::year_month, std::chrono::year or std::chrono::sys_days
 		// (these are small, so we copy them rather than refer to them)
+		// ToDo: this is different from the rest of the library, which mostly returns (and takes) objects by const reference,
+		// even small ones (e.g. schedule::get_period(), calendar::get_weekend(), weekend::get_we(), and many parameters of std::chrono types) -
+		// consider which convention to follow consistently
 		template<typename T>
 		concept period_point = std::regular<T> && std::totally_ordered<T> && std::is_trivially_copyable_v<T>;
 
@@ -65,8 +68,7 @@ namespace gregorian
 
 			// from and until are returned by value (they are small, see period_point),
 			// so that they can not outlive a temporary period
-			// (e.g. const auto& d = ts.get_period().get_until(); with time_series::get_period() returning by value
-			// was a dangling reference in the SARON example in reset)
+			// (e.g. const auto& d = ts.get_period().get_until(); where time_series::get_period() returns by value)
 			[[nodiscard]] constexpr auto get_from() const noexcept -> T;
 			[[nodiscard]] constexpr auto get_until() const noexcept -> T;
 
