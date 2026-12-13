@@ -27,6 +27,8 @@
 #include <algorithm>
 #include <stdexcept>
 #include <compare>
+#include <concepts>
+#include <type_traits>
 
 
 namespace gregorian
@@ -35,10 +37,16 @@ namespace gregorian
 	namespace util
 	{
 
+		// a point in time of a period, e.g. std::chrono::year_month_day, std::chrono::year_month, std::chrono::year or std::chrono::sys_days
+		// (these are small, so we copy them rather than refer to them)
+		template<typename T>
+		concept period_point = std::regular<T> && std::totally_ordered<T> && std::is_trivially_copyable_v<T>;
+
+
 		// it seems that std::chrono assumes that the period is closed, i.e. [from, until]
 		// (which is somewhat different from C++, which uses half-open intervals [from, until))
 		// here we follow the same convention of a closed period
-		template<typename T> class period final
+		template<period_point T> class period final
 		{
 
 		public:
@@ -55,8 +63,12 @@ namespace gregorian
 
 		public:
 
-			[[nodiscard]] constexpr auto get_from() const noexcept -> const T&;
-			[[nodiscard]] constexpr auto get_until() const noexcept -> const T&;
+			// from and until are returned by value (they are small, see period_point),
+			// so that they can not outlive a temporary period
+			// (e.g. const auto& d = ts.get_period().get_until(); with time_series::get_period() returning by value
+			// was a dangling reference in the SARON example in reset)
+			[[nodiscard]] constexpr auto get_from() const noexcept -> T;
+			[[nodiscard]] constexpr auto get_until() const noexcept -> T;
 
 		public:
 
@@ -124,7 +136,7 @@ namespace gregorian
 		}
 
 
-		template<typename T>
+		template<period_point T>
 		constexpr period<T>::period(T from, T until) :
 			_from{ std::move(from) },
 			_until{ std::move(until) }
@@ -133,39 +145,39 @@ namespace gregorian
 				throw std::out_of_range{ "From and until are not consistent" };
 		}
 
-		template<typename T>
+		template<period_point T>
 		constexpr period<T>::period(std::pair<T, T> from_until) :
 			period<T>(std::move(from_until.first), std::move(from_until.second))
 		{
 		}
 
 
-		template<typename T>
-		constexpr auto period<T>::get_from() const noexcept -> const T&
+		template<period_point T>
+		constexpr auto period<T>::get_from() const noexcept -> T
 		{
 			return _from;
 		}
 
-		template<typename T>
-		constexpr auto period<T>::get_until() const noexcept -> const T&
+		template<period_point T>
+		constexpr auto period<T>::get_until() const noexcept -> T
 		{
 			return _until;
 		}
 
 
-		template<typename T>
+		template<period_point T>
 		constexpr auto period<T>::from_until() const -> std::pair<T, T>
 		{
 			return{ _from, _until };
 		}
 
-		template<typename T>
+		template<period_point T>
 		constexpr auto period<T>::contains(const T& x) const noexcept -> bool
 		{
 			return _from <= x && x <= _until;
 		}
 
-		template<typename T>
+		template<period_point T>
 		constexpr auto period<T>::contains(const period& p) const noexcept -> bool
 		{
 			return _from <= p._from && p._until <= _until;
