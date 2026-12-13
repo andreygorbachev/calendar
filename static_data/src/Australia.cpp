@@ -49,7 +49,8 @@ namespace gregorian
 		// Sydney (New South Wales)
 		//
 		// from https://www.nsw.gov.au/about-nsw/public-holidays
-		// (Bank Holiday - first Monday in August - is from Part 3A of the Retail Trading Act 2008, it is not a public holiday, so it is not included)
+		// (Bank Holiday - first Monday in August - is from Part 3A of the Retail Trading Act 2008, it is not a public holiday, so it is not included,
+		// it is in a separate Australia/NSWBankHoliday calendar below)
 		// (history from https://data.nsw.gov.au/data/dataset/nsw-2-school-and-public-holidays)
 		//
 		// Public Holidays Act 2010 (https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115) commenced on 31 December 2011,
@@ -95,7 +96,7 @@ namespace gregorian
 				2011y / April / 25d, // Anzac Day (not Easter Monday)
 				2011y / April / 26d, // Easter Monday (substituted, as Monday 25 April is Anzac Day) // declared in Schedule 1 of the Act
 				2011y / June / 13d, // Queen's Birthday
-				//2011y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2011y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2011y / October / 3d, // Labour Day
 				2011y / December / 26d, // Christmas Day (moved from Sunday 25 December)
 				2011y / December / 27d, // Boxing Day (moved from Monday 26 December)
@@ -127,7 +128,7 @@ namespace gregorian
 				2011y / April / 25d, // Anzac Day (not Easter Monday)
 				2011y / April / 26d, // Easter Monday (substituted, as Monday 25 April is Anzac Day) // declared in Schedule 1 of the Act
 				2011y / June / 13d, // Queen's Birthday
-				//2011y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2011y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2011y / October / 3d, // Labour Day
 				2011y / December / 25d, // Additional Day (Christmas Day is on Sunday) // one-off, declared by Public Holidays Order 2011
 				2011y / December / 26d, // Christmas Day (moved from Sunday 25 December)
@@ -187,7 +188,7 @@ namespace gregorian
 				2012y / April / 9d, // Easter Monday
 				2012y / April / 25d, // Anzac Day
 				2012y / June / 11d, // Queen's Birthday
-				//2012y / August / 6d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2012y / August / 6d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2012y / October / 1d, // Labour Day
 				2012y / December / 25d, // Christmas Day
 				2012y / December / 26d, // Boxing Day
@@ -200,7 +201,7 @@ namespace gregorian
 				2013y / April / 1d, // Easter Monday
 				2013y / April / 25d, // Anzac Day
 				2013y / June / 10d, // Queen's Birthday
-				//2013y / August / 5d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2013y / August / 5d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2013y / October / 7d, // Labour Day
 				2013y / December / 25d, // Christmas Day
 				2013y / December / 26d, // Boxing Day
@@ -213,7 +214,7 @@ namespace gregorian
 				2014y / April / 21d, // Easter Monday
 				2014y / April / 25d, // Anzac Day
 				2014y / June / 9d, // Queen's Birthday
-				//2014y / August / 4d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2014y / August / 4d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2014y / October / 6d, // Labour Day
 				2014y / December / 25d, // Christmas Day
 				2014y / December / 26d, // Boxing Day
@@ -226,7 +227,7 @@ namespace gregorian
 				2015y / April / 6d, // Easter Monday
 				2015y / April / 25d, // Anzac Day
 				2015y / June / 8d, // Queen's Birthday
-				//2015y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2015y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2015y / October / 5d, // Labour Day
 				2015y / December / 25d, // Christmas Day
 				2015y / December / 26d, // Boxing Day
@@ -240,7 +241,7 @@ namespace gregorian
 				2016y / March / 28d, // Easter Monday
 				2016y / April / 25d, // Anzac Day
 				2016y / June / 13d, // Queen's Birthday
-				//2016y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2016y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2016y / October / 3d, // Labour Day
 				2016y / December / 25d, // Christmas Day
 				2016y / December / 26d, // Boxing Day
@@ -255,7 +256,7 @@ namespace gregorian
 				2017y / April / 17d, // Easter Monday
 				2017y / April / 25d, // Anzac Day
 				2017y / June / 12d, // Queen's Birthday
-				//2017y / August / 7d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2017y / August / 7d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2017y / October / 2d, // Labour Day
 				2017y / December / 25d, // Christmas Day
 				2017y / December / 26d, // Boxing Day
@@ -268,7 +269,7 @@ namespace gregorian
 				2018y / April / 2d, // Easter Monday
 				2018y / April / 25d, // Anzac Day
 				2018y / June / 11d, // Queen's Birthday
-				//2018y / August / 6d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2018y / August / 6d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2018y / October / 1d, // Labour Day
 				2018y / December / 25d, // Christmas Day
 				2018y / December / 26d, // Boxing Day
@@ -281,7 +282,7 @@ namespace gregorian
 				2019y / April / 22d, // Easter Monday
 				2019y / April / 25d, // Anzac Day
 				2019y / June / 10d, // Queen's Birthday
-				//2019y / August / 5d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2019y / August / 5d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2019y / October / 7d, // Labour Day
 				2019y / December / 25d, // Christmas Day
 				2019y / December / 26d, // Boxing Day
@@ -294,7 +295,7 @@ namespace gregorian
 				2020y / April / 13d, // Easter Monday
 				2020y / April / 25d, // Anzac Day
 				2020y / June / 8d, // Queen's Birthday
-				//2020y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2020y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2020y / October / 5d, // Labour Day
 				2020y / December / 25d, // Christmas Day
 				2020y / December / 26d, // Boxing Day
@@ -308,7 +309,7 @@ namespace gregorian
 				2021y / April / 5d, // Easter Monday
 				2021y / April / 25d, // Anzac Day
 				2021y / June / 14d, // Queen's Birthday
-				//2021y / August / 2d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2021y / August / 2d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2021y / October / 4d, // Labour Day
 				2021y / December / 25d, // Christmas Day
 				2021y / December / 26d, // Boxing Day
@@ -338,7 +339,7 @@ namespace gregorian
 				2022y / April / 18d, // Easter Monday
 				2022y / April / 25d, // Anzac Day
 				2022y / June / 13d, // Queen's Birthday
-				//2022y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2022y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2022y / October / 3d, // Labour Day
 				2022y / December / 25d, // Christmas Day
 				2022y / December / 26d, // Boxing Day
@@ -367,7 +368,7 @@ namespace gregorian
 				2022y / April / 18d, // Easter Monday
 				2022y / April / 25d, // Anzac Day
 				2022y / June / 13d, // Queen's Birthday
-				//2022y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2022y / August / 1d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2022y / September / 22d, // National Day of Mourning for Queen Elizabeth II // one-off, declared by Public Holidays Amendment (National Day of Mourning for Queen Elizabeth II) Order 2022
 				2022y / October / 3d, // Labour Day
 				2022y / December / 25d, // Christmas Day
@@ -403,7 +404,7 @@ namespace gregorian
 				2023y / April / 10d, // Easter Monday
 				2023y / April / 25d, // Anzac Day
 				2023y / June / 12d, // King's Birthday
-				//2023y / August / 7d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2023y / August / 7d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2023y / October / 2d, // Labour Day
 				2023y / December / 25d, // Christmas Day
 				2023y / December / 26d, // Boxing Day
@@ -416,7 +417,7 @@ namespace gregorian
 				2024y / April / 1d, // Easter Monday
 				2024y / April / 25d, // Anzac Day
 				2024y / June / 10d, // King's Birthday
-				//2024y / August / 5d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2024y / August / 5d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2024y / October / 7d, // Labour Day
 				2024y / December / 25d, // Christmas Day
 				2024y / December / 26d, // Boxing Day
@@ -429,7 +430,7 @@ namespace gregorian
 				2025y / April / 21d, // Easter Monday
 				2025y / April / 25d, // Anzac Day
 				2025y / June / 9d, // King's Birthday
-				//2025y / August / 4d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2025y / August / 4d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2025y / October / 6d, // Labour Day
 				2025y / December / 25d, // Christmas Day
 				2025y / December / 26d, // Boxing Day
@@ -455,7 +456,7 @@ namespace gregorian
 				2026y / April / 6d, // Easter Monday
 				2026y / April / 25d, // Anzac Day
 				2026y / June / 8d, // King's Birthday
-				//2026y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2026y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2026y / October / 5d, // Labour Day
 				2026y / December / 25d, // Christmas Day
 				2026y / December / 26d, // Boxing Day
@@ -469,7 +470,7 @@ namespace gregorian
 				2027y / March / 29d, // Easter Monday
 				2027y / April / 25d, // Anzac Day
 				2027y / June / 14d, // King's Birthday
-				//2027y / August / 2d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2027y / August / 2d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2027y / October / 4d, // Labour Day
 				2027y / December / 25d, // Christmas Day
 				2027y / December / 26d, // Boxing Day
@@ -498,7 +499,7 @@ namespace gregorian
 				2026y / April / 25d, // Anzac Day
 				2026y / April / 27d, // Additional Day (for Anzac Day) // one-off, declared by Public Holidays Amendment (Anzac Day) Order 2026 (not a change to the rules in the Act)
 				2026y / June / 8d, // King's Birthday
-				//2026y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2026y / August / 3d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2026y / October / 5d, // Labour Day
 				2026y / December / 25d, // Christmas Day
 				2026y / December / 26d, // Boxing Day
@@ -513,7 +514,7 @@ namespace gregorian
 				2027y / April / 25d, // Anzac Day
 				2027y / April / 26d, // Additional Day (for Anzac Day) // one-off, declared by Public Holidays Amendment (Anzac Day) Order 2026 (not a change to the rules in the Act)
 				2027y / June / 14d, // King's Birthday
-				//2027y / August / 2d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), kept for future reference (a banking calendar for Sydney might be needed)
+				//2027y / August / 2d, // Bank Holiday // not a public holiday (only retail bank branches and certain financial institutions are closed), see Australia/NSWBankHoliday below
 				2027y / October / 4d, // Labour Day
 				2027y / December / 25d, // Christmas Day
 				2027y / December / 26d, // Boxing Day
@@ -658,6 +659,82 @@ namespace gregorian
 				{ 2011y / February / 18d, std::move(cal0b) }, // the day Public Holidays Order 2011 was published (and commenced)
 				{ 2022y / September / 11d, std::move(cal2b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
 				{ 2026y / February / 15d, std::move(cal4b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
+			};
+		}
+
+
+
+		// NSW Bank Holiday (Sydney banks)
+		//
+		// the Bank Holiday is not a public holiday in NSW, so it is not in the Sydney calendar above:
+		// from https://www.nsw.gov.au/about-nsw/public-holidays - "The Bank Holiday is not a declared public holiday",
+		// "Only retail bank branches and certain financial institutions are required to remain closed"
+		// (Part 3A of the Retail Trading Act 2008, before 2012 Banks and Bank Holidays Act 1912)
+		//
+		// this calendar has only the Bank Holidays (and no weekend), so it is meant to be combined with the Sydney calendar
+		// (e.g. Australia/Sydney | Australia/NSWBankHoliday for the days when Sydney banks are closed, as for SOFIA publication),
+		// in the same way as Europe/MPC has only the dates of MPC meetings
+
+		static auto _make_NSW_Bank_Holiday_known_schedule() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from the same sources as the Sydney calendar above
+				// (each Bank Holiday is also listed, commented out, in the Sydney known part for its year, next to the source for that year)
+
+				2011y / August / 1d, // Bank Holiday
+				2012y / August / 6d, // Bank Holiday
+				2013y / August / 5d, // Bank Holiday
+				2014y / August / 4d, // Bank Holiday
+				2015y / August / 3d, // Bank Holiday
+				2016y / August / 1d, // Bank Holiday
+				2017y / August / 7d, // Bank Holiday
+				2018y / August / 6d, // Bank Holiday
+				2019y / August / 5d, // Bank Holiday
+				2020y / August / 3d, // Bank Holiday
+				2021y / August / 2d, // Bank Holiday
+				2022y / August / 1d, // Bank Holiday
+				2023y / August / 7d, // Bank Holiday
+				2024y / August / 5d, // Bank Holiday
+				2025y / August / 4d, // Bank Holiday
+				2026y / August / 3d, // Bank Holiday
+				2027y / August / 2d, // Bank Holiday
+			};
+
+			return schedule{
+				days_period{ 2011y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_NSW_Bank_Holiday_generated_schedule(
+			util::years_period period
+		) -> schedule
+		{
+			const auto BankHoliday = weekday_indexed_holiday{ August / Monday[1] }; // the first Monday in August
+
+			const auto rules = annual_holiday_storage{
+				&BankHoliday,
+			};
+
+			return make_holiday_schedule(
+				period,
+				rules
+			);
+		}
+
+		auto make_NSW_Bank_Holiday_calendar_versions() -> _calendar_versions
+		{
+			auto cal = calendar{
+				NoWeekend,
+				_make_NSW_Bank_Holiday_known_schedule() +
+				_make_NSW_Bank_Holiday_generated_schedule(years_period{ 2028y, Epoch.get_until().year() })
+			};
+
+			// a single version, as the Bank Holiday was the first Monday in August in all the years covered
+			// (and, as for the Sydney calendar above, the known part is available from the start)
+			return {
+				{ cal.get_schedule().get_period().get_from(), std::move(cal) },
 			};
 		}
 

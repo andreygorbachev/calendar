@@ -10,6 +10,7 @@ add_executable(${PROJECT_NAME}
   USA_test.cpp
   Brazil_test.cpp
   Mexico_test.cpp
+  Australia_test.cpp
   environment.cpp
 )
 

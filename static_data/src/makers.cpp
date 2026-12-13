@@ -98,6 +98,7 @@ namespace gregorian
 				{ "Africa/Johannesburg", make_Johannesburg_calendar_versions() },
 
 				{ "Australia/Sydney", make_Sydney_calendar_versions() }, // Australia/NSW is a link to Australia/Sydney in tzdata
+				{ "Australia/NSWBankHoliday", make_NSW_Bank_Holiday_calendar_versions() }, // only NSW Bank Holidays (not public holidays) - to be combined with Australia/Sydney
 				{ "Australia/Melbourne", make_Melbourne_calendar_versions() }, // Australia/Victoria is a link to Australia/Melbourne in tzdata
 				// to be added later: Australia/Brisbane, Australia/Adelaide, Australia/Perth, Australia/Hobart, Australia/Darwin and Canberra (Australia/Canberra is a link to Australia/Sydney in tzdata, but ACT has its own holidays)
 			};
