@@ -42,6 +42,10 @@ namespace gregorian
 		//
 		// the result is in Dynamical Time (TD), not in Universal Time (UT), as Meeus calculates it
 		// (std::chrono has no clock for TD, so sys_seconds is used to hold it - to get UT, subtract delta T, which is 1 to 3 minutes from 2001 to 2100)
+		//
+		// ToDo: only the last quarter is needed for Matariki, but if we ever consider moving this out of static_data and making it more generic
+		// (e.g. next to equinoxes_solstices.h), we might want to add the other phases of the moon (new moon, first quarter and full moon) -
+		// Meeus calculates all 4 phases in the same way, with different corrections for the quarters and for new and full moon
 		inline auto _last_quarter_moon(const std::chrono::sys_days& d) noexcept -> std::chrono::sys_seconds
 		{
 			// ToDo: a dummy to start with, so the test fails until Meeus is implemented
