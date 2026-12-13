@@ -267,20 +267,10 @@ namespace gregorian // should the namespace be called civil?
 			return is_business_day(ymd);
 		};
 
-#ifdef _MSC_BUILD
 		auto s =
 			util::iota(p) |
 			std::views::filter(is_bd) |
 			std::ranges::to<schedule::dates>();
-#else
-		auto _s =
-			util::iota(p) |
-			std::views::filter(is_bd);
-
-		auto s = schedule::dates{};
-		for (const auto& bd : _s)
-			s.insert(s.end(), bd);
-#endif
 
 		return schedule{ std::move(p), std::move(s)	};
 	}
