@@ -14,7 +14,7 @@ add_library(${PROJECT_NAME}
   SouthAfrica.cpp # or should it be South_Africa.cpp?
   India.cpp
   Australia.cpp
-  NewZealand.cpp
+  NewZealand.cpp # or should it be New_Zealand.cpp?
   makers.cpp
 )
 
