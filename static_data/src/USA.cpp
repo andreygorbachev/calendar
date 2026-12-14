@@ -1019,6 +1019,37 @@ namespace gregorian
 				};
 
 
+				static auto _make_known_schedule(
+					const year& from,
+					const year& until,
+					std::initializer_list<schedule::dates> years
+				) -> schedule
+				{
+					auto holidays = schedule::dates{};
+					for (const auto& y : years)
+						holidays.insert(y.cbegin(), y.cend());
+
+					return schedule{
+						days_period{ from / FirstDayOfJanuary, until / LastDayOfDecember },
+						std::move(holidays)
+					};
+				}
+
+				static auto _make_known_schedule_part000a() -> schedule // as known at the start
+				{
+					return _make_known_schedule(2014y, 2014y, { _2014 });
+				}
+
+				static auto _make_known_schedule_part000b() -> schedule // as known on December 6, 2019
+				{
+					return _make_known_schedule(2014y, 2020y, { _2014, _2015, _2016, _2017, _2018, _2019, _2020 });
+				}
+
+				static auto _make_known_schedule_part000c() -> schedule // as known on December 6, 2024
+				{
+					return _make_known_schedule(2014y, 2024y, { _2014, _2015, _2016, _2017, _2018, _2019, _2020, _2021, _2022, _2023, _2024 });
+				}
+
 				static auto _make_known_schedule_part00a() -> schedule
 				{
 					auto holidays = schedule::dates{};
@@ -1320,6 +1351,182 @@ namespace gregorian
 				// https://www.bls.gov/bls/news-release/empsit.htm (archived news releases)
 				// https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm
 
+				const auto _2014 = schedule::dates
+				{
+					2014y / January / 10d,
+					2014y / February / 7d,
+					2014y / March / 7d,
+					2014y / April / 4d,
+					2014y / May / 2d,
+					2014y / June / 6d,
+					2014y / July / 3d,
+					2014y / August / 1d,
+					2014y / September / 5d,
+					2014y / October / 3d,
+					2014y / November / 7d,
+					2014y / December / 5d
+				};
+
+				const auto _2015 = schedule::dates
+				{
+					2015y / January / 9d,
+					2015y / February / 6d,
+					2015y / March / 6d,
+					2015y / April / 3d,
+					2015y / May / 8d,
+					2015y / June / 5d,
+					2015y / July / 2d,
+					2015y / August / 7d,
+					2015y / September / 4d,
+					2015y / October / 2d,
+					2015y / November / 6d,
+					2015y / December / 4d
+				};
+
+				const auto _2016 = schedule::dates
+				{
+					2016y / January / 8d,
+					2016y / February / 5d,
+					2016y / March / 4d,
+					2016y / April / 1d,
+					2016y / May / 6d,
+					2016y / June / 3d,
+					2016y / July / 8d,
+					2016y / August / 5d,
+					2016y / September / 2d,
+					2016y / October / 7d,
+					2016y / November / 4d,
+					2016y / December / 2d
+				};
+
+				const auto _2017 = schedule::dates
+				{
+					2017y / January / 6d,
+					2017y / February / 3d,
+					2017y / March / 10d,
+					2017y / April / 7d,
+					2017y / May / 5d,
+					2017y / June / 2d,
+					2017y / July / 7d,
+					2017y / August / 4d,
+					2017y / September / 1d,
+					2017y / October / 6d,
+					2017y / November / 3d,
+					2017y / December / 8d
+				};
+
+				const auto _2018 = schedule::dates
+				{
+					2018y / January / 5d,
+					2018y / February / 2d,
+					2018y / March / 9d,
+					2018y / April / 6d,
+					2018y / May / 4d,
+					2018y / June / 1d,
+					2018y / July / 6d,
+					2018y / August / 3d,
+					2018y / September / 7d,
+					2018y / October / 5d,
+					2018y / November / 2d,
+					2018y / December / 7d
+				};
+
+				const auto _2019 = schedule::dates
+				{
+					2019y / January / 4d,
+					2019y / February / 1d,
+					2019y / March / 8d,
+					2019y / April / 5d,
+					2019y / May / 3d,
+					2019y / June / 7d,
+					2019y / July / 5d,
+					2019y / August / 2d,
+					2019y / September / 6d,
+					2019y / October / 4d,
+					2019y / November / 1d,
+					2019y / December / 6d
+				};
+
+				const auto _2020 = schedule::dates
+				{
+					2020y / January / 10d,
+					2020y / February / 7d,
+					2020y / March / 6d,
+					2020y / April / 3d,
+					2020y / May / 8d,
+					2020y / June / 5d,
+					2020y / July / 2d,
+					2020y / August / 7d,
+					2020y / September / 4d,
+					2020y / October / 2d,
+					2020y / November / 6d,
+					2020y / December / 4d
+				};
+
+				const auto _2021 = schedule::dates
+				{
+					2021y / January / 8d,
+					2021y / February / 5d,
+					2021y / March / 5d,
+					2021y / April / 2d,
+					2021y / May / 7d,
+					2021y / June / 4d,
+					2021y / July / 2d,
+					2021y / August / 6d,
+					2021y / September / 3d,
+					2021y / October / 8d,
+					2021y / November / 5d,
+					2021y / December / 3d
+				};
+
+				const auto _2022 = schedule::dates
+				{
+					2022y / January / 7d,
+					2022y / February / 4d,
+					2022y / March / 4d,
+					2022y / April / 1d,
+					2022y / May / 6d,
+					2022y / June / 3d,
+					2022y / July / 8d,
+					2022y / August / 5d,
+					2022y / September / 2d,
+					2022y / October / 7d,
+					2022y / November / 4d,
+					2022y / December / 2d
+				};
+
+				const auto _2023 = schedule::dates
+				{
+					2023y / January / 6d,
+					2023y / February / 3d,
+					2023y / March / 10d,
+					2023y / April / 7d,
+					2023y / May / 5d,
+					2023y / June / 2d,
+					2023y / July / 7d,
+					2023y / August / 4d,
+					2023y / September / 1d,
+					2023y / October / 6d,
+					2023y / November / 3d,
+					2023y / December / 8d
+				};
+
+				const auto _2024 = schedule::dates
+				{
+					2024y / January / 5d,
+					2024y / February / 2d,
+					2024y / March / 8d,
+					2024y / April / 5d,
+					2024y / May / 3d,
+					2024y / June / 7d,
+					2024y / July / 5d,
+					2024y / August / 2d,
+					2024y / September / 6d,
+					2024y / October / 4d,
+					2024y / November / 1d,
+					2024y / December / 6d
+				};
+
 				const auto _2025a = schedule::dates
 				{
 					2025y / January / 10d,
@@ -1499,6 +1706,16 @@ namespace gregorian
 						days_period{ period.get_from() / FirstDayOfJanuary, period.get_until() / LastDayOfDecember },
 						std::move(adjusted_s)
 					};
+				}
+
+				static auto _make_generated_schedule_part000a() -> schedule
+				{
+					return _make_generated_schedule(years_period{ 2015y, Epoch.get_until().year() });
+				}
+
+				static auto _make_generated_schedule_part000b() -> schedule
+				{
+					return _make_generated_schedule(years_period{ 2021y, Epoch.get_until().year() });
 				}
 
 				static auto _make_generated_schedule_part00() -> schedule
@@ -2298,28 +2515,51 @@ namespace gregorian
 			}
 
 
-			auto make_NFP_calendar_versions() -> _calendar_versions // add history prior to 2025 // use it for SIFMA forecasting?
+			auto make_NFP_calendar_versions() -> _calendar_versions // add history prior to 2014 // use it for SIFMA forecasting?
 			{
 				// each version has the known parts as they were known at its date (and the generated part after that),
 				// a suspension has no future dates (and no generated part), a resumption brings back what was already published
 
+				// known part: the 2014 schedule ("The Employment Situation for December is scheduled to be released on Friday, January 10, 2014",
+				// https://www.bls.gov/news.release/archives/empsit_12062013.htm)
+				// we do not know when each annual schedule was first published (probably in the autumn of the year before),
+				// but where it is the same as the generated one this does not need a separate version
+				// (the generated part has a bug for releases falling on January 3, so the 2020 and 2025 schedules need their own versions)
+				const auto NFP_dates0 =
+					NFP::_make_known_schedule_part000a() +
+					NFP::_make_generated_schedule_part000a();
+
+				auto cal0 = calendar{ NoWeekend, ~NFP_dates0 };
+
+				// the 2020 schedule (January 10, 2020, rather than the generated January 3, 2020) was known at the latest on December 6, 2019:
+				// "The Employment Situation for December is scheduled to be released on Friday, January 10, 2020" (https://www.bls.gov/news.release/archives/empsit_12062019.htm)
+				const auto NFP_dates1 =
+					NFP::_make_known_schedule_part000b() +
+					NFP::_make_generated_schedule_part000b();
+
+				auto cal1 = calendar{ NoWeekend, ~NFP_dates1 };
+
+				// the 2025 schedule (January 10, 2025, rather than the generated January 3, 2025) was known at the latest on December 6, 2024:
+				// "The Employment Situation for December is scheduled to be released on Friday, January 10, 2025" (https://www.bls.gov/news.release/archives/empsit_12062024.htm)
 				// we do not know when the 2026 schedule was first published (it was on the BLS calendar by September 29, 2025),
 				// but as it is the same as the generated one this does not need a separate version
-				const auto NFP_dates0 =
+				const auto NFP_dates2 =
+					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00a() +
 					NFP::_make_generated_schedule_part00();
 
-				auto cal0 = calendar{ NoWeekend, ~NFP_dates0 };
+				auto cal2 = calendar{ NoWeekend, ~NFP_dates2 };
 
 				// when publication is suspended we do not add the generated part (we do not know when, or if, the normal schedule will resume),
 				// so such a version ends at the end of the year of the suspension and any request beyond that throws std::out_of_range
 				// (to be decided later: should such a version extend to the end of Epoch with no release dates, i.e. "no releases until further notice",
 				// rather than throwing; applies to all suspended versions, including the one of February 2, 2026)
 
-				const auto NFP_dates1 =
+				const auto NFP_dates3 =
+					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00b(); // we are saying that publication of NFP was stopped indefinitely
 
-				auto cal1 = calendar{ NoWeekend, ~NFP_dates1 };
+				auto cal3 = calendar{ NoWeekend, ~NFP_dates3 };
 
 				// the government reopened on November 12, 2025: releases based on data collected after that are back to normal,
 				// while the October and November 2025 releases (data collection overlapped the lapse) were still to be decided by BLS
@@ -2328,62 +2568,72 @@ namespace gregorian
 				// controversial: on January 22, 2026 California EDD said "The U.S. Department of Labor's Bureau of Labor Statistics (BLS) has not yet released its labor market data schedule for 2026."
 				// (https://edd.ca.gov/en/about_edd/news_releases_and_announcements/californias-december-2025-labor-market-data-release-on-schedule-for-january-23/),
 				// we think this is about the state data schedule, as the BLS calendar above already had the national 2026 dates
-				const auto NFP_dates2 =
+				const auto NFP_dates4 =
+					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00c() +
 					NFP::_make_known_schedule_part0a() +
 					NFP::_make_generated_schedule_part0();
 
-				auto cal2 = calendar{ NoWeekend, ~NFP_dates2 };
+				auto cal4 = calendar{ NoWeekend, ~NFP_dates4 };
 
-				const auto NFP_dates3 =
+				const auto NFP_dates5 =
+					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00d() +
 					NFP::_make_known_schedule_part0a() +
 					NFP::_make_generated_schedule_part0();
 
-				auto cal3 = calendar{ NoWeekend, ~NFP_dates3 };
+				auto cal5 = calendar{ NoWeekend, ~NFP_dates5 };
 
-				const auto NFP_dates4 =
+				const auto NFP_dates6 =
+					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00d() +
 					NFP::_make_known_schedule_part0b(); // we are saying that publication of NFP was stopped indefinitely
 
-				auto cal4 = calendar{ NoWeekend, ~NFP_dates4 };
+				auto cal6 = calendar{ NoWeekend, ~NFP_dates6 };
 
 				// to be checked: was the 2027 schedule already published on February 4, 2026? (if not, 2027 should be generated in this version,
 				// with a separate version when it was published, although the dates are the same)
-				const auto NFP_dates5 =
+				const auto NFP_dates7 =
+					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00d() +
 					NFP::_make_known_schedule_part0c() +
 					NFP::_make_known_schedule_part1() +
 					NFP::_make_generated_schedule_part1();
 
-				auto cal5 = calendar{ NoWeekend, ~NFP_dates5 };
+				auto cal7 = calendar{ NoWeekend, ~NFP_dates7 };
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
 
-					{ 2025y / October / 1d, std::move(cal1) },
+					{ 2019y / December / 6d, std::move(cal1) },
+					// to be refined: the 2020 schedule was probably published earlier (on the BLS release calendar)
+
+					{ 2024y / December / 6d, std::move(cal2) },
+					// to be refined: the 2025 schedule was probably published earlier (on the BLS release calendar)
+
+					{ 2025y / October / 1d, std::move(cal3) },
 					// https://www.npr.org/2025/10/01/nx-s1-5558020/government-shutdown-economic-data-jobs-inflation (October 1, 2025, 7:00 AM ET)
 					// "A key report on the job market will not be published on Friday, as scheduled, as a result of the government shutdown.
 					// The agency says that during the shutdown, it will not collect, process or share economic data."
 					// (the lapse in appropriations started on October 1, 2025, and the DOL contingency plan of September 26, 2025 said
 					// "Economic data that are scheduled to be released during the lapse will not be released.")
 
-					{ 2025y / November / 14d, std::move(cal2) },
+					{ 2025y / November / 14d, std::move(cal4) },
 					// https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm (the page is not dated, the change was reported on November 14, 2025,
 					// e.g. https://news.bgov.com/capital-markets/bls-says-september-us-jobs-report-will-be-released-nov-20-1)
 					// Employment Situation September 2025, previously scheduled Friday, October 3, 2025, revised Thursday, November 20, 2025
 
-					{ 2025y / November / 19d, std::move(cal3) },
+					{ 2025y / November / 19d, std::move(cal5) },
 					// https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm (the page is not dated, the change was reported on November 19, 2025,
 					// e.g. https://www.cnbc.com/2025/11/19/bls-october-jobs-data.html)
 					// "BLS will not publish an October 2025 Employment Situation news release." (previously scheduled Friday, November 7, 2025)
 					// Employment Situation November 2025, previously scheduled Friday, December 5, 2025, revised Tuesday, December 16, 2025
 
-					{ 2026y / February / 2d, std::move(cal4) },
+					{ 2026y / February / 2d, std::move(cal6) },
 					// "The Employment Situation release for January 2026 will not be released as scheduled on Friday, February 6, 2026.
 					// The release will be rescheduled upon the resumption of government funding."
 
-					{ 2026y / February / 4d, std::move(cal5) },
+					{ 2026y / February / 4d, std::move(cal7) },
 					// https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm
 				};
 			};
