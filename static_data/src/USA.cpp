@@ -2368,6 +2368,13 @@ namespace gregorian
 
 
 
+			// only the holidays specified in law (5 U.S.C. 6103) are included, not the one off closures of executive departments and agencies by executive order
+			// (e.g. December 24 and 26, 2025: https://www.federalregister.gov/d/2025-23847 (Executive Order 14371 of December 18, 2025),
+			// or December 24, 2026: https://www.whitehouse.gov/presidential-actions/2026/12/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2026 (of December 11, 2026)),
+			// as they are not federal holidays: the Federal Reserve Banks stay open on such days
+			// (https://www.kansascityfed.org/newsroom/2025-news-releases/federal-reserve-banks-operating-as-scheduled-during-december-holidays/)
+			// and the Employment Situation release dates are adjusted only for designated federal holidays (see NFP)
+			// if needed, such closures could be a separate calendar (with this one as a base) - no need for it has been established yet
 			auto make_Federal_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
