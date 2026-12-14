@@ -1019,96 +1019,6 @@ namespace gregorian
 				};
 
 
-				static auto _make_known_schedule(
-					const year& from,
-					const year& until,
-					std::initializer_list<schedule::dates> years
-				) -> schedule
-				{
-					auto holidays = schedule::dates{};
-					for (const auto& y : years)
-						holidays.insert(y.cbegin(), y.cend());
-
-					return schedule{
-						days_period{ from / FirstDayOfJanuary, until / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
-				static auto _make_known_schedule_part0000a() -> schedule
-				{
-					return _make_known_schedule(2013y, 2013y, { _2013a });
-				}
-
-				static auto _make_known_schedule_part0000b() -> schedule
-				{
-					return _make_known_schedule(2013y, 2013y, { _2013b });
-				}
-
-				static auto _make_known_schedule_part0000c() -> schedule
-				{
-					return _make_known_schedule(2013y, 2013y, { _2013c });
-				}
-
-				static auto _make_known_schedule_part000a() -> schedule // as known on December 6, 2013
-				{
-					return _make_known_schedule(2014y, 2014y, { _2014 });
-				}
-
-				static auto _make_known_schedule_part000b() -> schedule // as known on December 6, 2019
-				{
-					return _make_known_schedule(2014y, 2020y, { _2014, _2015, _2016, _2017, _2018, _2019, _2020 });
-				}
-
-				static auto _make_known_schedule_part000c() -> schedule // as known on December 6, 2024
-				{
-					return _make_known_schedule(2014y, 2024y, { _2014, _2015, _2016, _2017, _2018, _2019, _2020, _2021, _2022, _2023, _2024 });
-				}
-
-				static auto _make_known_schedule_part00a() -> schedule
-				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2025a.cbegin(), _2025a.cend());
-
-					return schedule{
-						days_period{ 2025y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
-				static auto _make_known_schedule_part00b() -> schedule
-				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2025b.cbegin(), _2025b.cend());
-
-					return schedule{
-						days_period{ 2025y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
-				static auto _make_known_schedule_part00c() -> schedule
-				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2025c.cbegin(), _2025c.cend());
-
-					return schedule{
-						days_period{ 2025y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
-				static auto _make_known_schedule_part00d() -> schedule
-				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2025d.cbegin(), _2025d.cend());
-
-					return schedule{
-						days_period{ 2025y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
 				static auto _make_known_schedule_part0a() -> schedule
 				{
 					auto holidays = schedule::dates{};
@@ -1366,20 +1276,20 @@ namespace gregorian
 				// https://www.bls.gov/bls/news-release/empsit.htm (archived news releases)
 				// https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm
 
-				const auto _2013a = schedule::dates
+				const auto _2012 = schedule::dates
 				{
-					2013y / January / 4d,
-					2013y / February / 1d,
-					2013y / March / 8d,
-					2013y / April / 5d,
-					2013y / May / 3d,
-					2013y / June / 7d,
-					2013y / July / 5d,
-					2013y / August / 2d,
-					2013y / September / 6d,
-					2013y / October / 4d,
-					2013y / November / 1d,
-					2013y / December / 6d
+					2012y / January / 6d,
+					2012y / February / 3d,
+					2012y / March / 9d,
+					2012y / April / 6d,
+					2012y / May / 4d,
+					2012y / June / 1d,
+					2012y / July / 6d,
+					2012y / August / 3d,
+					2012y / September / 7d,
+					2012y / October / 5d,
+					2012y / November / 2d,
+					2012y / December / 7d
 				};
 
 				const auto _2013b = schedule::dates
@@ -1706,48 +1616,90 @@ namespace gregorian
 				};
 
 
-				static auto _make_known_schedule_part0a() -> schedule
+				static auto _make_known_schedule(
+					const year& from,
+					const year& until,
+					std::initializer_list<schedule::dates> years
+				) -> schedule
 				{
 					auto holidays = schedule::dates{};
-					holidays.insert(_2026a.cbegin(), _2026a.cend());
+					for (const auto& y : years)
+						holidays.insert(y.cbegin(), y.cend());
 
 					return schedule{
-						days_period{ 2026y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
+						days_period{ from / FirstDayOfJanuary, until / LastDayOfDecember },
 						std::move(holidays)
 					};
 				}
 
-				static auto _make_known_schedule_part0b() -> schedule
+				static auto _make_known_schedule_part0() -> schedule
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2026b.cbegin(), _2026b.cend());
-
-					return schedule{
-						days_period{ 2026y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule(2012y, 2012y, { _2012 });
 				}
 
-				static auto _make_known_schedule_part0c() -> schedule
+				static auto _make_known_schedule_part1a() -> schedule // government shutdown
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2026c.cbegin(), _2026c.cend());
-
-					return schedule{
-						days_period{ 2026y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule(2013y, 2013y, { _2013b });
 				}
 
-				static auto _make_known_schedule_part1() -> schedule
+				static auto _make_known_schedule_part1b() -> schedule
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2027.cbegin(), _2027.cend());
+					return _make_known_schedule(2013y, 2013y, { _2013c });
+				}
 
-					return schedule{
-						days_period{ 2027y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
-						std::move(holidays)
-					};
+				static auto _make_known_schedule_part2() -> schedule
+				{
+					return _make_known_schedule(2014y, 2014y, { _2014 });
+				}
+
+				static auto _make_known_schedule_part3() -> schedule
+				{
+					return _make_known_schedule(2015y, 2020y, { _2015, _2016, _2017, _2018, _2019, _2020 });
+				}
+
+				static auto _make_known_schedule_part4() -> schedule
+				{
+					return _make_known_schedule(2021y, 2024y, { _2021, _2022, _2023, _2024 });
+				}
+
+				static auto _make_known_schedule_part5a() -> schedule
+				{
+					return _make_known_schedule(2025y, 2025y, { _2025a });
+				}
+
+				static auto _make_known_schedule_part5b() -> schedule // government shutdown
+				{
+					return _make_known_schedule(2025y, 2025y, { _2025b });
+				}
+
+				static auto _make_known_schedule_part5c() -> schedule
+				{
+					return _make_known_schedule(2025y, 2025y, { _2025c });
+				}
+
+				static auto _make_known_schedule_part5d() -> schedule
+				{
+					return _make_known_schedule(2025y, 2025y, { _2025d });
+				}
+
+				static auto _make_known_schedule_part6a() -> schedule
+				{
+					return _make_known_schedule(2026y, 2026y, { _2026a });
+				}
+
+				static auto _make_known_schedule_part6b() -> schedule // government shutdown
+				{
+					return _make_known_schedule(2026y, 2026y, { _2026b });
+				}
+
+				static auto _make_known_schedule_part6c() -> schedule
+				{
+					return _make_known_schedule(2026y, 2026y, { _2026c });
+				}
+
+				static auto _make_known_schedule_part7() -> schedule
+				{
+					return _make_known_schedule(2027y, 2027y, { _2027 });
 				}
 
 				static auto _make_generated_schedule(const years_period& period) -> schedule
@@ -1767,36 +1719,6 @@ namespace gregorian
 						days_period{ period.get_from() / FirstDayOfJanuary, period.get_until() / LastDayOfDecember },
 						std::move(adjusted_s)
 					};
-				}
-
-				static auto _make_generated_schedule_part0000() -> schedule
-				{
-					return _make_generated_schedule(years_period{ 2014y, Epoch.get_until().year() });
-				}
-
-				static auto _make_generated_schedule_part000a() -> schedule
-				{
-					return _make_generated_schedule(years_period{ 2015y, Epoch.get_until().year() });
-				}
-
-				static auto _make_generated_schedule_part000b() -> schedule
-				{
-					return _make_generated_schedule(years_period{ 2021y, Epoch.get_until().year() });
-				}
-
-				static auto _make_generated_schedule_part00() -> schedule
-				{
-					return _make_generated_schedule(years_period{ 2026y, Epoch.get_until().year() });
-				}
-
-				static auto _make_generated_schedule_part0() -> schedule
-				{
-					return _make_generated_schedule(years_period{ 2027y, Epoch.get_until().year() });
-				}
-
-				static auto _make_generated_schedule_part1() -> schedule
-				{
-					return _make_generated_schedule(years_period{ 2028y, Epoch.get_until().year() });
 				}
 
 			}
@@ -2581,7 +2503,7 @@ namespace gregorian
 			}
 
 
-			auto make_NFP_calendar_versions() -> _calendar_versions // add history prior to 2013 // use it for SIFMA forecasting?
+			auto make_NFP_calendar_versions() -> _calendar_versions // add history prior to 2012 // use it for SIFMA forecasting?
 			{
 				// each version has the known parts as they were known at its date (and the generated part after that),
 				// a suspension has no future dates (and no generated part), a resumption brings back what was already published
@@ -2590,16 +2512,24 @@ namespace gregorian
 				// but where it is the same as the generated one this does not need a separate version
 				// (the generated part has a bug for releases falling on January 3, so the 2014, 2020 and 2025 schedules need their own versions)
 
-				// known part: the 2013 schedule ("The Employment Situation for December is scheduled to be released on Friday, January 4, 2013",
-				// https://www.bls.gov/news.release/archives/empsit_12072012.htm)
+				// known part: the 2012 schedule ("The Employment Situation for December is scheduled to be released on Friday, January 6, 2012",
+				// https://www.bls.gov/news.release/archives/empsit_12022011.htm)
+				// the 2013 schedule was known at the latest on December 7, 2012 ("... Friday, January 4, 2013", https://www.bls.gov/news.release/archives/empsit_12072012.htm),
+				// but it is the same as the generated one, so it does not need a separate version
 				const auto NFP_dates0 =
-					NFP::_make_known_schedule_part0000a() +
-					NFP::_make_generated_schedule_part0000();
+					NFP::_make_known_schedule_part0() +
+					NFP::_make_generated_schedule(years_period{ 2013y, Epoch.get_until().year() });
 
 				auto cal0 = calendar{ NoWeekend, ~NFP_dates0 };
 
+				// when publication is suspended we do not add the generated part (we do not know when, or if, the normal schedule will resume),
+				// so such a version ends at the end of the year of the suspension and any request beyond that throws std::out_of_range
+				// (to be decided later: should such a version extend to the end of Epoch with no release dates, i.e. "no releases until further notice",
+				// rather than throwing; applies to all suspended versions)
+
 				const auto NFP_dates1 =
-					NFP::_make_known_schedule_part0000b(); // we are saying that publication of NFP was stopped indefinitely
+					NFP::_make_known_schedule_part0() +
+					NFP::_make_known_schedule_part1a(); // we are saying that publication of NFP was stopped indefinitely
 
 				auto cal1 = calendar{ NoWeekend, ~NFP_dates1 };
 
@@ -2607,26 +2537,30 @@ namespace gregorian
 				// we have not found when the 2014 schedule was first published (it was not on the BLS calendar in February 2013, and it was known by December 6, 2013),
 				// so 2014 onwards is generated here
 				const auto NFP_dates2 =
-					NFP::_make_known_schedule_part0000c() +
-					NFP::_make_generated_schedule_part0000();
+					NFP::_make_known_schedule_part0() +
+					NFP::_make_known_schedule_part1b() +
+					NFP::_make_generated_schedule(years_period{ 2014y, Epoch.get_until().year() });
 
 				auto cal2 = calendar{ NoWeekend, ~NFP_dates2 };
 
 				// the 2014 schedule (January 10, 2014, rather than the generated January 3, 2014) was known at the latest on December 6, 2013:
 				// "The Employment Situation for December is scheduled to be released on Friday, January 10, 2014" (https://www.bls.gov/news.release/archives/empsit_12062013.htm)
 				const auto NFP_dates3 =
-					NFP::_make_known_schedule_part0000c() +
-					NFP::_make_known_schedule_part000a() +
-					NFP::_make_generated_schedule_part000a();
+					NFP::_make_known_schedule_part0() +
+					NFP::_make_known_schedule_part1b() +
+					NFP::_make_known_schedule_part2() +
+					NFP::_make_generated_schedule(years_period{ 2015y, Epoch.get_until().year() });
 
 				auto cal3 = calendar{ NoWeekend, ~NFP_dates3 };
 
 				// the 2020 schedule (January 10, 2020, rather than the generated January 3, 2020) was known at the latest on December 6, 2019:
 				// "The Employment Situation for December is scheduled to be released on Friday, January 10, 2020" (https://www.bls.gov/news.release/archives/empsit_12062019.htm)
 				const auto NFP_dates4 =
-					NFP::_make_known_schedule_part0000c() +
-					NFP::_make_known_schedule_part000b() +
-					NFP::_make_generated_schedule_part000b();
+					NFP::_make_known_schedule_part0() +
+					NFP::_make_known_schedule_part1b() +
+					NFP::_make_known_schedule_part2() +
+					NFP::_make_known_schedule_part3() +
+					NFP::_make_generated_schedule(years_period{ 2021y, Epoch.get_until().year() });
 
 				auto cal4 = calendar{ NoWeekend, ~NFP_dates4 };
 
@@ -2635,22 +2569,23 @@ namespace gregorian
 				// we do not know when the 2026 schedule was first published (it was on the BLS calendar by September 29, 2025),
 				// but as it is the same as the generated one this does not need a separate version
 				const auto NFP_dates5 =
-					NFP::_make_known_schedule_part0000c() +
-					NFP::_make_known_schedule_part000c() +
-					NFP::_make_known_schedule_part00a() +
-					NFP::_make_generated_schedule_part00();
+					NFP::_make_known_schedule_part0() +
+					NFP::_make_known_schedule_part1b() +
+					NFP::_make_known_schedule_part2() +
+					NFP::_make_known_schedule_part3() +
+					NFP::_make_known_schedule_part4() +
+					NFP::_make_known_schedule_part5a() +
+					NFP::_make_generated_schedule(years_period{ 2026y, Epoch.get_until().year() });
 
 				auto cal5 = calendar{ NoWeekend, ~NFP_dates5 };
 
-				// when publication is suspended we do not add the generated part (we do not know when, or if, the normal schedule will resume),
-				// so such a version ends at the end of the year of the suspension and any request beyond that throws std::out_of_range
-				// (to be decided later: should such a version extend to the end of Epoch with no release dates, i.e. "no releases until further notice",
-				// rather than throwing; applies to all suspended versions, including the one of February 2, 2026)
-
 				const auto NFP_dates6 =
-					NFP::_make_known_schedule_part0000c() +
-					NFP::_make_known_schedule_part000c() +
-					NFP::_make_known_schedule_part00b(); // we are saying that publication of NFP was stopped indefinitely
+					NFP::_make_known_schedule_part0() +
+					NFP::_make_known_schedule_part1b() +
+					NFP::_make_known_schedule_part2() +
+					NFP::_make_known_schedule_part3() +
+					NFP::_make_known_schedule_part4() +
+					NFP::_make_known_schedule_part5b(); // we are saying that publication of NFP was stopped indefinitely
 
 				auto cal6 = calendar{ NoWeekend, ~NFP_dates6 };
 
@@ -2662,40 +2597,52 @@ namespace gregorian
 				// (https://edd.ca.gov/en/about_edd/news_releases_and_announcements/californias-december-2025-labor-market-data-release-on-schedule-for-january-23/),
 				// we think this is about the state data schedule, as the BLS calendar above already had the national 2026 dates
 				const auto NFP_dates7 =
-					NFP::_make_known_schedule_part0000c() +
-					NFP::_make_known_schedule_part000c() +
-					NFP::_make_known_schedule_part00c() +
-					NFP::_make_known_schedule_part0a() +
-					NFP::_make_generated_schedule_part0();
+					NFP::_make_known_schedule_part0() +
+					NFP::_make_known_schedule_part1b() +
+					NFP::_make_known_schedule_part2() +
+					NFP::_make_known_schedule_part3() +
+					NFP::_make_known_schedule_part4() +
+					NFP::_make_known_schedule_part5c() +
+					NFP::_make_known_schedule_part6a() +
+					NFP::_make_generated_schedule(years_period{ 2027y, Epoch.get_until().year() });
 
 				auto cal7 = calendar{ NoWeekend, ~NFP_dates7 };
 
 				const auto NFP_dates8 =
-					NFP::_make_known_schedule_part0000c() +
-					NFP::_make_known_schedule_part000c() +
-					NFP::_make_known_schedule_part00d() +
-					NFP::_make_known_schedule_part0a() +
-					NFP::_make_generated_schedule_part0();
+					NFP::_make_known_schedule_part0() +
+					NFP::_make_known_schedule_part1b() +
+					NFP::_make_known_schedule_part2() +
+					NFP::_make_known_schedule_part3() +
+					NFP::_make_known_schedule_part4() +
+					NFP::_make_known_schedule_part5d() +
+					NFP::_make_known_schedule_part6a() +
+					NFP::_make_generated_schedule(years_period{ 2027y, Epoch.get_until().year() });
 
 				auto cal8 = calendar{ NoWeekend, ~NFP_dates8 };
 
 				const auto NFP_dates9 =
-					NFP::_make_known_schedule_part0000c() +
-					NFP::_make_known_schedule_part000c() +
-					NFP::_make_known_schedule_part00d() +
-					NFP::_make_known_schedule_part0b(); // we are saying that publication of NFP was stopped indefinitely
+					NFP::_make_known_schedule_part0() +
+					NFP::_make_known_schedule_part1b() +
+					NFP::_make_known_schedule_part2() +
+					NFP::_make_known_schedule_part3() +
+					NFP::_make_known_schedule_part4() +
+					NFP::_make_known_schedule_part5d() +
+					NFP::_make_known_schedule_part6b(); // we are saying that publication of NFP was stopped indefinitely
 
 				auto cal9 = calendar{ NoWeekend, ~NFP_dates9 };
 
 				// to be checked: was the 2027 schedule already published on February 4, 2026? (if not, 2027 should be generated in this version,
 				// with a separate version when it was published, although the dates are the same)
 				const auto NFP_dates10 =
-					NFP::_make_known_schedule_part0000c() +
-					NFP::_make_known_schedule_part000c() +
-					NFP::_make_known_schedule_part00d() +
-					NFP::_make_known_schedule_part0c() +
-					NFP::_make_known_schedule_part1() +
-					NFP::_make_generated_schedule_part1();
+					NFP::_make_known_schedule_part0() +
+					NFP::_make_known_schedule_part1b() +
+					NFP::_make_known_schedule_part2() +
+					NFP::_make_known_schedule_part3() +
+					NFP::_make_known_schedule_part4() +
+					NFP::_make_known_schedule_part5d() +
+					NFP::_make_known_schedule_part6c() +
+					NFP::_make_known_schedule_part7() +
+					NFP::_make_generated_schedule(years_period{ 2028y, Epoch.get_until().year() });
 
 				auto cal10 = calendar{ NoWeekend, ~NFP_dates10 };
 
