@@ -42,9 +42,10 @@ namespace gregorian
 			minutes delta_t; // TD - UT
 		};
 
-		TEST(static, last_quarter_moon_example_49a)
+		TEST(_last_quarter_moon, _last_quarter_moon1)
 		{
-			// Meeus, Example 49.a - the New Moon of February 1977 (used here for the parts shared by all phases)
+			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 49 "Phases of the Moon",
+			// Example 49.a - the New Moon of February 1977 (used here for the parts shared by all phases)
 			const auto k = std::round(_k_approximate(1977.13)); // a new moon, so an integer
 			EXPECT_EQ(-283.0, k);
 
@@ -62,9 +63,10 @@ namespace gregorian
 			EXPECT_NEAR(-0.00068, _additional_corrections(k, T), 0.000005);
 		}
 
-		TEST(static, last_quarter_moon_example_49b)
+		TEST(_last_quarter_moon, _last_quarter_moon2)
 		{
-			// Meeus, Example 49.b - the first Last Quarter of A.D. 2044
+			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 49 "Phases of the Moon",
+			// Example 49.b - the first Last Quarter of A.D. 2044
 			EXPECT_NEAR(544.21, _k_approximate(2044.0), 0.005);
 
 			// the first Last Quarter of the year is the one after k = 544.21, so k = 544.75 is used in the example
@@ -93,7 +95,7 @@ namespace gregorian
 			EXPECT_LE(difference, seconds{ 1 });
 		}
 
-		TEST(static, last_quarter_moon)
+		TEST(_last_quarter_moon, _last_quarter_moon3)
 		{
 			// all last quarter moons from 2001 to 2100 from
 			// Fred Espenak, NASA GSFC, "Phases of the Moon: 2001 to 2100" - https://eclipse.gsfc.nasa.gov/phase/phases2001.html

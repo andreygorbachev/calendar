@@ -41,7 +41,7 @@ namespace gregorian
 	namespace static_data
 	{
 
-		TEST(static, locate_calendar1)
+		TEST(locate_calendar, locate_calendar1)
 		{
 			// none existing name
 			EXPECT_THROW(static_cast<void>(locate_calendar("foo", 2025y / LastDayOfDecember)), runtime_error);
@@ -53,7 +53,7 @@ namespace gregorian
 			// (do we need to do anything special for after the epoch?)
 		}
 
-		TEST(static, locate_calendar2)
+		TEST(locate_calendar, locate_calendar2)
 		{
 			// test 2 different versions of the same calendar (ANBIMA)
 			// Black Consciousness Day
@@ -71,8 +71,9 @@ namespace gregorian
 		}
 
 
-		TEST(static, no_duplicate_versions)
+		TEST(_remove_duplicate_versions, _remove_duplicate_versions1)
 		{
+			// _remove_duplicate_versions is internal to makers.cpp, so it is tested through the registry (_get_calendar_registry) and locate_calendar
 			// a calendar version equal to the previous version is removed from the registry
 			for (const auto& [tz_name, versions] : _get_calendar_registry())
 				for (auto it = versions.begin(); it != versions.end(); ++it)
@@ -82,7 +83,7 @@ namespace gregorian
 					}
 		}
 
-		TEST(static, duplicate_versions_removed)
+		TEST(_remove_duplicate_versions, _remove_duplicate_versions2)
 		{
 			// the 2023 AFL Grand Final date (announced on or before 17 May 2023) confirmed the assumed date,
 			// so the calendar is the same as the version from 11 September 2022 (National Day of Mourning) and is shared

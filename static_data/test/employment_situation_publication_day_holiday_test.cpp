@@ -566,7 +566,7 @@ namespace gregorian
 		};
 
 
-		TEST(_employment_situation_publication_day_holiday, known_release_dates)
+		TEST(_employment_situation_publication_day_holiday, make_holiday_schedule)
 		{
 			const auto& federal = locate_calendar("America/USA", 2026y / FirstDayOfJanuary);
 
