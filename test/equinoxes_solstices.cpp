@@ -36,6 +36,7 @@ namespace gregorian
 
 	TEST(_calculate_date, _calculate_date)
 	{
+		// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 7 "Julian Day", Example 7.c (p. 64)
 		const auto [d, m, y] = _calculate_date(2'436'116.31);
 		EXPECT_EQ(1957, y);
 		EXPECT_EQ(10, m); // October
@@ -112,6 +113,7 @@ namespace gregorian
 
 	TEST(summer_solstice, make_holiday2)
 	{
+		// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 27 "Equinoxes and Solstices", Example 27.a (p. 180)
 		EXPECT_EQ(1962y / June / 21d, JuneSolstice.make_holiday(1962y));
 	}
 
