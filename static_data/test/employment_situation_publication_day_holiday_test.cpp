@@ -41,46 +41,6 @@ namespace gregorian
 	namespace static_data
 	{
 
-		TEST(_employment_situation_publication_day_holiday, make_holiday)
-		{
-			// from  https://www.bls.gov/schedule/news_release/empsit.htm
-
-			const auto period = util::years_period{ 2026y, 2026y };
-
-			const auto schedule = make_holiday_schedule(
-				period,
-				_EmploymentSituationRules
-			);
-
-			const auto jobs_report_schedule = adjust(
-				schedule.get_dates(),
-				Preceding,
-				locate_calendar("America/USA", 2026y / FirstDayOfJanuary)
-			);
-
-			const auto expected = schedule::dates{
-				2026y / January / 9d, // case when the January's release falls on 1st, 2nd or 3rd
-				2026y / February / 6d,
-				2026y / March / 6d,
-				2026y / April / 3d,
-				2026y / May / 8d,
-				2026y / June / 5d,
-				2026y / July / 2d,
-				2026y / August / 7d,
-				2026y / September / 4d,
-				2026y / October / 2d,
-				2026y / November / 6d,
-				2026y / December / 4d
-			}; // or should we test these separately? (at the moment we have to do adjust on all the dates, so maybe that adjustment should be done in the _make_holiday method, but then we have to pass the calendar to this class, which is not good)
-
-			EXPECT_EQ(expected, jobs_report_schedule);
-		}
-
-	}
-
-	namespace static_data
-	{
-
 		// Employment Situation release dates, as published by BLS:
 		// actual release dates from https://www.bls.gov/bls/news-release/empsit.htm (archived news releases, from 1994),
 		// corrected with https://www.bls.gov/bls/histreleasedates.pdf where the archive file name is not the release date (June 1997, December 1999);
@@ -568,6 +528,10 @@ namespace gregorian
 
 		TEST(_employment_situation_publication_day_holiday, make_holiday_schedule)
 		{
+			// 2012 to 2027 include all the special cases: the 12th falls on Sunday in a month of 30 days or less (e.g. April 2015, release on May 8, 2015),
+			// the third Friday after the December reference period falls on January 1 (2016), 2 (2015) or 3 (2014), and the release Friday is a federal holiday
+			// (e.g. July 4, 2014, release on Thursday, July 3, 2014)
+
 			const auto& federal = locate_calendar("America/USA", 2026y / FirstDayOfJanuary);
 
 			for (auto y = 2012y; y <= 2027y; ++y)
@@ -578,7 +542,7 @@ namespace gregorian
 					make_holiday_schedule(util::years_period{ y, y }, _EmploymentSituationRules).get_dates(),
 					Preceding,
 					federal
-				);
+				); // or should we test these separately? (at the moment we have to do adjust on all the dates, so maybe that adjustment should be done in the _make_holiday method, but then we have to pass the calendar to this class, which is not good)
 
 				auto expected = schedule::dates{};
 				for (const auto& d : _EmploymentSituationReleaseDates)
@@ -591,7 +555,5 @@ namespace gregorian
 
 	}
 
-
-	// we also need to test the case when the 12th falls on Sunday and there are 30 days or less in the month, so the release date will be the second Friday of the month, and the case when the third Friday after the December reference period falls on January 1–3, so the release date will be the second Friday of the month, and the case when the normal release day Friday happens to be a federal holiday, such as July 4th, so the release date will be the Thursday immediately preceding the holiday
 
 }
