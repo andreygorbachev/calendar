@@ -42,6 +42,30 @@ namespace gregorian
 	namespace static_data
 	{
 
+		TEST(static, Washington)
+		{
+			const auto as_of_date = 2023y / December / 20d;
+			const auto& cal1 = locate_calendar("America/USA", as_of_date);
+			const auto& cal2 = locate_calendar("America/Washington", as_of_date);
+
+			// from the "known" part
+			EXPECT_FALSE(cal2.is_business_day(2025y / January / 20d));
+			EXPECT_FALSE(cal1.is_business_day(2025y / January / 20d)); // also is a MartinLutherKing
+
+			EXPECT_FALSE(cal2.is_business_day(2021y / January / 20d));
+			EXPECT_FALSE(cal2.is_business_day(2029y / January / 19d));
+
+			EXPECT_TRUE(cal2.is_business_day(2026y / January / 20d));
+
+			// from the "generated" part
+			// as known_part grows with time, how do we keep this part "generated"?
+			EXPECT_FALSE(cal2.is_business_day(2033y / January / 20d));
+
+			EXPECT_TRUE(cal2.is_business_day(2034y / January / 20d));
+
+			// when we have both MartinLutherKing and InaugurationDay, we do not double-counting holidays, do we?
+		}
+
 		TEST(static, SIFMA)
 		{
 			const auto& cal0 = locate_calendar("America/SIFMA", Epoch.get_from());
