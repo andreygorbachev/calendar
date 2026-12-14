@@ -2503,8 +2503,14 @@ namespace gregorian
 			}
 
 
-			auto make_NFP_calendar_versions() -> _calendar_versions // add history prior to 2012 // use it for SIFMA forecasting?
+			auto make_NFP_calendar_versions() -> _calendar_versions // use it for SIFMA forecasting?
 			{
+				// history starts at the beginning of Epoch (2012), it could be extended further back later on:
+				// actual release dates are available from 1994 (https://www.bls.gov/bls/news-release/empsit.htm)
+				// and earlier from 1957 (https://www.bls.gov/bls/histreleasedates.pdf), but the exceptions would need research first:
+				// December 1995 (government shutdown, released January 19, 1996 instead of January 5, 1996)
+				// and October 1998 (released early on Thursday, November 5, 1998 instead of Friday, November 6, 1998, as some estimates were published on the Internet prematurely)
+
 				// each version has the known parts as they were known at its date (and the generated part after that),
 				// a suspension has no future dates (and no generated part), a resumption brings back what was already published
 
