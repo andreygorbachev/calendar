@@ -1035,7 +1035,22 @@ namespace gregorian
 					};
 				}
 
-				static auto _make_known_schedule_part000a() -> schedule // as known at the start
+				static auto _make_known_schedule_part0000a() -> schedule
+				{
+					return _make_known_schedule(2013y, 2013y, { _2013a });
+				}
+
+				static auto _make_known_schedule_part0000b() -> schedule
+				{
+					return _make_known_schedule(2013y, 2013y, { _2013b });
+				}
+
+				static auto _make_known_schedule_part0000c() -> schedule
+				{
+					return _make_known_schedule(2013y, 2013y, { _2013c });
+				}
+
+				static auto _make_known_schedule_part000a() -> schedule // as known on December 6, 2013
 				{
 					return _make_known_schedule(2014y, 2014y, { _2014 });
 				}
@@ -1350,6 +1365,52 @@ namespace gregorian
 
 				// https://www.bls.gov/bls/news-release/empsit.htm (archived news releases)
 				// https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm
+
+				const auto _2013a = schedule::dates
+				{
+					2013y / January / 4d,
+					2013y / February / 1d,
+					2013y / March / 8d,
+					2013y / April / 5d,
+					2013y / May / 3d,
+					2013y / June / 7d,
+					2013y / July / 5d,
+					2013y / August / 2d,
+					2013y / September / 6d,
+					2013y / October / 4d,
+					2013y / November / 1d,
+					2013y / December / 6d
+				};
+
+				const auto _2013b = schedule::dates
+				{
+					2013y / January / 4d,
+					2013y / February / 1d,
+					2013y / March / 8d,
+					2013y / April / 5d,
+					2013y / May / 3d,
+					2013y / June / 7d,
+					2013y / July / 5d,
+					2013y / August / 2d,
+					2013y / September / 6d
+					// government shutdown
+				};
+
+				const auto _2013c = schedule::dates
+				{
+					2013y / January / 4d,
+					2013y / February / 1d,
+					2013y / March / 8d,
+					2013y / April / 5d,
+					2013y / May / 3d,
+					2013y / June / 7d,
+					2013y / July / 5d,
+					2013y / August / 2d,
+					2013y / September / 6d,
+					2013y / October / 22d, // September 2013 (rescheduled from October 4)
+					2013y / November / 8d, // October 2013 (rescheduled from November 1)
+					2013y / December / 6d
+				};
 
 				const auto _2014 = schedule::dates
 				{
@@ -1706,6 +1767,11 @@ namespace gregorian
 						days_period{ period.get_from() / FirstDayOfJanuary, period.get_until() / LastDayOfDecember },
 						std::move(adjusted_s)
 					};
+				}
+
+				static auto _make_generated_schedule_part0000() -> schedule
+				{
+					return _make_generated_schedule(years_period{ 2014y, Epoch.get_until().year() });
 				}
 
 				static auto _make_generated_schedule_part000a() -> schedule
@@ -2515,51 +2581,78 @@ namespace gregorian
 			}
 
 
-			auto make_NFP_calendar_versions() -> _calendar_versions // add history prior to 2014 // use it for SIFMA forecasting?
+			auto make_NFP_calendar_versions() -> _calendar_versions // add history prior to 2013 // use it for SIFMA forecasting?
 			{
 				// each version has the known parts as they were known at its date (and the generated part after that),
 				// a suspension has no future dates (and no generated part), a resumption brings back what was already published
 
-				// known part: the 2014 schedule ("The Employment Situation for December is scheduled to be released on Friday, January 10, 2014",
-				// https://www.bls.gov/news.release/archives/empsit_12062013.htm)
 				// we do not know when each annual schedule was first published (probably in the autumn of the year before),
 				// but where it is the same as the generated one this does not need a separate version
-				// (the generated part has a bug for releases falling on January 3, so the 2020 and 2025 schedules need their own versions)
+				// (the generated part has a bug for releases falling on January 3, so the 2014, 2020 and 2025 schedules need their own versions)
+
+				// known part: the 2013 schedule ("The Employment Situation for December is scheduled to be released on Friday, January 4, 2013",
+				// https://www.bls.gov/news.release/archives/empsit_12072012.htm)
 				const auto NFP_dates0 =
-					NFP::_make_known_schedule_part000a() +
-					NFP::_make_generated_schedule_part000a();
+					NFP::_make_known_schedule_part0000a() +
+					NFP::_make_generated_schedule_part0000();
 
 				auto cal0 = calendar{ NoWeekend, ~NFP_dates0 };
 
+				const auto NFP_dates1 =
+					NFP::_make_known_schedule_part0000b(); // we are saying that publication of NFP was stopped indefinitely
+
+				auto cal1 = calendar{ NoWeekend, ~NFP_dates1 };
+
+				// the government reopened on October 17, 2013: releases based on data collected after that are back to normal (December 6, 2013),
+				// we have not found when the 2014 schedule was first published (it was not on the BLS calendar in February 2013, and it was known by December 6, 2013),
+				// so 2014 onwards is generated here
+				const auto NFP_dates2 =
+					NFP::_make_known_schedule_part0000c() +
+					NFP::_make_generated_schedule_part0000();
+
+				auto cal2 = calendar{ NoWeekend, ~NFP_dates2 };
+
+				// the 2014 schedule (January 10, 2014, rather than the generated January 3, 2014) was known at the latest on December 6, 2013:
+				// "The Employment Situation for December is scheduled to be released on Friday, January 10, 2014" (https://www.bls.gov/news.release/archives/empsit_12062013.htm)
+				const auto NFP_dates3 =
+					NFP::_make_known_schedule_part0000c() +
+					NFP::_make_known_schedule_part000a() +
+					NFP::_make_generated_schedule_part000a();
+
+				auto cal3 = calendar{ NoWeekend, ~NFP_dates3 };
+
 				// the 2020 schedule (January 10, 2020, rather than the generated January 3, 2020) was known at the latest on December 6, 2019:
 				// "The Employment Situation for December is scheduled to be released on Friday, January 10, 2020" (https://www.bls.gov/news.release/archives/empsit_12062019.htm)
-				const auto NFP_dates1 =
+				const auto NFP_dates4 =
+					NFP::_make_known_schedule_part0000c() +
 					NFP::_make_known_schedule_part000b() +
 					NFP::_make_generated_schedule_part000b();
 
-				auto cal1 = calendar{ NoWeekend, ~NFP_dates1 };
+				auto cal4 = calendar{ NoWeekend, ~NFP_dates4 };
 
 				// the 2025 schedule (January 10, 2025, rather than the generated January 3, 2025) was known at the latest on December 6, 2024:
 				// "The Employment Situation for December is scheduled to be released on Friday, January 10, 2025" (https://www.bls.gov/news.release/archives/empsit_12062024.htm)
 				// we do not know when the 2026 schedule was first published (it was on the BLS calendar by September 29, 2025),
 				// but as it is the same as the generated one this does not need a separate version
-				const auto NFP_dates2 =
+				const auto NFP_dates5 =
+					NFP::_make_known_schedule_part0000c() +
 					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00a() +
 					NFP::_make_generated_schedule_part00();
 
-				auto cal2 = calendar{ NoWeekend, ~NFP_dates2 };
+				auto cal5 = calendar{ NoWeekend, ~NFP_dates5 };
 
 				// when publication is suspended we do not add the generated part (we do not know when, or if, the normal schedule will resume),
 				// so such a version ends at the end of the year of the suspension and any request beyond that throws std::out_of_range
 				// (to be decided later: should such a version extend to the end of Epoch with no release dates, i.e. "no releases until further notice",
 				// rather than throwing; applies to all suspended versions, including the one of February 2, 2026)
 
-				const auto NFP_dates3 =
+				const auto NFP_dates6 =
+					NFP::_make_known_schedule_part0000c() +
 					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00b(); // we are saying that publication of NFP was stopped indefinitely
 
-				auto cal3 = calendar{ NoWeekend, ~NFP_dates3 };
+				auto cal6 = calendar{ NoWeekend, ~NFP_dates6 };
 
 				// the government reopened on November 12, 2025: releases based on data collected after that are back to normal,
 				// while the October and November 2025 releases (data collection overlapped the lapse) were still to be decided by BLS
@@ -2568,72 +2661,91 @@ namespace gregorian
 				// controversial: on January 22, 2026 California EDD said "The U.S. Department of Labor's Bureau of Labor Statistics (BLS) has not yet released its labor market data schedule for 2026."
 				// (https://edd.ca.gov/en/about_edd/news_releases_and_announcements/californias-december-2025-labor-market-data-release-on-schedule-for-january-23/),
 				// we think this is about the state data schedule, as the BLS calendar above already had the national 2026 dates
-				const auto NFP_dates4 =
+				const auto NFP_dates7 =
+					NFP::_make_known_schedule_part0000c() +
 					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00c() +
 					NFP::_make_known_schedule_part0a() +
 					NFP::_make_generated_schedule_part0();
 
-				auto cal4 = calendar{ NoWeekend, ~NFP_dates4 };
+				auto cal7 = calendar{ NoWeekend, ~NFP_dates7 };
 
-				const auto NFP_dates5 =
+				const auto NFP_dates8 =
+					NFP::_make_known_schedule_part0000c() +
 					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00d() +
 					NFP::_make_known_schedule_part0a() +
 					NFP::_make_generated_schedule_part0();
 
-				auto cal5 = calendar{ NoWeekend, ~NFP_dates5 };
+				auto cal8 = calendar{ NoWeekend, ~NFP_dates8 };
 
-				const auto NFP_dates6 =
+				const auto NFP_dates9 =
+					NFP::_make_known_schedule_part0000c() +
 					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00d() +
 					NFP::_make_known_schedule_part0b(); // we are saying that publication of NFP was stopped indefinitely
 
-				auto cal6 = calendar{ NoWeekend, ~NFP_dates6 };
+				auto cal9 = calendar{ NoWeekend, ~NFP_dates9 };
 
 				// to be checked: was the 2027 schedule already published on February 4, 2026? (if not, 2027 should be generated in this version,
 				// with a separate version when it was published, although the dates are the same)
-				const auto NFP_dates7 =
+				const auto NFP_dates10 =
+					NFP::_make_known_schedule_part0000c() +
 					NFP::_make_known_schedule_part000c() +
 					NFP::_make_known_schedule_part00d() +
 					NFP::_make_known_schedule_part0c() +
 					NFP::_make_known_schedule_part1() +
 					NFP::_make_generated_schedule_part1();
 
-				auto cal7 = calendar{ NoWeekend, ~NFP_dates7 };
+				auto cal10 = calendar{ NoWeekend, ~NFP_dates10 };
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
 
-					{ 2019y / December / 6d, std::move(cal1) },
+					{ 2013y / October / 3d, std::move(cal1) },
+					// https://www.dol.gov/newsroom/releases/opa/opa20132030 (October 3, 2013)
+					// "Due to the lapse in funding, the Employment Situation release ... will not be issued as scheduled on Friday, October 4, 2013.
+					// An alternative release date has not been scheduled."
+					// (the lapse in appropriations started on October 1, 2013, but on October 2, 2013 it was still reported that the report may be released
+					// if authorized: https://www.pewresearch.org/short-reads/2013/10/02/federal-government-shutdown-the-data-casualties/)
+
+					{ 2013y / October / 17d, std::move(cal2) },
+					// https://www.dol.gov/newsroom/releases/opa/opa20132044 (October 17, 2013)
+					// "The Employment Situation report for September 2013 will be released at 8:30 a.m. on Oct. 22. It had originally been scheduled for release on Oct. 4.
+					// The Employment Situation report for the month of October will be issued on Nov. 8. It had been scheduled for Nov. 1."
+
+					{ 2013y / December / 6d, std::move(cal3) },
+					// to be refined: the 2014 schedule was probably published earlier (on the BLS release calendar)
+
+					{ 2019y / December / 6d, std::move(cal4) },
 					// to be refined: the 2020 schedule was probably published earlier (on the BLS release calendar)
 
-					{ 2024y / December / 6d, std::move(cal2) },
+					{ 2024y / December / 6d, std::move(cal5) },
 					// to be refined: the 2025 schedule was probably published earlier (on the BLS release calendar)
 
-					{ 2025y / October / 1d, std::move(cal3) },
+					{ 2025y / October / 1d, std::move(cal6) },
 					// https://www.npr.org/2025/10/01/nx-s1-5558020/government-shutdown-economic-data-jobs-inflation (October 1, 2025, 7:00 AM ET)
 					// "A key report on the job market will not be published on Friday, as scheduled, as a result of the government shutdown.
 					// The agency says that during the shutdown, it will not collect, process or share economic data."
 					// (the lapse in appropriations started on October 1, 2025, and the DOL contingency plan of September 26, 2025 said
 					// "Economic data that are scheduled to be released during the lapse will not be released.")
 
-					{ 2025y / November / 14d, std::move(cal4) },
+					{ 2025y / November / 14d, std::move(cal7) },
 					// https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm (the page is not dated, the change was reported on November 14, 2025,
 					// e.g. https://news.bgov.com/capital-markets/bls-says-september-us-jobs-report-will-be-released-nov-20-1)
 					// Employment Situation September 2025, previously scheduled Friday, October 3, 2025, revised Thursday, November 20, 2025
 
-					{ 2025y / November / 19d, std::move(cal5) },
+					{ 2025y / November / 19d, std::move(cal8) },
 					// https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm (the page is not dated, the change was reported on November 19, 2025,
 					// e.g. https://www.cnbc.com/2025/11/19/bls-october-jobs-data.html)
 					// "BLS will not publish an October 2025 Employment Situation news release." (previously scheduled Friday, November 7, 2025)
 					// Employment Situation November 2025, previously scheduled Friday, December 5, 2025, revised Tuesday, December 16, 2025
 
-					{ 2026y / February / 2d, std::move(cal6) },
+					{ 2026y / February / 2d, std::move(cal9) },
 					// "The Employment Situation release for January 2026 will not be released as scheduled on Friday, February 6, 2026.
 					// The release will be rescheduled upon the resumption of government funding."
 
-					{ 2026y / February / 4d, std::move(cal7) },
+					{ 2026y / February / 4d, std::move(cal10) },
 					// https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm
 				};
 			};
