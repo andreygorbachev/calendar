@@ -106,7 +106,7 @@ namespace gregorian
 			static_assert(2023y / May / 1d == p.get_from());
 		}
 
-		TEST(period, get_unti)
+		TEST(period, get_until)
 		{
 			constexpr auto p = period{ 2023y / May / 1d, 2023y / May / 31d };
 
