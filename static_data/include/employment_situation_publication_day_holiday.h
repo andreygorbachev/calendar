@@ -100,7 +100,7 @@ namespace gregorian
 			const auto release_month = release_year_month_day.month();
 			const auto release_day = release_year_month_day.day();
 			if ((_12th_of_reference_month_weekday == std::chrono::Sunday && days_in_reference_month <= 30u) ||
-				(release_month == std::chrono::January && (release_day == std::chrono::day{ 1u } || release_day == std::chrono::day{ 2u } || release_day == std::chrono::day{ 1u }))
+				(release_month == std::chrono::January && (release_day == std::chrono::day{ 1u } || release_day == std::chrono::day{ 2u } || release_day == std::chrono::day{ 3u }))
 			)
 				release_date = release_year / release_month / std::chrono::Friday[2];
 
