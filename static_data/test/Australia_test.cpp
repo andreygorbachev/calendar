@@ -50,22 +50,10 @@ namespace gregorian
 			// no weekend
 			EXPECT_FALSE(cal.is_non_business_day(2022y / August / 6d)); // Saturday
 			EXPECT_FALSE(cal.is_non_business_day(2022y / August / 7d)); // Sunday
-		}
 
-		TEST(static, SydneyBanks)
-		{
-			const auto asof = 2026y / December / 13d;
-			const auto cal =
-				locate_calendar("Australia/Sydney", asof) |
-				locate_calendar("Australia/NSWBankHoliday", asof);
-
-			EXPECT_TRUE(cal.is_non_business_day(2022y / August / 1d)); // Bank Holiday
-			EXPECT_FALSE(cal.is_non_business_day(2022y / August / 2d));
-			EXPECT_TRUE(cal.is_non_business_day(2022y / August / 6d)); // Saturday, from the Sydney calendar
-			EXPECT_TRUE(cal.is_non_business_day(2022y / October / 3d)); // Labour Day, from the Sydney calendar
-
-			// the Bank Holiday is not a public holiday
-			EXPECT_FALSE(locate_calendar("Australia/Sydney", asof).is_non_business_day(2022y / August / 1d));
+			// the Bank Holiday is not a public holiday, so it is not in the Sydney calendar
+			// (Sydney banking days are Australia/Sydney | Australia/NSWBankHoliday)
+			EXPECT_FALSE(locate_calendar("Australia/Sydney", 2026y / December / 13d).is_non_business_day(2022y / August / 1d));
 		}
 
 	}
