@@ -76,6 +76,20 @@ namespace gregorian
 		{
 			auto holidays = schedule::dates{
 
+				// 2025 from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
+
+				2025y / January / 1d, // New Year's Day
+				2025y / January / 2d, // Day after New Year's Day
+				2025y / February / 6d, // Waitangi Day
+				2025y / April / 18d, // Good Friday
+				2025y / April / 21d, // Easter Monday
+				2025y / April / 25d, // ANZAC Day
+				2025y / June / 2d, // King's Birthday
+				2025y / June / 20d, // Matariki
+				2025y / October / 27d, // Labour Day
+				2025y / December / 25d, // Christmas Day
+				2025y / December / 26d, // Boxing Day
+
 				// 2026 and 2027 from https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates
 				// (the page gives "Saturday 25 April or Monday 26 April" for ANZAC Day 2027, but 25 April 2027 is a Sunday)
 
@@ -105,7 +119,7 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2026y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
+				days_period{ 2025y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
