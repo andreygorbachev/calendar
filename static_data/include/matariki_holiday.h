@@ -338,7 +338,7 @@ namespace gregorian
 
 
 		// our best guess at the Committee's method (it does not reproduce all the dates in Schedule 1 yet)
-		inline auto _calculate_matariki(const std::chrono::year& y) noexcept -> std::chrono::year_month_day
+		inline auto _matariki(const std::chrono::year& y) noexcept -> std::chrono::year_month_day
 		{
 			// Pipiri: the first last quarter whose date in New Zealand is on or after 19 June
 			// (the earliest start of a Tangaroa lunar period in Schedule 1, in 2025 and 2044)
@@ -406,7 +406,7 @@ namespace gregorian
 			if (first <= y && y <= last)
 				return known[static_cast<std::size_t>((y - first).count())];
 			else
-				return _calculate_matariki(y);
+				return _matariki(y);
 		}
 
 
