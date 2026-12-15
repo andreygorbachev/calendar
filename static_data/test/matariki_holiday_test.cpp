@@ -42,10 +42,111 @@ namespace gregorian
 			minutes delta_t; // TD - UT
 		};
 
+		struct _matariki_row final
+		{
+			year_month_day tangaroa_start; // from the Committee's report
+			year_month_day holiday; // from Schedule 1 of the Act
+		};
+
+		// Tangaroa lunar periods from the Matariki Advisory Committee, "Matariki Dates 2022 - 2052", Final Report V2, 21 May 2021, and
+		// holidays from Schedule 1 of Te Kahui o Matariki Public Holiday Act 2022 (the same as in the report)
+		static const auto _matariki_rows = std::vector<_matariki_row>{
+				{ 2022y / June / 21d, 2022y / June / 24d },
+				{ 2023y / July / 10d, 2023y / July / 14d },
+				{ 2024y / June / 29d, 2024y / June / 28d },
+				{ 2025y / June / 19d, 2025y / June / 20d },
+				{ 2026y / July / 8d, 2026y / July / 10d },
+				{ 2027y / June / 27d, 2027y / June / 25d },
+				{ 2028y / July / 15d, 2028y / July / 14d },
+				{ 2029y / July / 4d, 2029y / July / 6d },
+				{ 2030y / June / 23d, 2030y / June / 21d },
+				{ 2031y / July / 11d, 2031y / July / 11d },
+				{ 2032y / June / 30d, 2032y / July / 2d },
+				{ 2033y / June / 20d, 2033y / June / 24d },
+				{ 2034y / July / 9d, 2034y / July / 7d },
+				{ 2035y / June / 29d, 2035y / June / 29d },
+				{ 2036y / July / 17d, 2036y / July / 18d },
+				{ 2037y / July / 6d, 2037y / July / 10d },
+				{ 2038y / June / 25d, 2038y / June / 25d },
+				{ 2039y / July / 13d, 2039y / July / 15d },
+				{ 2040y / July / 1d, 2040y / July / 6d },
+				{ 2041y / July / 21d, 2041y / July / 19d },
+				{ 2042y / July / 10d, 2042y / July / 11d },
+				{ 2043y / June / 30d, 2043y / July / 3d },
+				{ 2044y / June / 19d, 2044y / June / 24d },
+				{ 2045y / July / 7d, 2045y / July / 7d },
+				{ 2046y / June / 26d, 2046y / June / 29d },
+				{ 2047y / July / 15d, 2047y / July / 19d },
+				{ 2048y / July / 3d, 2048y / July / 3d },
+				{ 2049y / June / 22d, 2049y / June / 25d },
+				{ 2050y / July / 11d, 2050y / July / 15d },
+				{ 2051y / July / 1d, 2051y / June / 30d },
+				{ 2052y / June / 20d, 2052y / June / 21d },
+		};
+
+		// our best guess rule differs from Schedule 1 in these years (we have asked Professor Rangi Matamua about them on 14 December 2026):
+		// - 2041: the June last quarter (21 June) is not used, as Matariki was taken as not yet visible (so the extra month Ruhanui was added),
+		//   and the Tangaroa period starts on 21 July although the last quarter is on 20 July (at 21:13 NZST)
+		// - 2040 and 2044: the Tangaroa period is from Sunday to Wednesday, and the later Friday is in Schedule 1, but our rule takes the earlier one
+		//   (as Schedule 1 does in 2027, 2030, 2034 and 2041)
+		static auto _matariki_differs(const year y) -> bool
+		{
+			return y == 2040y || y == 2041y || y == 2044y;
+		}
+
+
+		TEST(_tangaroa_start, _tangaroa_start)
+		{
+			for (const auto& r : _matariki_rows)
+			{
+				const auto start = _tangaroa_start(_last_quarter_moon(sys_days{ r.tangaroa_start }));
+				if (r.tangaroa_start.year() == 2041y)
+					EXPECT_EQ(2041y / July / 20d, year_month_day{ start }); // the report has 21 July (see above)
+				else
+					EXPECT_EQ(r.tangaroa_start, year_month_day{ start });
+			}
+		}
+
+		TEST(_closest_friday, _closest_friday)
+		{
+			for (const auto& r : _matariki_rows)
+			{
+				const auto friday = year_month_day{ _closest_friday(sys_days{ r.tangaroa_start }) };
+				if (r.holiday.year() == 2040y)
+					EXPECT_EQ(2040y / June / 29d, friday); // Schedule 1 has 6 July (see above)
+				else if (r.holiday.year() == 2044y)
+					EXPECT_EQ(2044y / June / 17d, friday); // Schedule 1 has 24 June (see above)
+				else
+					EXPECT_EQ(r.holiday, friday);
+			}
+		}
+
+		TEST(_matariki_holiday, make_holiday)
+		{
+			for (const auto& r : _matariki_rows)
+			{
+				const auto h = _Matariki.make_holiday(r.holiday.year());
+				EXPECT_EQ(Friday, weekday{ h });
+				if (_matariki_differs(r.holiday.year()))
+					EXPECT_NE(r.holiday, h);
+				else
+					EXPECT_EQ(r.holiday, h);
+			}
+
+			// what our best guess gives in the years it differs from Schedule 1
+			EXPECT_EQ(2040y / June / 29d, _Matariki.make_holiday(2040y)); // Schedule 1: 6 July
+			EXPECT_EQ(2041y / June / 21d, _Matariki.make_holiday(2041y)); // Schedule 1: 19 July
+			EXPECT_EQ(2044y / June / 17d, _Matariki.make_holiday(2044y)); // Schedule 1: 24 June
+
+			// the first year after Schedule 1 (our best guess only, as the date is not set yet) - checked by hand against NASA's moon phases:
+			// the June last quarter is on 9 June 14:19 UT (10 June in New Zealand, before 19 June), so the next one is taken,
+			// 9 July 01:47 UT (9 July 13:47 NZST, a Wednesday), and the closest Friday to 9 - 12 July is 11 July
+			EXPECT_EQ(2053y / July / 11d, _Matariki.make_holiday(2053y));
+		}
+
 		TEST(_last_quarter_moon, _last_quarter_moon1)
 		{
-			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 49 "Phases of the Moon",
-			// Example 49.a - the New Moon of February 1977 (used here for the parts shared by all phases)
+			// Meeus, Example 49.a - the New Moon of February 1977 (used here for the parts shared by all phases)
 			const auto k = std::round(_k_approximate(1977.13)); // a new moon, so an integer
 			EXPECT_EQ(-283.0, k);
 
@@ -65,8 +166,7 @@ namespace gregorian
 
 		TEST(_last_quarter_moon, _last_quarter_moon2)
 		{
-			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 49 "Phases of the Moon",
-			// Example 49.b - the first Last Quarter of A.D. 2044
+			// Meeus, Example 49.b - the first Last Quarter of A.D. 2044
 			EXPECT_NEAR(544.21, _k_approximate(2044.0), 0.005);
 
 			// the first Last Quarter of the year is the one after k = 544.21, so k = 544.75 is used in the example
