@@ -58,7 +58,10 @@ namespace gregorian
 		// the dates of the public holidays are in section 44(1) of the Holidays Act 2003 (version as at 20 December 2023 - https://www.legislation.govt.nz/act/public/2003/129/en/latest),
 		// e.g. the Sovereign's birthday is "observed on the first Monday in June" and Labour Day is "the fourth Monday in October",
 		// and Matariki is on the dates in Schedule 1 of Te Kahui o Matariki Public Holiday Act 2022 (listed up to 2052)
-		// (the Holidays Act 2003 is to be replaced by the Employment Leave Act 2026 from 6 August 2028)
+		// (the Holidays Act 2003 is to be replaced by the Employment Leave Act 2026 from 6 August 2028 - https://legislation.govt.nz/act/public/2026/48/en/latest/ -
+		// which keeps the same public holidays and the same rules for them, renumbered: section 44(1) becomes section 52(1) (in a different order),
+		// section 44(4) becomes section 52(2), section 45 becomes section 59 and section 45A becomes section 60;
+		// it changes who is entitled to a public holiday and how it is paid (the "otherwise working day" test), but not the days, so no new calendar version is needed)
 		//
 		// when Christmas Day, Boxing Day, New Year's Day or 2 January falls on a weekend (section 45), or Waitangi Day or ANZAC Day does (section 45A, from 1 January 2014),
 		// the public holiday is on the weekend day for an employee who would otherwise work on that day,
@@ -117,6 +120,7 @@ namespace gregorian
 		//   Easter Monday is not in this calendar, so Following does not move ANZAC Day on to the Tuesday)
 		// the other holidays are never on a weekend, and if 2 holidays fall on the same day they are treated as 1 day (section 44(4)),
 		// which combining the schedules does (as for ANZAC Day and Easter Monday in 2011, both on Monday 25 April, with no additional day)
+		// (from 6 August 2028: sections 59, 60 and 52(2) of the Employment Leave Act 2026, with the same wording)
 		static auto _make_New_Zealand_generated_schedule(
 			util::years_period period
 		) -> schedule
@@ -126,12 +130,12 @@ namespace gregorian
 			const auto AnzacDay = named_holiday{ April / 25d }; // ANZAC Day Act 1966
 
 			const auto rules_moved = annual_holiday_storage{
-				&NewYearsDay, // section 44(1)(c), moved under section 45
-				&DayAfterNewYearsDay, // section 44(1)(d), moved under section 45
-				&WaitangiDay, // section 44(1)(e), moved under section 45A
-				&AnzacDay, // section 44(1)(h), moved under section 45A
-				&ChristmasDay, // section 44(1)(a), moved under section 45
-				&BoxingDay, // section 44(1)(b), moved under section 45
+				&NewYearsDay, // section 44(1)(c), moved under section 45 (from 6 August 2028: section 52(1)(a), section 59)
+				&DayAfterNewYearsDay, // section 44(1)(d), moved under section 45 (section 52(1)(b), section 59)
+				&WaitangiDay, // section 44(1)(e), moved under section 45A (section 52(1)(c), section 60)
+				&AnzacDay, // section 44(1)(h), moved under section 45A (section 52(1)(f), section 60)
+				&ChristmasDay, // section 44(1)(a), moved under section 45 (section 52(1)(j), section 59)
+				&BoxingDay, // section 44(1)(b), moved under section 45 (section 52(1)(k), section 59)
 			};
 
 			auto cal1 = calendar{
@@ -147,11 +151,11 @@ namespace gregorian
 			const auto LabourDay = weekday_indexed_holiday{ October / Monday[4] }; // "the fourth Monday in October"
 
 			const auto rules_not_moved = annual_holiday_storage{
-				&GoodFriday, // section 44(1)(f)
-				&EasterMonday, // section 44(1)(g)
-				&KingsBirthday, // section 44(1)(i) - always a Monday
-				&_Matariki, // section 44(1)(ia) - always a Friday
-				&LabourDay, // section 44(1)(j) - always a Monday
+				&GoodFriday, // section 44(1)(f) (from 6 August 2028: section 52(1)(d))
+				&EasterMonday, // section 44(1)(g) (section 52(1)(e))
+				&KingsBirthday, // section 44(1)(i) (section 52(1)(g)) - always a Monday
+				&_Matariki, // section 44(1)(ia) (section 52(1)(h)) - always a Friday
+				&LabourDay, // section 44(1)(j) (section 52(1)(i)) - always a Monday
 			};
 
 			const auto s2 = make_holiday_schedule(
@@ -164,7 +168,7 @@ namespace gregorian
 
 		auto make_New_Zealand_calendar_versions() -> _calendar_versions
 		{
-			// ToDo: the generated part follows the Holidays Act 2003, which is to be replaced by the Employment Leave Act 2026 from 6 August 2028 - to be checked
+			// the generated part follows the Holidays Act 2003, and the Employment Leave Act 2026 from 6 August 2028, which gives the same days (see above)
 			// (history before 2026 to be added)
 			auto cal = calendar{
 				SaturdaySundayWeekend,
