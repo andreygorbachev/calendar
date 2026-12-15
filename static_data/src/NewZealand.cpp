@@ -76,7 +76,19 @@ namespace gregorian
 		{
 			auto holidays = schedule::dates{
 
-				// 2025 from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
+				// 2024 and 2025 from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
+
+				2024y / January / 1d, // New Year's Day
+				2024y / January / 2d, // Day after New Year's Day
+				2024y / February / 6d, // Waitangi Day
+				2024y / March / 29d, // Good Friday
+				2024y / April / 1d, // Easter Monday
+				2024y / April / 25d, // ANZAC Day
+				2024y / June / 3d, // King's Birthday
+				2024y / June / 28d, // Matariki
+				2024y / October / 28d, // Labour Day
+				2024y / December / 25d, // Christmas Day
+				2024y / December / 26d, // Boxing Day
 
 				2025y / January / 1d, // New Year's Day
 				2025y / January / 2d, // Day after New Year's Day
@@ -119,7 +131,7 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2025y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
+				days_period{ 2024y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
