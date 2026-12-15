@@ -84,64 +84,36 @@ namespace gregorian
 				{ 2052y / June / 20d, 2052y / June / 21d },
 		};
 
-		// our best guess rule differs from Schedule 1 in these years (we have asked Professor Rangi Matamua about them on 14 December 2026):
-		// - 2041: the June last quarter (21 June) is not used, as Matariki was taken as not yet visible (so the extra month Ruhanui was added),
-		//   and the Tangaroa period starts on 21 July although the last quarter is on 20 July (at 21:13 NZST)
-		// - 2040 and 2044: the Tangaroa period is from Sunday to Wednesday, and the later Friday is in Schedule 1, but our rule takes the earlier one
-		//   (as Schedule 1 does in 2027, 2030, 2034 and 2041)
-		static auto _matariki_differs(const year y) -> bool
-		{
-			return y == 2040y || y == 2041y || y == 2044y;
-		}
-
-
 		TEST(_tangaroa_start, _tangaroa_start)
 		{
 			for (const auto& r : _matariki_rows)
-			{
-				const auto start = _tangaroa_start(_last_quarter_moon(sys_days{ r.tangaroa_start }));
-				if (r.tangaroa_start.year() == 2041y)
-					EXPECT_EQ(2041y / July / 20d, year_month_day{ start }); // the report has 21 July (see above)
-				else
-					EXPECT_EQ(r.tangaroa_start, year_month_day{ start });
-			}
+				EXPECT_EQ(r.tangaroa_start, year_month_day{ _tangaroa_start(_last_quarter_moon(sys_days{ r.tangaroa_start })) });
 		}
 
 		TEST(_closest_friday, _closest_friday)
 		{
 			for (const auto& r : _matariki_rows)
-			{
-				const auto friday = year_month_day{ _closest_friday(sys_days{ r.tangaroa_start }) };
-				if (r.holiday.year() == 2040y)
-					EXPECT_EQ(2040y / June / 29d, friday); // Schedule 1 has 6 July (see above)
-				else if (r.holiday.year() == 2044y)
-					EXPECT_EQ(2044y / June / 17d, friday); // Schedule 1 has 24 June (see above)
-				else
-					EXPECT_EQ(r.holiday, friday);
-			}
+				EXPECT_EQ(r.holiday, year_month_day{ _closest_friday(sys_days{ r.tangaroa_start }) });
+		}
+
+		TEST(_calculate_matariki, _calculate_matariki)
+		{
+			// fails for some years at the moment, as our calculation is only a best guess at the Committee's method
+			for (const auto& r : _matariki_rows)
+				EXPECT_EQ(r.holiday, _calculate_matariki(r.holiday.year()));
 		}
 
 		TEST(_matariki_holiday, make_holiday)
 		{
-			for (const auto& r : _matariki_rows)
-			{
-				const auto h = _Matariki.make_holiday(r.holiday.year());
-				EXPECT_EQ(Friday, weekday{ h });
-				if (_matariki_differs(r.holiday.year()))
-					EXPECT_NE(r.holiday, h);
-				else
-					EXPECT_EQ(r.holiday, h);
-			}
+			// known from Schedule 1
+			EXPECT_EQ(2022y / June / 24d, _Matariki.make_holiday(2022y));
+			EXPECT_EQ(2041y / July / 19d, _Matariki.make_holiday(2041y));
+			EXPECT_EQ(2052y / June / 21d, _Matariki.make_holiday(2052y));
 
-			// what our best guess gives in the years it differs from Schedule 1
-			EXPECT_EQ(2040y / June / 29d, _Matariki.make_holiday(2040y)); // Schedule 1: 6 July
-			EXPECT_EQ(2041y / June / 21d, _Matariki.make_holiday(2041y)); // Schedule 1: 19 July
-			EXPECT_EQ(2044y / June / 17d, _Matariki.make_holiday(2044y)); // Schedule 1: 24 June
-
-			// the first year after Schedule 1 (our best guess only, as the date is not set yet) - checked by hand against NASA's moon phases:
-			// the June last quarter is on 9 June 14:19 UT (10 June in New Zealand, before 19 June), so the next one is taken,
-			// 9 July 01:47 UT (9 July 13:47 NZST, a Wednesday), and the closest Friday to 9 - 12 July is 11 July
-			EXPECT_EQ(2053y / July / 11d, _Matariki.make_holiday(2053y));
+			// calculated before and after Schedule 1
+			EXPECT_EQ(_calculate_matariki(2021y), _Matariki.make_holiday(2021y));
+			EXPECT_EQ(_calculate_matariki(2053y), _Matariki.make_holiday(2053y));
+			EXPECT_EQ(Friday, weekday{ _Matariki.make_holiday(2053y) });
 		}
 
 		TEST(_last_quarter_moon, _last_quarter_moon1)

@@ -22,7 +22,9 @@
 
 #include <annual_holiday_interface.h>
 
+#include <array>
 #include <chrono>
+#include <cstddef>
 #include <numbers>
 #include <cmath>
 #include <ranges>
@@ -37,9 +39,9 @@ namespace gregorian
 		// Matariki public holiday (New Zealand): the Friday closest to the Tangaroa lunar period of the lunar month Pipiri
 		// (see the Matariki Advisory Committee, "Matariki Dates 2022 - 2052", Final Report V2, 21 May 2021)
 		//
-		// the dates for 2022 to 2052 are set by law (Schedule 1 of Te Kahui o Matariki Public Holiday Act 2022), so the rule below is only our best guess
-		// for the years after that - the Committee's method also depends on the sighting of Matariki and on its judgement,
-		// so the rule does not reproduce all the dates in Schedule 1 (we have asked Professor Rangi Matamua about the differences)
+		// the dates for 2022 to 2052 are set by law (Schedule 1 of Te Kahui o Matariki Public Holiday Act 2022), so they are known outright,
+		// and only the dates before and after that are calculated - the calculation is our best guess, as the Committee's method
+		// also depends on the sighting of Matariki and on its judgement (we have asked Professor Rangi Matamua about it)
 		//
 		// internal functions used by it are below the class
 
@@ -335,6 +337,21 @@ namespace gregorian
 		}
 
 
+		// our best guess at the Committee's method (it does not reproduce all the dates in Schedule 1 yet)
+		inline auto _calculate_matariki(const std::chrono::year& y) noexcept -> std::chrono::year_month_day
+		{
+			// Pipiri: the first last quarter whose date in New Zealand is on or after 19 June
+			// (the earliest start of a Tangaroa lunar period in Schedule 1, in 2025 and 2044)
+			const auto earliest_start = std::chrono::sys_days{ y / std::chrono::June / std::chrono::day{ 19u } };
+
+			auto start = _tangaroa_start(_last_quarter_moon(earliest_start));
+			if (start < earliest_start)
+				start = _tangaroa_start(_last_quarter_moon(start + std::chrono::days{ 29 })); // the next last quarter (a lunar month is 29.27 to 29.84 days)
+
+			return _closest_friday(start);
+		}
+
+
 		class _matariki_holiday final : public annual_holiday // should it be generalized and moved to annual_holidays.h?
 		{
 
@@ -347,15 +364,49 @@ namespace gregorian
 
 		inline /*constexpr*/ auto _matariki_holiday::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 		{
-			// our best guess for Pipiri: the first last quarter whose date in New Zealand is on or after 19 June
-			// (the earliest start of a Tangaroa lunar period in Schedule 1, in 2025 and 2044)
-			const auto earliest_start = std::chrono::sys_days{ y / std::chrono::June / std::chrono::day{ 19u } };
+			using namespace std::chrono;
 
-			auto start = _tangaroa_start(_last_quarter_moon(earliest_start));
-			if (start < earliest_start)
-				start = _tangaroa_start(_last_quarter_moon(start + std::chrono::days{ 29 })); // the next last quarter (a lunar month is 29.27 to 29.84 days)
+			// Schedule 1 of Te Kahui o Matariki Public Holiday Act 2022 (the same as in the Committee's report)
+			constexpr auto known = std::array{
+				2022y / June / 24d,
+				2023y / July / 14d,
+				2024y / June / 28d,
+				2025y / June / 20d,
+				2026y / July / 10d,
+				2027y / June / 25d,
+				2028y / July / 14d,
+				2029y / July / 6d,
+				2030y / June / 21d,
+				2031y / July / 11d,
+				2032y / July / 2d,
+				2033y / June / 24d,
+				2034y / July / 7d,
+				2035y / June / 29d,
+				2036y / July / 18d,
+				2037y / July / 10d,
+				2038y / June / 25d,
+				2039y / July / 15d,
+				2040y / July / 6d,
+				2041y / July / 19d,
+				2042y / July / 11d,
+				2043y / July / 3d,
+				2044y / June / 24d,
+				2045y / July / 7d,
+				2046y / June / 29d,
+				2047y / July / 19d,
+				2048y / July / 3d,
+				2049y / June / 25d,
+				2050y / July / 15d,
+				2051y / June / 30d,
+				2052y / June / 21d,
+			};
 
-			return _closest_friday(start);
+			const auto first = known.front().year();
+			const auto last = known.back().year();
+			if (first <= y && y <= last)
+				return known[static_cast<std::size_t>((y - first).count())];
+			else
+				return _calculate_matariki(y);
 		}
 
 
