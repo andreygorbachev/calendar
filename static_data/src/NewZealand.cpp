@@ -72,7 +72,7 @@ namespace gregorian
 		// so they are not included here - to be added later as separate calendars for Pacific/Auckland and Pacific/Wellington
 		// (other anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland and Chatham Islands)
 
-		// part0 - 2012 to 2013 (common for all versions)
+		// part0 - 2011 to 2013 (common for all versions)
 		//
 		// part1 - 2014 to 2021 (common for all versions after section 45A was passed)
 		//
@@ -108,6 +108,16 @@ namespace gregorian
 
 				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
 
+				2011y / January / 3d, // New Year's Day ("Saturday 1 January or Monday 3 January" - Monday for those who do not work on Saturday)
+				2011y / January / 4d, // Day after New Year's Day ("Sunday 2 January or Tuesday 4 January" - Tuesday for those who do not work on Sunday)
+				2011y / February / 6d, // Waitangi Day (Sunday, not moved before section 45A)
+				2011y / April / 22d, // Good Friday
+				2011y / April / 25d, // Easter Monday and ANZAC Day (the same day, so a single holiday - section 44(4))
+				2011y / June / 6d, // Queen's Birthday
+				2011y / October / 24d, // Labour Day
+				2011y / December / 26d, // Boxing Day
+				2011y / December / 27d, // Christmas Day ("Sunday 25 December or Tuesday 27 December" - Tuesday for those who do not work on Sunday)
+
 				2012y / January / 2d, // Day after New Year's Day
 				2012y / January / 3d, // New Year's Day ("Sunday 1 January or Tuesday 3 January" - Tuesday for those who do not work on Sunday)
 				2012y / February / 6d, // Waitangi Day
@@ -132,7 +142,7 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2012y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
+				days_period{ 2011y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
@@ -364,10 +374,10 @@ namespace gregorian
 
 		// rules from the Holidays Act 2003 (as above) - only the moved day is held for a holiday on a weekend (an employee working from Monday to Friday)
 		//
-		// the holidays moved from a weekend are in a calendar of their own, so substitute(Following) moves each of them to the day the Act says:
+		// the holidays moved from a weekend are in calendars of their own (one for section 45, one for section 45A), so substitute(Following) moves each of them to the day the Act says:
 		// - section 45 (Christmas Day, Boxing Day, New Year's Day and 2 January): a Saturday to the following Monday, a Sunday to the following Tuesday
 		//   (the following Monday is then always taken by the other holiday of the pair, so Following gives the Tuesday)
-		// - section 45A (Waitangi Day and ANZAC Day): a Saturday or a Sunday to the following Monday
+		// - section 45A (Waitangi Day and ANZAC Day): a Saturday or a Sunday to the following Monday (before 1 January 2014 they were not moved, so they stayed on the weekend)
 		//   (even if that Monday is another public holiday - e.g. in 2038 ANZAC Day is on Sunday 25 April, so it is moved to Monday 26 April, which is Easter Monday;
 		//   Easter Monday is not in this calendar, so Following does not move ANZAC Day on to the Tuesday)
 		// the other holidays are never on a weekend, and if 2 holidays fall on the same day they are treated as 1 day (section 44(4)),
