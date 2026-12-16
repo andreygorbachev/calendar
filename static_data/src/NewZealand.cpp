@@ -72,7 +72,8 @@ namespace gregorian
 		// so they are not included here - to be added later as separate calendars for Pacific/Auckland and Pacific/Wellington
 		// (other anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland and Chatham Islands)
 
-		// part0 - 2011 to 2013 (common for all versions)
+		// part0 - 2010 to 2013 (common for all versions)
+		// (2010 is the earliest year Employment New Zealand gives)
 		//
 		// part1 - 2014 to 2021 (common for all versions after section 45A was passed)
 		//
@@ -108,6 +109,17 @@ namespace gregorian
 
 				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
 
+				2010y / January / 1d, // New Year's Day
+				2010y / January / 4d, // Day after New Year's Day ("Saturday 2 January or Monday 4 January" - Monday for those who do not work on Saturday)
+				2010y / February / 6d, // Waitangi Day (Saturday, not moved before section 45A)
+				2010y / April / 2d, // Good Friday
+				2010y / April / 5d, // Easter Monday
+				2010y / April / 25d, // ANZAC Day (Sunday, not moved before section 45A)
+				2010y / June / 7d, // Queen's Birthday
+				2010y / October / 25d, // Labour Day
+				2010y / December / 27d, // Christmas Day ("Saturday 25 December or Monday 27 December" - Monday for those who do not work on Saturday)
+				2010y / December / 28d, // Boxing Day ("Sunday 26 December or Tuesday 28 December" - Tuesday for those who do not work on Sunday)
+
 				2011y / January / 3d, // New Year's Day ("Saturday 1 January or Monday 3 January" - Monday for those who do not work on Saturday)
 				2011y / January / 4d, // Day after New Year's Day ("Sunday 2 January or Tuesday 4 January" - Tuesday for those who do not work on Sunday)
 				2011y / February / 6d, // Waitangi Day (Sunday, not moved before section 45A)
@@ -142,7 +154,7 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2011y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
+				days_period{ 2010y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
