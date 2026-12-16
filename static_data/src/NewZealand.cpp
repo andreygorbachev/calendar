@@ -72,7 +72,7 @@ namespace gregorian
 		// so they are not included here - to be added later as separate calendars for Pacific/Auckland and Pacific/Wellington
 		// (other anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland and Chatham Islands)
 
-		// part0 - 2021 (common for all versions)
+		// part0 - 2020 and 2021 (common for all versions)
 		//
 		// generated part0 - before Matariki
 		// generated part1 - after Matariki
@@ -103,6 +103,17 @@ namespace gregorian
 
 				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
 
+				2020y / January / 1d, // New Year's Day
+				2020y / January / 2d, // Day after New Year's Day
+				2020y / February / 6d, // Waitangi Day
+				2020y / April / 10d, // Good Friday
+				2020y / April / 13d, // Easter Monday
+				2020y / April / 27d, // ANZAC Day (25 April is on Saturday)
+				2020y / June / 1d, // Queen's Birthday
+				2020y / October / 26d, // Labour Day
+				2020y / December / 25d, // Christmas Day
+				2020y / December / 28d, // Boxing Day (26 December is on Saturday)
+
 				2021y / January / 1d, // New Year's Day
 				2021y / January / 4d, // Day after New Year's Day (2 January is on Saturday)
 				2021y / February / 8d, // Waitangi Day (6 February is on Saturday)
@@ -116,7 +127,7 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2021y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
+				days_period{ 2020y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
