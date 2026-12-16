@@ -72,7 +72,7 @@ namespace gregorian
 		// so they are not included here - to be added later as separate calendars for Pacific/Auckland and Pacific/Wellington
 		// (other anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland and Chatham Islands)
 
-		// part0 - 2013 (common for all versions)
+		// part0 - 2012 to 2013 (common for all versions)
 		//
 		// part1 - 2014 to 2021 (common for all versions after section 45A was passed)
 		//
@@ -108,6 +108,17 @@ namespace gregorian
 
 				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
 
+				2012y / January / 2d, // Day after New Year's Day
+				2012y / January / 3d, // New Year's Day ("Sunday 1 January or Tuesday 3 January" - Tuesday for those who do not work on Sunday)
+				2012y / February / 6d, // Waitangi Day
+				2012y / April / 6d, // Good Friday
+				2012y / April / 9d, // Easter Monday
+				2012y / April / 25d, // ANZAC Day
+				2012y / June / 4d, // Queen's Birthday
+				2012y / October / 22d, // Labour Day
+				2012y / December / 25d, // Christmas Day
+				2012y / December / 26d, // Boxing Day
+
 				2013y / January / 1d, // New Year's Day
 				2013y / January / 2d, // Day after New Year's Day
 				2013y / February / 6d, // Waitangi Day
@@ -121,7 +132,7 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2013y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
+				days_period{ 2012y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
