@@ -72,7 +72,7 @@ namespace gregorian
 		// so they are not included here - to be added later as separate calendars for Pacific/Auckland and Pacific/Wellington
 		// (other anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland and Chatham Islands)
 
-		// part0 - 2016 to 2021 (common for all versions)
+		// part0 - 2015 to 2021 (common for all versions)
 		//
 		// generated part0 - before Matariki
 		// generated part1 - after Matariki
@@ -103,9 +103,20 @@ namespace gregorian
 
 				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
 
+				2015y / January / 1d, // New Year's Day
+				2015y / January / 2d, // Day after New Year's Day
+				2015y / February / 6d, // Waitangi Day
+				2015y / April / 3d, // Good Friday
+				2015y / April / 6d, // Easter Monday
+				2015y / April / 27d, // ANZAC Day (25 April is on Saturday) - marked with "*" in the source (not explained there)
+				2015y / June / 1d, // Queen's Birthday
+				2015y / October / 26d, // Labour Day
+				2015y / December / 25d, // Christmas Day
+				2015y / December / 28d, // Boxing Day (26 December is on Saturday) - marked with "**" in the source (not explained there)
+
 				2016y / January / 1d, // New Year's Day
 				2016y / January / 4d, // Day after New Year's Day (2 January is on Saturday)
-				2016y / February / 8d, // Waitangi Day (6 February is on Saturday) - marked with an unexplained "*" in the source
+				2016y / February / 8d, // Waitangi Day (6 February is on Saturday) - marked with "*" in the source (not explained there)
 				2016y / March / 25d, // Good Friday
 				2016y / March / 28d, // Easter Monday
 				2016y / April / 25d, // ANZAC Day
@@ -171,7 +182,7 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2016y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
+				days_period{ 2015y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
