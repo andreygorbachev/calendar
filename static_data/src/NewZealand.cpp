@@ -72,10 +72,25 @@ namespace gregorian
 		// so they are not included here - to be added later as separate calendars for Pacific/Auckland and Pacific/Wellington
 		// (other anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland and Chatham Islands)
 
-		// part0 - 2014 to 2021 (common for all versions)
+		// part0 - 2013 (common for all versions)
 		//
-		// generated part0 - before Matariki
-		// generated part1 - after Matariki
+		// part1 - 2014 to 2021 (common for all versions after section 45A was passed)
+		//
+		// part2a - 2022 before Queen Elizabeth II Memorial Day
+		// (a one-off public holiday on 26 September 2022, announced by the Prime Minister on 12 September 2022 -
+		// https://www.rnz.co.nz/news/national/474609/cabinet-announces-one-off-public-holiday-to-mark-death-of-queen-elizabeth-ii -
+		// and passed by Parliament on 20 September 2022 (Queen Elizabeth II Memorial Day Bill, third reading under urgency) -
+		// https://www.rnz.co.nz/news/national/475167/law-passes-under-urgency-to-allow-public-holiday-honouring-queen)
+		//
+		// part2b - 2022 after Queen Elizabeth II Memorial Day
+		//
+		// part3 - 2023 to 2027 (common for all versions after Matariki)
+		//
+		// generated part0 - before section 45A (Waitangi Day and ANZAC Day were not moved from a weekend before 1 January 2014)
+		// (the Holidays (Full Recognition of Waitangi Day and ANZAC Day) Amendment Bill was passed by Parliament on 17 April 2013 -
+		// https://www.rnz.co.nz/news/political/133037/bill-making-some-mondays-a-holiday-passed - and came into force on 1 January 2014)
+		// generated part1 - after section 45A, before Matariki
+		// generated part2 - after Matariki
 		// (Matariki was known as a public holiday in stages:
 		// - 4 February 2021 - the Prime Minister announced the holiday and its first date, 24 June 2022 -
 		//   https://www.rnz.co.nz/news/national/435789/prime-minister-jacinda-ardern-reveals-date-of-first-matariki-public-holiday
@@ -86,18 +101,32 @@ namespace gregorian
 		// the version with Matariki starts on 7 April 2022, when Parliament decided on it (royal assent followed a few days later, as a formality),
 		// as until then the proposal could still have changed or not gone ahead - an alternative calendar could start from an announcement instead;
 		// Matariki is in all known parts from 2022, as only the versions from 7 April 2022 have known parts for those years)
-		//
-		// part1a - 2022 before Queen Elizabeth II Memorial Day
-		// (a one-off public holiday on 26 September 2022, announced by the Prime Minister on 12 September 2022 -
-		// https://www.rnz.co.nz/news/national/474609/cabinet-announces-one-off-public-holiday-to-mark-death-of-queen-elizabeth-ii -
-		// and passed by Parliament on 20 September 2022 (Queen Elizabeth II Memorial Day Bill, third reading under urgency) -
-		// https://www.rnz.co.nz/news/national/475167/law-passes-under-urgency-to-allow-public-holiday-honouring-queen)
-		//
-		// part1b - 2022 after Queen Elizabeth II Memorial Day
-		//
-		// part2 - 2023 to 2027 (common for all versions)
 
 		static auto _make_New_Zealand_known_schedule_part0() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
+
+				2013y / January / 1d, // New Year's Day
+				2013y / January / 2d, // Day after New Year's Day
+				2013y / February / 6d, // Waitangi Day
+				2013y / March / 29d, // Good Friday
+				2013y / April / 1d, // Easter Monday
+				2013y / April / 25d, // ANZAC Day
+				2013y / June / 3d, // Queen's Birthday
+				2013y / October / 28d, // Labour Day
+				2013y / December / 25d, // Christmas Day
+				2013y / December / 26d, // Boxing Day
+			};
+
+			return schedule{
+				days_period{ 2013y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_New_Zealand_known_schedule_part1() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -198,7 +227,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_New_Zealand_known_schedule_part1a() -> schedule
+		static auto _make_New_Zealand_known_schedule_part2a() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -222,7 +251,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_New_Zealand_known_schedule_part1b() -> schedule
+		static auto _make_New_Zealand_known_schedule_part2b() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -247,7 +276,7 @@ namespace gregorian
 			};
 		}
 
-		static auto _make_New_Zealand_known_schedule_part2() -> schedule
+		static auto _make_New_Zealand_known_schedule_part3() -> schedule
 		{
 			auto holidays = schedule::dates{
 
@@ -333,19 +362,16 @@ namespace gregorian
 		// the other holidays are never on a weekend, and if 2 holidays fall on the same day they are treated as 1 day (section 44(4)),
 		// which combining the schedules does (as for ANZAC Day and Easter Monday in 2011, both on Monday 25 April, with no additional day)
 		// (from 6 August 2028: sections 59, 60 and 52(2) of the Employment Leave Act 2026, with the same wording)
-		static auto _make_New_Zealand_generated_schedule_part0(
-			util::years_period period
+		static auto _make_New_Zealand_generated_schedule(
+			util::years_period period,
+			const bool waitangi_and_anzac_moved // section 45A, from 1 January 2014
 		) -> schedule
 		{
 			const auto DayAfterNewYearsDay = named_holiday{ January / 2d };
-			const auto WaitangiDay = named_holiday{ February / 6d }; // Waitangi Day Act 1976
-			const auto AnzacDay = named_holiday{ April / 25d }; // ANZAC Day Act 1966
 
-			const auto rules_moved = annual_holiday_storage{
+			const auto rules_45 = annual_holiday_storage{
 				&NewYearsDay, // section 44(1)(c), moved under section 45 (from 6 August 2028: section 52(1)(a), section 59)
 				&DayAfterNewYearsDay, // section 44(1)(d), moved under section 45 (section 52(1)(b), section 59)
-				&WaitangiDay, // section 44(1)(e), moved under section 45A (section 52(1)(c), section 60)
-				&AnzacDay, // section 44(1)(h), moved under section 45A (section 52(1)(f), section 60)
 				&ChristmasDay, // section 44(1)(a), moved under section 45 (section 52(1)(j), section 59)
 				&BoxingDay, // section 44(1)(b), moved under section 45 (section 52(1)(k), section 59)
 			};
@@ -354,10 +380,28 @@ namespace gregorian
 				SaturdaySundayWeekend,
 				make_holiday_schedule(
 					period,
-					rules_moved
+					rules_45
 				)
 			};
 			cal1.substitute(Following);
+
+			const auto WaitangiDay = named_holiday{ February / 6d }; // Waitangi Day Act 1976
+			const auto AnzacDay = named_holiday{ April / 25d }; // ANZAC Day Act 1966
+
+			const auto rules_45A = annual_holiday_storage{
+				&WaitangiDay, // section 44(1)(e), moved under section 45A (section 52(1)(c), section 60)
+				&AnzacDay, // section 44(1)(h), moved under section 45A (section 52(1)(f), section 60)
+			};
+
+			auto cal2 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_45A
+				)
+			};
+			if (waitangi_and_anzac_moved)
+				cal2.substitute(Following); // before section 45A they stayed on a Saturday or Sunday
 
 			const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[1] }; // "observed on the first Monday in June"
 			const auto LabourDay = weekday_indexed_holiday{ October / Monday[4] }; // "the fourth Monday in October"
@@ -369,16 +413,32 @@ namespace gregorian
 				&LabourDay, // section 44(1)(j) (section 52(1)(i)) - always a Monday
 			};
 
-			const auto s2 = make_holiday_schedule(
+			const auto s3 = make_holiday_schedule(
 				period,
 				rules_not_moved
 			);
 
-			return cal1.get_schedule() | s2;
+			return cal1.get_schedule() | cal2.get_schedule() | s3;
 		}
 
-		// with Matariki - section 44(1)(ia) (from 6 August 2028: section 52(1)(h)), always a Friday, so it is never moved and is simply added to part0
+		// before section 45A (Waitangi Day and ANZAC Day not moved) and before Matariki
+		static auto _make_New_Zealand_generated_schedule_part0(
+			util::years_period period
+		) -> schedule
+		{
+			return _make_New_Zealand_generated_schedule(period, false);
+		}
+
+		// after section 45A and before Matariki
 		static auto _make_New_Zealand_generated_schedule_part1(
+			util::years_period period
+		) -> schedule
+		{
+			return _make_New_Zealand_generated_schedule(period, true);
+		}
+
+		// after section 45A and after Matariki - section 44(1)(ia) (from 6 August 2028: section 52(1)(h)), always a Friday, so it is never moved and is simply added to part1
+		static auto _make_New_Zealand_generated_schedule_part2(
 			util::years_period period
 		) -> schedule
 		{
@@ -386,7 +446,7 @@ namespace gregorian
 				&_Matariki,
 			};
 
-			return _make_New_Zealand_generated_schedule_part0(period) | make_holiday_schedule(period, rules);
+			return _make_New_Zealand_generated_schedule_part1(period) | make_holiday_schedule(period, rules);
 		}
 
 		auto make_New_Zealand_calendar_versions() -> _calendar_versions
@@ -395,29 +455,39 @@ namespace gregorian
 			auto cal0 = calendar{
 				SaturdaySundayWeekend,
 				_make_New_Zealand_known_schedule_part0() +
-				_make_New_Zealand_generated_schedule_part0(years_period{ 2022y, Epoch.get_until().year() })
+				_make_New_Zealand_generated_schedule_part0(years_period{ 2014y, Epoch.get_until().year() })
 			};
 
-			auto cal1a = calendar{
+			auto cal1 = calendar{
 				SaturdaySundayWeekend,
 				_make_New_Zealand_known_schedule_part0() +
-				_make_New_Zealand_known_schedule_part1a() +
-				_make_New_Zealand_known_schedule_part2() +
-				_make_New_Zealand_generated_schedule_part1(years_period{ 2028y, Epoch.get_until().year() })
+				_make_New_Zealand_known_schedule_part1() +
+				_make_New_Zealand_generated_schedule_part1(years_period{ 2022y, Epoch.get_until().year() })
 			};
 
-			auto cal1b = calendar{
+			auto cal2a = calendar{
 				SaturdaySundayWeekend,
 				_make_New_Zealand_known_schedule_part0() +
-				_make_New_Zealand_known_schedule_part1b() +
-				_make_New_Zealand_known_schedule_part2() +
-				_make_New_Zealand_generated_schedule_part1(years_period{ 2028y, Epoch.get_until().year() })
+				_make_New_Zealand_known_schedule_part1() +
+				_make_New_Zealand_known_schedule_part2a() +
+				_make_New_Zealand_known_schedule_part3() +
+				_make_New_Zealand_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+			};
+
+			auto cal2b = calendar{
+				SaturdaySundayWeekend,
+				_make_New_Zealand_known_schedule_part0() +
+				_make_New_Zealand_known_schedule_part1() +
+				_make_New_Zealand_known_schedule_part2b() +
+				_make_New_Zealand_known_schedule_part3() +
+				_make_New_Zealand_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			return {
 				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-				{ 2022y / April / 7d, std::move(cal1a) }, // Parliament passed Te Kahui o Matariki Public Holiday Bill - announced earlier (see above)
-				{ 2022y / September / 12d, std::move(cal1b) }, // so the new calendar is available from the day of announcement (as for UK calendars) - passed by Parliament on 20 September 2022 (see above)
+				{ 2013y / April / 17d, std::move(cal1) }, // Parliament passed the Holidays (Full Recognition of Waitangi Day and ANZAC Day) Amendment Bill (see above)
+				{ 2022y / April / 7d, std::move(cal2a) }, // Parliament passed Te Kahui o Matariki Public Holiday Bill - announced earlier (see above)
+				{ 2022y / September / 12d, std::move(cal2b) }, // so the new calendar is available from the day of announcement (as for UK calendars) - passed by Parliament on 20 September 2022 (see above)
 			};
 		}
 
