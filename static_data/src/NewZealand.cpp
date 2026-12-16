@@ -76,13 +76,22 @@ namespace gregorian
 		//
 		// generated part0 - before Matariki
 		// generated part1 - after Matariki
-		// (Te Kahui o Matariki Public Holiday Act 2022 received royal assent on 11 April 2022, so Matariki is in all known parts from 2022,
-		// as no version before that covers those years by known dates)
+		// (Matariki was known as a public holiday in stages:
+		// - 4 February 2021 - the Prime Minister announced the holiday and its first date, 24 June 2022 -
+		//   https://www.rnz.co.nz/news/national/435789/prime-minister-jacinda-ardern-reveals-date-of-first-matariki-public-holiday
+		// - 2 July 2021 - the Government announced the dates for 2022 to 2052 (proposed, as the Bill was still to be introduced) -
+		//   https://www.rnz.co.nz/news/national/445990/matariki-public-holiday-dates-for-next-30-years-announced
+		// - 7 April 2022 - Parliament passed Te Kahui o Matariki Public Holiday Bill (third reading) -
+		//   https://thespinoff.co.nz/politics/07-04-2022/matariki-holiday-officially-on-the-calendar-as-bill-passes-its-final-reading
+		// the version with Matariki starts on 7 April 2022, when Parliament decided on it (royal assent followed a few days later, as a formality),
+		// as until then the proposal could still have changed or not gone ahead - an alternative calendar could start from an announcement instead;
+		// Matariki is in all known parts from 2022, as only the versions from 7 April 2022 have known parts for those years)
 		//
 		// part1a - 2022 before Queen Elizabeth II Memorial Day
 		// (a one-off public holiday on 26 September 2022, announced by the Prime Minister on 12 September 2022 -
 		// https://www.rnz.co.nz/news/national/474609/cabinet-announces-one-off-public-holiday-to-mark-death-of-queen-elizabeth-ii -
-		// and set by the Queen Elizabeth II Memorial Day Act 2022, which received royal assent on 21 September 2022)
+		// and passed by Parliament on 20 September 2022 (Queen Elizabeth II Memorial Day Bill, third reading under urgency) -
+		// https://www.rnz.co.nz/news/national/475167/law-passes-under-urgency-to-allow-public-holiday-honouring-queen)
 		//
 		// part1b - 2022 after Queen Elizabeth II Memorial Day
 		//
@@ -330,8 +339,8 @@ namespace gregorian
 
 			return {
 				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-				{ 2022y / April / 11d, std::move(cal1a) }, // Te Kahui o Matariki Public Holiday Act 2022 received royal assent (as for Juneteenth in the US federal calendar)
-				{ 2022y / September / 12d, std::move(cal1b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
+				{ 2022y / April / 7d, std::move(cal1a) }, // Parliament passed Te Kahui o Matariki Public Holiday Bill - announced earlier (see above)
+				{ 2022y / September / 12d, std::move(cal1b) }, // so the new calendar is available from the day of announcement (as for UK calendars) - passed by Parliament on 20 September 2022 (see above)
 			};
 		}
 
