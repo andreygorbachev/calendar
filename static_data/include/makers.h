@@ -160,6 +160,8 @@ namespace gregorian
 
 		[[nodiscard]] auto make_Melbourne_calendar_versions() -> _calendar_versions;
 
+		// other Australian states and territories to be added later (see Australia.cpp)
+
 		// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates
 
 		[[nodiscard]] auto make_New_Zealand_calendar_versions() -> _calendar_versions;
@@ -167,8 +169,6 @@ namespace gregorian
 		[[nodiscard]] auto make_Wellington_calendar_versions() -> _calendar_versions;
 
 		[[nodiscard]] auto make_Auckland_calendar_versions() -> _calendar_versions;
-
-		// other Australian states and territories to be added later (see Australia.cpp)
 
 	}
 
