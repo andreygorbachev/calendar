@@ -70,7 +70,7 @@ namespace gregorian
 		// these calendars follow an employee working from Monday to Friday, so they hold only the Monday (or Tuesday), not the weekend day
 		//
 		// regional anniversary days are not national holidays ("observed locally by custom and practice" and "generally prescribed by regional or city councils"),
-		// so they are not included here - they are in the regional calendars (Pacific/Wellington below, Pacific/Auckland to be added later)
+		// so they are not included here - they are in the regional calendars (Pacific/Wellington and Pacific/Auckland below)
 		// (other anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland and Chatham Islands)
 
 		// part0 - 2010 to 2013 (common for all versions)
@@ -904,6 +904,317 @@ namespace gregorian
 				_make_Wellington_known_schedule_part2b() +
 				_make_Wellington_known_schedule_part3() +
 				_make_Wellington_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+			};
+
+			return {
+				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+				{ 2013y / April / 17d, std::move(cal1) }, // as Pacific/NewZealand
+				{ 2022y / April / 7d, std::move(cal2a) }, // as Pacific/NewZealand
+				{ 2022y / September / 12d, std::move(cal2b) }, // as Pacific/NewZealand
+			};
+		}
+
+
+		// Auckland - national public holidays (as Pacific/NewZealand above) and Auckland Anniversary Day
+		// (the whole province is closed on that day)
+		//
+		// Auckland Anniversary Day - section 44(1)(k) of the Holidays Act 2003 ("the day of the anniversary of a province or the day locally observed as that day"),
+		// for Auckland province (actual day 29 January), observed on the Monday nearest to the actual day
+		// (https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates)
+		//
+		// known parts - as Pacific/NewZealand known parts, plus Auckland Anniversary Day
+
+		static auto _make_Auckland_known_schedule_part0() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
+				2010y / February / 1d, // Auckland Anniversary Day
+				2011y / January / 31d, // Auckland Anniversary Day
+				2012y / January / 30d, // Auckland Anniversary Day
+				2013y / January / 28d, // Auckland Anniversary Day
+			};
+
+			return _make_New_Zealand_known_schedule_part0() | schedule{
+				days_period{ 2010y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_Auckland_known_schedule_part1() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
+				2014y / January / 27d, // Auckland Anniversary Day
+				2015y / January / 26d, // Auckland Anniversary Day
+				2016y / February / 1d, // Auckland Anniversary Day
+				2017y / January / 30d, // Auckland Anniversary Day
+				2018y / January / 29d, // Auckland Anniversary Day
+				2019y / January / 28d, // Auckland Anniversary Day
+				2020y / January / 27d, // Auckland Anniversary Day
+				2021y / February / 1d, // Auckland Anniversary Day
+			};
+
+			return _make_New_Zealand_known_schedule_part1() | schedule{
+				days_period{ 2014y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_Auckland_known_schedule_part2a() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
+				2022y / January / 31d, // Auckland Anniversary Day
+			};
+
+			return _make_New_Zealand_known_schedule_part2a() | schedule{
+				days_period{ 2022y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_Auckland_known_schedule_part2b() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
+				2022y / January / 31d, // Auckland Anniversary Day
+			};
+
+			return _make_New_Zealand_known_schedule_part2b() | schedule{
+				days_period{ 2022y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		static auto _make_Auckland_known_schedule_part3() -> schedule
+		{
+			auto holidays = schedule::dates{
+
+				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
+				2023y / January / 30d, // Auckland Anniversary Day
+				2024y / January / 29d, // Auckland Anniversary Day
+				2025y / January / 27d, // Auckland Anniversary Day
+
+				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates
+				2026y / January / 26d, // Auckland Anniversary Day
+				2027y / February / 1d, // Auckland Anniversary Day
+			};
+
+			return _make_New_Zealand_known_schedule_part3() | schedule{
+				days_period{ 2023y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		// generated parts - as Pacific/NewZealand generated parts, plus Auckland Anniversary Day
+
+		// part0 - as Pacific/NewZealand part0, plus Auckland Anniversary Day
+
+		static auto _make_Auckland_generated_schedule_part0(
+			util::years_period period
+		) -> schedule
+		{
+			const auto DayAfterNewYearsDay = named_holiday{ January / 2d };
+
+			const auto rules_45 = annual_holiday_storage{
+				&NewYearsDay, // section 44(1)(c), moved under section 45 (from 6 August 2028: section 52(1)(a), section 59)
+				&DayAfterNewYearsDay, // section 44(1)(d), moved under section 45 (section 52(1)(b), section 59)
+				&ChristmasDay, // section 44(1)(a), moved under section 45 (section 52(1)(j), section 59)
+				&BoxingDay, // section 44(1)(b), moved under section 45 (section 52(1)(k), section 59)
+			};
+
+			auto cal1 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_45
+				)
+			};
+			cal1.substitute(Following);
+
+			const auto WaitangiDay = named_holiday{ February / 6d }; // Waitangi Day Act 1976
+			const auto AnzacDay = named_holiday{ April / 25d }; // ANZAC Day Act 1966
+			const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[1] }; // "observed on the first Monday in June"
+			const auto LabourDay = weekday_indexed_holiday{ October / Monday[4] }; // "the fourth Monday in October"
+			const auto AucklandAnniversaryDay = _anniversary_day_holiday{ January / 29d }; // "observed on the Monday nearest to the actual day"
+
+			const auto rules_not_moved = annual_holiday_storage{
+				&WaitangiDay, // section 44(1)(e)
+				&GoodFriday, // section 44(1)(f)
+				&EasterMonday, // section 44(1)(g)
+				&AnzacDay, // section 44(1)(h)
+				&KingsBirthday, // section 44(1)(i) - always a Monday
+				&LabourDay, // section 44(1)(j) - always a Monday
+				&AucklandAnniversaryDay, // section 44(1)(k) - always a Monday from 26 January to 1 February, so never on another public holiday
+			};
+
+			const auto s2 = make_holiday_schedule(
+				period,
+				rules_not_moved
+			);
+
+			return cal1.get_schedule() | s2;
+		}
+
+		// part1 - as Pacific/NewZealand part1, plus Auckland Anniversary Day
+
+		static auto _make_Auckland_generated_schedule_part1(
+			util::years_period period
+		) -> schedule
+		{
+			const auto DayAfterNewYearsDay = named_holiday{ January / 2d };
+
+			const auto rules_45 = annual_holiday_storage{
+				&NewYearsDay, // section 44(1)(c), moved under section 45 (from 6 August 2028: section 52(1)(a), section 59)
+				&DayAfterNewYearsDay, // section 44(1)(d), moved under section 45 (section 52(1)(b), section 59)
+				&ChristmasDay, // section 44(1)(a), moved under section 45 (section 52(1)(j), section 59)
+				&BoxingDay, // section 44(1)(b), moved under section 45 (section 52(1)(k), section 59)
+			};
+
+			auto cal1 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_45
+				)
+			};
+			cal1.substitute(Following);
+
+			const auto WaitangiDay = named_holiday{ February / 6d }; // Waitangi Day Act 1976
+			const auto AnzacDay = named_holiday{ April / 25d }; // ANZAC Day Act 1966
+
+			const auto rules_45A = annual_holiday_storage{
+				&WaitangiDay, // section 44(1)(e), moved under section 45A (section 52(1)(c), section 60)
+				&AnzacDay, // section 44(1)(h), moved under section 45A (section 52(1)(f), section 60)
+			};
+
+			auto cal2 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_45A
+				)
+			};
+			cal2.substitute(Following);
+
+			const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[1] }; // "observed on the first Monday in June"
+			const auto LabourDay = weekday_indexed_holiday{ October / Monday[4] }; // "the fourth Monday in October"
+			const auto AucklandAnniversaryDay = _anniversary_day_holiday{ January / 29d }; // "observed on the Monday nearest to the actual day"
+
+			const auto rules_not_moved = annual_holiday_storage{
+				&GoodFriday, // section 44(1)(f) (from 6 August 2028: section 52(1)(d))
+				&EasterMonday, // section 44(1)(g) (section 52(1)(e))
+				&KingsBirthday, // section 44(1)(i) (section 52(1)(g)) - always a Monday
+				&LabourDay, // section 44(1)(j) (section 52(1)(i)) - always a Monday
+				&AucklandAnniversaryDay, // section 44(1)(k) - always a Monday from 26 January to 1 February, so never on another public holiday
+			};
+
+			const auto s3 = make_holiday_schedule(
+				period,
+				rules_not_moved
+			);
+
+			return cal1.get_schedule() | cal2.get_schedule() | s3;
+		}
+
+		// part2 - as Pacific/NewZealand part2, plus Auckland Anniversary Day
+
+		static auto _make_Auckland_generated_schedule_part2(
+			util::years_period period
+		) -> schedule
+		{
+			const auto DayAfterNewYearsDay = named_holiday{ January / 2d };
+
+			const auto rules_45 = annual_holiday_storage{
+				&NewYearsDay, // section 44(1)(c), moved under section 45 (from 6 August 2028: section 52(1)(a), section 59)
+				&DayAfterNewYearsDay, // section 44(1)(d), moved under section 45 (section 52(1)(b), section 59)
+				&ChristmasDay, // section 44(1)(a), moved under section 45 (section 52(1)(j), section 59)
+				&BoxingDay, // section 44(1)(b), moved under section 45 (section 52(1)(k), section 59)
+			};
+
+			auto cal1 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_45
+				)
+			};
+			cal1.substitute(Following);
+
+			const auto WaitangiDay = named_holiday{ February / 6d }; // Waitangi Day Act 1976
+			const auto AnzacDay = named_holiday{ April / 25d }; // ANZAC Day Act 1966
+
+			const auto rules_45A = annual_holiday_storage{
+				&WaitangiDay, // section 44(1)(e), moved under section 45A (section 52(1)(c), section 60)
+				&AnzacDay, // section 44(1)(h), moved under section 45A (section 52(1)(f), section 60)
+			};
+
+			auto cal2 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_45A
+				)
+			};
+			cal2.substitute(Following);
+
+			const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[1] }; // "observed on the first Monday in June"
+			const auto LabourDay = weekday_indexed_holiday{ October / Monday[4] }; // "the fourth Monday in October"
+			const auto AucklandAnniversaryDay = _anniversary_day_holiday{ January / 29d }; // "observed on the Monday nearest to the actual day"
+
+			const auto rules_not_moved = annual_holiday_storage{
+				&GoodFriday, // section 44(1)(f) (from 6 August 2028: section 52(1)(d))
+				&EasterMonday, // section 44(1)(g) (section 52(1)(e))
+				&KingsBirthday, // section 44(1)(i) (section 52(1)(g)) - always a Monday
+				&_Matariki, // section 44(1)(ia) (section 52(1)(h)) - always a Friday
+				&LabourDay, // section 44(1)(j) (section 52(1)(i)) - always a Monday
+				&AucklandAnniversaryDay, // section 44(1)(k) - always a Monday from 26 January to 1 February, so never on another public holiday
+			};
+
+			const auto s3 = make_holiday_schedule(
+				period,
+				rules_not_moved
+			);
+
+			return cal1.get_schedule() | cal2.get_schedule() | s3;
+		}
+
+		auto make_Auckland_calendar_versions() -> _calendar_versions
+		{
+			// the same versions as Pacific/NewZealand (the anniversary day rule was the same in all the years covered)
+			auto cal0 = calendar{
+				SaturdaySundayWeekend,
+				_make_Auckland_known_schedule_part0() +
+				_make_Auckland_generated_schedule_part0(years_period{ 2014y, Epoch.get_until().year() })
+			};
+
+			auto cal1 = calendar{
+				SaturdaySundayWeekend,
+				_make_Auckland_known_schedule_part0() +
+				_make_Auckland_known_schedule_part1() +
+				_make_Auckland_generated_schedule_part1(years_period{ 2022y, Epoch.get_until().year() })
+			};
+
+			auto cal2a = calendar{
+				SaturdaySundayWeekend,
+				_make_Auckland_known_schedule_part0() +
+				_make_Auckland_known_schedule_part1() +
+				_make_Auckland_known_schedule_part2a() +
+				_make_Auckland_known_schedule_part3() +
+				_make_Auckland_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
+			};
+
+			auto cal2b = calendar{
+				SaturdaySundayWeekend,
+				_make_Auckland_known_schedule_part0() +
+				_make_Auckland_known_schedule_part1() +
+				_make_Auckland_known_schedule_part2b() +
+				_make_Auckland_known_schedule_part3() +
+				_make_Auckland_generated_schedule_part2(years_period{ 2028y, Epoch.get_until().year() })
 			};
 
 			return {

@@ -104,8 +104,8 @@ namespace gregorian
 
 				{ "Pacific/NewZealand", make_New_Zealand_calendar_versions() }, // national public holidays (as America/USA has federal holidays), not a tzdata zone (NZ is a link to Pacific/Auckland in tzdata)
 				{ "Pacific/Wellington", make_Wellington_calendar_versions() }, // national public holidays and Wellington Anniversary Day, not a tzdata zone
-				// to be added later: Pacific/Auckland (as Pacific/Wellington),
-				// and the other regions with their own anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland
+				{ "Pacific/Auckland", make_Auckland_calendar_versions() }, // national public holidays and Auckland Anniversary Day
+				// to be added later: the other regions with their own anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland
 				// and Chatham Islands (Pacific/Chatham in tzdata, the only other New Zealand zone; the others are not tzdata zones)
 			};
 

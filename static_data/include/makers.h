@@ -166,6 +166,8 @@ namespace gregorian
 
 		[[nodiscard]] auto make_Wellington_calendar_versions() -> _calendar_versions;
 
+		[[nodiscard]] auto make_Auckland_calendar_versions() -> _calendar_versions;
+
 		// other Australian states and territories to be added later (see Australia.cpp)
 
 	}
