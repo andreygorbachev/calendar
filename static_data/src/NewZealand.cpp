@@ -73,8 +73,9 @@ namespace gregorian
 		// so they are not included here - they are in the regional calendars (Pacific/Wellington and Pacific/Auckland below)
 		// (other anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland and Chatham Islands)
 
-		// part0 - 2010 to 2013 (common for all versions)
-		// (2010 is the earliest year Employment New Zealand gives)
+		// part0 - 1999 to 2013 (common for all versions)
+		// (2010 is the earliest year Employment New Zealand gives; 1999 to 2009 are from the pages of the Department of Labour (its predecessor), as archived by the Internet Archive)
+		// (before 1 April 2004 the public holidays were under the Holidays Act 1981; the Department of Labour's dates for those years give the same days as the rules below)
 		//
 		// part1 - 2014 to 2021 (common for all versions after section 45A was passed)
 		//
@@ -107,6 +108,139 @@ namespace gregorian
 		static auto _make_New_Zealand_known_schedule_part0() -> schedule
 		{
 			auto holidays = schedule::dates{
+
+				// from the Department of Labour (archived) - https://web.archive.org/web/20000916151458/http://www.nzir.dol.govt.nz:80/rights/leave/dates/1999.html
+
+				1999y / January / 1d, // New Year's Day
+				1999y / January / 4d, // Day after New Year's Day (Saturday 2 January, moved to Monday)
+				1999y / February / 6d, // Waitangi Day (Saturday, not moved before section 45A)
+				1999y / April / 2d, // Good Friday
+				1999y / April / 5d, // Easter Monday
+				1999y / April / 25d, // ANZAC Day (Sunday, not moved before section 45A)
+				1999y / June / 7d, // Queen's Birthday
+				1999y / October / 25d, // Labour Day
+				1999y / December / 27d, // Christmas Day (Saturday 25 December, moved to Monday)
+				1999y / December / 28d, // Boxing Day (Sunday 26 December, moved to Tuesday)
+
+				// from https://web.archive.org/web/20000914053432/http://www.nzir.dol.govt.nz:80/rights/leave/dates/2000.html
+
+				2000y / January / 3d, // New Year's Day (Saturday 1 January, moved to Monday)
+				2000y / January / 4d, // Day after New Year's Day (Sunday 2 January, moved to Tuesday)
+				2000y / February / 6d, // Waitangi Day (Sunday, not moved before section 45A)
+				2000y / April / 21d, // Good Friday
+				2000y / April / 24d, // Easter Monday
+				2000y / April / 25d, // ANZAC Day
+				2000y / June / 5d, // Queen's Birthday
+				2000y / October / 23d, // Labour Day
+				2000y / December / 25d, // Christmas Day
+				2000y / December / 26d, // Boxing Day
+
+				// from https://web.archive.org/web/20000916151509/http://www.nzir.dol.govt.nz:80/rights/leave/dates/2001.html
+
+				2001y / January / 1d, // New Year's Day
+				2001y / January / 2d, // Day after New Year's Day
+				2001y / February / 6d, // Waitangi Day
+				2001y / April / 13d, // Good Friday
+				2001y / April / 16d, // Easter Monday
+				2001y / April / 25d, // ANZAC Day
+				2001y / June / 4d, // Queen's Birthday
+				2001y / October / 22d, // Labour Day
+				2001y / December / 25d, // Christmas Day
+				2001y / December / 26d, // Boxing Day
+
+				// from https://web.archive.org/web/20000916151530/http://www.nzir.dol.govt.nz:80/rights/leave/dates/2002.html
+
+				2002y / January / 1d, // New Year's Day
+				2002y / January / 2d, // Day after New Year's Day
+				2002y / February / 6d, // Waitangi Day
+				2002y / March / 29d, // Good Friday
+				2002y / April / 1d, // Easter Monday
+				2002y / April / 25d, // ANZAC Day
+				2002y / June / 3d, // Queen's Birthday
+				2002y / October / 28d, // Labour Day
+				2002y / December / 25d, // Christmas Day
+				2002y / December / 26d, // Boxing Day
+
+				// from the Department of Labour (archived) - https://web.archive.org/web/20051228123132/http://www.ers.dol.govt.nz/holidays_act_2003/dates/2003_5.html
+
+				2003y / January / 1d, // New Year's Day
+				2003y / January / 2d, // Day after New Year's Day
+				2003y / February / 6d, // Waitangi Day
+				2003y / April / 18d, // Good Friday
+				2003y / April / 21d, // Easter Monday
+				2003y / April / 25d, // ANZAC Day
+				2003y / June / 2d, // Queen's Birthday
+				2003y / October / 27d, // Labour Day
+				2003y / December / 25d, // Christmas Day
+				2003y / December / 26d, // Boxing Day
+
+				2004y / January / 1d, // New Year's Day
+				2004y / January / 2d, // Day after New Year's Day
+				2004y / February / 6d, // Waitangi Day
+				2004y / April / 9d, // Good Friday
+				2004y / April / 12d, // Easter Monday
+				2004y / April / 25d, // ANZAC Day (Sunday, not moved before section 45A)
+				2004y / June / 7d, // Queen's Birthday
+				2004y / October / 25d, // Labour Day
+				2004y / December / 27d, // Christmas Day (Saturday 25 December, moved to Monday)
+				2004y / December / 28d, // Boxing Day (Sunday 26 December, moved to Tuesday)
+
+				2005y / January / 3d, // New Year's Day (Saturday 1 January, moved to Monday)
+				2005y / January / 4d, // Day after New Year's Day (Sunday 2 January, moved to Tuesday)
+				2005y / February / 6d, // Waitangi Day (Sunday, not moved before section 45A)
+				2005y / March / 25d, // Good Friday
+				2005y / March / 28d, // Easter Monday
+				2005y / April / 25d, // ANZAC Day
+				2005y / June / 6d, // Queen's Birthday
+				2005y / October / 24d, // Labour Day
+				2005y / December / 26d, // Boxing Day
+				2005y / December / 27d, // Christmas Day (Sunday 25 December, moved to Tuesday)
+
+				// from the Department of Labour (archived) - https://web.archive.org/web/20120101203455/http://www.dol.govt.nz/er/holidaysandleave/publicholidays/publicholidaydates/past-dates.asp
+
+				2006y / January / 2d, // Day after New Year's Day
+				2006y / January / 3d, // New Year's Day (Sunday 1 January, moved to Tuesday)
+				2006y / February / 6d, // Waitangi Day
+				2006y / April / 14d, // Good Friday
+				2006y / April / 17d, // Easter Monday
+				2006y / April / 25d, // ANZAC Day
+				2006y / June / 5d, // Queen's Birthday
+				2006y / October / 23d, // Labour Day
+				2006y / December / 25d, // Christmas Day
+				2006y / December / 26d, // Boxing Day
+
+				2007y / January / 1d, // New Year's Day
+				2007y / January / 2d, // Day after New Year's Day
+				2007y / February / 6d, // Waitangi Day
+				2007y / April / 6d, // Good Friday
+				2007y / April / 9d, // Easter Monday
+				2007y / April / 25d, // ANZAC Day
+				2007y / June / 4d, // Queen's Birthday
+				2007y / October / 22d, // Labour Day
+				2007y / December / 25d, // Christmas Day
+				2007y / December / 26d, // Boxing Day
+
+				2008y / January / 1d, // New Year's Day
+				2008y / January / 2d, // Day after New Year's Day
+				2008y / February / 6d, // Waitangi Day
+				2008y / March / 21d, // Good Friday
+				2008y / March / 24d, // Easter Monday
+				2008y / April / 25d, // ANZAC Day
+				2008y / June / 2d, // Queen's Birthday
+				2008y / October / 27d, // Labour Day
+				2008y / December / 25d, // Christmas Day
+				2008y / December / 26d, // Boxing Day
+
+				2009y / January / 1d, // New Year's Day
+				2009y / January / 2d, // Day after New Year's Day
+				2009y / February / 6d, // Waitangi Day
+				2009y / April / 10d, // Good Friday
+				2009y / April / 13d, // Easter Monday
+				2009y / April / 25d, // ANZAC Day (Saturday, not moved before section 45A)
+				2009y / June / 1d, // Queen's Birthday
+				2009y / October / 26d, // Labour Day
+				2009y / December / 25d, // Christmas Day
+				2009y / December / 28d, // Boxing Day (Saturday 26 December, moved to Monday)
 
 				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
 
@@ -155,7 +289,7 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2010y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
+				days_period{ 1999y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
@@ -617,6 +751,26 @@ namespace gregorian
 		{
 			auto holidays = schedule::dates{
 
+				// from the Department of Labour (archived) - https://web.archive.org/web/20000916151458/http://www.nzir.dol.govt.nz:80/rights/leave/dates/1999.html
+
+				1999y / January / 25d, // Wellington Anniversary Day
+				2000y / January / 24d, // Wellington Anniversary Day
+				2001y / January / 22d, // Wellington Anniversary Day
+				2002y / January / 21d, // Wellington Anniversary Day
+
+				// from the Department of Labour (archived) - https://web.archive.org/web/20051228123132/http://www.ers.dol.govt.nz/holidays_act_2003/dates/2003_5.html
+
+				2003y / January / 20d, // Wellington Anniversary Day
+				2004y / January / 19d, // Wellington Anniversary Day
+				2005y / January / 24d, // Wellington Anniversary Day
+
+				// from the Department of Labour (archived) - https://web.archive.org/web/20120101203455/http://www.dol.govt.nz/er/holidaysandleave/publicholidays/publicholidaydates/past-dates.asp
+
+				2006y / January / 23d, // Wellington Anniversary Day
+				2007y / January / 22d, // Wellington Anniversary Day
+				2008y / January / 21d, // Wellington Anniversary Day
+				2009y / January / 19d, // Wellington Anniversary Day
+
 				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
 				2010y / January / 25d, // Wellington Anniversary Day
 				2011y / January / 24d, // Wellington Anniversary Day
@@ -625,7 +779,7 @@ namespace gregorian
 			};
 
 			return _make_New_Zealand_known_schedule_part0() | schedule{
-				days_period{ 2010y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
+				days_period{ 1999y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
@@ -928,6 +1082,26 @@ namespace gregorian
 		{
 			auto holidays = schedule::dates{
 
+				// from the Department of Labour (archived) - https://web.archive.org/web/20000916151458/http://www.nzir.dol.govt.nz:80/rights/leave/dates/1999.html
+
+				1999y / February / 1d, // Auckland Anniversary Day
+				2000y / January / 31d, // Auckland Anniversary Day
+				2001y / January / 29d, // Auckland Anniversary Day
+				2002y / January / 28d, // Auckland Anniversary Day
+
+				// from the Department of Labour (archived) - https://web.archive.org/web/20051228123132/http://www.ers.dol.govt.nz/holidays_act_2003/dates/2003_5.html
+
+				2003y / January / 27d, // Auckland Anniversary Day
+				2004y / January / 26d, // Auckland Anniversary Day
+				2005y / January / 31d, // Auckland Anniversary Day
+
+				// from the Department of Labour (archived) - https://web.archive.org/web/20120101203455/http://www.dol.govt.nz/er/holidaysandleave/publicholidays/publicholidaydates/past-dates.asp
+
+				2006y / January / 30d, // Auckland Anniversary Day
+				2007y / January / 29d, // Auckland Anniversary Day
+				2008y / January / 28d, // Auckland Anniversary Day
+				2009y / January / 26d, // Auckland Anniversary Day
+
 				// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/previous-years-public-holidays-and-anniversary-dates
 				2010y / February / 1d, // Auckland Anniversary Day
 				2011y / January / 31d, // Auckland Anniversary Day
@@ -936,7 +1110,7 @@ namespace gregorian
 			};
 
 			return _make_New_Zealand_known_schedule_part0() | schedule{
-				days_period{ 2010y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
+				days_period{ 1999y / FirstDayOfJanuary, 2013y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
