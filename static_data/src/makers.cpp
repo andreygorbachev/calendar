@@ -103,7 +103,8 @@ namespace gregorian
 				// to be added later: Australia/Brisbane, Australia/Adelaide, Australia/Perth, Australia/Hobart, Australia/Darwin and Canberra (Australia/Canberra is a link to Australia/Sydney in tzdata, but ACT has its own holidays)
 
 				{ "Pacific/NewZealand", make_New_Zealand_calendar_versions() }, // national public holidays (as America/USA has federal holidays), not a tzdata zone (NZ is a link to Pacific/Auckland in tzdata)
-				// to be added later: Pacific/Auckland and Pacific/Wellington (national public holidays and their regional anniversary days),
+				{ "Pacific/Wellington", make_Wellington_calendar_versions() }, // national public holidays and Wellington Anniversary Day, not a tzdata zone
+				// to be added later: Pacific/Auckland (as Pacific/Wellington),
 				// and the other regions with their own anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland
 				// and Chatham Islands (Pacific/Chatham in tzdata, the only other New Zealand zone; the others are not tzdata zones)
 			};
