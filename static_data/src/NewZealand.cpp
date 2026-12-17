@@ -386,18 +386,66 @@ namespace gregorian
 
 		// rules from the Holidays Act 2003 (as above) - only the moved day is held for a holiday on a weekend (an employee working from Monday to Friday)
 		//
-		// the holidays moved from a weekend are in calendars of their own (one for section 45, one for section 45A), so substitute(Following) moves each of them to the day the Act says:
+		// the holidays moved from a weekend are in a calendar of their own, so substitute(Following) moves each of them to the day the Act says:
 		// - section 45 (Christmas Day, Boxing Day, New Year's Day and 2 January): a Saturday to the following Monday, a Sunday to the following Tuesday
 		//   (the following Monday is then always taken by the other holiday of the pair, so Following gives the Tuesday)
-		// - section 45A (Waitangi Day and ANZAC Day): a Saturday or a Sunday to the following Monday (before 1 January 2014 they were not moved, so they stayed on the weekend)
-		//   (even if that Monday is another public holiday - e.g. in 2038 ANZAC Day is on Sunday 25 April, so it is moved to Monday 26 April, which is Easter Monday;
-		//   Easter Monday is not in this calendar, so Following does not move ANZAC Day on to the Tuesday)
-		// the other holidays are never on a weekend, and if 2 holidays fall on the same day they are treated as 1 day (section 44(4)),
+		// the other holidays are not moved, and if 2 holidays fall on the same day they are treated as 1 day (section 44(4)),
 		// which combining the schedules does (as for ANZAC Day and Easter Monday in 2011, both on Monday 25 April, with no additional day)
+		//
+		// part0 - before section 45A, so Waitangi Day and ANZAC Day are not moved (they stay on a Saturday or Sunday)
+
+		static auto _make_New_Zealand_generated_schedule_part0(
+			util::years_period period
+		) -> schedule
+		{
+			const auto DayAfterNewYearsDay = named_holiday{ January / 2d };
+
+			const auto rules_45 = annual_holiday_storage{
+				&NewYearsDay, // section 44(1)(c), moved under section 45 (from 6 August 2028: section 52(1)(a), section 59)
+				&DayAfterNewYearsDay, // section 44(1)(d), moved under section 45 (section 52(1)(b), section 59)
+				&ChristmasDay, // section 44(1)(a), moved under section 45 (section 52(1)(j), section 59)
+				&BoxingDay, // section 44(1)(b), moved under section 45 (section 52(1)(k), section 59)
+			};
+
+			auto cal1 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_45
+				)
+			};
+			cal1.substitute(Following);
+
+			const auto WaitangiDay = named_holiday{ February / 6d }; // Waitangi Day Act 1976
+			const auto AnzacDay = named_holiday{ April / 25d }; // ANZAC Day Act 1966
+			const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[1] }; // "observed on the first Monday in June"
+			const auto LabourDay = weekday_indexed_holiday{ October / Monday[4] }; // "the fourth Monday in October"
+
+			const auto rules_not_moved = annual_holiday_storage{
+				&WaitangiDay, // section 44(1)(e)
+				&GoodFriday, // section 44(1)(f)
+				&EasterMonday, // section 44(1)(g)
+				&AnzacDay, // section 44(1)(h)
+				&KingsBirthday, // section 44(1)(i) - always a Monday
+				&LabourDay, // section 44(1)(j) - always a Monday
+			};
+
+			const auto s2 = make_holiday_schedule(
+				period,
+				rules_not_moved
+			);
+
+			return cal1.get_schedule() | s2;
+		}
+
+		// part1 - as part0, but Waitangi Day and ANZAC Day are moved under section 45A (from 1 January 2014), in a calendar of their own:
+		// a Saturday or a Sunday to the following Monday, even if that Monday is another public holiday
+		// (e.g. in 2038 ANZAC Day is on Sunday 25 April, so it is moved to Monday 26 April, which is Easter Monday;
+		// Easter Monday is not in that calendar, so Following does not move ANZAC Day on to the Tuesday)
 		// (from 6 August 2028: sections 59, 60 and 52(2) of the Employment Leave Act 2026, with the same wording)
-		static auto _make_New_Zealand_generated_schedule(
-			util::years_period period,
-			const bool waitangi_and_anzac_moved // section 45A, from 1 January 2014
+
+		static auto _make_New_Zealand_generated_schedule_part1(
+			util::years_period period
 		) -> schedule
 		{
 			const auto DayAfterNewYearsDay = named_holiday{ January / 2d };
@@ -433,8 +481,7 @@ namespace gregorian
 					rules_45A
 				)
 			};
-			if (waitangi_and_anzac_moved)
-				cal2.substitute(Following); // before section 45A they stayed on a Saturday or Sunday
+			cal2.substitute(Following);
 
 			const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[1] }; // "observed on the first Monday in June"
 			const auto LabourDay = weekday_indexed_holiday{ October / Monday[4] }; // "the fourth Monday in October"
@@ -454,32 +501,64 @@ namespace gregorian
 			return cal1.get_schedule() | cal2.get_schedule() | s3;
 		}
 
-		// before section 45A (Waitangi Day and ANZAC Day not moved) and before Matariki
-		static auto _make_New_Zealand_generated_schedule_part0(
-			util::years_period period
-		) -> schedule
-		{
-			return _make_New_Zealand_generated_schedule(period, false);
-		}
+		// part2 - as part1, plus Matariki - section 44(1)(ia) (from 6 August 2028: section 52(1)(h)), always a Friday, so it is never moved
 
-		// after section 45A and before Matariki
-		static auto _make_New_Zealand_generated_schedule_part1(
-			util::years_period period
-		) -> schedule
-		{
-			return _make_New_Zealand_generated_schedule(period, true);
-		}
-
-		// after section 45A and after Matariki - section 44(1)(ia) (from 6 August 2028: section 52(1)(h)), always a Friday, so it is never moved and is simply added to part1
 		static auto _make_New_Zealand_generated_schedule_part2(
 			util::years_period period
 		) -> schedule
 		{
-			const auto rules = annual_holiday_storage{
-				&_Matariki,
+			const auto DayAfterNewYearsDay = named_holiday{ January / 2d };
+
+			const auto rules_45 = annual_holiday_storage{
+				&NewYearsDay, // section 44(1)(c), moved under section 45 (from 6 August 2028: section 52(1)(a), section 59)
+				&DayAfterNewYearsDay, // section 44(1)(d), moved under section 45 (section 52(1)(b), section 59)
+				&ChristmasDay, // section 44(1)(a), moved under section 45 (section 52(1)(j), section 59)
+				&BoxingDay, // section 44(1)(b), moved under section 45 (section 52(1)(k), section 59)
 			};
 
-			return _make_New_Zealand_generated_schedule_part1(period) | make_holiday_schedule(period, rules);
+			auto cal1 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_45
+				)
+			};
+			cal1.substitute(Following);
+
+			const auto WaitangiDay = named_holiday{ February / 6d }; // Waitangi Day Act 1976
+			const auto AnzacDay = named_holiday{ April / 25d }; // ANZAC Day Act 1966
+
+			const auto rules_45A = annual_holiday_storage{
+				&WaitangiDay, // section 44(1)(e), moved under section 45A (section 52(1)(c), section 60)
+				&AnzacDay, // section 44(1)(h), moved under section 45A (section 52(1)(f), section 60)
+			};
+
+			auto cal2 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_45A
+				)
+			};
+			cal2.substitute(Following);
+
+			const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[1] }; // "observed on the first Monday in June"
+			const auto LabourDay = weekday_indexed_holiday{ October / Monday[4] }; // "the fourth Monday in October"
+
+			const auto rules_not_moved = annual_holiday_storage{
+				&GoodFriday, // section 44(1)(f) (from 6 August 2028: section 52(1)(d))
+				&EasterMonday, // section 44(1)(g) (section 52(1)(e))
+				&KingsBirthday, // section 44(1)(i) (section 52(1)(g)) - always a Monday
+				&_Matariki, // section 44(1)(ia) (section 52(1)(h)) - always a Friday
+				&LabourDay, // section 44(1)(j) (section 52(1)(i)) - always a Monday
+			};
+
+			const auto s3 = make_holiday_schedule(
+				period,
+				rules_not_moved
+			);
+
+			return cal1.get_schedule() | cal2.get_schedule() | s3;
 		}
 
 		auto make_New_Zealand_calendar_versions() -> _calendar_versions
