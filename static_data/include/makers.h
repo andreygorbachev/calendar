@@ -170,6 +170,8 @@ namespace gregorian
 
 		[[nodiscard]] auto make_Auckland_calendar_versions() -> _calendar_versions;
 
+		[[nodiscard]] auto make_OCR_calendar_versions() -> _calendar_versions;
+
 	}
 
 }

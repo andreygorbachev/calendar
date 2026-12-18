@@ -1405,6 +1405,120 @@ namespace gregorian
 				{ 2022y / September / 12d, std::move(cal2b) }, // as Pacific/NewZealand
 			};
 		}
+
+
+		// OCR - the days on which the OCR Compound Index is published by the New Zealand Financial Benchmark Facility (NZFBF)
+		// (the OCR itself is set by the Reserve Bank of New Zealand; this is the calendar of the index, which uses the OCR for each of its business days)
+		// it follows the New Zealand Business Day (NZBD) of the NZFMA (see above), but its history is not the same as Pacific/NewZealand
+		// ToDo: the known parts before 2026 are to be researched (the published OCR Compound Index history is to be used as a check)
+		//
+		// part0 - 2026, from the NZFMA's list of public holidays (https://www.nzdata.org/calendar/default.aspx), as archived by the Internet Archive:
+		// "Where these public holidays occur on a standard business day (Monday to Friday), no contributions are made to NZdata reference rate pages,
+		// and therefore no reference rates are published."
+		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page)
+		// - https://web.archive.org/web/20250917205828/https://www.nzdata.org/calendar/default.aspx (17 September 2025) - for 1 and 2 January 2026
+		//   (this list, before the NZBD Guidance became effective, also has Wellington Anniversary on 19 January 2026 and Auckland Anniversary on 26 January 2026)
+		// - https://web.archive.org/web/20260114104854/https://www.nzdata.org/calendar/default.aspx (14 January 2026) - from 6 February 2026
+		//   (this list, after the NZBD Guidance became effective, has no Wellington or Auckland Anniversary, although both were still to come in 2026)
+		// - https://web.archive.org/web/20260817015529/https://www.nzdata.org/calendar/default.aspx (17 August 2026) - the same dates from 26 October 2026
+		// (2027 is generated: the current list, https://www.nzdata.org/calendar/default.aspx as of 18 December 2026, does not cover the whole of 2027,
+		// but its dates, up to Labour Day on 25 October 2027, are the same as the generated ones)
+
+		static auto _make_OCR_known_schedule_part0() -> schedule
+		{
+			auto holidays = schedule::dates{
+				2026y / January / 1d, // New Years Day
+				2026y / January / 2d, // Day After New Years Day
+				2026y / February / 6d, // Waitangi Day
+				2026y / April / 3d, // Good Friday
+				2026y / April / 6d, // Easter Monday
+				2026y / April / 27d, // ANZAC Day (actual date 25 April 2026)
+				2026y / June / 1d, // King's Birthday
+				2026y / July / 10d, // Matariki
+				2026y / October / 26d, // Labour Day
+				2026y / December / 25d, // Christmas Day
+				2026y / December / 28d, // Boxing Day (actual date 26 December 2026)
+			};
+
+			return schedule{
+				days_period{ 2026y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		// generated part0 - the national public holidays (as Pacific/NewZealand generated part2), as New Zealand Business Days are the days other than these
+
+		static auto _make_OCR_generated_schedule_part0(
+			util::years_period period
+		) -> schedule
+		{
+			const auto DayAfterNewYearsDay = named_holiday{ January / 2d };
+
+			const auto rules_45 = annual_holiday_storage{
+				&NewYearsDay, // section 44(1)(c), moved under section 45 (from 6 August 2028: section 52(1)(a), section 59)
+				&DayAfterNewYearsDay, // section 44(1)(d), moved under section 45 (section 52(1)(b), section 59)
+				&ChristmasDay, // section 44(1)(a), moved under section 45 (section 52(1)(j), section 59)
+				&BoxingDay, // section 44(1)(b), moved under section 45 (section 52(1)(k), section 59)
+			};
+
+			auto cal1 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_45
+				)
+			};
+			cal1.substitute(Following);
+
+			const auto WaitangiDay = named_holiday{ February / 6d }; // Waitangi Day Act 1976
+			const auto AnzacDay = named_holiday{ April / 25d }; // ANZAC Day Act 1966
+
+			const auto rules_45A = annual_holiday_storage{
+				&WaitangiDay, // section 44(1)(e), moved under section 45A (section 52(1)(c), section 60)
+				&AnzacDay, // section 44(1)(h), moved under section 45A (section 52(1)(f), section 60)
+			};
+
+			auto cal2 = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(
+					period,
+					rules_45A
+				)
+			};
+			cal2.substitute(Following);
+
+			const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[1] }; // "observed on the first Monday in June"
+			const auto LabourDay = weekday_indexed_holiday{ October / Monday[4] }; // "the fourth Monday in October"
+
+			const auto rules_not_moved = annual_holiday_storage{
+				&GoodFriday, // section 44(1)(f) (from 6 August 2028: section 52(1)(d))
+				&EasterMonday, // section 44(1)(g) (section 52(1)(e))
+				&KingsBirthday, // section 44(1)(i) (section 52(1)(g)) - always a Monday
+				&_Matariki, // section 44(1)(ia) (section 52(1)(h)) - always a Friday
+				&LabourDay, // section 44(1)(j) (section 52(1)(i)) - always a Monday
+			};
+
+			const auto s3 = make_holiday_schedule(
+				period,
+				rules_not_moved
+			);
+
+			return cal1.get_schedule() | cal2.get_schedule() | s3;
+		}
+
+		auto make_OCR_calendar_versions() -> _calendar_versions
+		{
+			auto cal = calendar{
+				SaturdaySundayWeekend,
+				_make_OCR_known_schedule_part0() +
+				_make_OCR_generated_schedule_part0(years_period{ 2027y, Epoch.get_until().year() })
+			};
+
+			return {
+				{ cal.get_schedule().get_period().get_from(), std::move(cal) },
+			};
+		}
+
 	}
 
 }
