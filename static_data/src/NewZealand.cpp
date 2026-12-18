@@ -1412,7 +1412,7 @@ namespace gregorian
 		// it follows the NZFMA's list of public holidays on which no reference rates are published (https://www.nzdata.org/calendar/default.aspx):
 		// "Where these public holidays occur on a standard business day (Monday to Friday), no contributions are made to NZdata reference rate pages,
 		// and therefore no reference rates are published."
-		// ToDo: the known parts before 2021 are to be researched - the index was first published on 1 December 2020 (the published OCR Compound Index history is to be used as a check)
+		// ToDo: the known part before 2021 is to be researched - the index was first published on 1 December 2020 (see part0 below)
 		//
 		// the NZFMA adopted the New Zealand Business Day (NZBD) on 28 April 2025 (see above), effective from 6 October 2025 -
 		// "Interest Rate Derivative Conventions" (October 2025), https://www.nzfma.org/files/market-conventions/NZFMA---Interest-Rate-Derivative-Conventions---Oct-2025.pdf:
@@ -1423,14 +1423,263 @@ namespace gregorian
 		// so Wellington and Auckland Anniversary Days (section 44(1)(k)) are on the list before the change (the first ones affected are in 2026),
 		// but not after (the version is keyed on the NZFMA's decision, as for Pacific/NewZealand)
 		//
-		// part0 - 2021, from the NZFBF's list of holiday dates (linked from https://www.nzfbf.co.nz/holidays as "A comprehensive list of holiday dates, both actual and observed,
+		// part0 - 1999 to 2020, the history calculated before the index was first published on 1 December 2020
+		// ToDo: these dates are to be checked and their source is to be found (asked the NZFBF on 18 December 2026) - for now they are the weekdays
+		// missing from the published OCR Compound Index history (https://www.nzdata.org/NZOCRCompoundIndex/NZOCRCompoundIndex.xlsx, as of 17 December 2026),
+		// which are the national public holidays falling on weekdays (with the names as for Pacific/NewZealand); unlike 2021 to 2025,
+		// Wellington and Auckland Anniversary Days are in the history, so they are not here
+		// (the history starts on 17 March 1999, so the dates before it are as for Pacific/NewZealand)
+
+		static auto _make_OCR_known_schedule_part0() -> schedule
+		{
+			auto holidays = schedule::dates{
+				1999y / January / 1d, // New Year's Day - before the history starts on 17 March 1999, as Pacific/NewZealand
+				1999y / January / 4d, // Day after New Year's Day (Saturday 2 January, moved to Monday) - before the history starts on 17 March 1999, as Pacific/NewZealand
+				1999y / April / 2d, // Good Friday
+				1999y / April / 5d, // Easter Monday
+				1999y / June / 7d, // Queen's Birthday
+				1999y / October / 25d, // Labour Day
+				1999y / December / 27d, // Christmas Day (Saturday 25 December, moved to Monday)
+				1999y / December / 28d, // Boxing Day (Sunday 26 December, moved to Tuesday)
+
+				2000y / January / 3d, // New Year's Day (Saturday 1 January, moved to Monday)
+				2000y / January / 4d, // Day after New Year's Day (Sunday 2 January, moved to Tuesday)
+				2000y / April / 21d, // Good Friday
+				2000y / April / 24d, // Easter Monday
+				2000y / April / 25d, // ANZAC Day
+				2000y / June / 5d, // Queen's Birthday
+				2000y / October / 23d, // Labour Day
+				2000y / December / 25d, // Christmas Day
+				2000y / December / 26d, // Boxing Day
+
+				2001y / January / 1d, // New Year's Day
+				2001y / January / 2d, // Day after New Year's Day
+				2001y / February / 6d, // Waitangi Day
+				2001y / April / 13d, // Good Friday
+				2001y / April / 16d, // Easter Monday
+				2001y / April / 25d, // ANZAC Day
+				2001y / June / 4d, // Queen's Birthday
+				2001y / October / 22d, // Labour Day
+				2001y / December / 25d, // Christmas Day
+				2001y / December / 26d, // Boxing Day
+
+				2002y / January / 1d, // New Year's Day
+				2002y / January / 2d, // Day after New Year's Day
+				2002y / February / 6d, // Waitangi Day
+				2002y / March / 29d, // Good Friday
+				2002y / April / 1d, // Easter Monday
+				2002y / April / 25d, // ANZAC Day
+				2002y / June / 3d, // Queen's Birthday
+				2002y / October / 28d, // Labour Day
+				2002y / December / 25d, // Christmas Day
+				2002y / December / 26d, // Boxing Day
+
+				2003y / January / 1d, // New Year's Day
+				2003y / January / 2d, // Day after New Year's Day
+				2003y / February / 6d, // Waitangi Day
+				2003y / April / 18d, // Good Friday
+				2003y / April / 21d, // Easter Monday
+				2003y / April / 25d, // ANZAC Day
+				2003y / June / 2d, // Queen's Birthday
+				2003y / October / 27d, // Labour Day
+				2003y / December / 25d, // Christmas Day
+				2003y / December / 26d, // Boxing Day
+
+				2004y / January / 1d, // New Year's Day
+				2004y / January / 2d, // Day after New Year's Day
+				2004y / February / 6d, // Waitangi Day
+				2004y / April / 9d, // Good Friday
+				2004y / April / 12d, // Easter Monday
+				2004y / June / 7d, // Queen's Birthday
+				2004y / October / 25d, // Labour Day
+				2004y / December / 27d, // Christmas Day (Saturday 25 December, moved to Monday)
+				2004y / December / 28d, // Boxing Day (Sunday 26 December, moved to Tuesday)
+
+				2005y / January / 3d, // New Year's Day (Saturday 1 January, moved to Monday)
+				2005y / January / 4d, // Day after New Year's Day (Sunday 2 January, moved to Tuesday)
+				2005y / March / 25d, // Good Friday
+				2005y / March / 28d, // Easter Monday
+				2005y / April / 25d, // ANZAC Day
+				2005y / June / 6d, // Queen's Birthday
+				2005y / October / 24d, // Labour Day
+				2005y / December / 26d, // Boxing Day
+				2005y / December / 27d, // Christmas Day (Sunday 25 December, moved to Tuesday)
+
+				2006y / January / 2d, // Day after New Year's Day
+				2006y / January / 3d, // New Year's Day (Sunday 1 January, moved to Tuesday)
+				2006y / February / 6d, // Waitangi Day
+				2006y / April / 14d, // Good Friday
+				2006y / April / 17d, // Easter Monday
+				2006y / April / 25d, // ANZAC Day
+				2006y / June / 5d, // Queen's Birthday
+				2006y / October / 23d, // Labour Day
+				2006y / December / 25d, // Christmas Day
+				2006y / December / 26d, // Boxing Day
+
+				2007y / January / 1d, // New Year's Day
+				2007y / January / 2d, // Day after New Year's Day
+				2007y / February / 6d, // Waitangi Day
+				2007y / April / 6d, // Good Friday
+				2007y / April / 9d, // Easter Monday
+				2007y / April / 25d, // ANZAC Day
+				2007y / June / 4d, // Queen's Birthday
+				2007y / October / 22d, // Labour Day
+				2007y / December / 25d, // Christmas Day
+				2007y / December / 26d, // Boxing Day
+
+				2008y / January / 1d, // New Year's Day
+				2008y / January / 2d, // Day after New Year's Day
+				2008y / February / 6d, // Waitangi Day
+				2008y / March / 21d, // Good Friday
+				2008y / March / 24d, // Easter Monday
+				2008y / April / 25d, // ANZAC Day
+				2008y / June / 2d, // Queen's Birthday
+				2008y / October / 27d, // Labour Day
+				2008y / December / 25d, // Christmas Day
+				2008y / December / 26d, // Boxing Day
+
+				2009y / January / 1d, // New Year's Day
+				2009y / January / 2d, // Day after New Year's Day
+				2009y / February / 6d, // Waitangi Day
+				2009y / April / 10d, // Good Friday
+				2009y / April / 13d, // Easter Monday
+				2009y / June / 1d, // Queen's Birthday
+				2009y / October / 26d, // Labour Day
+				2009y / December / 25d, // Christmas Day
+				2009y / December / 28d, // Boxing Day (Saturday 26 December, moved to Monday)
+
+				2010y / January / 1d, // New Year's Day
+				2010y / January / 4d, // Day after New Year's Day ("Saturday 2 January or Monday 4 January" - Monday for those who do not work on Saturday)
+				2010y / April / 2d, // Good Friday
+				2010y / April / 5d, // Easter Monday
+				2010y / June / 7d, // Queen's Birthday
+				2010y / October / 25d, // Labour Day
+				2010y / December / 27d, // Christmas Day ("Saturday 25 December or Monday 27 December" - Monday for those who do not work on Saturday)
+				2010y / December / 28d, // Boxing Day ("Sunday 26 December or Tuesday 28 December" - Tuesday for those who do not work on Sunday)
+
+				2011y / January / 3d, // New Year's Day ("Saturday 1 January or Monday 3 January" - Monday for those who do not work on Saturday)
+				2011y / January / 4d, // Day after New Year's Day ("Sunday 2 January or Tuesday 4 January" - Tuesday for those who do not work on Sunday)
+				2011y / April / 22d, // Good Friday
+				2011y / April / 25d, // Easter Monday and ANZAC Day (the same day, so a single holiday - section 44(4))
+				2011y / June / 6d, // Queen's Birthday
+				2011y / October / 24d, // Labour Day
+				2011y / December / 26d, // Boxing Day
+				2011y / December / 27d, // Christmas Day ("Sunday 25 December or Tuesday 27 December" - Tuesday for those who do not work on Sunday)
+
+				2012y / January / 2d, // Day after New Year's Day
+				2012y / January / 3d, // New Year's Day ("Sunday 1 January or Tuesday 3 January" - Tuesday for those who do not work on Sunday)
+				2012y / February / 6d, // Waitangi Day
+				2012y / April / 6d, // Good Friday
+				2012y / April / 9d, // Easter Monday
+				2012y / April / 25d, // ANZAC Day
+				2012y / June / 4d, // Queen's Birthday
+				2012y / October / 22d, // Labour Day
+				2012y / December / 25d, // Christmas Day
+				2012y / December / 26d, // Boxing Day
+
+				2013y / January / 1d, // New Year's Day
+				2013y / January / 2d, // Day after New Year's Day
+				2013y / February / 6d, // Waitangi Day
+				2013y / March / 29d, // Good Friday
+				2013y / April / 1d, // Easter Monday
+				2013y / April / 25d, // ANZAC Day
+				2013y / June / 3d, // Queen's Birthday
+				2013y / October / 28d, // Labour Day
+				2013y / December / 25d, // Christmas Day
+				2013y / December / 26d, // Boxing Day
+
+				2014y / January / 1d, // New Year's Day
+				2014y / January / 2d, // Day after New Year's Day
+				2014y / February / 6d, // Waitangi Day
+				2014y / April / 18d, // Good Friday
+				2014y / April / 21d, // Easter Monday
+				2014y / April / 25d, // ANZAC Day
+				2014y / June / 2d, // Queen's Birthday
+				2014y / October / 27d, // Labour Day
+				2014y / December / 25d, // Christmas Day
+				2014y / December / 26d, // Boxing Day
+
+				2015y / January / 1d, // New Year's Day
+				2015y / January / 2d, // Day after New Year's Day
+				2015y / February / 6d, // Waitangi Day
+				2015y / April / 3d, // Good Friday
+				2015y / April / 6d, // Easter Monday
+				2015y / April / 27d, // ANZAC Day (25 April is on Saturday) - marked with "*" in the source (not explained there)
+				2015y / June / 1d, // Queen's Birthday
+				2015y / October / 26d, // Labour Day
+				2015y / December / 25d, // Christmas Day
+				2015y / December / 28d, // Boxing Day (26 December is on Saturday) - marked with "**" in the source (not explained there)
+
+				2016y / January / 1d, // New Year's Day
+				2016y / January / 4d, // Day after New Year's Day (2 January is on Saturday)
+				2016y / February / 8d, // Waitangi Day (6 February is on Saturday) - marked with "*" in the source (not explained there)
+				2016y / March / 25d, // Good Friday
+				2016y / March / 28d, // Easter Monday
+				2016y / April / 25d, // ANZAC Day
+				2016y / June / 6d, // Queen's Birthday
+				2016y / October / 24d, // Labour Day
+				2016y / December / 26d, // Boxing Day
+				2016y / December / 27d, // Christmas Day (25 December is on Sunday)
+
+				2017y / January / 2d, // Day after New Year's Day
+				2017y / January / 3d, // New Year's Day (1 January is on Sunday)
+				2017y / February / 6d, // Waitangi Day
+				2017y / April / 14d, // Good Friday
+				2017y / April / 17d, // Easter Monday
+				2017y / April / 25d, // ANZAC Day
+				2017y / June / 5d, // Queen's Birthday
+				2017y / October / 23d, // Labour Day
+				2017y / December / 25d, // Christmas Day
+				2017y / December / 26d, // Boxing Day
+
+				2018y / January / 1d, // New Year's Day
+				2018y / January / 2d, // Day after New Year's Day
+				2018y / February / 6d, // Waitangi Day
+				2018y / March / 30d, // Good Friday
+				2018y / April / 2d, // Easter Monday
+				2018y / April / 25d, // ANZAC Day
+				2018y / June / 4d, // Queen's Birthday
+				2018y / October / 22d, // Labour Day
+				2018y / December / 25d, // Christmas Day
+				2018y / December / 26d, // Boxing Day
+
+				2019y / January / 1d, // New Year's Day
+				2019y / January / 2d, // Day after New Year's Day
+				2019y / February / 6d, // Waitangi Day
+				2019y / April / 19d, // Good Friday
+				2019y / April / 22d, // Easter Monday
+				2019y / April / 25d, // ANZAC Day
+				2019y / June / 3d, // Queen's Birthday
+				2019y / October / 28d, // Labour Day
+				2019y / December / 25d, // Christmas Day
+				2019y / December / 26d, // Boxing Day
+
+				2020y / January / 1d, // New Year's Day
+				2020y / January / 2d, // Day after New Year's Day
+				2020y / February / 6d, // Waitangi Day
+				2020y / April / 10d, // Good Friday
+				2020y / April / 13d, // Easter Monday
+				2020y / April / 27d, // ANZAC Day (25 April is on Saturday)
+				2020y / June / 1d, // Queen's Birthday
+				2020y / October / 26d, // Labour Day
+				2020y / December / 25d, // Christmas Day
+				2020y / December / 28d, // Boxing Day (26 December is on Saturday)
+			};
+
+			return schedule{
+				days_period{ 1999y / FirstDayOfJanuary, 2020y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		// part1 - 2021, from the NZFBF's list of holiday dates (linked from https://www.nzfbf.co.nz/holidays as "A comprehensive list of holiday dates, both actual and observed,
 		// for the years 2021 through to 2052"), as archived by the Internet Archive -
 		// https://web.archive.org/web/20220120202914/https://www.nzfbf.co.nz/files/nz-holidays-2021-2052.xlsx (20 January 2022)
 		// (the file was created on 18 November 2020 and last modified on 12 July 2021, according to its properties; all its archived versions,
 		// up to https://web.archive.org/web/20260205041218/https://www.nzfbf.co.nz/files/nz-holidays-2021-2052.xlsx, 5 February 2026, are the same;
 		// it has the same dates as the NZFMA's lists for 2022 to 2025 (see below), and it has Wellington and Auckland Anniversary Days in all the years)
 
-		static auto _make_OCR_known_schedule_part0() -> schedule
+		static auto _make_OCR_known_schedule_part1() -> schedule
 		{
 			auto holidays = schedule::dates{
 				2021y / January / 1d, // New Years Day
@@ -1453,12 +1702,12 @@ namespace gregorian
 			};
 		}
 
-		// part1a - 2022 before Queen Elizabeth II Memorial Day, from the NZFMA's list of public holidays, as archived by the Internet Archive (the same as the NZFBF's list, see part0)
+		// part2a - 2022 before Queen Elizabeth II Memorial Day, from the NZFMA's list of public holidays, as archived by the Internet Archive (the same as the NZFBF's list, see part1)
 		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page):
 		// - https://web.archive.org/web/20211026083446/https://www.nzdata.org/calendar/default.aspx (26 October 2021) - up to 24 October 2022
 		// - https://web.archive.org/web/20220630165417/https://www.nzdata.org/calendar/default.aspx (30 June 2022) - from 24 October 2022
 
-		static auto _make_OCR_known_schedule_part1a() -> schedule
+		static auto _make_OCR_known_schedule_part2a() -> schedule
 		{
 			auto holidays = schedule::dates{
 				2022y / January / 3d, // New Years Day (actual date 1 January 2022)
@@ -1482,13 +1731,13 @@ namespace gregorian
 			};
 		}
 
-		// part1b - 2022 after Queen Elizabeth II Memorial Day (announced on 12 September 2022, see Pacific/NewZealand above)
+		// part2b - 2022 after Queen Elizabeth II Memorial Day (announced on 12 September 2022, see Pacific/NewZealand above)
 		// (there is no archived version of the NZFMA's list with it), from ISDA's guidance (21 September 2022) -
 		// https://www.isda.org/a/d03gE/ISDA-New-Zealand-Queen-Elizabeth-II-Memorial-Day-2022-Rates.pdf:
 		// "New Zealand Financial Markets Association has announced that consistent with other public holidays it will not be publishing
 		// the Bank Bill Benchmark Rate (BKBM) on September 26, 2022."
 
-		static auto _make_OCR_known_schedule_part1b() -> schedule
+		static auto _make_OCR_known_schedule_part2b() -> schedule
 		{
 			auto holidays = schedule::dates{
 				2022y / January / 3d, // New Years Day (actual date 1 January 2022)
@@ -1513,7 +1762,7 @@ namespace gregorian
 			};
 		}
 
-		// part2 - 2023 to 2025, from the NZFMA's list of public holidays, as archived by the Internet Archive (the same as the NZFBF's list, see part0)
+		// part3 - 2023 to 2025, from the NZFMA's list of public holidays, as archived by the Internet Archive (the same as the NZFBF's list, see part1)
 		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page):
 		// - https://web.archive.org/web/20220630165417/https://www.nzdata.org/calendar/default.aspx (30 June 2022) - up to 5 June 2023
 		// - https://web.archive.org/web/20230329195531/https://www.nzdata.org/calendar/default.aspx (29 March 2023) - from 7 April 2023 to 29 March 2024
@@ -1522,7 +1771,7 @@ namespace gregorian
 		// - https://web.archive.org/web/20250212232232/https://www.nzdata.org/calendar/default.aspx (12 February 2025) - from 27 October 2025
 		//   (as all the later lists up to https://web.archive.org/web/20250917205828/https://www.nzdata.org/calendar/default.aspx, 17 September 2025)
 
-		static auto _make_OCR_known_schedule_part2() -> schedule
+		static auto _make_OCR_known_schedule_part3() -> schedule
 		{
 			auto holidays = schedule::dates{
 				2023y / January / 2d, // New Years Day (actual date 1 January 2023)
@@ -1574,9 +1823,9 @@ namespace gregorian
 			};
 		}
 
-		// part3 - 2026 to 2052 before the NZBD (with Wellington and Auckland Anniversary Days), from the NZFBF's list of holiday dates (as for part0, see above)
+		// part4 - 2026 to 2052 before the NZBD (with Wellington and Auckland Anniversary Days), from the NZFBF's list of holiday dates (as for part1, see above)
 
-		static auto _make_OCR_known_schedule_part3() -> schedule
+		static auto _make_OCR_known_schedule_part4() -> schedule
 		{
 			auto holidays = schedule::dates{
 				2026y / January / 1d, // New Years Day
@@ -1963,8 +2212,8 @@ namespace gregorian
 			};
 		}
 
-		// part4 - 2026, from the NZFMA's list of public holidays, as archived by the Internet Archive:
-		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page; the list is as for part1a, see above)
+		// part5 - 2026, from the NZFMA's list of public holidays, as archived by the Internet Archive:
+		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page; the list is as for part2a, see above)
 		// - https://web.archive.org/web/20250917205828/https://www.nzdata.org/calendar/default.aspx (17 September 2025) - for 1 and 2 January 2026
 		//   (this list, before the NZBD Guidance became effective, also has Wellington Anniversary on 19 January 2026 and Auckland Anniversary on 26 January 2026,
 		//   as all the lists from before, so these are not in this part)
@@ -1974,7 +2223,7 @@ namespace gregorian
 		// (2027 is generated: the current list, https://www.nzdata.org/calendar/default.aspx as of 18 December 2026, does not cover the whole of 2027,
 		// but its dates, up to Labour Day on 25 October 2027, are the same as the generated ones)
 
-		static auto _make_OCR_known_schedule_part4() -> schedule
+		static auto _make_OCR_known_schedule_part5() -> schedule
 		{
 			auto holidays = schedule::dates{
 				2026y / January / 1d, // New Years Day
@@ -2125,27 +2374,30 @@ namespace gregorian
 			auto cal0a = calendar{
 				SaturdaySundayWeekend,
 				_make_OCR_known_schedule_part0() +
-				_make_OCR_known_schedule_part1a() +
-				_make_OCR_known_schedule_part2() +
+				_make_OCR_known_schedule_part1() +
+				_make_OCR_known_schedule_part2a() +
 				_make_OCR_known_schedule_part3() +
+				_make_OCR_known_schedule_part4() +
 				_make_OCR_generated_schedule_part0(years_period{ 2053y, Epoch.get_until().year() })
 			};
 
 			auto cal0b = calendar{
 				SaturdaySundayWeekend,
 				_make_OCR_known_schedule_part0() +
-				_make_OCR_known_schedule_part1b() +
-				_make_OCR_known_schedule_part2() +
+				_make_OCR_known_schedule_part1() +
+				_make_OCR_known_schedule_part2b() +
 				_make_OCR_known_schedule_part3() +
+				_make_OCR_known_schedule_part4() +
 				_make_OCR_generated_schedule_part0(years_period{ 2053y, Epoch.get_until().year() })
 			};
 
 			auto cal1 = calendar{
 				SaturdaySundayWeekend,
 				_make_OCR_known_schedule_part0() +
-				_make_OCR_known_schedule_part1b() +
-				_make_OCR_known_schedule_part2() +
-				_make_OCR_known_schedule_part4() +
+				_make_OCR_known_schedule_part1() +
+				_make_OCR_known_schedule_part2b() +
+				_make_OCR_known_schedule_part3() +
+				_make_OCR_known_schedule_part5() +
 				_make_OCR_generated_schedule_part1(years_period{ 2027y, Epoch.get_until().year() })
 			};
 
