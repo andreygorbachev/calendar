@@ -72,6 +72,13 @@ namespace gregorian
 		// regional anniversary days are not national holidays ("observed locally by custom and practice" and "generally prescribed by regional or city councils"),
 		// so they are not included here - they are in the regional calendars (Pacific/Wellington and Pacific/Auckland below)
 		// (other anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland and Chatham Islands)
+		//
+		// New Zealand Business Day (NZBD) - a market convention of the New Zealand Financial Markets Association (NZFMA), not a legal calendar:
+		// "New Zealand Business Day" Guidance (28 April 2025, effective from 6 October 2025) -
+		// https://www.nzfma.org/files/market-conventions/NZFMA-New-Zealand-Business-Day-Guidance---28-Apr-2025.pdf
+		// at the moment its non-business days are the national public holidays (anniversary days are business days), as in this calendar,
+		// so it is not a separate calendar here; if business calendars (as America/SIFMA) move into fin-calendar, NZBD should be there
+		// (from 6 October 2025, even if just a copy of this calendar)
 
 		// part0 - 1999 to 2013 (common for all versions)
 		// (2010 is the earliest year Employment New Zealand gives; 1999 to 2009 are from the pages of the Department of Labour (its predecessor), as archived by the Internet Archive)
@@ -1398,7 +1405,6 @@ namespace gregorian
 				{ 2022y / September / 12d, std::move(cal2b) }, // as Pacific/NewZealand
 			};
 		}
-
 	}
 
 }
