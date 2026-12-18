@@ -1412,7 +1412,7 @@ namespace gregorian
 		// it follows the NZFMA's list of public holidays on which no reference rates are published (https://www.nzdata.org/calendar/default.aspx):
 		// "Where these public holidays occur on a standard business day (Monday to Friday), no contributions are made to NZdata reference rate pages,
 		// and therefore no reference rates are published."
-		// ToDo: the known parts before 2025 are to be researched (the published OCR Compound Index history is to be used as a check)
+		// ToDo: the known parts before 2022 are to be researched (the published OCR Compound Index history is to be used as a check)
 		//
 		// the NZFMA adopted the New Zealand Business Day (NZBD) on 28 April 2025 (see above), effective from 6 October 2025 -
 		// "Interest Rate Derivative Conventions" (October 2025), https://www.nzfma.org/files/market-conventions/NZFMA---Interest-Rate-Derivative-Conventions---Oct-2025.pdf:
@@ -1423,15 +1423,106 @@ namespace gregorian
 		// so Wellington and Auckland Anniversary Days (section 44(1)(k)) are on the list before the change (the first ones affected are in 2026),
 		// but not after (the version is keyed on the NZFMA's decision, as for Pacific/NewZealand)
 		//
-		// part0 - 2025, from the NZFMA's list of public holidays, as archived by the Internet Archive
+		// part0a - 2022 before Queen Elizabeth II Memorial Day, from the NZFMA's list of public holidays, as archived by the Internet Archive
 		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page):
-		// - https://web.archive.org/web/20241014110731/https://www.nzdata.org/calendar/default.aspx (14 October 2024) - up to 20 June 2025
+		// - https://web.archive.org/web/20211026083446/https://www.nzdata.org/calendar/default.aspx (26 October 2021) - up to 24 October 2022
+		// - https://web.archive.org/web/20220630165417/https://www.nzdata.org/calendar/default.aspx (30 June 2022) - from 24 October 2022
+
+		static auto _make_OCR_known_schedule_part0a() -> schedule
+		{
+			auto holidays = schedule::dates{
+				2022y / January / 3d, // New Years Day (actual date 1 January 2022)
+				2022y / January / 4d, // Day After New Years Day (actual date 2 January 2022)
+				2022y / January / 24d, // Wellington Anniversary (actual date 22 January 2022)
+				2022y / January / 31d, // Auckland Anniversary (actual date 29 January 2022)
+				2022y / February / 7d, // Waitangi Day (actual date 6 February 2022)
+				2022y / April / 15d, // Good Friday
+				2022y / April / 18d, // Easter Monday
+				2022y / April / 25d, // ANZAC Day
+				2022y / June / 6d, // Queens Birthday
+				2022y / June / 24d, // Matariki
+				2022y / October / 24d, // Labour Day
+				2022y / December / 26d, // Christmas Day (actual date 25 December 2022)
+				2022y / December / 27d, // Boxing Day (actual date 26 December 2022)
+			};
+
+			return schedule{
+				days_period{ 2022y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		// part0b - 2022 after Queen Elizabeth II Memorial Day (announced on 12 September 2022, see Pacific/NewZealand above)
+		// (there is no archived version of the NZFMA's list with it), from ISDA's guidance (21 September 2022) -
+		// https://www.isda.org/a/d03gE/ISDA-New-Zealand-Queen-Elizabeth-II-Memorial-Day-2022-Rates.pdf:
+		// "New Zealand Financial Markets Association has announced that consistent with other public holidays it will not be publishing
+		// the Bank Bill Benchmark Rate (BKBM) on September 26, 2022."
+
+		static auto _make_OCR_known_schedule_part0b() -> schedule
+		{
+			auto holidays = schedule::dates{
+				2022y / January / 3d, // New Years Day (actual date 1 January 2022)
+				2022y / January / 4d, // Day After New Years Day (actual date 2 January 2022)
+				2022y / January / 24d, // Wellington Anniversary (actual date 22 January 2022)
+				2022y / January / 31d, // Auckland Anniversary (actual date 29 January 2022)
+				2022y / February / 7d, // Waitangi Day (actual date 6 February 2022)
+				2022y / April / 15d, // Good Friday
+				2022y / April / 18d, // Easter Monday
+				2022y / April / 25d, // ANZAC Day
+				2022y / June / 6d, // Queens Birthday
+				2022y / June / 24d, // Matariki
+				2022y / September / 26d, // Queen Elizabeth II Memorial Day
+				2022y / October / 24d, // Labour Day
+				2022y / December / 26d, // Christmas Day (actual date 25 December 2022)
+				2022y / December / 27d, // Boxing Day (actual date 26 December 2022)
+			};
+
+			return schedule{
+				days_period{ 2022y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		// part1 - 2023 to 2025, from the NZFMA's list of public holidays, as archived by the Internet Archive
+		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page):
+		// - https://web.archive.org/web/20220630165417/https://www.nzdata.org/calendar/default.aspx (30 June 2022) - up to 5 June 2023
+		// - https://web.archive.org/web/20230329195531/https://www.nzdata.org/calendar/default.aspx (29 March 2023) - from 7 April 2023 to 29 March 2024
+		// - https://web.archive.org/web/20231209044832/https://www.nzdata.org/calendar/default.aspx (9 December 2023) - up to 28 October 2024
+		// - https://web.archive.org/web/20240620114314/https://www.nzdata.org/calendar/default.aspx (20 June 2024) - from 28 June 2024 to 20 June 2025
 		// - https://web.archive.org/web/20250212232232/https://www.nzdata.org/calendar/default.aspx (12 February 2025) - from 27 October 2025
 		//   (as all the later lists up to https://web.archive.org/web/20250917205828/https://www.nzdata.org/calendar/default.aspx, 17 September 2025)
 
-		static auto _make_OCR_known_schedule_part0() -> schedule
+		static auto _make_OCR_known_schedule_part1() -> schedule
 		{
 			auto holidays = schedule::dates{
+				2023y / January / 2d, // New Years Day (actual date 1 January 2023)
+				2023y / January / 3d, // Day After New Years Day (actual date 2 January 2023)
+				2023y / January / 23d, // Wellington Anniversary (actual date 22 January 2023)
+				2023y / January / 30d, // Auckland Anniversary (actual date 29 January 2023)
+				2023y / February / 6d, // Waitangi Day
+				2023y / April / 7d, // Good Friday
+				2023y / April / 10d, // Easter Monday
+				2023y / April / 25d, // ANZAC Day
+				2023y / June / 5d, // Queens Birthday
+				2023y / July / 14d, // Matariki
+				2023y / October / 23d, // Labour Day
+				2023y / December / 25d, // Christmas Day
+				2023y / December / 26d, // Boxing Day
+
+				2024y / January / 1d, // New Years Day
+				2024y / January / 2d, // Day After New Years Day
+				2024y / January / 22d, // Wellington Anniversary
+				2024y / January / 29d, // Auckland Anniversary
+				2024y / February / 6d, // Waitangi Day
+				2024y / March / 29d, // Good Friday
+				2024y / April / 1d, // Easter Monday
+				2024y / April / 25d, // ANZAC Day
+				2024y / June / 3d, // King's Birthday
+				2024y / June / 28d, // Matariki
+				2024y / October / 28d, // Labour Day
+				2024y / December / 25d, // Christmas Day
+				2024y / December / 26d, // Boxing Day
+
 				2025y / January / 1d, // New Years Day
 				2025y / January / 2d, // Day After New Years Day
 				2025y / January / 20d, // Wellington Anniversary (actual date 22 January 2025)
@@ -1448,13 +1539,13 @@ namespace gregorian
 			};
 
 			return schedule{
-				days_period{ 2025y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
+				days_period{ 2023y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
 				std::move(holidays)
 			};
 		}
 
-		// part1 - 2026, from the NZFMA's list of public holidays, as archived by the Internet Archive:
-		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page; the list is as for part0, see above)
+		// part2 - 2026, from the NZFMA's list of public holidays, as archived by the Internet Archive:
+		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page; the list is as for part0a, see above)
 		// - https://web.archive.org/web/20250917205828/https://www.nzdata.org/calendar/default.aspx (17 September 2025) - for 1 and 2 January 2026
 		//   (this list, before the NZBD Guidance became effective, also has Wellington Anniversary on 19 January 2026 and Auckland Anniversary on 26 January 2026,
 		//   as all the lists from before, so these are not in this part)
@@ -1464,7 +1555,7 @@ namespace gregorian
 		// (2027 is generated: the current list, https://www.nzdata.org/calendar/default.aspx as of 18 December 2026, does not cover the whole of 2027,
 		// but its dates, up to Labour Day on 25 October 2027, are the same as the generated ones)
 
-		static auto _make_OCR_known_schedule_part1() -> schedule
+		static auto _make_OCR_known_schedule_part2() -> schedule
 		{
 			auto holidays = schedule::dates{
 				2026y / January / 1d, // New Years Day
@@ -1612,21 +1703,31 @@ namespace gregorian
 
 		auto make_OCR_calendar_versions() -> _calendar_versions
 		{
-			auto cal0 = calendar{
+			auto cal0a = calendar{
 				SaturdaySundayWeekend,
-				_make_OCR_known_schedule_part0() +
+				_make_OCR_known_schedule_part0a() +
+				_make_OCR_known_schedule_part1() +
+				_make_OCR_generated_schedule_part0(years_period{ 2026y, Epoch.get_until().year() })
+			};
+
+			auto cal0b = calendar{
+				SaturdaySundayWeekend,
+				_make_OCR_known_schedule_part0b() +
+				_make_OCR_known_schedule_part1() +
 				_make_OCR_generated_schedule_part0(years_period{ 2026y, Epoch.get_until().year() })
 			};
 
 			auto cal1 = calendar{
 				SaturdaySundayWeekend,
-				_make_OCR_known_schedule_part0() +
+				_make_OCR_known_schedule_part0b() +
 				_make_OCR_known_schedule_part1() +
+				_make_OCR_known_schedule_part2() +
 				_make_OCR_generated_schedule_part1(years_period{ 2027y, Epoch.get_until().year() })
 			};
 
 			return {
-				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+				{ cal0a.get_schedule().get_period().get_from(), std::move(cal0a) },
+				{ 2022y / September / 12d, std::move(cal0b) }, // Queen Elizabeth II Memorial Day was announced (as for Pacific/NewZealand)
 				{ 2025y / April / 28d, std::move(cal1) }, // the NZFMA adopted the New Zealand Business Day (see above)
 			};
 		}
