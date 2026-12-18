@@ -1412,7 +1412,7 @@ namespace gregorian
 		// it follows the NZFMA's list of public holidays on which no reference rates are published (https://www.nzdata.org/calendar/default.aspx):
 		// "Where these public holidays occur on a standard business day (Monday to Friday), no contributions are made to NZdata reference rate pages,
 		// and therefore no reference rates are published."
-		// ToDo: the known parts before 2022 are to be researched (the published OCR Compound Index history is to be used as a check)
+		// ToDo: the known parts before 2021 are to be researched - the index was first published on 1 December 2020 (the published OCR Compound Index history is to be used as a check)
 		//
 		// the NZFMA adopted the New Zealand Business Day (NZBD) on 28 April 2025 (see above), effective from 6 October 2025 -
 		// "Interest Rate Derivative Conventions" (October 2025), https://www.nzfma.org/files/market-conventions/NZFMA---Interest-Rate-Derivative-Conventions---Oct-2025.pdf:
@@ -1423,12 +1423,42 @@ namespace gregorian
 		// so Wellington and Auckland Anniversary Days (section 44(1)(k)) are on the list before the change (the first ones affected are in 2026),
 		// but not after (the version is keyed on the NZFMA's decision, as for Pacific/NewZealand)
 		//
-		// part0a - 2022 before Queen Elizabeth II Memorial Day, from the NZFMA's list of public holidays, as archived by the Internet Archive
+		// part0 - 2021, from the NZFBF's list of holiday dates (linked from https://www.nzfbf.co.nz/holidays as "A comprehensive list of holiday dates, both actual and observed,
+		// for the years 2021 through to 2052"), as archived by the Internet Archive -
+		// https://web.archive.org/web/20220120202914/https://www.nzfbf.co.nz/files/nz-holidays-2021-2052.xlsx (20 January 2022)
+		// (the file was created on 18 November 2020 and last modified on 12 July 2021, according to its properties; all its archived versions,
+		// up to https://web.archive.org/web/20260205041218/https://www.nzfbf.co.nz/files/nz-holidays-2021-2052.xlsx, 5 February 2026, are the same;
+		// it has the same dates as the NZFMA's lists for 2022 to 2025 (see below), and it has Wellington and Auckland Anniversary Days in all the years)
+
+		static auto _make_OCR_known_schedule_part0() -> schedule
+		{
+			auto holidays = schedule::dates{
+				2021y / January / 1d, // New Years Day
+				2021y / January / 4d, // Day After New Years Day (actual date 2 January 2021)
+				2021y / January / 25d, // Wellington Anniversary (actual date 22 January 2021)
+				2021y / February / 1d, // Auckland Anniversary (actual date 29 January 2021)
+				2021y / February / 8d, // Waitangi Day (actual date 6 February 2021)
+				2021y / April / 2d, // Good Friday
+				2021y / April / 5d, // Easter Monday
+				2021y / April / 26d, // ANZAC Day (actual date 25 April 2021)
+				2021y / June / 7d, // Queens Birthday
+				2021y / October / 25d, // Labour Day
+				2021y / December / 27d, // Christmas Day (actual date 25 December 2021)
+				2021y / December / 28d, // Boxing Day (actual date 26 December 2021)
+			};
+
+			return schedule{
+				days_period{ 2021y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		// part1a - 2022 before Queen Elizabeth II Memorial Day, from the NZFMA's list of public holidays, as archived by the Internet Archive (the same as the NZFBF's list, see part0)
 		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page):
 		// - https://web.archive.org/web/20211026083446/https://www.nzdata.org/calendar/default.aspx (26 October 2021) - up to 24 October 2022
 		// - https://web.archive.org/web/20220630165417/https://www.nzdata.org/calendar/default.aspx (30 June 2022) - from 24 October 2022
 
-		static auto _make_OCR_known_schedule_part0a() -> schedule
+		static auto _make_OCR_known_schedule_part1a() -> schedule
 		{
 			auto holidays = schedule::dates{
 				2022y / January / 3d, // New Years Day (actual date 1 January 2022)
@@ -1452,13 +1482,13 @@ namespace gregorian
 			};
 		}
 
-		// part0b - 2022 after Queen Elizabeth II Memorial Day (announced on 12 September 2022, see Pacific/NewZealand above)
+		// part1b - 2022 after Queen Elizabeth II Memorial Day (announced on 12 September 2022, see Pacific/NewZealand above)
 		// (there is no archived version of the NZFMA's list with it), from ISDA's guidance (21 September 2022) -
 		// https://www.isda.org/a/d03gE/ISDA-New-Zealand-Queen-Elizabeth-II-Memorial-Day-2022-Rates.pdf:
 		// "New Zealand Financial Markets Association has announced that consistent with other public holidays it will not be publishing
 		// the Bank Bill Benchmark Rate (BKBM) on September 26, 2022."
 
-		static auto _make_OCR_known_schedule_part0b() -> schedule
+		static auto _make_OCR_known_schedule_part1b() -> schedule
 		{
 			auto holidays = schedule::dates{
 				2022y / January / 3d, // New Years Day (actual date 1 January 2022)
@@ -1483,7 +1513,7 @@ namespace gregorian
 			};
 		}
 
-		// part1 - 2023 to 2025, from the NZFMA's list of public holidays, as archived by the Internet Archive
+		// part2 - 2023 to 2025, from the NZFMA's list of public holidays, as archived by the Internet Archive (the same as the NZFBF's list, see part0)
 		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page):
 		// - https://web.archive.org/web/20220630165417/https://www.nzdata.org/calendar/default.aspx (30 June 2022) - up to 5 June 2023
 		// - https://web.archive.org/web/20230329195531/https://www.nzdata.org/calendar/default.aspx (29 March 2023) - from 7 April 2023 to 29 March 2024
@@ -1492,7 +1522,7 @@ namespace gregorian
 		// - https://web.archive.org/web/20250212232232/https://www.nzdata.org/calendar/default.aspx (12 February 2025) - from 27 October 2025
 		//   (as all the later lists up to https://web.archive.org/web/20250917205828/https://www.nzdata.org/calendar/default.aspx, 17 September 2025)
 
-		static auto _make_OCR_known_schedule_part1() -> schedule
+		static auto _make_OCR_known_schedule_part2() -> schedule
 		{
 			auto holidays = schedule::dates{
 				2023y / January / 2d, // New Years Day (actual date 1 January 2023)
@@ -1544,8 +1574,397 @@ namespace gregorian
 			};
 		}
 
-		// part2 - 2026, from the NZFMA's list of public holidays, as archived by the Internet Archive:
-		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page; the list is as for part0a, see above)
+		// part3 - 2026 to 2052 before the NZBD (with Wellington and Auckland Anniversary Days), from the NZFBF's list of holiday dates (as for part0, see above)
+
+		static auto _make_OCR_known_schedule_part3() -> schedule
+		{
+			auto holidays = schedule::dates{
+				2026y / January / 1d, // New Years Day
+				2026y / January / 2d, // Day After New Years Day
+				2026y / January / 19d, // Wellington Anniversary (actual date 22 January 2026)
+				2026y / January / 26d, // Auckland Anniversary (actual date 29 January 2026)
+				2026y / February / 6d, // Waitangi Day
+				2026y / April / 3d, // Good Friday
+				2026y / April / 6d, // Easter Monday
+				2026y / April / 27d, // ANZAC Day (actual date 25 April 2026)
+				2026y / June / 1d, // Queens Birthday
+				2026y / July / 10d, // Matariki
+				2026y / October / 26d, // Labour Day
+				2026y / December / 25d, // Christmas Day
+				2026y / December / 28d, // Boxing Day (actual date 26 December 2026)
+
+				2027y / January / 1d, // New Years Day
+				2027y / January / 4d, // Day After New Years Day (actual date 2 January 2027)
+				2027y / January / 25d, // Wellington Anniversary (actual date 22 January 2027)
+				2027y / February / 1d, // Auckland Anniversary (actual date 29 January 2027)
+				2027y / February / 8d, // Waitangi Day (actual date 6 February 2027)
+				2027y / March / 26d, // Good Friday
+				2027y / March / 29d, // Easter Monday
+				2027y / April / 26d, // ANZAC Day (actual date 25 April 2027)
+				2027y / June / 7d, // Queens Birthday
+				2027y / June / 25d, // Matariki
+				2027y / October / 25d, // Labour Day
+				2027y / December / 27d, // Christmas Day (actual date 25 December 2027)
+				2027y / December / 28d, // Boxing Day (actual date 26 December 2027)
+
+				2028y / January / 3d, // New Years Day (actual date 1 January 2028)
+				2028y / January / 4d, // Day After New Years Day (actual date 2 January 2028)
+				2028y / January / 24d, // Wellington Anniversary (actual date 22 January 2028)
+				2028y / January / 31d, // Auckland Anniversary (actual date 29 January 2028)
+				2028y / February / 7d, // Waitangi Day (actual date 6 February 2028)
+				2028y / April / 14d, // Good Friday
+				2028y / April / 17d, // Easter Monday
+				2028y / April / 25d, // ANZAC Day
+				2028y / June / 5d, // Queens Birthday
+				2028y / July / 14d, // Matariki
+				2028y / October / 23d, // Labour Day
+				2028y / December / 25d, // Christmas Day
+				2028y / December / 26d, // Boxing Day
+
+				2029y / January / 1d, // New Years Day
+				2029y / January / 2d, // Day After New Years Day
+				2029y / January / 22d, // Wellington Anniversary
+				2029y / January / 29d, // Auckland Anniversary
+				2029y / February / 6d, // Waitangi Day
+				2029y / March / 30d, // Good Friday
+				2029y / April / 2d, // Easter Monday
+				2029y / April / 25d, // ANZAC Day
+				2029y / June / 4d, // Queens Birthday
+				2029y / July / 6d, // Matariki
+				2029y / October / 22d, // Labour Day
+				2029y / December / 25d, // Christmas Day
+				2029y / December / 26d, // Boxing Day
+
+				2030y / January / 1d, // New Years Day
+				2030y / January / 2d, // Day After New Years Day
+				2030y / January / 21d, // Wellington Anniversary (actual date 22 January 2030)
+				2030y / January / 28d, // Auckland Anniversary (actual date 29 January 2030)
+				2030y / February / 6d, // Waitangi Day
+				2030y / April / 19d, // Good Friday
+				2030y / April / 22d, // Easter Monday
+				2030y / April / 25d, // ANZAC Day
+				2030y / June / 3d, // Queens Birthday
+				2030y / June / 21d, // Matariki
+				2030y / October / 28d, // Labour Day
+				2030y / December / 25d, // Christmas Day
+				2030y / December / 26d, // Boxing Day
+
+				2031y / January / 1d, // New Years Day
+				2031y / January / 2d, // Day After New Years Day
+				2031y / January / 20d, // Wellington Anniversary (actual date 22 January 2031)
+				2031y / January / 27d, // Auckland Anniversary (actual date 29 January 2031)
+				2031y / February / 6d, // Waitangi Day
+				2031y / April / 11d, // Good Friday
+				2031y / April / 14d, // Easter Monday
+				2031y / April / 25d, // ANZAC Day
+				2031y / June / 2d, // Queens Birthday
+				2031y / July / 11d, // Matariki
+				2031y / October / 27d, // Labour Day
+				2031y / December / 25d, // Christmas Day
+				2031y / December / 26d, // Boxing Day
+
+				2032y / January / 1d, // New Years Day
+				2032y / January / 2d, // Day After New Years Day
+				2032y / January / 19d, // Wellington Anniversary (actual date 22 January 2032)
+				2032y / January / 26d, // Auckland Anniversary (actual date 29 January 2032)
+				2032y / February / 6d, // Waitangi Day
+				2032y / March / 26d, // Good Friday
+				2032y / March / 29d, // Easter Monday
+				2032y / April / 26d, // ANZAC Day (actual date 25 April 2032)
+				2032y / June / 7d, // Queens Birthday
+				2032y / July / 2d, // Matariki
+				2032y / October / 25d, // Labour Day
+				2032y / December / 27d, // Christmas Day (actual date 25 December 2032)
+				2032y / December / 28d, // Boxing Day (actual date 26 December 2032)
+
+				2033y / January / 3d, // New Years Day (actual date 1 January 2033)
+				2033y / January / 4d, // Day After New Years Day (actual date 2 January 2033)
+				2033y / January / 24d, // Wellington Anniversary (actual date 22 January 2033)
+				2033y / January / 31d, // Auckland Anniversary (actual date 29 January 2033)
+				2033y / February / 7d, // Waitangi Day (actual date 6 February 2033)
+				2033y / April / 15d, // Good Friday
+				2033y / April / 18d, // Easter Monday
+				2033y / April / 25d, // ANZAC Day
+				2033y / June / 6d, // Queens Birthday
+				2033y / June / 24d, // Matariki
+				2033y / October / 24d, // Labour Day
+				2033y / December / 26d, // Christmas Day (actual date 25 December 2033)
+				2033y / December / 27d, // Boxing Day (actual date 26 December 2033)
+
+				2034y / January / 2d, // New Years Day (actual date 1 January 2034)
+				2034y / January / 3d, // Day After New Years Day (actual date 2 January 2034)
+				2034y / January / 23d, // Wellington Anniversary (actual date 22 January 2034)
+				2034y / January / 30d, // Auckland Anniversary (actual date 29 January 2034)
+				2034y / February / 6d, // Waitangi Day
+				2034y / April / 7d, // Good Friday
+				2034y / April / 10d, // Easter Monday
+				2034y / April / 25d, // ANZAC Day
+				2034y / June / 5d, // Queens Birthday
+				2034y / July / 7d, // Matariki
+				2034y / October / 23d, // Labour Day
+				2034y / December / 25d, // Christmas Day
+				2034y / December / 26d, // Boxing Day
+
+				2035y / January / 1d, // New Years Day
+				2035y / January / 2d, // Day After New Years Day
+				2035y / January / 22d, // Wellington Anniversary
+				2035y / January / 29d, // Auckland Anniversary
+				2035y / February / 6d, // Waitangi Day
+				2035y / March / 23d, // Good Friday
+				2035y / March / 26d, // Easter Monday
+				2035y / April / 25d, // ANZAC Day
+				2035y / June / 4d, // Queens Birthday
+				2035y / June / 29d, // Matariki
+				2035y / October / 22d, // Labour Day
+				2035y / December / 25d, // Christmas Day
+				2035y / December / 26d, // Boxing Day
+
+				2036y / January / 1d, // New Years Day
+				2036y / January / 2d, // Day After New Years Day
+				2036y / January / 21d, // Wellington Anniversary (actual date 22 January 2036)
+				2036y / January / 28d, // Auckland Anniversary (actual date 29 January 2036)
+				2036y / February / 6d, // Waitangi Day
+				2036y / April / 11d, // Good Friday
+				2036y / April / 14d, // Easter Monday
+				2036y / April / 25d, // ANZAC Day
+				2036y / June / 2d, // Queens Birthday
+				2036y / July / 18d, // Matariki
+				2036y / October / 27d, // Labour Day
+				2036y / December / 25d, // Christmas Day
+				2036y / December / 26d, // Boxing Day
+
+				2037y / January / 1d, // New Years Day
+				2037y / January / 2d, // Day After New Years Day
+				2037y / January / 19d, // Wellington Anniversary (actual date 22 January 2037)
+				2037y / January / 26d, // Auckland Anniversary (actual date 29 January 2037)
+				2037y / February / 6d, // Waitangi Day
+				2037y / April / 3d, // Good Friday
+				2037y / April / 6d, // Easter Monday
+				2037y / April / 27d, // ANZAC Day (actual date 25 April 2037)
+				2037y / June / 1d, // Queens Birthday
+				2037y / July / 10d, // Matariki
+				2037y / October / 26d, // Labour Day
+				2037y / December / 25d, // Christmas Day
+				2037y / December / 28d, // Boxing Day (actual date 26 December 2037)
+
+				2038y / January / 1d, // New Years Day
+				2038y / January / 4d, // Day After New Years Day (actual date 2 January 2038)
+				2038y / January / 25d, // Wellington Anniversary (actual date 22 January 2038)
+				2038y / February / 1d, // Auckland Anniversary (actual date 29 January 2038)
+				2038y / February / 8d, // Waitangi Day (actual date 6 February 2038)
+				2038y / April / 23d, // Good Friday
+				2038y / April / 26d, // ANZAC Day and Easter Monday
+				2038y / June / 7d, // Queens Birthday
+				2038y / June / 25d, // Matariki
+				2038y / October / 25d, // Labour Day
+				2038y / December / 27d, // Christmas Day (actual date 25 December 2038)
+				2038y / December / 28d, // Boxing Day (actual date 26 December 2038)
+
+				2039y / January / 3d, // New Years Day (actual date 1 January 2039)
+				2039y / January / 4d, // Day After New Years Day (actual date 2 January 2039)
+				2039y / January / 24d, // Wellington Anniversary (actual date 22 January 2039)
+				2039y / January / 31d, // Auckland Anniversary (actual date 29 January 2039)
+				2039y / February / 7d, // Waitangi Day (actual date 6 February 2039)
+				2039y / April / 8d, // Good Friday
+				2039y / April / 11d, // Easter Monday
+				2039y / April / 25d, // ANZAC Day
+				2039y / June / 6d, // Queens Birthday
+				2039y / July / 15d, // Matariki
+				2039y / October / 24d, // Labour Day
+				2039y / December / 26d, // Christmas Day (actual date 25 December 2039)
+				2039y / December / 27d, // Boxing Day (actual date 26 December 2039)
+
+				2040y / January / 2d, // New Years Day (actual date 1 January 2040)
+				2040y / January / 3d, // Day After New Years Day (actual date 2 January 2040)
+				2040y / January / 23d, // Wellington Anniversary (actual date 22 January 2040)
+				2040y / January / 30d, // Auckland Anniversary (actual date 29 January 2040)
+				2040y / February / 6d, // Waitangi Day
+				2040y / March / 30d, // Good Friday
+				2040y / April / 2d, // Easter Monday
+				2040y / April / 25d, // ANZAC Day
+				2040y / June / 4d, // Queens Birthday
+				2040y / July / 6d, // Matariki
+				2040y / October / 22d, // Labour Day
+				2040y / December / 25d, // Christmas Day
+				2040y / December / 26d, // Boxing Day
+
+				2041y / January / 1d, // New Years Day
+				2041y / January / 2d, // Day After New Years Day
+				2041y / January / 21d, // Wellington Anniversary (actual date 22 January 2041)
+				2041y / January / 28d, // Auckland Anniversary (actual date 29 January 2041)
+				2041y / February / 6d, // Waitangi Day
+				2041y / April / 19d, // Good Friday
+				2041y / April / 22d, // Easter Monday
+				2041y / April / 25d, // ANZAC Day
+				2041y / June / 3d, // Queens Birthday
+				2041y / July / 19d, // Matariki
+				2041y / October / 28d, // Labour Day
+				2041y / December / 25d, // Christmas Day
+				2041y / December / 26d, // Boxing Day
+
+				2042y / January / 1d, // New Years Day
+				2042y / January / 2d, // Day After New Years Day
+				2042y / January / 20d, // Wellington Anniversary (actual date 22 January 2042)
+				2042y / January / 27d, // Auckland Anniversary (actual date 29 January 2042)
+				2042y / February / 6d, // Waitangi Day
+				2042y / April / 4d, // Good Friday
+				2042y / April / 7d, // Easter Monday
+				2042y / April / 25d, // ANZAC Day
+				2042y / June / 2d, // Queens Birthday
+				2042y / July / 11d, // Matariki
+				2042y / October / 27d, // Labour Day
+				2042y / December / 25d, // Christmas Day
+				2042y / December / 26d, // Boxing Day
+
+				2043y / January / 1d, // New Years Day
+				2043y / January / 2d, // Day After New Years Day
+				2043y / January / 19d, // Wellington Anniversary (actual date 22 January 2043)
+				2043y / January / 26d, // Auckland Anniversary (actual date 29 January 2043)
+				2043y / February / 6d, // Waitangi Day
+				2043y / March / 27d, // Good Friday
+				2043y / March / 30d, // Easter Monday
+				2043y / April / 27d, // ANZAC Day (actual date 25 April 2043)
+				2043y / June / 1d, // Queens Birthday
+				2043y / July / 3d, // Matariki
+				2043y / October / 26d, // Labour Day
+				2043y / December / 25d, // Christmas Day
+				2043y / December / 28d, // Boxing Day (actual date 26 December 2043)
+
+				2044y / January / 1d, // New Years Day
+				2044y / January / 4d, // Day After New Years Day (actual date 2 January 2044)
+				2044y / January / 25d, // Wellington Anniversary (actual date 22 January 2044)
+				2044y / February / 1d, // Auckland Anniversary (actual date 29 January 2044)
+				2044y / February / 8d, // Waitangi Day (actual date 6 February 2044)
+				2044y / April / 15d, // Good Friday
+				2044y / April / 18d, // Easter Monday
+				2044y / April / 25d, // ANZAC Day
+				2044y / June / 6d, // Queens Birthday
+				2044y / June / 24d, // Matariki
+				2044y / October / 24d, // Labour Day
+				2044y / December / 26d, // Christmas Day (actual date 25 December 2044)
+				2044y / December / 27d, // Boxing Day (actual date 26 December 2044)
+
+				2045y / January / 2d, // New Years Day (actual date 1 January 2045)
+				2045y / January / 3d, // Day After New Years Day (actual date 2 January 2045)
+				2045y / January / 23d, // Wellington Anniversary (actual date 22 January 2045)
+				2045y / January / 30d, // Auckland Anniversary (actual date 29 January 2045)
+				2045y / February / 6d, // Waitangi Day
+				2045y / April / 7d, // Good Friday
+				2045y / April / 10d, // Easter Monday
+				2045y / April / 25d, // ANZAC Day
+				2045y / June / 5d, // Queens Birthday
+				2045y / July / 7d, // Matariki
+				2045y / October / 23d, // Labour Day
+				2045y / December / 25d, // Christmas Day
+				2045y / December / 26d, // Boxing Day
+
+				2046y / January / 1d, // New Years Day
+				2046y / January / 2d, // Day After New Years Day
+				2046y / January / 22d, // Wellington Anniversary
+				2046y / January / 29d, // Auckland Anniversary
+				2046y / February / 6d, // Waitangi Day
+				2046y / March / 23d, // Good Friday
+				2046y / March / 26d, // Easter Monday
+				2046y / April / 25d, // ANZAC Day
+				2046y / June / 4d, // Queens Birthday
+				2046y / June / 29d, // Matariki
+				2046y / October / 22d, // Labour Day
+				2046y / December / 25d, // Christmas Day
+				2046y / December / 26d, // Boxing Day
+
+				2047y / January / 1d, // New Years Day
+				2047y / January / 2d, // Day After New Years Day
+				2047y / January / 21d, // Wellington Anniversary (actual date 22 January 2047)
+				2047y / January / 28d, // Auckland Anniversary (actual date 29 January 2047)
+				2047y / February / 6d, // Waitangi Day
+				2047y / April / 12d, // Good Friday
+				2047y / April / 15d, // Easter Monday
+				2047y / April / 25d, // ANZAC Day
+				2047y / June / 3d, // Queens Birthday
+				2047y / July / 19d, // Matariki
+				2047y / October / 28d, // Labour Day
+				2047y / December / 25d, // Christmas Day
+				2047y / December / 26d, // Boxing Day
+
+				2048y / January / 1d, // New Years Day
+				2048y / January / 2d, // Day After New Years Day
+				2048y / January / 20d, // Wellington Anniversary (actual date 22 January 2048)
+				2048y / January / 27d, // Auckland Anniversary (actual date 29 January 2048)
+				2048y / February / 6d, // Waitangi Day
+				2048y / April / 3d, // Good Friday
+				2048y / April / 6d, // Easter Monday
+				2048y / April / 27d, // ANZAC Day (actual date 25 April 2048)
+				2048y / June / 1d, // Queens Birthday
+				2048y / July / 3d, // Matariki
+				2048y / October / 26d, // Labour Day
+				2048y / December / 25d, // Christmas Day
+				2048y / December / 28d, // Boxing Day (actual date 26 December 2048)
+
+				2049y / January / 1d, // New Years Day
+				2049y / January / 4d, // Day After New Years Day (actual date 2 January 2049)
+				2049y / January / 25d, // Wellington Anniversary (actual date 22 January 2049)
+				2049y / February / 1d, // Auckland Anniversary (actual date 29 January 2049)
+				2049y / February / 8d, // Waitangi Day (actual date 6 February 2049)
+				2049y / April / 16d, // Good Friday
+				2049y / April / 19d, // Easter Monday
+				2049y / April / 26d, // ANZAC Day (actual date 25 April 2049)
+				2049y / June / 7d, // Queens Birthday
+				2049y / June / 25d, // Matariki
+				2049y / October / 25d, // Labour Day
+				2049y / December / 27d, // Christmas Day (actual date 25 December 2049)
+				2049y / December / 28d, // Boxing Day (actual date 26 December 2049)
+
+				2050y / January / 3d, // New Years Day (actual date 1 January 2050)
+				2050y / January / 4d, // Day After New Years Day (actual date 2 January 2050)
+				2050y / January / 24d, // Wellington Anniversary (actual date 22 January 2050)
+				2050y / January / 31d, // Auckland Anniversary (actual date 29 January 2050)
+				2050y / February / 7d, // Waitangi Day (actual date 6 February 2050)
+				2050y / April / 8d, // Good Friday
+				2050y / April / 11d, // Easter Monday
+				2050y / April / 25d, // ANZAC Day
+				2050y / June / 6d, // Queens Birthday
+				2050y / July / 15d, // Matariki
+				2050y / October / 24d, // Labour Day
+				2050y / December / 26d, // Christmas Day (actual date 25 December 2050)
+				2050y / December / 27d, // Boxing Day (actual date 26 December 2050)
+
+				2051y / January / 2d, // New Years Day (actual date 1 January 2051)
+				2051y / January / 3d, // Day After New Years Day (actual date 2 January 2051)
+				2051y / January / 23d, // Wellington Anniversary (actual date 22 January 2051)
+				2051y / January / 30d, // Auckland Anniversary (actual date 29 January 2051)
+				2051y / February / 6d, // Waitangi Day
+				2051y / March / 31d, // Good Friday
+				2051y / April / 3d, // Easter Monday
+				2051y / April / 25d, // ANZAC Day
+				2051y / June / 5d, // Queens Birthday
+				2051y / June / 30d, // Matariki
+				2051y / October / 23d, // Labour Day
+				2051y / December / 25d, // Christmas Day
+				2051y / December / 26d, // Boxing Day
+
+				2052y / January / 1d, // New Years Day
+				2052y / January / 2d, // Day After New Years Day
+				2052y / January / 22d, // Wellington Anniversary
+				2052y / January / 29d, // Auckland Anniversary
+				2052y / February / 6d, // Waitangi Day
+				2052y / April / 19d, // Good Friday
+				2052y / April / 22d, // Easter Monday
+				2052y / April / 25d, // ANZAC Day
+				2052y / June / 3d, // Queens Birthday
+				2052y / June / 21d, // Matariki
+				2052y / October / 28d, // Labour Day
+				2052y / December / 25d, // Christmas Day
+				2052y / December / 26d, // Boxing Day
+			};
+
+			return schedule{
+				days_period{ 2026y / FirstDayOfJanuary, 2052y / LastDayOfDecember },
+				std::move(holidays)
+			};
+		}
+
+		// part4 - 2026, from the NZFMA's list of public holidays, as archived by the Internet Archive:
+		// (the list holds the holidays of the following 12 months, so a year comes from more than 1 version of the page; the list is as for part1a, see above)
 		// - https://web.archive.org/web/20250917205828/https://www.nzdata.org/calendar/default.aspx (17 September 2025) - for 1 and 2 January 2026
 		//   (this list, before the NZBD Guidance became effective, also has Wellington Anniversary on 19 January 2026 and Auckland Anniversary on 26 January 2026,
 		//   as all the lists from before, so these are not in this part)
@@ -1555,7 +1974,7 @@ namespace gregorian
 		// (2027 is generated: the current list, https://www.nzdata.org/calendar/default.aspx as of 18 December 2026, does not cover the whole of 2027,
 		// but its dates, up to Labour Day on 25 October 2027, are the same as the generated ones)
 
-		static auto _make_OCR_known_schedule_part2() -> schedule
+		static auto _make_OCR_known_schedule_part4() -> schedule
 		{
 			auto holidays = schedule::dates{
 				2026y / January / 1d, // New Years Day
@@ -1705,23 +2124,28 @@ namespace gregorian
 		{
 			auto cal0a = calendar{
 				SaturdaySundayWeekend,
-				_make_OCR_known_schedule_part0a() +
-				_make_OCR_known_schedule_part1() +
-				_make_OCR_generated_schedule_part0(years_period{ 2026y, Epoch.get_until().year() })
+				_make_OCR_known_schedule_part0() +
+				_make_OCR_known_schedule_part1a() +
+				_make_OCR_known_schedule_part2() +
+				_make_OCR_known_schedule_part3() +
+				_make_OCR_generated_schedule_part0(years_period{ 2053y, Epoch.get_until().year() })
 			};
 
 			auto cal0b = calendar{
 				SaturdaySundayWeekend,
-				_make_OCR_known_schedule_part0b() +
-				_make_OCR_known_schedule_part1() +
-				_make_OCR_generated_schedule_part0(years_period{ 2026y, Epoch.get_until().year() })
+				_make_OCR_known_schedule_part0() +
+				_make_OCR_known_schedule_part1b() +
+				_make_OCR_known_schedule_part2() +
+				_make_OCR_known_schedule_part3() +
+				_make_OCR_generated_schedule_part0(years_period{ 2053y, Epoch.get_until().year() })
 			};
 
 			auto cal1 = calendar{
 				SaturdaySundayWeekend,
-				_make_OCR_known_schedule_part0b() +
-				_make_OCR_known_schedule_part1() +
+				_make_OCR_known_schedule_part0() +
+				_make_OCR_known_schedule_part1b() +
 				_make_OCR_known_schedule_part2() +
+				_make_OCR_known_schedule_part4() +
 				_make_OCR_generated_schedule_part1(years_period{ 2027y, Epoch.get_until().year() })
 			};
 
