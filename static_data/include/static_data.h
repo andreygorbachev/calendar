@@ -45,6 +45,17 @@ namespace gregorian
 		//   as published by it
 		// (so calendars with the same business days can still be different - see operator== and equivalent in calendar.h)
 
+		// naming conventions:
+		// - calendar names (tz_name below) follow the tz database naming rules (https://data.iana.org/time-zones/theory.html, retrieved 19 December 2026):
+		//   Area/Location, mainstream English spelling, only ASCII letters, '.', '-' and '_' in each component, '_' for a space (America/New_York),
+		//   no component longer than 14 characters or starting with '-', and no two names that differ only in case
+		// - the same rules apply where a calendar is not for a tz location (a state, a country, an institution or a market, e.g. Pacific/New_Zealand, America/SIFMA),
+		//   and a state may be named by its city, as tz does (e.g. Australia/Sydney for New South Wales)
+		// - C++ names for a calendar (namespaces, make_..._calendar_versions functions) and the names of the files they are in use the same spelling,
+		//   with '_' for a space (New_Zealand, New_Zealand.cpp, New_Zealand_test.cpp)
+		// - CMake project and target names use '_' for "belongs to" and '-' to join words (calendar_static-data, calendar_static-data_test)
+		// - to be decided for fin-calendar: whether financial calendars keep tz-like names (America/SIFMA), use FpML business center codes (USGS), or both (see USA.cpp)
+
 		// when a new holiday is introduced on ymd is it effective from that day? or from the next day?
 		// if it could be used just to initialise the cache, then we should not make it [[nodiscard]]
 		[[nodiscard]] auto locate_calendar(std::string_view tz_name, std::chrono::year_month_day as_of_date) -> const calendar&; // or should it return const calendar* like locate_zone?

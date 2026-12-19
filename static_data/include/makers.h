@@ -35,6 +35,8 @@ namespace gregorian
 	namespace static_data // should these functions to be internal function only?
 	{
 
+		// calendar names, the namespaces and make_..._calendar_versions functions below and the file names follow the naming conventions in static_data.h
+
 		using _calendar_versions = std::map<std::chrono::year_month_day, calendar>;
 		// ToDo: optimise for storage - the versions of a calendar mostly overlap (the same known parts for the earlier years and usually the same generated part,
 		// e.g. 2028 to 2112 for all the recent versions of Australia/Melbourne), but each version stores a full copy of its schedule and its cache
@@ -172,7 +174,7 @@ namespace gregorian
 
 		}
 
-		namespace NewZealand
+		namespace New_Zealand
 		{
 
 			// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates

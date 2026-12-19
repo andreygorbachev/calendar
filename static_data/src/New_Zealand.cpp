@@ -49,7 +49,7 @@ namespace gregorian
 	namespace static_data
 	{
 
-		namespace NewZealand
+		namespace New_Zealand
 		{
 
 			// New Zealand (national public holidays)
@@ -748,14 +748,14 @@ namespace gregorian
 				};
 			}
 
-			// Wellington - national public holidays (as Pacific/NewZealand above) and Wellington Anniversary Day
+			// Wellington - national public holidays (as Pacific/New_Zealand above) and Wellington Anniversary Day
 			// (the whole province is closed on that day)
 			//
 			// Wellington Anniversary Day - section 44(1)(k) of the Holidays Act 2003 ("the day of the anniversary of a province or the day locally observed as that day"),
 			// for Wellington province (actual day 22 January), observed on the Monday nearest to the actual day
 			// (https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates)
 			//
-			// known parts - as Pacific/NewZealand known parts, plus Wellington Anniversary Day
+			// known parts - as Pacific/New_Zealand known parts, plus Wellington Anniversary Day
 
 			static auto _make_Wellington_known_schedule_part0() -> schedule
 			{
@@ -863,9 +863,9 @@ namespace gregorian
 				};
 			}
 
-			// generated parts - as Pacific/NewZealand generated parts, plus Wellington Anniversary Day
+			// generated parts - as Pacific/New_Zealand generated parts, plus Wellington Anniversary Day
 
-			// part0 - as Pacific/NewZealand part0, plus Wellington Anniversary Day
+			// part0 - as Pacific/New_Zealand part0, plus Wellington Anniversary Day
 
 			static auto _make_Wellington_generated_schedule_part0(
 				util::years_period period
@@ -913,7 +913,7 @@ namespace gregorian
 				return cal1.get_schedule() | s2;
 			}
 
-			// part1 - as Pacific/NewZealand part1, plus Wellington Anniversary Day
+			// part1 - as Pacific/New_Zealand part1, plus Wellington Anniversary Day
 
 			static auto _make_Wellington_generated_schedule_part1(
 				util::years_period period
@@ -974,7 +974,7 @@ namespace gregorian
 				return cal1.get_schedule() | cal2.get_schedule() | s3;
 			}
 
-			// part2 - as Pacific/NewZealand part2, plus Wellington Anniversary Day
+			// part2 - as Pacific/New_Zealand part2, plus Wellington Anniversary Day
 
 			static auto _make_Wellington_generated_schedule_part2(
 				util::years_period period
@@ -1038,7 +1038,7 @@ namespace gregorian
 
 			auto make_Wellington_calendar_versions() -> _calendar_versions
 			{
-				// the same versions as Pacific/NewZealand (the anniversary day rule was the same in all the years covered)
+				// the same versions as Pacific/New_Zealand (the anniversary day rule was the same in all the years covered)
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
 					_make_Wellington_known_schedule_part0() +
@@ -1072,21 +1072,21 @@ namespace gregorian
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-					{ 2013y / April / 17d, std::move(cal1) }, // as Pacific/NewZealand
-					{ 2022y / April / 7d, std::move(cal2a) }, // as Pacific/NewZealand
-					{ 2022y / September / 12d, std::move(cal2b) }, // as Pacific/NewZealand
+					{ 2013y / April / 17d, std::move(cal1) }, // as Pacific/New_Zealand
+					{ 2022y / April / 7d, std::move(cal2a) }, // as Pacific/New_Zealand
+					{ 2022y / September / 12d, std::move(cal2b) }, // as Pacific/New_Zealand
 				};
 			}
 
 
-			// Auckland - national public holidays (as Pacific/NewZealand above) and Auckland Anniversary Day
+			// Auckland - national public holidays (as Pacific/New_Zealand above) and Auckland Anniversary Day
 			// (the whole province is closed on that day)
 			//
 			// Auckland Anniversary Day - section 44(1)(k) of the Holidays Act 2003 ("the day of the anniversary of a province or the day locally observed as that day"),
 			// for Auckland province (actual day 29 January), observed on the Monday nearest to the actual day
 			// (https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates)
 			//
-			// known parts - as Pacific/NewZealand known parts, plus Auckland Anniversary Day
+			// known parts - as Pacific/New_Zealand known parts, plus Auckland Anniversary Day
 
 			static auto _make_Auckland_known_schedule_part0() -> schedule
 			{
@@ -1194,9 +1194,9 @@ namespace gregorian
 				};
 			}
 
-			// generated parts - as Pacific/NewZealand generated parts, plus Auckland Anniversary Day
+			// generated parts - as Pacific/New_Zealand generated parts, plus Auckland Anniversary Day
 
-			// part0 - as Pacific/NewZealand part0, plus Auckland Anniversary Day
+			// part0 - as Pacific/New_Zealand part0, plus Auckland Anniversary Day
 
 			static auto _make_Auckland_generated_schedule_part0(
 				util::years_period period
@@ -1244,7 +1244,7 @@ namespace gregorian
 				return cal1.get_schedule() | s2;
 			}
 
-			// part1 - as Pacific/NewZealand part1, plus Auckland Anniversary Day
+			// part1 - as Pacific/New_Zealand part1, plus Auckland Anniversary Day
 
 			static auto _make_Auckland_generated_schedule_part1(
 				util::years_period period
@@ -1305,7 +1305,7 @@ namespace gregorian
 				return cal1.get_schedule() | cal2.get_schedule() | s3;
 			}
 
-			// part2 - as Pacific/NewZealand part2, plus Auckland Anniversary Day
+			// part2 - as Pacific/New_Zealand part2, plus Auckland Anniversary Day
 
 			static auto _make_Auckland_generated_schedule_part2(
 				util::years_period period
@@ -1369,7 +1369,7 @@ namespace gregorian
 
 			auto make_Auckland_calendar_versions() -> _calendar_versions
 			{
-				// the same versions as Pacific/NewZealand (the anniversary day rule was the same in all the years covered)
+				// the same versions as Pacific/New_Zealand (the anniversary day rule was the same in all the years covered)
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
 					_make_Auckland_known_schedule_part0() +
@@ -1403,9 +1403,9 @@ namespace gregorian
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-					{ 2013y / April / 17d, std::move(cal1) }, // as Pacific/NewZealand
-					{ 2022y / April / 7d, std::move(cal2a) }, // as Pacific/NewZealand
-					{ 2022y / September / 12d, std::move(cal2b) }, // as Pacific/NewZealand
+					{ 2013y / April / 17d, std::move(cal1) }, // as Pacific/New_Zealand
+					{ 2022y / April / 7d, std::move(cal2a) }, // as Pacific/New_Zealand
+					{ 2022y / September / 12d, std::move(cal2b) }, // as Pacific/New_Zealand
 				};
 			}
 
@@ -1424,20 +1424,20 @@ namespace gregorian
 			// a Saturday, a Sunday, a New Zealand "public holiday", as defined in section 44(1)(a)-(j) of the Holidays Act 2003, or a day which is not a
 			// "New Zealand Business Day" according to a Market Notice issued by NZFMA (or its successor)."
 			// so Wellington and Auckland Anniversary Days (section 44(1)(k)) are on the list before the change (the first ones affected are in 2026),
-			// but not after (the version is keyed on the NZFMA's decision, as for Pacific/NewZealand)
+			// but not after (the version is keyed on the NZFMA's decision, as for Pacific/New_Zealand)
 			//
 			// part0 - 1999 to 2020, the history calculated before the index was first published on 1 December 2020
 			// ToDo: these dates are to be checked and their source is to be found (asked the NZFBF on 18 December 2026) - for now they are the weekdays
 			// missing from the published OCR Compound Index history (https://www.nzdata.org/NZOCRCompoundIndex/NZOCRCompoundIndex.xlsx, as of 17 December 2026),
-			// which are the national public holidays falling on weekdays (with the names as for Pacific/NewZealand); unlike 2021 to 2025,
+			// which are the national public holidays falling on weekdays (with the names as for Pacific/New_Zealand); unlike 2021 to 2025,
 			// Wellington and Auckland Anniversary Days are in the history, so they are not here
-			// (the history starts on 17 March 1999, so the dates before it are as for Pacific/NewZealand)
+			// (the history starts on 17 March 1999, so the dates before it are as for Pacific/New_Zealand)
 
 			static auto _make_OCR_known_schedule_part0() -> schedule
 			{
 				auto holidays = schedule::dates{
-					1999y / January / 1d, // New Year's Day - before the history starts on 17 March 1999, as Pacific/NewZealand
-					1999y / January / 4d, // Day after New Year's Day (Saturday 2 January, moved to Monday) - before the history starts on 17 March 1999, as Pacific/NewZealand
+					1999y / January / 1d, // New Year's Day - before the history starts on 17 March 1999, as Pacific/New_Zealand
+					1999y / January / 4d, // Day after New Year's Day (Saturday 2 January, moved to Monday) - before the history starts on 17 March 1999, as Pacific/New_Zealand
 					1999y / April / 2d, // Good Friday
 					1999y / April / 5d, // Easter Monday
 					1999y / June / 7d, // Queen's Birthday
@@ -1734,7 +1734,7 @@ namespace gregorian
 				};
 			}
 
-			// part2b - 2022 after Queen Elizabeth II Memorial Day (announced on 12 September 2022, see Pacific/NewZealand above)
+			// part2b - 2022 after Queen Elizabeth II Memorial Day (announced on 12 September 2022, see Pacific/New_Zealand above)
 			// (there is no archived version of the NZFMA's list with it), from ISDA's guidance (21 September 2022) -
 			// https://www.isda.org/a/d03gE/ISDA-New-Zealand-Queen-Elizabeth-II-Memorial-Day-2022-Rates.pdf:
 			// "New Zealand Financial Markets Association has announced that consistent with other public holidays it will not be publishing
@@ -2248,7 +2248,7 @@ namespace gregorian
 				};
 			}
 
-			// generated part0 - before the NZBD: the national public holidays (as Pacific/NewZealand generated part2), Wellington and Auckland Anniversary Days
+			// generated part0 - before the NZBD: the national public holidays (as Pacific/New_Zealand generated part2), Wellington and Auckland Anniversary Days
 
 			static auto _make_OCR_generated_schedule_part0(
 				util::years_period period
@@ -2312,7 +2312,7 @@ namespace gregorian
 				return cal1.get_schedule() | cal2.get_schedule() | s3;
 			}
 
-			// generated part1 - the NZBD: the national public holidays (as Pacific/NewZealand generated part2)
+			// generated part1 - the NZBD: the national public holidays (as Pacific/New_Zealand generated part2)
 
 			static auto _make_OCR_generated_schedule_part1(
 				util::years_period period
@@ -2406,7 +2406,7 @@ namespace gregorian
 
 				return {
 					{ cal0a.get_schedule().get_period().get_from(), std::move(cal0a) },
-					{ 2022y / September / 12d, std::move(cal0b) }, // Queen Elizabeth II Memorial Day was announced (as for Pacific/NewZealand)
+					{ 2022y / September / 12d, std::move(cal0b) }, // Queen Elizabeth II Memorial Day was announced (as for Pacific/New_Zealand)
 					{ 2025y / April / 28d, std::move(cal1) }, // the NZFMA adopted the New Zealand Business Day (see above)
 				};
 			}

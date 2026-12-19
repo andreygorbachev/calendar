@@ -11,10 +11,10 @@ add_library(${PROJECT_NAME}
   Mexico.cpp
   Israel.cpp
   Poland.cpp
-  SouthAfrica.cpp # or should it be South_Africa.cpp?
+  South_Africa.cpp
   India.cpp
   Australia.cpp
-  NewZealand.cpp # or should it be New_Zealand.cpp?
+  New_Zealand.cpp
   makers.cpp
 )
 

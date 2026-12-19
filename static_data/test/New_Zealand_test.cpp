@@ -34,9 +34,9 @@ namespace gregorian
 	namespace static_data
 	{
 
-		TEST(static, NewZealand)
+		TEST(static, New_Zealand)
 		{
-			const auto& cal = locate_calendar("Pacific/NewZealand", 2026y / December / 15d);
+			const auto& cal = locate_calendar("Pacific/New_Zealand", 2026y / December / 15d);
 
 			// Christmas Day and Boxing Day are moved in the same calendar, so Christmas Day on Sunday 25 December 2033 is moved past Boxing Day (Monday 26) to Tuesday 27
 			EXPECT_TRUE(cal.is_non_business_day(2033y / December / 27d));
