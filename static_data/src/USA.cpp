@@ -675,7 +675,7 @@ namespace gregorian
 				};
 
 				// no New York Fed circular for 2001 located yet, dates from the Federal Reserve holiday rule;
-				// to be confirmed against EFFR publication dates (including September 11-14, 2001)
+				// to be confirmed against EFFR publication dates (including September 11-14, 2001 - the Federal Reserve is believed to have stayed open, but no source located yet)
 				const auto _2001 = schedule::dates
 				{
 					2001y / January / 1d, // New Year's Day
@@ -723,7 +723,8 @@ namespace gregorian
 
 				// Circular No. 11532, 2004 Holiday Schedule (July 28, 2003): https://www.newyorkfed.org/banking/circulars/11532.html (retrieved 19 December 2026)
 				// (Christmas Day falls on a Saturday: the Bank is open on Friday, December 24, 2004)
-				// to be confirmed against EFFR publication dates: June 11, 2004 (National Day of Mourning for President Reagan)
+				// June 11, 2004 (National Day of Mourning for President Reagan) is a business day: the Board was closed, but "The twelve regional Reserve Banks will be open
+				// and operating during normal business hours" (https://www.federalreserve.gov/boarddocs/press/other/2004/20040607/default.htm, retrieved 19 December 2026)
 				const auto _2004 = schedule::dates
 				{
 					2004y / January / 1d, // New Year's Day
@@ -770,7 +771,8 @@ namespace gregorian
 
 				// Circular No. 11797, 2007 Holiday Schedule (July 19, 2006): https://www.newyorkfed.org/banking/circulars/11797.html (retrieved 19 December 2026)
 				// (Veterans Day falls on a Sunday: closed on Monday, November 12)
-				// to be confirmed against EFFR publication dates: January 2, 2007 (National Day of Mourning for President Ford)
+				// January 2, 2007 (National Day of Mourning for President Ford) is a business day: the Board was closed, but "The twelve regional Reserve Banks will be open
+				// and operating during normal business hours" (https://www.federalreserve.gov/newsevents/pressreleases/other20061228a.htm, retrieved 19 December 2026)
 				const auto _2007 = schedule::dates
 				{
 					2007y / January / 1d, // New Year's Day
@@ -847,7 +849,8 @@ namespace gregorian
 				};
 
 				// New York Fed Holiday Schedule page, 2011-2014 table (archived link as for 2011)
-				// to be confirmed against EFFR publication dates: October 29-30, 2012 (Hurricane Sandy)
+				// October 29 and 30, 2012 (Hurricane Sandy) are business days: "The Federal Reserve Bank of New York is open" (October 29: https://www.newyorkfed.org/newsevents/statements/2012/1029_2012, retrieved 19 December 2026),
+				// and it "managed to remain open throughout the hurricane and its aftermath" (https://www.cnbc.com/id/49611572, retrieved 19 December 2026); the bond market was closed on October 30 (see America/SIFMA)
 				const auto _2012 = schedule::dates
 				{
 					2012y / January / 2d, // New Year's Day
@@ -940,7 +943,9 @@ namespace gregorian
 
 				// New York Fed Holiday Schedule page https://www.newyorkfed.org/aboutthefed/holiday_schedule (archived copy for this year to be added),
 				// dates from the Federal Reserve holiday rule, to be confirmed against EFFR publication dates
-				// (including December 5, 2018, National Day of Mourning for President George H.W. Bush - SIFMA recommended a full close)
+				// December 5, 2018 (National Day of Mourning for President George H.W. Bush) is a business day: "As publication of the Effective Federal Funds Rate (EFFR) and Overnight Bank Funding Rate (OBFR)
+				// follow the Federal Reserve Bank of New York's holiday schedule, there will be no change" (https://www.newyorkfed.org/markets/opolicy/operating_policy_181204, retrieved 19 December 2026);
+				// (the first version of ISDA's guidance said that the New York Fed would be closed, https://www.isda.org/a/lRFEE/George-H-W-Bush-national-day-of-mourning-on-December-5-2018-ISDA-guidance.pdf, the updated one did not)
 				const auto _2018 = schedule::dates
 				{
 					2018y / January / 1d, // New Year's Day
@@ -1285,6 +1290,13 @@ namespace gregorian
 			//   (see America/FRBNY above), so a "banks authorized or required by law to close" definition of a New York business day follows this calendar,
 			//   while a "banks open for general business" one (ISDA, SOFR swap payments) follows America/FRBNY
 			// - New York City public schools and city offices close on Election Day as well, but the city has no public holidays of its own in law
+			// - days appointed by the President: national days of mourning (June 11, 2004, January 2, 2007, December 5, 2018, January 9, 2025) are not included yet -
+			//   whether they are "general religious observances" under section 24 (the proclamations call on people to assemble in their places of worship) is to be checked,
+			//   e.g. against DFS letters for those days; for national banks the OCC allowed closing only "in any state in which the governor or other authorized official
+			//   has declared a legal holiday" (e.g. https://www.occ.gov/news-issuances/news-releases/2018/nr-occ-2018-132.html, retrieved 19 December 2026)
+			// - emergencies (e.g. Hurricane Sandy on October 29 and 30, 2012) are not public holidays under section 24: under section 24-a the Governor can declare
+			//   a bank holiday for a "holiday area", and a bank can close an affected office (https://www.dfs.ny.gov/industry_guidance/industry_letters/il20030918_authority_banks_to_close_absent_governor_declaration),
+			//   so such closings are not in this calendar (to be checked whether the Governor declared a bank holiday for Sandy)
 			// - the known part starts in 2000, as America/FRBNY
 			namespace New_York
 			{
