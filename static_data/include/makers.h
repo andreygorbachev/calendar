@@ -148,29 +148,39 @@ namespace gregorian
 		[[nodiscard]] auto make_Johannesburg_calendar_versions() -> _calendar_versions;
 
 
-		// from https://www.nsw.gov.au/about-nsw/public-holidays
-		// (Bank Holiday - first Monday in August - is from Part 3A of the Retail Trading Act 2008, not a public holiday, so not included)
-		// (history from https://data.nsw.gov.au/data/dataset/nsw-2-school-and-public-holidays)
+		namespace Australia
+		{
 
-		[[nodiscard]] auto make_Sydney_calendar_versions() -> _calendar_versions;
+			// from https://www.nsw.gov.au/about-nsw/public-holidays
+			// (Bank Holiday - first Monday in August - is from Part 3A of the Retail Trading Act 2008, not a public holiday, so not included)
+			// (history from https://data.nsw.gov.au/data/dataset/nsw-2-school-and-public-holidays)
 
-		[[nodiscard]] auto make_NSW_Bank_Holiday_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Sydney_calendar_versions() -> _calendar_versions;
 
-		// from https://business.vic.gov.au/business-information/public-holidays
+			[[nodiscard]] auto make_NSW_Bank_Holiday_calendar_versions() -> _calendar_versions;
 
-		[[nodiscard]] auto make_Melbourne_calendar_versions() -> _calendar_versions;
+			// from https://business.vic.gov.au/business-information/public-holidays
 
-		// other Australian states and territories to be added later (see Australia.cpp)
+			[[nodiscard]] auto make_Melbourne_calendar_versions() -> _calendar_versions;
 
-		// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates
+			// other Australian states and territories to be added later (see Australia.cpp)
 
-		[[nodiscard]] auto make_New_Zealand_calendar_versions() -> _calendar_versions;
+		}
 
-		[[nodiscard]] auto make_Wellington_calendar_versions() -> _calendar_versions;
+		namespace NewZealand
+		{
 
-		[[nodiscard]] auto make_Auckland_calendar_versions() -> _calendar_versions;
+			// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates
 
-		[[nodiscard]] auto make_OCR_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_National_calendar_versions() -> _calendar_versions;
+
+			[[nodiscard]] auto make_Wellington_calendar_versions() -> _calendar_versions;
+
+			[[nodiscard]] auto make_Auckland_calendar_versions() -> _calendar_versions;
+
+			[[nodiscard]] auto make_OCR_calendar_versions() -> _calendar_versions;
+
+		}
 
 	}
 

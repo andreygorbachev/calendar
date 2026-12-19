@@ -98,15 +98,15 @@ namespace gregorian
 
 				{ "Africa/Johannesburg", make_Johannesburg_calendar_versions() },
 
-				{ "Australia/Sydney", make_Sydney_calendar_versions() }, // Australia/NSW is a link to Australia/Sydney in tzdata
-				{ "Australia/NSWBankHoliday", make_NSW_Bank_Holiday_calendar_versions() }, // only NSW Bank Holidays (not public holidays) - to be combined with Australia/Sydney
-				{ "Australia/Melbourne", make_Melbourne_calendar_versions() }, // Australia/Victoria is a link to Australia/Melbourne in tzdata
+				{ "Australia/Sydney", Australia::make_Sydney_calendar_versions() }, // Australia/NSW is a link to Australia/Sydney in tzdata
+				{ "Australia/NSWBankHoliday", Australia::make_NSW_Bank_Holiday_calendar_versions() }, // only NSW Bank Holidays (not public holidays) - to be combined with Australia/Sydney
+				{ "Australia/Melbourne", Australia::make_Melbourne_calendar_versions() }, // Australia/Victoria is a link to Australia/Melbourne in tzdata
 				// to be added later: Australia/Brisbane, Australia/Adelaide, Australia/Perth, Australia/Hobart, Australia/Darwin and Canberra (Australia/Canberra is a link to Australia/Sydney in tzdata, but ACT has its own holidays)
 
-				{ "Pacific/NewZealand", make_New_Zealand_calendar_versions() }, // national public holidays (as America/USA has federal holidays), not a tzdata zone (NZ is a link to Pacific/Auckland in tzdata)
-				{ "Pacific/Wellington", make_Wellington_calendar_versions() }, // national public holidays and Wellington Anniversary Day, not a tzdata zone
-				{ "Pacific/Auckland", make_Auckland_calendar_versions() }, // national public holidays and Auckland Anniversary Day
-				{ "Pacific/OCR", make_OCR_calendar_versions() }, // OCR Compound Index publication days (as America/SOFR), not a tzdata zone
+				{ "Pacific/NewZealand", NewZealand::make_National_calendar_versions() }, // national public holidays, not a tzdata zone (NZ is a link to Pacific/Auckland in tzdata)
+				{ "Pacific/Wellington", NewZealand::make_Wellington_calendar_versions() }, // national public holidays and Wellington Anniversary Day, not a tzdata zone
+				{ "Pacific/Auckland", NewZealand::make_Auckland_calendar_versions() }, // national public holidays and Auckland Anniversary Day
+				{ "Pacific/OCR", NewZealand::make_OCR_calendar_versions() }, // OCR Compound Index publication days, not a tzdata zone
 				// to be added later: the other regions with their own anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland
 				// and Chatham Islands (Pacific/Chatham in tzdata, the only other New Zealand zone; the others are not tzdata zones)
 			};
