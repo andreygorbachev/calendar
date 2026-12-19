@@ -99,6 +99,14 @@ namespace gregorian
 
 			[[nodiscard]] auto make_Washington_DC_Federal_calendar_versions() -> _calendar_versions;
 
+			// from https://www.newyorkfed.org/aboutthefed/holiday_schedule (Federal Reserve Bank of New York business days, used for EFFR and OBFR publication)
+
+			[[nodiscard]] auto make_FRBNY_calendar_versions() -> _calendar_versions; // should this go to the fin-calendar?
+
+			// from https://www.nysenate.gov/legislation/laws/GCN/24 (New York (State) public holidays)
+
+			[[nodiscard]] auto make_New_York_calendar_versions() -> _calendar_versions;
+
 			// from https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 
 			// add FOMC calendar

@@ -79,8 +79,9 @@ namespace gregorian
 				{ "Europe/Warsaw", make_Warsaw_calendar_versions() },
 
 				{ "America/USA", USA::make_Federal_calendar_versions() },
-				// to be added: { "America/New_York", ... } - New York (State) civil calendar from General Construction Law section 24 (a state named by its city, as for Australia, consistent with tzdata)
-				// to be added in fin-calendar: New York Fed business days (FpML NYFD; EFFR, and so far ISDA New York City Business Days, FpML USNY, for SOFR swap payments) and NYSE (FpML NYSE) - see USA.cpp for why and for the naming convention to be decided
+				{ "America/New_York", USA::make_New_York_calendar_versions() }, // New York (State) public holidays from General Construction Law section 24 (a state named by its city, as for Australia, consistent with tzdata)
+				{ "America/FRBNY", USA::make_FRBNY_calendar_versions() }, // Federal Reserve Bank of New York business days (FpML NYFD): EFFR and OBFR publication, and so far ISDA New York City Business Days (FpML USNY) for SOFR swap payments - a financial calendar, might move to fin-calendar (see USA.cpp)
+				// to be added later (probably in fin-calendar): NYSE (FpML NYSE)
 				{ "America/Washington", USA::make_Washington_DC_Federal_calendar_versions() }, // not a city, but federal holidays // wrong name?
 				{ "America/SIFMA", USA::make_SIFMA_calendar_versions() }, // or should it be America/USA/SIFMA? or should it be in etcetera?
 				{ "America/NFP", USA::make_NFP_calendar_versions() }, // or should it be America/USA/NFP? or should it be in etcetera? Does it need a better name than NFP (also remember that these are release dates)?

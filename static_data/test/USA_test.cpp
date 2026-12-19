@@ -131,6 +131,211 @@ namespace gregorian
 			EXPECT_EQ(expected_diffs, diffs);
 		}
 
+		TEST(static, FRBNY)
+		{
+			// FRBNY business days differ from federal ones only on the Friday before a Saturday holiday
+			// (the Federal Reserve Banks are open, federal employees are not)
+			const auto expected_diffs = schedule::dates
+			{
+				2010y / December / 31d, // New Year's Day 2011
+				2015y / July / 3d, // Independence Day
+				2017y / November / 10d, // Veterans Day
+				2020y / July / 3d, // Independence Day
+				2021y / June / 18d, // Juneteenth National Independence Day (the first one)
+				2021y / December / 24d, // Christmas Day
+				2021y / December / 31d, // New Year's Day 2022
+				2023y / November / 10d, // Veterans Day
+				2026y / July / 3d, // Independence Day
+				2027y / June / 18d, // Juneteenth National Independence Day
+				2027y / December / 24d, // Christmas Day
+				2027y / December / 31d, // New Year's Day 2028
+				2028y / November / 10d, // Veterans Day
+			};
+
+			const auto as_of_date = 2026y / December / 19d;
+			const auto& FRBNY_calendar = locate_calendar("America/FRBNY", as_of_date);
+			const auto& Federal_calendar = locate_calendar("America/USA", as_of_date);
+
+			const auto comparison_period = days_period{ 2010y / December / 31d, 2030y / LastDayOfDecember }; // America/USA starts on 2010y / December / 31d
+
+			auto diffs = schedule::dates{};
+			ranges::set_symmetric_difference(
+				FRBNY_calendar.make_business_days_schedule(comparison_period).get_dates(),
+				Federal_calendar.make_business_days_schedule(comparison_period).get_dates(),
+				inserter(diffs, diffs.begin())
+			);
+
+			EXPECT_EQ(expected_diffs, diffs);
+
+			for (const auto& d : diffs)
+				EXPECT_TRUE(FRBNY_calendar.is_business_day(d));
+
+			// the generated part: in every diff FRBNY is open and the federal calendar is closed, on a Friday
+			const auto generated_period = days_period{ 2031y / FirstDayOfJanuary, Epoch.get_until() };
+
+			auto generated_diffs = schedule::dates{};
+			ranges::set_symmetric_difference(
+				FRBNY_calendar.make_business_days_schedule(generated_period).get_dates(),
+				Federal_calendar.make_business_days_schedule(generated_period).get_dates(),
+				inserter(generated_diffs, generated_diffs.begin())
+			);
+
+			EXPECT_FALSE(generated_diffs.empty());
+			for (const auto& d : generated_diffs)
+			{
+				EXPECT_TRUE(FRBNY_calendar.is_business_day(d));
+				EXPECT_EQ(Friday, weekday{ sys_days{ d } });
+			}
+		}
+
+		TEST(static, FRBNY_Sunday)
+		{
+			const auto& cal = locate_calendar("America/FRBNY", 2026y / December / 19d);
+
+			// Sunday holidays move to Monday, in the known and in the generated parts
+			EXPECT_FALSE(cal.is_business_day(2006y / January / 2d)); // New Year's Day
+			EXPECT_FALSE(cal.is_business_day(2027y / July / 5d)); // Independence Day
+			EXPECT_FALSE(cal.is_business_day(2029y / November / 12d)); // Veterans Day
+			EXPECT_FALSE(cal.is_business_day(2034y / January / 2d)); // New Year's Day
+			EXPECT_FALSE(cal.is_business_day(2032y / July / 5d)); // Independence Day
+
+			// Saturday holidays do not move, in the known and in the generated parts
+			EXPECT_TRUE(cal.is_business_day(2004y / December / 24d)); // Christmas Day
+			EXPECT_TRUE(cal.is_business_day(2004y / December / 27d));
+			EXPECT_TRUE(cal.is_business_day(2032y / December / 24d)); // Christmas Day
+			EXPECT_TRUE(cal.is_business_day(2032y / December / 27d));
+		}
+
+		TEST(static, FRBNY_Juneteenth)
+		{
+			const auto& cal0 = locate_calendar("America/FRBNY", 2021y / June / 16d);
+			EXPECT_TRUE(cal0.is_business_day(2022y / June / 20d));
+			EXPECT_TRUE(cal0.is_business_day(2033y / June / 20d));
+
+			const auto& cal1 = locate_calendar("America/FRBNY", 2021y / June / 17d);
+			EXPECT_TRUE(cal1.is_business_day(2021y / June / 18d)); // Juneteenth fell on a Saturday, the Banks were open
+			EXPECT_FALSE(cal1.is_business_day(2022y / June / 20d)); // Juneteenth fell on a Sunday
+			EXPECT_FALSE(cal1.is_business_day(2033y / June / 20d)); // from the generated part
+		}
+
+		TEST(static, FRBNY_start)
+		{
+			// covers the EFFR history published by the New York Fed (from July 3, 2000)
+			const auto& cal = locate_calendar("America/FRBNY", 2026y / December / 19d);
+			EXPECT_EQ(2000y / January / 1d, cal.get_schedule().get_period().get_from());
+			EXPECT_TRUE(cal.is_business_day(2000y / July / 3d));
+			EXPECT_FALSE(cal.is_business_day(2000y / July / 4d));
+		}
+
+		TEST(static, New_York)
+		{
+			// America/New_York (General Construction Law section 24) and America/FRBNY have different business days
+			// only on Lincoln's Birthday (or the next day, if it is a Sunday) and on Election Day, when they fall on a weekday
+			const auto as_of_date = 2026y / December / 19d;
+			const auto& New_York_calendar = locate_calendar("America/New_York", as_of_date);
+			const auto& FRBNY_calendar = locate_calendar("America/FRBNY", as_of_date);
+
+			const auto period = days_period{ 2000y / FirstDayOfJanuary, Epoch.get_until() };
+
+			auto expected_diffs = schedule::dates{};
+			for (auto y = period.get_from().year(); y <= period.get_until().year(); ++y)
+			{
+				const auto lincoln = sys_days{ y / February / 12d };
+				const auto lincoln_wd = weekday{ lincoln };
+				if (lincoln_wd == Sunday)
+					expected_diffs.insert(year_month_day{ lincoln + days{ 1 } });
+				else if (lincoln_wd != Saturday)
+					expected_diffs.insert(year_month_day{ lincoln });
+
+				expected_diffs.insert(year_month_day{ sys_days{ y / November / Monday[1] } + days{ 1 } }); // Election Day, always a Tuesday
+			}
+
+			auto diffs = schedule::dates{};
+			ranges::set_symmetric_difference(
+				New_York_calendar.make_business_days_schedule(period).get_dates(),
+				FRBNY_calendar.make_business_days_schedule(period).get_dates(),
+				inserter(diffs, diffs.begin())
+			);
+
+			EXPECT_EQ(expected_diffs, diffs);
+
+			for (const auto& d : diffs)
+			{
+				EXPECT_TRUE(New_York_calendar.is_non_business_day(d));
+				EXPECT_TRUE(FRBNY_calendar.is_business_day(d));
+			}
+		}
+
+		TEST(static, New_York_weekend)
+		{
+			const auto& cal = locate_calendar("America/New_York", 2026y / December / 19d);
+			const auto& holidays = cal.get_schedule().get_dates();
+
+			// a holiday on a Sunday remains a public holiday and the next day is one as well, in the known and in the generated parts
+			EXPECT_TRUE(holidays.contains(2023y / January / 1d));
+			EXPECT_TRUE(holidays.contains(2023y / January / 2d));
+			EXPECT_TRUE(holidays.contains(2027y / July / 4d));
+			EXPECT_TRUE(holidays.contains(2027y / July / 5d));
+			EXPECT_TRUE(holidays.contains(2034y / January / 1d));
+			EXPECT_TRUE(holidays.contains(2034y / January / 2d));
+			EXPECT_TRUE(holidays.contains(2034y / February / 12d)); // Lincoln's Birthday
+			EXPECT_TRUE(holidays.contains(2034y / February / 13d));
+
+			// except Flag Day, which is always a Sunday
+			EXPECT_TRUE(holidays.contains(2026y / June / 14d));
+			EXPECT_TRUE(cal.is_business_day(2026y / June / 15d));
+			EXPECT_TRUE(holidays.contains(2036y / June / 8d));
+			EXPECT_TRUE(cal.is_business_day(2036y / June / 9d));
+
+			// a holiday on a Saturday is not moved
+			EXPECT_TRUE(holidays.contains(2026y / July / 4d));
+			EXPECT_TRUE(cal.is_business_day(2026y / July / 3d));
+			EXPECT_TRUE(cal.is_business_day(2026y / July / 6d));
+			EXPECT_TRUE(holidays.contains(2032y / December / 25d));
+			EXPECT_TRUE(cal.is_business_day(2032y / December / 24d));
+			EXPECT_TRUE(cal.is_business_day(2032y / December / 27d));
+		}
+
+		TEST(static, New_York_Juneteenth)
+		{
+			const auto& cal0 = locate_calendar("America/New_York", 2020y / October / 13d);
+			EXPECT_TRUE(cal0.is_business_day(2023y / June / 19d));
+			EXPECT_TRUE(cal0.is_business_day(2037y / June / 19d));
+
+			const auto& cal1 = locate_calendar("America/New_York", 2020y / October / 14d);
+			EXPECT_TRUE(cal1.is_business_day(2020y / June / 19d)); // before the law
+			EXPECT_FALSE(cal1.is_business_day(2023y / June / 19d));
+			EXPECT_FALSE(cal1.is_business_day(2037y / June / 19d)); // from the generated part
+		}
+
+		TEST(static, New_York_DFS_2026)
+		{
+			// https://www.dfs.ny.gov/industry-guidance/bank-holidays-2026
+			const auto& cal = locate_calendar("America/New_York", 2026y / December / 19d);
+			const auto dfs = schedule::dates{
+				2026y / January / 1d,
+				2026y / January / 19d,
+				2026y / February / 12d,
+				2026y / February / 16d,
+				2026y / May / 25d,
+				2026y / June / 19d,
+				2026y / July / 4d,
+				2026y / September / 7d,
+				2026y / October / 12d,
+				2026y / November / 3d,
+				2026y / November / 11d,
+				2026y / November / 26d,
+				2026y / December / 25d,
+			};
+
+			auto holidays_2026 = schedule::dates{};
+			for (const auto& d : cal.get_schedule().get_dates())
+				if (d.year() == 2026y && d != 2026y / June / 14d) // without Flag Day (a Sunday), which the DFS list leaves out
+					holidays_2026.insert(d);
+
+			EXPECT_EQ(dfs, holidays_2026);
+		}
+
 		TEST(static, NFP)
 		{
 			const auto& cal0 = locate_calendar("America/NFP", 2026y / February / 1d);
