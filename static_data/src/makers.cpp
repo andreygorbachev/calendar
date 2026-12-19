@@ -65,11 +65,11 @@ namespace gregorian
 			// at the moment we create all calendars (needed or not), which might or might not be what we want
 			// this could be changed to lazy creation if needed, but we'll have to deal with synchronization then
 			auto registry = _calendar_registry{
-				{ "Europe/London", make_England_calendar_versions() }, // from UK, only London is in tzdata
-				{ "Europe/Cardiff", make_Wales_calendar_versions() },
-                { "Europe/Edinburgh", make_Scotland_calendar_versions() },
-				{ "Europe/Belfast", make_Northern_Ireland_calendar_versions() },
-				{ "Europe/MPC", make_MPC_calendar_versions() }, // or should it be Europe/UK/MPC? or should it be in etcetera?
+				{ "Europe/London", UK::make_England_calendar_versions() }, // from UK, only London is in tzdata
+				{ "Europe/Cardiff", UK::make_Wales_calendar_versions() },
+                { "Europe/Edinburgh", UK::make_Scotland_calendar_versions() },
+				{ "Europe/Belfast", UK::make_Northern_Ireland_calendar_versions() },
+				{ "Europe/MPC", UK::make_MPC_calendar_versions() }, // or should it be Europe/UK/MPC? or should it be in etcetera?
 				// or should financial calendars be in the fin-calendar project?
 
 				{ "Europe/T2", make_T2_calendar_versions() }, // or should it be Europe/EU/TARGET2? or should it be in etcetera?

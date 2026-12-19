@@ -744,7 +744,7 @@ namespace gregorian
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
 					{ 2013y / April / 17d, std::move(cal1) }, // Parliament passed the Holidays (Full Recognition of Waitangi Day and ANZAC Day) Amendment Bill (see above)
 					{ 2022y / April / 7d, std::move(cal2a) }, // Parliament passed Te Kahui o Matariki Public Holiday Bill - announced earlier (see above)
-					{ 2022y / September / 12d, std::move(cal2b) }, // so the new calendar is available from the day of announcement (as for UK calendars) - passed by Parliament on 20 September 2022 (see above)
+					{ 2022y / September / 12d, std::move(cal2b) }, // so the new calendar is available from the day of announcement - passed by Parliament on 20 September 2022 (see above)
 				};
 			}
 

@@ -610,8 +610,7 @@ namespace gregorian
 				);
 
 				// s1 (before substitution) and cal1 (after substitution) are both included, because in NSW an additional public holiday is created
-				// (the weekend day remains a public holiday), unlike in the UK, where the bank holiday is moved to the substitute day
-				// (so for UK calendars only the schedule after substitution is used)
+				// (the weekend day remains a public holiday), rather than the holiday being moved to the substitute day
 				return s1 | cal1.get_schedule() | cal2.get_schedule() | s3;
 			}
 
@@ -660,8 +659,8 @@ namespace gregorian
 				return {
 					{ cal0a.get_schedule().get_period().get_from(), std::move(cal0a) },
 					{ 2011y / February / 18d, std::move(cal0b) }, // the day Public Holidays Order 2011 was published (and commenced)
-					{ 2022y / September / 11d, std::move(cal2b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
-					{ 2026y / February / 15d, std::move(cal4b) }, // so the new calendar is available from the day of announcement (as for UK calendars)
+					{ 2022y / September / 11d, std::move(cal2b) }, // so the new calendar is available from the day of announcement
+					{ 2026y / February / 15d, std::move(cal4b) }, // so the new calendar is available from the day of announcement
 				};
 			}
 
@@ -675,8 +674,7 @@ namespace gregorian
 			// (Part 3A of the Retail Trading Act 2008, before 2012 Banks and Bank Holidays Act 1912)
 			//
 			// this calendar has only the Bank Holidays (and no weekend), so it is meant to be combined with the Sydney calendar
-			// (e.g. Australia/Sydney | Australia/NSWBankHoliday for the days when Sydney banks are closed, as for SOFIA publication),
-			// in the same way as Europe/MPC has only the dates of MPC meetings
+			// (e.g. Australia/Sydney | Australia/NSWBankHoliday for the days when Sydney banks are closed, as for SOFIA publication)
 
 			static auto _make_NSW_Bank_Holiday_known_schedule() -> schedule
 			{
@@ -1690,8 +1688,7 @@ namespace gregorian
 				);
 
 				// s1 (before substitution) and cal1 (after substitution) are both included, because in Victoria an additional public holiday is created
-				// (the weekend day remains a public holiday), unlike in the UK, where the bank holiday is moved to the substitute day
-				// (so for UK calendars only the schedule after substitution is used)
+				// (the weekend day remains a public holiday), rather than the holiday being moved to the substitute day
 				return s1 | cal1.get_schedule() | cal2.get_schedule() | s3;
 			}
 

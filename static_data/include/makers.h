@@ -51,20 +51,25 @@ namespace gregorian
 
 
 
-		// from https://www.gov.uk/bank-holidays
+		namespace UK
+		{
 
-		[[nodiscard]] auto make_England_calendar_versions() -> _calendar_versions;
+			// from https://www.gov.uk/bank-holidays
 
-		[[nodiscard]] auto make_Wales_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_England_calendar_versions() -> _calendar_versions;
 
-		[[nodiscard]] auto make_Scotland_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Wales_calendar_versions() -> _calendar_versions;
 
-		[[nodiscard]] auto make_Northern_Ireland_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Scotland_calendar_versions() -> _calendar_versions;
 
-		// from: https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates
+			[[nodiscard]] auto make_Northern_Ireland_calendar_versions() -> _calendar_versions;
 
-		[[nodiscard]] auto make_MPC_calendar_versions() -> _calendar_versions; // should this go to the fin-calendar?
-		// does not correspond to Epoch
+			// from: https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates
+
+			[[nodiscard]] auto make_MPC_calendar_versions() -> _calendar_versions; // should this go to the fin-calendar?
+			// does not correspond to Epoch
+
+		}
 
 
 		// from https://www.ecb.europa.eu/paym/target/t2/html/index.en.html
