@@ -2397,6 +2397,32 @@ namespace gregorian
 			}
 
 
+			// to be added in fin-calendar: Federal Reserve Bank of New York business days ("New York Fed Business Day" in the 2021 ISDA Definitions)
+			// it is needed because:
+			// - EFFR and OBFR are published on these days: "publication of the Effective Federal Funds Rate (EFFR) and Overnight Bank Funding Rate (OBFR)
+			//   follows the Federal Reserve Bank of New York's Holiday Schedule" (https://www.newyorkfed.org/markets/opolicy/operating_policy_250328a, retrieved 19 December 2026)
+			// - it is not this calendar: the holidays are the same, but "For holidays falling on Saturday, Federal Reserve Banks and Branches will be open the preceding Friday;
+			//   however, the Board of Governors will be closed. For holidays falling on Sunday, all Federal Reserve offices will be closed the following Monday."
+			//   (https://www.federalreserve.gov/aboutthefed/k8.htm, retrieved 19 December 2026), so it differs from this calendar on the Friday before a Saturday holiday
+			//   (e.g. 2010y / December / 31d, 2015y / July / 3d, 2020y / July / 3d, 2021y / December / 24d, 2026y / July / 3d)
+			// - it is not the New York (State) civil calendar either (America/New_York, to be added from General Construction Law section 24):
+			//   banks may close on Lincoln's Birthday and Election Day (https://www.dfs.ny.gov/industry-guidance/bank-holidays-2026, retrieved 19 December 2026),
+			//   but "Lincoln's Birthday and Election Day are not holidays on which the New York State Department of Financial Services or the Federal Reserve Bank of New York are closed"
+			// - "New York City Business Day" in the 2021 ISDA Definitions ("New York City Banking Day" in the 2006 Definitions; commercial banks open for general business),
+			//   used for SOFR swap payments (https://www.isda.org/a/xjPgE/Market-Practice-Note-Effective-Date-for-SOFR-transactions-040822.pdf),
+			//   is defined differently, but so far has been the same as the New York Fed calendar, so it could be implemented from it (possibly under a different name);
+			//   ISDA guidance on unscheduled days kept them together: October 29 and 30, 2012 (Hurricane Sandy, https://www.isda.org/a/uViDE/hurricane-sandy-guidance-oct-29-2012.pdf),
+			//   December 5, 2018 (https://www.isda.org/a/rRFEE/George-H-W-Bush-national-day-of-mourning-on-December-5-2018-ISDA-guidance2.pdf),
+			//   January 9, 2025 (https://isda.org/a/iwHgE/ISDA-President-Carter-Day-of-Mourning-Rates-Guidance.pdf)
+			// sources for its history: the New York Fed's yearly holiday circulars (e.g. https://www.newyorkfed.org/banking/circulars/11465.html for 2003),
+			// its holiday schedule page (https://www.newyorkfed.org/aboutthefed/holiday_schedule) and K.8; gaps can be filled from EFFR publication dates (EFFR is published from July 3, 2000)
+			// to be added later as well: NYSE Business Day (NYSE closes on the Friday before a Saturday holiday, e.g. 2026y / July / 3d, and on Good Friday)
+			// FpML business center codes (https://www.fpml.org/coding-scheme/business-center, retrieved 19 December 2026): NYFD - New York Fed Business Day (this future calendar),
+			// USNY - New York (New York City Business Day, e.g. SOFR swap payments), USGS - U.S. Government Securities Business Day (America/SIFMA, America/SOFR is its SOFR publication variant),
+			// NYSE - New York Stock Exchange Business Day; FpML also has codes which are not cities, e.g. EUTA (TARGET, Europe/T2) and BRBD (Brazil Business Day, America/ANBIMA)
+			// to be decided for fin-calendar: a naming convention for financial calendars (tz-like names such as America/SIFMA, FpML codes such as NYFD, or both, e.g. an FpML alias for each calendar)
+
+
 			auto make_Washington_DC_Federal_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
