@@ -35,7 +35,10 @@ namespace gregorian
 	namespace static_data
 	{
 
-		// I guess as we treat all data as code, we should unit test it as well
+		// the one exception to the rule that static_data tests test the code (rules such as Matariki, anniversary days, substitution) and not the data
+		// (the data is tested by the RFR examples in the reset project):
+		// this test checks the England data at each announcement date (Millennium Eve, the jubilees, VE Day, the State Funeral, the coronation),
+		// as a worked example of how the history of a calendar propagates - a holiday is only seen from the version announcing it onwards
 		TEST(static, England)
 		{
 			const auto& cal0 = locate_calendar("Europe/London", 1997y / January / 1d);
