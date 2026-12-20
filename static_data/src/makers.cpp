@@ -90,6 +90,7 @@ namespace gregorian
 				{ "America/Canada", Canada::make_Federal_calendar_versions() }, // federal holidays by law (the Interpretation Act), from 2012 - the counterpart of America/USA
 				{ "America/Toronto", Canada::make_Toronto_calendar_versions() }, // Ontario holidays by law (the Legislation Act, 2006), from 2012 - the province named by its capital (Toronto adds no holidays of its own by law)
 				{ "America/Montreal", Canada::make_Montreal_calendar_versions() }, // Quebec holidays by law (the Interpretation Act, CQLR c. I-16), from 2012 - the province named by its largest city (America/Montreal is a link to America/Toronto in tzdata)
+				{ "America/IIAC", Canada::make_IIAC_calendar_versions() }, // IIAC (from 2026 CFFiM) recommended closings of the domestic bond and money markets (the Toronto banking days, which CORRA follows), from 2012 - the SIFMA counterpart, might move to fin-calendar
 
 				{ "America/ANBIMA", make_ANBIMA_calendar_versions() }, // or should it be America/Brazil/ANBIMA? or should it be in etcetera?
 

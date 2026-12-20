@@ -143,6 +143,10 @@ namespace gregorian
 
 			[[nodiscard]] auto make_Montreal_calendar_versions() -> _calendar_versions;
 
+			// from https://cffim-fcmfi.ca/market-closure-schedule/ (until 2025 https://iiac.ca/market-closure-schedule/) - might move to fin-calendar
+
+			[[nodiscard]] auto make_IIAC_calendar_versions() -> _calendar_versions;
+
 		}
 
 
