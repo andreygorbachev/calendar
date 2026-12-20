@@ -137,11 +137,11 @@ namespace gregorian
 
 			// from https://www.ontario.ca/laws/statute/06l21 (Legislation Act, 2006, section 88)
 
-			[[nodiscard]] auto make_Ontario_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Toronto_calendar_versions() -> _calendar_versions;
 
 			// from https://www.legisquebec.gouv.qc.ca/en/document/cs/I-16 (Interpretation Act, section 61, paragraph 23)
 
-			[[nodiscard]] auto make_Quebec_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Montreal_calendar_versions() -> _calendar_versions;
 
 		}
 

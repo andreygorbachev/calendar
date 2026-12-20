@@ -55,8 +55,10 @@ namespace gregorian
 			// (the counterpart of America/USA, which follows 5 U.S.C. 6103 - in both countries federal holidays are not days the whole country must observe:
 			// most employers follow provincial law, and federal law sets the holidays of federal enactments, federally regulated employers and the federal public service)
 			//
-			// America/Ontario (Ontario below) follows Ontario law: the "holiday" of the Legislation Act, 2006 (see Ontario)
-			// America/Quebec (Quebec below) follows Quebec law: the "holiday" of the Interpretation Act (CQLR, c. I-16) (see Quebec)
+			// America/Toronto (Toronto below) follows Ontario law: the "holiday" of the Legislation Act, 2006 (see Toronto)
+			// America/Montreal (Montreal below) follows Quebec law: the "holiday" of the Interpretation Act (CQLR, c. I-16) (see Montreal)
+			// (a province is named by its city, as Australia/Sydney is for New South Wales and America/New_York for the State of New York, consistent with tzdata;
+			// Toronto and Montreal have no holidays of their own by law - see Toronto and Montreal)
 
 
 			// from Wikipedia
@@ -139,7 +141,7 @@ namespace gregorian
 
 
 
-			namespace Ontario // the province (named by its capital as Australia/Sydney is, consistent with tzdata, would be America/Toronto, which is left for the city - see makers.cpp)
+			namespace Toronto // Ontario (the province, named by its capital and largest city, a tzdata zone)
 			{
 
 				// from the Legislation Act, 2006, section 88 (https://www.ontario.ca/laws/statute/06l21, retrieved on December 20, 2026) - the "holiday" of every Ontario Act and regulation
@@ -161,8 +163,12 @@ namespace gregorian
 				//   searched for "holiday" and "mourning") - September 19, 2022 was proclaimed "a Day of Mourning throughout the province of Ontario"
 				//   (Order in Council 1221/2022, https://www.ontario.ca/orders-in-council/oc-12212022), "in lieu of a provincial holiday" (the Premier's statement), so it is not included;
 				//   the Workers Day of Mourning Act, 2016 (April 28) is a day of mourning, not a holiday
-				// - not holidays in Ontario law: National Day for Truth and Reconciliation (a federal holiday only) and the Civic Holiday (the first Monday in August, a civic holiday of a city -
-				//   to be added for Toronto)
+				// - not holidays in Ontario law: National Day for Truth and Reconciliation (a federal holiday only) and the Civic Holiday (the first Monday in August)
+				// - Toronto adds no holidays of its own by law: the Civic Holiday (Simcoe Day) goes back to a City Council resolution of 1861 (the first Monday in August from 1875,
+				//   named Simcoe Day in 1969), but no current by-law or resolution appointing it as a civic holiday was found; the Mayor's yearly proclamations of "Simcoe Day"
+				//   on behalf of City Council (e.g. August 3, 2026, https://www.toronto.ca/city-government/awards-tributes/tributes/proclamations-congratulatory-scrolls-and-letters-of-greeting/proclamations/)
+				//   are commemorative (with no proclamation in 2024), and the day is not a holiday of the holiday shopping by-law (Toronto Municipal Code, Chapter 510);
+				//   the City's "Designated & Statutory Holidays" (https://www.toronto.ca/home/contact-us/statutory-holidays) are for the Toronto Public Service (an employer's list)
 				//
 				// to be added later (as separate calendars): the public holidays of the Employment Standards Act, 2000 (no Easter Monday, no Remembrance Day),
 				// and the holidays of the Retail Business Holidays Act (shops)
@@ -223,7 +229,7 @@ namespace gregorian
 			}
 
 
-			namespace Quebec // the province (Montreal is an ISDA business centre and a tzdata link, Quebec City is the capital - a city calendar would add its own days)
+			namespace Montreal // Quebec (the province, named by its largest city; America/Montreal is a link to America/Toronto in tzdata (backward), Quebec City is the capital, not a tzdata name)
 			{
 
 				// from the Interpretation Act (CQLR, c. I-16), section 61, paragraph 23 (https://www.legisquebec.gouv.qc.ca/en/document/cs/I-16, retrieved on December 20, 2026,
@@ -237,6 +243,7 @@ namespace gregorian
 				// - no other holidays are moved: 24 June on a Sunday stays (the National Holiday Act, CQLR c. F-1.1, section 2, gives employees 25 June then,
 				//   "for the purposes of sections 4 to 6" - an employment rule, not a holiday of this definition), 1 January and 25 December on a weekend stay
 				// - not holidays in Quebec law: Boxing Day, Remembrance Day, National Day for Truth and Reconciliation (federal holidays only), the Civic Holiday
+				// - Montreal adds no holidays of its own by law (the Interpretation Act has no municipal days)
 				// - no day has been fixed by proclamation or order of the Government as a public holiday since 2012 that we know of (searched, not a full sweep of the Gazette officielle du Québec):
 				//   September 19, 2022 was proclaimed a "Jour de deuil" (day of mourning) for Queen Elizabeth II, not a public holiday (the Premier: a day of commemoration, not a holiday)
 				//
@@ -300,12 +307,12 @@ namespace gregorian
 			}
 
 
-			// Ontario law (see Ontario above), from 2012
-			auto make_Ontario_calendar_versions() -> _calendar_versions
+			// Ontario law (see Toronto above), from 2012
+			auto make_Toronto_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					Ontario::_make_generated_schedule(util::years_period{ Epoch.get_from().year(), Epoch.get_until().year() })
+					Toronto::_make_generated_schedule(util::years_period{ Epoch.get_from().year(), Epoch.get_until().year() })
 				};
 
 				return {
@@ -314,12 +321,12 @@ namespace gregorian
 			}
 
 
-			// Quebec law (see Quebec above), from 2012
-			auto make_Quebec_calendar_versions() -> _calendar_versions
+			// Quebec law (see Montreal above), from 2012
+			auto make_Montreal_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					Quebec::_make_generated_schedule(util::years_period{ Epoch.get_from().year(), Epoch.get_until().year() })
+					Montreal::_make_generated_schedule(util::years_period{ Epoch.get_from().year(), Epoch.get_until().year() })
 				};
 
 				return {
