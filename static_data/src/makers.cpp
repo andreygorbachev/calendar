@@ -87,7 +87,7 @@ namespace gregorian
 				{ "America/NFP", USA::make_NFP_calendar_versions() }, // or should it be America/USA/NFP? or should it be in etcetera? Does it need a better name than NFP (also remember that these are release dates)?
 				{ "America/SOFR", USA::make_SOFR_calendar_versions() }, // or should it be America/USA/SOFR? or should it be in etcetera?
 
-				{ "America/Canada", Canada::make_Federal_calendar_versions() },
+				{ "America/Canada", Canada::make_Federal_calendar_versions() }, // federal holidays by law (the Interpretation Act), from 2012 - the counterpart of America/USA
 				{ "America/Ontario", Canada::make_Ontario_calendar_versions() }, // should it be America/Toronto (capital, ISDA business centre, tzdata zone)? if so, should it include Canada federal holidays as well?
 				{ "America/Quebec", Canada::make_Quebec_calendar_versions() }, // should it be America/Montreal (ISDA business centre, tzdata link) or Quebec City (capital)? same provincial holidays either way; should it include Canada federal holidays as well?
 
