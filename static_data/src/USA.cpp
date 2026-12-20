@@ -642,20 +642,7 @@ namespace gregorian
 			namespace FRBNY
 			{
 
-				// Saturday holidays are not moved (the Banks are open the Friday before), Sunday holidays move to the following Monday
-				class _sunday_to_monday final : public business_day_adjuster
-				{
-
-				private:
-
-					virtual auto _adjust(const year_month_day& ymd, const calendar& cal) const -> year_month_day final
-					{
-						return weekday{ sys_days{ ymd } } == Sunday ? Following.adjust(ymd, cal) : ymd;
-					}
-
-				};
-
-				const auto _SundayToMonday = _sunday_to_monday{};
+				// Saturday holidays are not moved (the Banks are open the Friday before), Sunday holidays move to the following Monday (SundayFollowing)
 
 
 				// no New York Fed circular for 2000 located yet (FRASER has the circulars for 1914-1997: https://fraser.stlouisfed.org/title/466,
@@ -1235,7 +1222,7 @@ namespace gregorian
 						SaturdaySundayWeekend,
 						s
 					};
-					cal.substitute(_SundayToMonday);
+					cal.substitute(SundayFollowing);
 
 					return cal.get_schedule();
 				}
@@ -1265,7 +1252,7 @@ namespace gregorian
 						SaturdaySundayWeekend,
 						s
 					};
-					cal.substitute(_SundayToMonday);
+					cal.substitute(SundayFollowing);
 
 					return cal.get_schedule();
 				}
@@ -2007,7 +1994,7 @@ namespace gregorian
 						SaturdaySundayWeekend,
 						s1
 					};
-					cal1.substitute(FRBNY::_SundayToMonday);
+					cal1.substitute(SundayFollowing);
 
 					// holidays which are always on a weekday, or (Flag Day) always on a Sunday and not followed by another day
 					const auto rules_not_moved = annual_holiday_storage{

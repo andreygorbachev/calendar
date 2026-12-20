@@ -91,6 +91,24 @@ namespace gregorian
 
 
 
+	// a Sunday is adjusted to the following business day, any other day is not adjusted
+	// (e.g. for calendars where a holiday on a Sunday moves to the Monday, but a holiday on a Saturday stays where it is,
+	// as for the Federal Reserve Bank of New York, New York (State) and Canada Day)
+	class sunday_following final : public business_day_adjuster
+	{
+
+	private:
+
+		virtual auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day final;
+		virtual auto _adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days final;
+
+	};
+
+
+	inline const auto SundayFollowing = sunday_following{};
+
+
+
 	inline auto make_first_business_day(
 		const std::chrono::year_month& ym,
 		const calendar& cal
@@ -182,6 +200,18 @@ namespace gregorian
 			return f;
 		else
 			return p;
+	}
+
+
+
+	inline auto sunday_following::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
+	{
+		return std::chrono::weekday{ std::chrono::sys_days{ ymd } } == std::chrono::Sunday ? Following.adjust(ymd, cal) : ymd;
+	}
+
+	inline auto sunday_following::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
+	{
+		return std::chrono::weekday{ sd } == std::chrono::Sunday ? Following.adjust(sd, cal) : sd;
 	}
 
 }

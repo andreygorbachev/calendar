@@ -201,6 +201,73 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(Nearest.adjust(c.get_schedule().get_period().get_until(), c)), out_of_range);
 	}
 
+	TEST(sunday_following, adjust1)
+	{
+		const auto& c = make_calendar_england();
+
+		// Saturday
+		const auto d1 = 2023y / March / 25d;
+		const auto r1 = 2023y / March / 25d;
+		EXPECT_EQ(r1, SundayFollowing.adjust(d1, c));
+
+		// Sunday
+		const auto d2 = 2023y / March / 26d;
+		const auto r2 = 2023y / March / 27d;
+		EXPECT_EQ(r2, SundayFollowing.adjust(d2, c));
+
+		// Monday
+		const auto d3 = 2023y / March / 27d;
+		const auto r3 = 2023y / March / 27d;
+		EXPECT_EQ(r3, SundayFollowing.adjust(d3, c));
+
+		// Sunday before a Monday holiday (Easter Monday) - the following business day, not just the Monday
+		const auto d4 = 2023y / April / 9d;
+		const auto r4 = 2023y / April / 11d;
+		EXPECT_EQ(r4, SundayFollowing.adjust(d4, c));
+
+		// a holiday which is not on a Sunday (Good Friday) is not adjusted
+		const auto d5 = 2023y / April / 7d;
+		const auto r5 = 2023y / April / 7d;
+		EXPECT_EQ(r5, SundayFollowing.adjust(d5, c));
+	}
+
+	TEST(sunday_following, adjust2)
+	{
+		const auto& c = make_calendar_england();
+
+		// Saturday
+		const auto d1 = sys_days{ 2023y / March / 25d };
+		const auto r1 = sys_days{ 2023y / March / 25d };
+		EXPECT_EQ(r1, SundayFollowing.adjust(d1, c));
+
+		// Sunday
+		const auto d2 = sys_days{ 2023y / March / 26d };
+		const auto r2 = sys_days{ 2023y / March / 27d };
+		EXPECT_EQ(r2, SundayFollowing.adjust(d2, c));
+
+		// Sunday before a Monday holiday (Easter Monday)
+		const auto d3 = sys_days{ 2023y / April / 9d };
+		const auto r3 = sys_days{ 2023y / April / 11d };
+		EXPECT_EQ(r3, SundayFollowing.adjust(d3, c));
+	}
+
+	TEST(sunday_following, adjust3)
+	{
+		// what if we adjust past the end of the calendar?
+
+		// a holiday at the end of the calendar which is not a Sunday (Tuesday) is not adjusted, so there is nothing to throw
+		const auto& c1 = make_calendar_starts_ends_with_holidays();
+		const auto d1 = c1.get_schedule().get_period().get_until();
+		EXPECT_EQ(d1, SundayFollowing.adjust(d1, c1));
+
+		// a Sunday at the end of the calendar
+		const auto c2 = calendar{
+			SaturdaySundayWeekend,
+			schedule{ util::days_period{ 2024y / December / 1d, 2024y / December / 29d }, schedule::dates{} }
+		};
+		EXPECT_THROW(static_cast<void>(SundayFollowing.adjust(2024y / December / 29d, c2)), out_of_range);
+	}
+
 	TEST(make_first_business_day, make_first_business_day)
 	{
 		const auto& c = make_calendar_england();
