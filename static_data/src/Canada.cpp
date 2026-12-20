@@ -85,7 +85,8 @@ namespace gregorian
 				// to be observed as a day of general prayer or mourning or day of public rejoicing or thanksgiving
 				// (plus, in a province or a city, the provincial and civic days of paragraphs (a) and (b) - not included here)
 				// the same wording since at least July 2, 2003 (the earliest point-in-time version on Justice Laws, which covers the Epoch from 2012),
-				// apart from National Day for Truth and Reconciliation, added by S.C. 2021, c. 11, s. 3 (Bill C-5, royal assent on June 3, 2021, in force on August 3, 2021)
+				// apart from National Day for Truth and Reconciliation, added by S.C. 2021, c. 11, s. 3 (Bill C-5, passed by Parliament on June 3, 2021 - third reading in the Senate, after the House of Commons on May 28, 2021 - royal assent the same day, in force on August 3, 2021,
+				// https://www.parl.ca/legisinfo/en/bill/43-2/C-5)
 				//
 				// - Victoria Day, Canada Day and Remembrance Day are defined in the Holidays Act (https://laws-lois.justice.gc.ca/eng/acts/H-5/FullText.html):
 				//   Victoria Day is the Monday immediately preceding May 25; Canada Day is July 1, or July 2 when July 1 is a Sunday; Remembrance Day is November 11
@@ -323,7 +324,7 @@ namespace gregorian
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-					{ 2021y / June / 3d, std::move(cal1) }, // Bill C-5 (National Day for Truth and Reconciliation) received royal assent on June 3, 2021 (S.C. 2021, c. 11, in force on August 3, 2021)
+					{ 2021y / June / 3d, std::move(cal1) }, // the day the law was passed: Bill C-5 (National Day for Truth and Reconciliation) passed the Senate on June 3, 2021, the last of the two Houses (royal assent the same day, S.C. 2021, c. 11, in force on August 3, 2021)
 				};
 			}
 
