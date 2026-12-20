@@ -38,7 +38,12 @@ namespace gregorian
 		TEST(_victoria_day_holiday, make_holiday)
 		{
 			EXPECT_EQ(2025y / May / 19d, _VictoriaDay.make_holiday(2025y));
-			EXPECT_EQ(2026y / May / 25d, _VictoriaDay.make_holiday(2026y)); // May 25 is a Monday // is this correct?
+			EXPECT_EQ(2026y / May / 18d, _VictoriaDay.make_holiday(2026y)); // May 25 is a Monday, so the Monday immediately preceding it is May 18 (Holidays Act, section 4)
+			EXPECT_EQ(2020y / May / 18d, _VictoriaDay.make_holiday(2020y)); // the same (no CORRA was published on May 18, 2020)
+			EXPECT_EQ(2023y / May / 22d, _VictoriaDay.make_holiday(2023y)); // May 25 is a Thursday
+			EXPECT_EQ(2024y / May / 20d, _VictoriaDay.make_holiday(2024y)); // May 25 is a Saturday
+			EXPECT_EQ(2025y / May / 19d, _VictoriaDay.make_holiday(2025y)); // May 25 is a Sunday
+			EXPECT_EQ(2027y / May / 24d, _VictoriaDay.make_holiday(2027y)); // May 25 is a Tuesday (Bank of Canada holiday schedule)
 		}
 
 	}

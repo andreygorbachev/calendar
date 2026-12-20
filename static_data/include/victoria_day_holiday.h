@@ -48,10 +48,12 @@ namespace gregorian
 
 		inline constexpr auto _victoria_day_holiday::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 		{
-			// GitHub Copilot suggested this implementation based on the description of Victoria Day - maybe review it later
+			// the Holidays Act, section 4 (https://laws-lois.justice.gc.ca/eng/acts/H-5/FullText.html): "The first Monday immediately preceding May 25",
+			// so when May 25 is a Monday the holiday is May 18 (e.g. 2020 and 2026 - also the CORRA publication days and the Bank of Canada holiday schedule),
+			// not May 25 (as GitHub Copilot's first version of this function had it)
 			const auto d25 = std::chrono::sys_days{ y / std::chrono::May / std::chrono::day{ 25u } };
 			const auto wd = std::chrono::weekday{ d25 };
-			const auto days_back = (wd.iso_encoding() + 6u) % 7u; // iso_encoding(): Mon=1..Sun=7
+			const auto days_back = (wd.iso_encoding() + 5u) % 7u + 1u; // iso_encoding(): Mon=1..Sun=7, so 7 days back from a Monday, 1 from a Tuesday, ..., 6 from a Sunday
 			return d25 - std::chrono::days{ days_back };
 		}
 
