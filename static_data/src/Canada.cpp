@@ -56,14 +56,7 @@ namespace gregorian
 			// most employers follow provincial law, and federal law sets the holidays of federal enactments, federally regulated employers and the federal public service)
 			//
 			// America/Ontario (Ontario below) follows Ontario law: the "holiday" of the Legislation Act, 2006 (see Ontario)
-			//
-			// NOTE: America/Quebec is not yet compliant with what the schedule of a calendar of a place should contain (see static_data.h) - to be decided and fixed later:
-			// it only has known dates (to 2026), which look like the closing days of the Bank of Canada / financial markets rather than public holidays by law
-			// - holidays falling on a weekend are moved to the following Monday (e.g. 3 July 2023 is included, Saturday 1 July 2023 - Canada Day - is not),
-			//   except Remembrance Day (Saturday 11 November 2023 is included, with no Monday), while by law (Holidays Act, Interpretation Act) the holiday stays on its day
-			//   (Canada Day only moves to 2 July when 1 July is a Sunday), and any day off in lieu is an employment matter; it also has Boxing Day, which is not a federal holiday
-			// - Saint-Jean-Baptiste Day is kept on Saturday 24 June 2023 (by law it moves only from a Sunday, to 25 June)
-			// to be rebuilt from Quebec law, as Ontario
+			// America/Quebec (Quebec below) follows Quebec law: the "holiday" of the Interpretation Act (CQLR, c. I-16) (see Quebec)
 
 
 			// from Wikipedia
@@ -230,75 +223,53 @@ namespace gregorian
 			}
 
 
-			namespace Quebec // should it be Montreal (ISDA business centre, tzdata link) or Quebec City (capital)?
+			namespace Quebec // the province (Montreal is an ISDA business centre and a tzdata link, Quebec City is the capital - a city calendar would add its own days)
 			{
 
-				static auto _make_known_schedule_part0() -> schedule
+				// from the Interpretation Act (CQLR, c. I-16), section 61, paragraph 23 (https://www.legisquebec.gouv.qc.ca/en/document/cs/I-16, retrieved on December 20, 2026,
+				// updated to October 15, 2026) - "holiday" (« jour de fête » and « jour férié ») in every Quebec Act (the provincial counterpart of the federal Interpretation Act, see Federal above):
+				// (a) Sundays; (b) 1 January; (c) Good Friday; (d) Easter Monday; (e) 24 June, the National Holiday; (f) 1 July, the anniversary of Confederation, or 2 July when 1 July is a Sunday;
+				// (g) the first Monday of September, Labour Day; (g.1) the second Monday of October; (h) 25 December;
+				// (i) the day fixed by proclamation of the Governor General for the celebration of the birthday of the Sovereign (Victoria Day - see Federal above);
+				// (j) any other day fixed by proclamation or order of the Government as a public holiday or as a day of thanksgiving
+				// section 61 was last amended in 2004 (2004, c. 12, s. 24), so a single version covers the Epoch
+				//
+				// - no other holidays are moved: 24 June on a Sunday stays (the National Holiday Act, CQLR c. F-1.1, section 2, gives employees 25 June then,
+				//   "for the purposes of sections 4 to 6" - an employment rule, not a holiday of this definition), 1 January and 25 December on a weekend stay
+				// - not holidays in Quebec law: Boxing Day, Remembrance Day, National Day for Truth and Reconciliation (federal holidays only), the Civic Holiday
+				// - no day has been fixed by proclamation or order of the Government as a public holiday since 2012 that we know of (searched, not a full sweep of the Gazette officielle du Québec):
+				//   September 19, 2022 was proclaimed a "Jour de deuil" (day of mourning) for Queen Elizabeth II, not a public holiday (the Premier: a day of commemoration, not a holiday)
+				//
+				// to be added later (as separate calendars): the statutory holidays of the Act respecting labour standards and the National Holiday Act (employees),
+				// e.g. National Patriots' Day (the Monday preceding May 25, the same day as Victoria Day), 25 June when 24 June is a Sunday, and Good Friday or Easter Monday at the employer's option
+
+				const auto _NationalHoliday = named_holiday{ June / 24d }; // la fête nationale (St. John the Baptist Day)
+
+				static auto _make_generated_schedule(util::years_period period) -> schedule
 				{
-					auto holidays = schedule::dates{
-					// 2023 to 2026 from https://www.canada.ca/en/revenue-agency/services/tax/public-holidays.html and the Bank of Canada (these were the America/Canada dates before it followed federal law):
-					// weekend holidays moved to the following Monday (apart from Remembrance Day 2023), with Easter Monday and Boxing Day
-					2023y / January / 2d, // New Year
-					2023y / April / 7d, // Good Friday
-					2023y / April / 10d, // Easter Monday
-					2023y / May / 22d, // Victoria Day
-					2023y / June / 24d, // Saint-Jean-Baptiste Day // not clear if this should move from Saturday to Monday?
-					2023y / July / 3d, // Canada Day
-					2023y / September / 4d, // Labour Day
-					2023y / October / 2d, // National Day for Truth and Reconciliation
-					2023y / October / 9d, // Thanksgiving Day
-					2023y / November / 11d, // Remembrance Day
-					2023y / December / 25d, // Christmas Day
-					2023y / December / 26d, // Boxing Day
-
-					2024y / January / 1d, // New Year
-					2024y / March / 29d, // Good Friday
-					2024y / April / 1d, // Easter Monday
-					2024y / May / 20d, // Victoria Day
-					2024y / June / 24d, // Saint-Jean-Baptiste Day
-					2024y / July / 1d, // Canada Day
-					2024y / September / 2d, // Labour Day
-					2024y / September / 30d, // National Day for Truth and Reconciliation
-					2024y / October / 14d, // Thanksgiving Day
-					2024y / November / 11d, // Remembrance Day
-					2024y / December / 25d, // Christmas Day
-					2024y / December / 26d, // Boxing Day
-
-					2025y / January / 1d, // New Year // Nationwide statutory holiday
-					2025y / April / 18d, // Good Friday // Nationwide statutory holiday
-					2025y / April / 21d, // Easter Monday // Federal statutory holiday, also observed in some provinces // this one is not 100% clear to me from https://en.wikipedia.org/wiki/Public_holidays_in_Canada
-					2025y / May / 19d, // Victoria Day // Federal statutory holiday, also observed in some provinces
-					2025y / June / 24d, // Saint-Jean-Baptiste Day
-					2025y / July / 1d, // Canada Day // Nationwide statutory holiday
-					2025y / September / 1d, // Labour Day // Nationwide statutory holiday
-					2025y / September / 30d, // National Day for Truth and Reconciliation // Federal statutory holiday, also observed in some provinces
-					2025y / October / 13d, // Thanksgiving Day // Federal statutory holiday, also observed in some provinces
-					2025y / November / 11d, // Remembrance Day // Federal statutory holiday, also observed in some provinces
-					2025y / December / 25d, // Christmas Day // Nationwide statutory holiday
-					2025y / December / 26d, // Boxing Day // Federal statutory holiday, also observed in some provinces
-
-					2026y / January / 1d, // New Year
-					2026y / April / 3d, // Good Friday
-					2026y / April / 6d, // Easter Monday
-					2026y / May / 18d, // Victoria Day
-					2026y / June / 24d, // Saint-Jean-Baptiste Day
-					2026y / July / 1d, // Canada Day
-					2026y / September / 7d, // Labour Day
-					2026y / September / 30d, // National Day for Truth and Reconciliation
-					2026y / October / 12d, // Thanksgiving Day
-					2026y / November / 11d, // Remembrance Day
-					2026y / December / 25d, // Christmas Day
-					2026y / December / 28d, // Boxing Day (observed) // https://www.bankofcanada.ca/2026/12/boxing-day-2/
+					// holidays which are not moved (Sunday is a holiday anyway, Saturday is not a holiday, but the holiday is not moved)
+					const auto rules_not_moved = annual_holiday_storage{
+						&NewYearsDay,
+						&GoodFriday,
+						&EasterMonday,
+						&_VictoriaDay, // the Sovereign's birthday
+						&_NationalHoliday,
+						&_LabourDay,
+						&_ThanksgivingDay,
+						&ChristmasDay
 					};
 
-					return schedule{
-//						days_period{ Epoch.get_from(), 2030y / LastDayOfDecember },
-						days_period{ 2023y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
-						std::move(holidays)
+					const auto s1 = make_holiday_schedule(period, rules_not_moved);
+
+					// Canada Day moves from a Sunday to July 2, but not from a Saturday
+					auto cal2 = calendar{
+						SaturdaySundayWeekend,
+						make_holiday_schedule(period, annual_holiday_storage{ &_CanadaDay })
 					};
+					cal2.substitute(SundayFollowing);
+
+					return s1 | cal2.get_schedule();
 				}
-
-				// no generated part yet
 
 			}
 
@@ -343,12 +314,12 @@ namespace gregorian
 			}
 
 
-			// see the NOTE above
+			// Quebec law (see Quebec above), from 2012
 			auto make_Quebec_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					Quebec::_make_known_schedule_part0()
+					Quebec::_make_generated_schedule(util::years_period{ Epoch.get_from().year(), Epoch.get_until().year() })
 				};
 
 				return {

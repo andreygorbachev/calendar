@@ -89,7 +89,7 @@ namespace gregorian
 
 				{ "America/Canada", Canada::make_Federal_calendar_versions() }, // federal holidays by law (the Interpretation Act), from 2012 - the counterpart of America/USA
 				{ "America/Ontario", Canada::make_Ontario_calendar_versions() }, // Ontario holidays by law (the Legislation Act, 2006), from 2012; America/Toronto (the tzdata zone, ISDA business centre) is left for the city: Ontario and its civic holiday
-				{ "America/Quebec", Canada::make_Quebec_calendar_versions() }, // should it be America/Montreal (ISDA business centre, tzdata link) or Quebec City (capital)? same provincial holidays either way; should it include Canada federal holidays as well?
+				{ "America/Quebec", Canada::make_Quebec_calendar_versions() }, // Quebec holidays by law (the Interpretation Act, CQLR c. I-16), from 2012; America/Montreal (ISDA business centre, tzdata link) or Quebec City (capital) would be for a city
 
 				{ "America/ANBIMA", make_ANBIMA_calendar_versions() }, // or should it be America/Brazil/ANBIMA? or should it be in etcetera?
 

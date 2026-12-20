@@ -139,8 +139,7 @@ namespace gregorian
 
 			[[nodiscard]] auto make_Ontario_calendar_versions() -> _calendar_versions;
 
-			// from https://www.canada.ca/en/revenue-agency/services/tax/public-holidays.html
-			// (not yet cover the Epoch completely)
+			// from https://www.legisquebec.gouv.qc.ca/en/document/cs/I-16 (Interpretation Act, section 61, paragraph 23)
 
 			[[nodiscard]] auto make_Quebec_calendar_versions() -> _calendar_versions;
 
