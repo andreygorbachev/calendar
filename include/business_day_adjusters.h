@@ -94,7 +94,7 @@ namespace gregorian
 	// a Sunday is adjusted to the following business day, any other day is not adjusted
 	// (e.g. for calendars where a holiday on a Sunday moves to the Monday, but a holiday on a Saturday stays where it is,
 	// as for the Federal Reserve Bank of New York, New York (State) and Canada Day)
-	class sunday_following final : public business_day_adjuster
+	class sunday_following final : public business_day_adjuster // if it is only used by financial calendars it might move to fin-calandar
 	{
 
 	private:
