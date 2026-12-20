@@ -135,10 +135,12 @@ namespace gregorian
 
 			[[nodiscard]] auto make_Federal_calendar_versions() -> _calendar_versions; // should it be called National? (like in https://www.bankofcanada.ca/press/upcoming-events/bank-of-canada-holiday-schedule/)
 
-			// from https://www.canada.ca/en/revenue-agency/services/tax/public-holidays.html
-			// (not yet cover the Epoch completely)
+			// from https://www.ontario.ca/laws/statute/06l21 (Legislation Act, 2006, section 88)
 
 			[[nodiscard]] auto make_Ontario_calendar_versions() -> _calendar_versions;
+
+			// from https://www.canada.ca/en/revenue-agency/services/tax/public-holidays.html
+			// (not yet cover the Epoch completely)
 
 			[[nodiscard]] auto make_Quebec_calendar_versions() -> _calendar_versions;
 
