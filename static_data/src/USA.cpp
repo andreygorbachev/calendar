@@ -2417,23 +2417,30 @@ namespace gregorian
 					// Early Close (2:00 p.m.Eastern Time): Friday, November 26, 2027
 					2027y / December / 24d // Christmas Day
 					// Early Close (2:00 p.m. Eastern Time): Thursday, December 23, 2027
-					// Early Close (2:00 p.m. Eastern Time): Friday, December 31, 2028
+					// Early Close (2:00 p.m. Eastern Time): Friday, December 31, 2027
 				};
 
+				// https://www.sifma.org/resources/guides-playbooks/holiday-schedule (2028 tab, copied by the author on 21 December 2026),
+				// from "SIFMA Issues 2027 and 2028 Fixed Income Recommendations for Full & Early Holiday Closes in the U.S., U.K., and Japan" (17 December 2026),
+				// which also confirmed 2027 without a change
+				// (2027 and 2028 are the same as the generated part gives, so no separate version is needed, see static_data.h)
 				const auto _2028 = schedule::dates
 				{
-					// temporary workaround for 2028y / January / 1d being a Sunday, and thus needing Nearest adjustment which currently would not work accross the start of the generated section
-					// No New Year’s Day
-					2028y / January / 17d, // Birthday of Martin Luther King, Jr.
-					2028y / February / 21d, // Washington’s Birthday
+					// New Year’s Day 2027/2028: Early Close only (2:00 p.m. Eastern Time): Friday, December 31, 2027 (January 1, 2028 is a Saturday)
+					2028y / January / 17d, // Martin Luther King Day
+					2028y / February / 21d, // Presidents Day
 					2028y / April / 14d, // Good Friday
+					// Early Close (2:00 p.m. Eastern Time): Thursday, April 13, 2028
 					2028y / May / 29d, // Memorial Day
-					2028y / June / 19d, // Juneteenth National Independence Day
-					2028y / July / 4d, // Independence Day
+					// Early Close (2:00 p.m. Eastern Time): Friday, May 26, 2028
+					2028y / June / 19d, // Juneteenth
+					2028y / July / 4d, // U.S. Independence Day
+					// Early Close (2:00 p.m. Eastern Time): Monday, July 3, 2028
 					2028y / September / 4d, // Labor Day
 					2028y / October / 9d, // Columbus Day
-					// No Veterans Day
+					// No Veterans Day (Saturday, November 11, 2028)
 					2028y / November / 23d, // Thanksgiving Day
+					// Early Close (2:00 p.m. Eastern Time): Friday, November 24, 2028
 					2028y / December / 25d // Christmas Day
 				};
 
