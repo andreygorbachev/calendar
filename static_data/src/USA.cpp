@@ -2100,9 +2100,41 @@ namespace gregorian
 					// 2014 December 31 Recommended Early Close (2pm EST)
 				};
 
-				const auto _2015 = schedule::dates
+				// 2015 as first recommended, from http://www.sifma.org/services/holiday-schedule/ (Wayback Machine captures of January 2, 2014 and November 5, 2014,
+				// copied by the author on 21 December 2026): a full close on Good Friday
+				// (also in SIFMA's "Holiday Recommendations 1996 - 2019", December 2018, which kept this first recommendation)
+				const auto _2015a = schedule::dates
 				{
 					2015y / January / 1d, // New Year's Day 2015
+					// 2014 December 31 Recommended Early Close (2pm EST)
+					2015y / January / 19d, // Martin Luther King Day
+					2015y / February / 16d, // President’s Day
+					// 2015 April 2 Recommended Early Close (2pm EST)
+					2015y / April / 3d, // Good Friday
+					// 2015 May 22 Recommended Early Close (2pm EST)
+					2015y / May / 25d, // Memorial Day
+					// 2015 July 2 Recommended Early Close (2pm EST)
+					2015y / July / 3d, // Independence Day
+					2015y / September / 7d, // Labor Day
+					2015y / October / 12d, // Columbus Day
+					2015y / November / 11d, // Veterans Day
+					// 2015 November 27 Recommended Early Close (2pm EST)
+					2015y / November / 26d, // Thanksgiving Day
+					// 2015 December 24 Recommended Early Close (2pm EST)
+					2015y / December / 25d // Christmas Day
+					// 2015 December 31 Recommended Early Close (2pm EST)
+				};
+
+				// 2015 as changed: the same page on the Wayback Machine capture of December 23, 2014 (copied by the author on 21 December 2026)
+				// has "Friday, April 3, 2015 - NOON Close" for Good Friday, and no early close before Independence Day;
+				// the change was published between the captures of November 5, 2014 (still a full close) and December 23, 2014
+				// (probably with SIFMA's December 2014 recommendations for 2015 and 2016, a release which was not found),
+				// so the version is from December 23, 2014, the first day it is known for certain
+				// (also https://www.sifma.org/resources/guides-playbooks/us-holiday-archive: "Early Close (12:00 Noon Eastern Time) Friday, April 3, 2015")
+				const auto _2015b = schedule::dates
+				{
+					2015y / January / 1d, // New Year's Day 2015
+					// 2014 December 31 Recommended Early Close (2pm EST)
 					2015y / January / 19d, // Martin Luther King Day
 					2015y / February / 16d, // President’s Day
 					// Good Friday: Early Close (12:00 p.m. ET): Friday, April 3, 2015, not a full close, as the Employment Situation (NFP) was released that morning:
@@ -2111,12 +2143,9 @@ namespace gregorian
 					// (https://www.sifma.org/news/press-releases/sifma-recommends-early-market-close-on-april-3-for-trading-of-us-dollar-denominated-fixed-income-securities-in-the-us-in-observance-of-the-good-friday-holiday, 9 March 2015),
 					// and the Treasury market traded that day (the 10-year Treasury yield, H.15 / FRED DGS10, has a value for April 3, 2015, as for April 6, 2012,
 					// but not for the full closes on April 18, 2014 and March 25, 2016)
-					// to be checked: SIFMA's "Holiday Recommendations 1996 - 2019" (December 2018) lists a full close on April 3, 2015 (and an early close on April 2),
-					// so a full close might have been recommended first and changed later (e.g. once the 2015 BLS release schedule was published),
-					// which would need a separate version (SIFMA's December 2013 and December 2014 releases were not found)
 					// 2015 May 22 Recommended Early Close (2pm EST)
 					2015y / May / 25d, // Memorial Day
-					// 2015 July 2 Recommended Early Close (2pm EST)
+					// no early close before Independence Day (July 2 was dropped by December 23, 2014)
 					2015y / July / 3d, // Independence Day
 					2015y / September / 7d, // Labor Day
 					2015y / October / 12d, // Columbus Day
@@ -2479,7 +2508,7 @@ namespace gregorian
 					auto holidays = schedule::dates{};
 					holidays.insert(_2013.cbegin(), _2013.cend());
 					holidays.insert(_2014.cbegin(), _2014.cend());
-					holidays.insert(_2015.cbegin(), _2015.cend());
+					holidays.insert(_2015b.cbegin(), _2015b.cend()); // before SIFMA published its 2015 recommendations: the same as the rules give (see _2015b)
 					holidays.insert(_2016.cbegin(), _2016.cend());
 					holidays.insert(_2017.cbegin(), _2017.cend());
 					holidays.insert(_2018a.cbegin(), _2018a.cend());
@@ -2495,7 +2524,23 @@ namespace gregorian
 					auto holidays = schedule::dates{};
 					holidays.insert(_2013.cbegin(), _2013.cend());
 					holidays.insert(_2014.cbegin(), _2014.cend());
-					holidays.insert(_2015.cbegin(), _2015.cend());
+					holidays.insert(_2015a.cbegin(), _2015a.cend());
+					holidays.insert(_2016.cbegin(), _2016.cend());
+					holidays.insert(_2017.cbegin(), _2017.cend());
+					holidays.insert(_2018a.cbegin(), _2018a.cend());
+
+					return schedule{
+						days_period{ 2013y / FirstDayOfJanuary, 2018y / LastDayOfDecember },
+						std::move(holidays)
+					};
+				}
+
+				static auto _make_known_schedule_part1c() -> schedule
+				{
+					auto holidays = schedule::dates{};
+					holidays.insert(_2013.cbegin(), _2013.cend());
+					holidays.insert(_2014.cbegin(), _2014.cend());
+					holidays.insert(_2015b.cbegin(), _2015b.cend());
 					holidays.insert(_2016.cbegin(), _2016.cend());
 					holidays.insert(_2017.cbegin(), _2017.cend());
 					holidays.insert(_2018b.cbegin(), _2018b.cend());
@@ -3951,7 +3996,21 @@ namespace gregorian
 					SIFMA::_make_generated_schedule_part0()
 				};
 
-				auto cal1 = calendar{
+				auto cal1a = calendar{
+					SaturdaySundayWeekend,
+					SIFMA::_make_known_schedule_part0b() +
+					SIFMA::_make_known_schedule_part1a() +
+					SIFMA::_make_generated_schedule_part1()
+				};
+
+				auto cal1b = calendar{
+					SaturdaySundayWeekend,
+					SIFMA::_make_known_schedule_part0b() +
+					SIFMA::_make_known_schedule_part1b() +
+					SIFMA::_make_generated_schedule_part1()
+				};
+
+				auto cal1c = calendar{
 					SaturdaySundayWeekend,
 					SIFMA::_make_known_schedule_part0b() +
 					SIFMA::_make_known_schedule_part1a() +
@@ -3961,7 +4020,7 @@ namespace gregorian
 				auto cal2 = calendar{
 					SaturdaySundayWeekend,
 					SIFMA::_make_known_schedule_part0b() +
-					SIFMA::_make_known_schedule_part1b() +
+					SIFMA::_make_known_schedule_part1c() +
 					SIFMA::_make_known_schedule_part2a() +
 					SIFMA::_make_generated_schedule_part2()
 				};
@@ -3969,7 +4028,7 @@ namespace gregorian
 				auto cal3 = calendar{
 					SaturdaySundayWeekend,
 					SIFMA::_make_known_schedule_part0b() +
-					SIFMA::_make_known_schedule_part1b() +
+					SIFMA::_make_known_schedule_part1c() +
 					SIFMA::_make_known_schedule_part2b() +
 					SIFMA::_make_known_schedule_part3() +
 					SIFMA::_make_generated_schedule_part3()
@@ -3979,8 +4038,16 @@ namespace gregorian
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
 
-					{ 2012y / October / 29d, std::move(cal1) },
+					{ 2012y / October / 29d, std::move(cal1a) },
 					// https://www.isda.org/a/uViDE/hurricane-sandy-guidance-oct-29-2012.pdf
+
+					{ 2014y / January / 2d, std::move(cal1b) },
+					// SIFMA's first 2015 recommendations: a full close on Good Friday, April 3, 2015 (see _2015a), although the rules (and the final recommendation) give a business day
+					// (from the Wayback Machine capture of January 2, 2014, the first one found with the 2015 recommendations;
+					// to be checked: the date of SIFMA's December 2013 release with the 2014 and 2015 recommendations, which would be the date of this version)
+
+					{ 2014y / December / 23d, std::move(cal1c) },
+					// Good Friday, April 3, 2015 changed from a full close to a noon early close (see _2015b), as the rules give
 
 					{ 2018y / December / 1d, std::move(cal2) },
 					// * Press Releases
