@@ -4044,7 +4044,10 @@ namespace gregorian
 					{ 2014y / January / 2d, std::move(cal1b) },
 					// SIFMA's first 2015 recommendations: a full close on Good Friday, April 3, 2015 (see _2015a), although the rules (and the final recommendation) give a business day
 					// (from the Wayback Machine capture of January 2, 2014, the first one found with the 2015 recommendations;
-					// to be checked: the date of SIFMA's December 2013 release with the 2014 and 2015 recommendations, which would be the date of this version)
+					// to be checked: the date of SIFMA's December 2013 release with the 2014 and 2015 recommendations, which would be the date of this version;
+					// this version and the next rest on the holiday page as the record of SIFMA's December 2013 and December 2014 releases (which refer to the website for the dates):
+					// the full close was on the page for almost a year, changed with the next December recommendations and is in SIFMA's own 1996-2019 compilation,
+					// so it looks like a recommendation corrected later, not an error on the page - if the releases show otherwise, this version should be removed, see static_data.h)
 
 					{ 2014y / December / 23d, std::move(cal1c) },
 					// Good Friday, April 3, 2015 changed from a full close to a noon early close (see _2015b), as the rules give
