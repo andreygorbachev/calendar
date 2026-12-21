@@ -31,6 +31,15 @@ namespace gregorian
 	namespace static_data
 	{
 
+		// testing convention for static_data:
+		// - the tests here test the code (rules such as Matariki, anniversary days, substitution, locate_calendar), not the data of the calendars
+		// - the data is tested by the RFR examples in the reset project, which parse the published fixings with the calendar
+		//   (they cannot check dates before an RFR started, future rule-generated years, or calendars no RFR uses)
+		// - checks of the data against its sources (e.g. that a generated part gives every published year) are one-off exercises,
+		//   with the result recorded in a comment next to the data
+		// - the exception is UK_test.cpp, which tests the England data at each announcement date,
+		//   as a worked example of how the tools can test the data of a calendar over its versions
+
 		class Environment : public testing::Environment
 		{
 		public:
