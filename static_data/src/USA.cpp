@@ -2561,7 +2561,6 @@ namespace gregorian
 						&NewYearsDay,
 						&_MartinLutherKing, // Martin Luther King Day
 						&_Washington, // Presidents Day
-						&GoodFriday,
 						&_MemorialDay,
 						&_LaborDay,
 						&_ColumbusDay,
@@ -2569,7 +2568,19 @@ namespace gregorian
 						&_ThanksgivingDay
 					};
 
-					auto s0 = make_holiday_schedule(p, rules0);
+					// Good Friday is a full close, apart from the years when the Employment Situation (NFP) is released on it,
+					// when SIFMA recommends an early close at noon instead (so the day is a business day, see static_data.h):
+					// "Good Friday, which is normally a full market close, is sometimes changed to a recommended open with an early close of noon
+					// if the Bureau of Labor Statistics is scheduled to release monthly non-farm payroll numbers"
+					// (https://www.sifma.org/news/blog/closing-time, 23 May 2013; also each Good Friday release, e.g. 9 March 2015, 17 March 2021, 23 March 2023,
+					// "Consistent with past practice, SIFMA is making an early close, rather than a full close, recommendation due to the scheduled release ...")
+					// (only the release for March can fall on Good Friday - it is the first or second Friday of April -, and neither day is a federal holiday,
+					// so the federal adjustment of the release date does not matter here; the next such years are 2034 and 2037)
+					// (America/SOFR has no such exception: the New York Fed does not publish SOFR on Good Friday, as the repo market observes the holiday)
+					const auto good_friday = make_holiday_schedule(p, annual_holiday_storage{ &GoodFriday });
+					const auto march_employment_situation = make_holiday_schedule(p, annual_holiday_storage{ &_EmploymentSituationAprilRelease });
+
+					auto s0 = make_holiday_schedule(p, rules0) | (good_friday & ~march_employment_situation);
 
 					auto cal0 = calendar{ SundayWeekend, std::move(s0) }; // list of US holidays is as such as we can get away with this
 					cal0.substitute(Following);
@@ -2598,7 +2609,6 @@ namespace gregorian
 						&NewYearsDay,
 						&_MartinLutherKing, // Martin Luther King Day
 						&_Washington, // Presidents Day
-						&GoodFriday,
 						&_MemorialDay,
 						&_LaborDay,
 						&_ColumbusDay,
@@ -2606,7 +2616,19 @@ namespace gregorian
 						&_ThanksgivingDay
 					};
 
-					auto s0 = make_holiday_schedule(p, rules0);
+					// Good Friday is a full close, apart from the years when the Employment Situation (NFP) is released on it,
+					// when SIFMA recommends an early close at noon instead (so the day is a business day, see static_data.h):
+					// "Good Friday, which is normally a full market close, is sometimes changed to a recommended open with an early close of noon
+					// if the Bureau of Labor Statistics is scheduled to release monthly non-farm payroll numbers"
+					// (https://www.sifma.org/news/blog/closing-time, 23 May 2013; also each Good Friday release, e.g. 9 March 2015, 17 March 2021, 23 March 2023,
+					// "Consistent with past practice, SIFMA is making an early close, rather than a full close, recommendation due to the scheduled release ...")
+					// (only the release for March can fall on Good Friday - it is the first or second Friday of April -, and neither day is a federal holiday,
+					// so the federal adjustment of the release date does not matter here; the next such years are 2034 and 2037)
+					// (America/SOFR has no such exception: the New York Fed does not publish SOFR on Good Friday, as the repo market observes the holiday)
+					const auto good_friday = make_holiday_schedule(p, annual_holiday_storage{ &GoodFriday });
+					const auto march_employment_situation = make_holiday_schedule(p, annual_holiday_storage{ &_EmploymentSituationAprilRelease });
+
+					auto s0 = make_holiday_schedule(p, rules0) | (good_friday & ~march_employment_situation);
 
 					auto cal0 = calendar{ SundayWeekend, std::move(s0) };
 					cal0.substitute(Following);
@@ -2634,7 +2656,6 @@ namespace gregorian
 						&NewYearsDay,
 						&_MartinLutherKing, // Martin Luther King Day
 						&_Washington, // Presidents Day
-						&GoodFriday,
 						&_MemorialDay,
 						&_LaborDay,
 						&_ColumbusDay,
@@ -2642,7 +2663,19 @@ namespace gregorian
 						&_ThanksgivingDay
 					};
 
-					auto s0 = make_holiday_schedule(p, rules0);
+					// Good Friday is a full close, apart from the years when the Employment Situation (NFP) is released on it,
+					// when SIFMA recommends an early close at noon instead (so the day is a business day, see static_data.h):
+					// "Good Friday, which is normally a full market close, is sometimes changed to a recommended open with an early close of noon
+					// if the Bureau of Labor Statistics is scheduled to release monthly non-farm payroll numbers"
+					// (https://www.sifma.org/news/blog/closing-time, 23 May 2013; also each Good Friday release, e.g. 9 March 2015, 17 March 2021, 23 March 2023,
+					// "Consistent with past practice, SIFMA is making an early close, rather than a full close, recommendation due to the scheduled release ...")
+					// (only the release for March can fall on Good Friday - it is the first or second Friday of April -, and neither day is a federal holiday,
+					// so the federal adjustment of the release date does not matter here; the next such years are 2034 and 2037)
+					// (America/SOFR has no such exception: the New York Fed does not publish SOFR on Good Friday, as the repo market observes the holiday)
+					const auto good_friday = make_holiday_schedule(p, annual_holiday_storage{ &GoodFriday });
+					const auto march_employment_situation = make_holiday_schedule(p, annual_holiday_storage{ &_EmploymentSituationAprilRelease });
+
+					auto s0 = make_holiday_schedule(p, rules0) | (good_friday & ~march_employment_situation);
 
 					auto cal0 = calendar{ SundayWeekend, std::move(s0) };
 					cal0.substitute(Following);
