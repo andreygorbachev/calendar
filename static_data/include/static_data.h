@@ -68,6 +68,8 @@ namespace gregorian
 
 		// versions:
 		// - each version has what was publicly known on its date: the known parts as known then, and after them the generated part, if there is one
+		// - the priority is the latest version (its known part and its generated part); older versions are kept as well as the sources allow,
+		//   with any doubts about them documented in comments for specialists to sort out later
 		// - a version's date is the day a change first became publicly known for certain:
 		//   for a law, the day it was passed (not royal assent, which is a formality), or the day its signature was publicly announced (not an unannounced signing date);
 		//   for a decree or a proclamation, its official publication or declaration; for a published schedule, its publication (e.g. the date of the news release)
