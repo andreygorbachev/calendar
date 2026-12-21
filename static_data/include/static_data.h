@@ -80,7 +80,8 @@ namespace gregorian
 		// - there is a version for each announcement, from the day it was published (e.g. the date of the news release),
 		//   with only the years known on that day, so each version has its own end date
 		// - a confirmation of provisional dates is a new version even when no date changes (it is a decision of the maintainers),
-		//   although in practice it comes with the provisional dates for a further year, so the calendar also extends by a year
+		//   it may come with the provisional dates for a further year, so the calendar also extends by a year (e.g. the MPC dates until 2020),
+		//   or on its own, with the provisional dates for a further year in a separate later version (e.g. the MPC dates from 2021)
 
 		// a version applies from its date (a convention): locate_calendar returns the latest version whose date is on or before as_of_date,
 		// so a change announced on a day is already known on that day
