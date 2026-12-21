@@ -45,6 +45,16 @@ namespace gregorian
 		//   as published by it
 		// (so calendars with the same business days can still be different - see operator== and equivalent in calendar.h)
 
+		// what a calendar follows:
+		// - a calendar follows the law, or the documentation of whoever maintains it (e.g. the Bank of Canada for CORRA)
+		// - a place and its financial calendar are kept as separate calendars whenever they are legally different, even if they have been the same in practice so far
+		//   (if they are the same, one calendar with a comment; if legally different but the same in practice, the financial one can be made from the civil one)
+
+		// sources:
+		// - only official or public sources (the law, a government, a central bank, a statistics office, a benchmark administrator, an exchange,
+		//   a market association such as SIFMA), not commercial holiday databases
+		// - every piece of data has its source in a comment next to it (a URL or the law, and the date it was retrieved)
+
 		// naming conventions:
 		// - calendar names (tz_name below) follow the tz database naming rules (https://data.iana.org/time-zones/theory.html, retrieved 19 December 2026):
 		//   Area/Location, mainstream English spelling, only ASCII letters, '.', '-' and '_' in each component, '_' for a space (America/New_York),
@@ -55,6 +65,22 @@ namespace gregorian
 		//   with '_' for a space (New_Zealand, New_Zealand.cpp, New_Zealand_test.cpp)
 		// - CMake project and target names use '_' for "belongs to" and '-' to join words (calendar_static-data, calendar_static-data_test)
 		// - to be decided for fin-calendar: whether financial calendars keep tz-like names (America/SIFMA), use FpML business center codes (USGS), or both (see USA.cpp)
+
+		// versions:
+		// - each version has what was publicly known on its date: the known parts as known then, and after them the generated part, if there is one
+		// - a version's date is the day a change first became publicly known for certain:
+		//   for a law, the day it was passed (not royal assent, which is a formality), or the day its signature was publicly announced (not an unannounced signing date);
+		//   for a decree or a proclamation, its official publication or declaration; for a published schedule, its publication (e.g. the date of the news release)
+		// - when we do not know when a year was first published, but it is the same as the generated one, it does not need a separate version (see NFP in USA.cpp)
+		// - a suspension (e.g. of a publication) is a version with no future dates and no generated part (see NFP in USA.cpp)
+
+		// calendars which are announced year by year and have no rule beyond the announced years (e.g. the MPC dates, see UK.cpp):
+		// - such a calendar has only a known part (no generated part, as there is no rule to generate it from),
+		//   so it ends at the end of the furthest year announced (or should it be the last date announced?), and a request beyond that throws std::out_of_range
+		// - there is a version for each announcement, from the day it was published (e.g. the date of the news release),
+		//   with only the years known on that day, so each version has its own end date
+		// - a confirmation of provisional dates is a new version even when no date changes (it is a decision of the maintainers),
+		//   although in practice it comes with the provisional dates for a further year, so the calendar also extends by a year
 
 		// when a new holiday is introduced on ymd is it effective from that day? or from the next day?
 		// if it could be used just to initialise the cache, then we should not make it [[nodiscard]]
