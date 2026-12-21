@@ -2105,8 +2105,15 @@ namespace gregorian
 					2015y / January / 1d, // New Year's Day 2015
 					2015y / January / 19d, // Martin Luther King Day
 					2015y / February / 16d, // President’s Day
-					// 2015 April 2 Recommended Early Close (2pm EST)
-					2015y / April / 3d, // Good Friday
+					// Good Friday: Early Close (12:00 p.m. ET): Friday, April 3, 2015, not a full close, as the Employment Situation (NFP) was released that morning:
+					// "SIFMA has confirmed its early close recommendation of 12:00 p.m., ET, on Friday, April 3, ... Consistent with past practice, SIFMA is making
+					// an early close, rather than a full close, recommendation due to the scheduled release of Bureau of Labor Statistics' March 2015 employment data"
+					// (https://www.sifma.org/news/press-releases/sifma-recommends-early-market-close-on-april-3-for-trading-of-us-dollar-denominated-fixed-income-securities-in-the-us-in-observance-of-the-good-friday-holiday, 9 March 2015),
+					// and the Treasury market traded that day (the 10-year Treasury yield, H.15 / FRED DGS10, has a value for April 3, 2015, as for April 6, 2012,
+					// but not for the full closes on April 18, 2014 and March 25, 2016)
+					// to be checked: SIFMA's "Holiday Recommendations 1996 - 2019" (December 2018) lists a full close on April 3, 2015 (and an early close on April 2),
+					// so a full close might have been recommended first and changed later (e.g. once the 2015 BLS release schedule was published),
+					// which would need a separate version (SIFMA's December 2013 and December 2014 releases were not found)
 					// 2015 May 22 Recommended Early Close (2pm EST)
 					2015y / May / 25d, // Memorial Day
 					// 2015 July 2 Recommended Early Close (2pm EST)
