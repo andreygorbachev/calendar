@@ -3988,6 +3988,20 @@ namespace gregorian
 
 			// Do we capture the below:
 			// For any holidays falling on a Saturday, Federal Reserve banks and branches will be open the preceding Friday. The Board of Governors, however, will be closed.
+			// open questions about America/SIFMA (as of 21 December 2026), for future maintainers:
+			// - the generated parts follow SIFMA's description of its recommendations ("around federal holidays", Good Friday a full close unless the
+			//   Employment Situation is released on it - https://www.sifma.org/news/blog/closing-time, 23 May 2013), but the handling of holidays on a weekend
+			//   (a Saturday holiday moved to Friday, apart from New Year's Day and Veterans Day, which are not moved; a Sunday holiday moved to Monday)
+			//   is only SIFMA's practice, not documented (it matches every published year 2012-2028)
+			// - SIFMA's policy documents linked from https://www.sifma.org/resources/guides-playbooks/holiday-schedule ("Overview of Market Close Recommendation Process",
+			//   "Policy on Juneteenth National Holiday", "Policy on Unscheduled Changes in Trading Hours", "Unscheduled Close Market Matrix") were not read
+			// - the known parts have years which were not yet published at the date of their version (e.g. 2028 in the version from July 14, 2021):
+			//   this is fine while they are the same as the generated part gives (see static_data.h), but a first recommendation which differed from the rules
+			//   would need its own versions, as for Good Friday 2015 (see _2015a and _2015b)
+			// - the first recommendations for the other Good Fridays with an Employment Situation release (April 2, 2021, April 7, 2023, April 3, 2026)
+			//   were not checked: only the final ones are known ("confirmed its previous recommendations"), so any of them might have been a full close at first, as in 2015
+			// - SIFMA's December releases (e.g. December 2013 and December 2014) refer to the website for the dates, and the website (on the Wayback Machine)
+			//   is used as their record, which might differ from what was announced (see static_data.h)
 			auto make_SIFMA_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
