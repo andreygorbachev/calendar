@@ -82,7 +82,8 @@ namespace gregorian
 		// - a confirmation of provisional dates is a new version even when no date changes (it is a decision of the maintainers),
 		//   although in practice it comes with the provisional dates for a further year, so the calendar also extends by a year
 
-		// when a new holiday is introduced on ymd is it effective from that day? or from the next day?
+		// a version applies from its date (a convention): locate_calendar returns the latest version whose date is on or before as_of_date,
+		// so a change announced on a day is already known on that day
 		// if it could be used just to initialise the cache, then we should not make it [[nodiscard]]
 		[[nodiscard]] auto locate_calendar(std::string_view tz_name, std::chrono::year_month_day as_of_date) -> const calendar&; // or should it return const calendar* like locate_zone?
 		// or is it more of a locale thing, rather than a time zone?
