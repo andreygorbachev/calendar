@@ -103,10 +103,15 @@ namespace gregorian
 		[[nodiscard]] auto make_T2_calendar_versions() -> _calendar_versions; // example of a calendar which did not exist in 2000 // should this go to the fin-calendar?
 
 
-		// from https://www.six-group.com/en/market-data/news-tools/trading-currency-holiday-calendar.html#/
-		// (could be incorrect as it lists ChristmasEve and NewYearsEve as holidays, which might be exchange holidays, but not Zurich holidays)
+		namespace Switzerland
+		{
 
-		[[nodiscard]] auto make_Zurich_calendar_versions() -> _calendar_versions;
+			// from https://www.six-group.com/en/market-data/news-tools/trading-currency-holiday-calendar.html#/
+			// (could be incorrect as it lists ChristmasEve and NewYearsEve as holidays, which might be exchange holidays, but not Zurich holidays)
+
+			[[nodiscard]] auto make_Zurich_calendar_versions() -> _calendar_versions;
+
+		}
 
 
 		namespace Poland

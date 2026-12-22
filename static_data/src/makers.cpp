@@ -74,7 +74,7 @@ namespace gregorian
 
 				{ "Europe/T2", make_T2_calendar_versions() }, // or should it be Europe/EU/TARGET2? or should it be in etcetera?
 
-				{ "Europe/Zurich", make_Zurich_calendar_versions() },
+				{ "Europe/Zurich", Switzerland::make_Zurich_calendar_versions() },
 
 				{ "Europe/Warsaw", Poland::make_Warsaw_calendar_versions() },
 
