@@ -55,13 +55,15 @@ namespace gregorian
 			// part1 - afer Millennium Eve and before Golden Jubilee
 			// (which was announced on 23 November 2000 - https://en.wikipedia.org/wiki/Golden_Jubilee_of_Elizabeth_II)
 			// 
-			// part2a - after Queen's Golden Jubilee and before Queen's Diamond Jubilee
-			// (which was announced on 5 January 2010 - https://en.wikipedia.org/wiki/Diamond_Jubilee_of_Elizabeth_II#:~:text=old%20Katherine%20Dewar.-,Extended%20weekend,honour%20of%20the%20Diamond%20Jubilee.)
-			// 
-			// part2b - after Queen's Diamond Jubilee and before Royal wedding
+			// part2a - after Queen's Golden Jubilee and before Royal wedding in 2011
 			// (which was announced on 23 November 2010 - https://www.gov.uk/government/news/pm-welcomes-announcement-of-date-for-royal-wedding)
 			// 
-			// part3 - after Royal wedding and before 75th anniversary of VE Day
+			// part2b - after Royal wedding in 2011
+			// 
+			// part3 - after Queen's Diamond Jubilee in 2012
+			// (which was announced on 5 January 2010 - https://en.wikipedia.org/wiki/Diamond_Jubilee_of_Elizabeth_II#:~:text=old%20Katherine%20Dewar.-,Extended%20weekend,honour%20of%20the%20Diamond%20Jubilee.)
+			// (it was announced before Royal wedding, so part3 is used first with part2a and then with part2b)
+			// and before 75th anniversary of VE Day
 			// (which was announced on 7 June 2019 - https://www.gov.uk/government/news/2020-may-bank-holiday-will-be-moved-to-mark-75th-anniversary-of-ve-day)
 			// 
 			// part4 - after 75th anniversary of VE Day and before Queen’s Platinum Jubilee in 2022
@@ -646,8 +648,9 @@ namespace gregorian
 					SaturdaySundayWeekend,
 					_make_England_known_schedule_part0() +
 					_make_England_known_schedule_part1() +
-					_make_England_known_schedule_part2b() +
-					_make_England_generated_schedule(years_period{ 2012y, Epoch.get_until().year() })
+					_make_England_known_schedule_part2a() +
+					_make_England_known_schedule_part3() +
+					_make_England_generated_schedule(years_period{ 2020y, Epoch.get_until().year() })
 				};
 
 				auto cal3 = calendar{

@@ -116,6 +116,7 @@ namespace gregorian
 			EXPECT_FALSE(cal3a.is_non_business_day(2002y / May / 27d)); // Spring bank holiday
 			EXPECT_TRUE(cal3a.is_non_business_day(2002y / June / 3d)); // Queen's Golden Jubilee
 			EXPECT_TRUE(cal3a.is_non_business_day(2002y / June / 4d)); // Queen's Golden Jubilee
+			EXPECT_FALSE(cal3a.is_non_business_day(2011y / April / 29d)); // Royal wedding
 			EXPECT_TRUE(cal3a.is_non_business_day(2012y / May / 28d)); // Spring bank holiday
 			EXPECT_FALSE(cal3a.is_non_business_day(2012y / June / 5d)); // Queen's Diamond Jubilee
 			EXPECT_TRUE(cal3a.is_non_business_day(2020y / May / 4d)); // Early May bank holiday
@@ -130,8 +131,9 @@ namespace gregorian
 			EXPECT_FALSE(cal3b.is_non_business_day(2002y / May / 27d)); // Spring bank holiday
 			EXPECT_TRUE(cal3b.is_non_business_day(2002y / June / 3d)); // Queen's Golden Jubilee
 			EXPECT_TRUE(cal3b.is_non_business_day(2002y / June / 4d)); // Queen's Golden Jubilee
-			EXPECT_TRUE(cal3b.is_non_business_day(2012y / May / 28d)); // Spring bank holiday
-			EXPECT_FALSE(cal3b.is_non_business_day(2012y / June / 5d)); // Queen's Diamond Jubilee
+			EXPECT_FALSE(cal3b.is_non_business_day(2011y / April / 29d)); // Royal wedding
+			EXPECT_FALSE(cal3b.is_non_business_day(2012y / May / 28d)); // Spring bank holiday
+			EXPECT_TRUE(cal3b.is_non_business_day(2012y / June / 5d)); // Queen's Diamond Jubilee
 			EXPECT_TRUE(cal3b.is_non_business_day(2020y / May / 4d)); // Early May bank holiday
 			EXPECT_FALSE(cal3b.is_non_business_day(2020y / May / 8d)); // 75th anniversary of VE Day
 			EXPECT_TRUE(cal3b.is_non_business_day(2022y / May / 30d)); // Spring bank holiday
@@ -144,8 +146,9 @@ namespace gregorian
 			EXPECT_FALSE(cal4a.is_non_business_day(2002y / May / 27d)); // Spring bank holiday
 			EXPECT_TRUE(cal4a.is_non_business_day(2002y / June / 3d)); // Queen's Golden Jubilee
 			EXPECT_TRUE(cal4a.is_non_business_day(2002y / June / 4d)); // Queen's Golden Jubilee
-			EXPECT_TRUE(cal4a.is_non_business_day(2012y / May / 28d)); // Spring bank holiday
-			EXPECT_FALSE(cal4a.is_non_business_day(2012y / June / 5d)); // Queen's Diamond Jubilee
+			EXPECT_FALSE(cal4a.is_non_business_day(2011y / April / 29d)); // Royal wedding
+			EXPECT_FALSE(cal4a.is_non_business_day(2012y / May / 28d)); // Spring bank holiday
+			EXPECT_TRUE(cal4a.is_non_business_day(2012y / June / 5d)); // Queen's Diamond Jubilee
 			EXPECT_TRUE(cal4a.is_non_business_day(2020y / May / 4d)); // Early May bank holiday
 			EXPECT_FALSE(cal4a.is_non_business_day(2020y / May / 8d)); // 75th anniversary of VE Day
 			EXPECT_TRUE(cal4a.is_non_business_day(2022y / May / 30d)); // Spring bank holiday
@@ -158,6 +161,7 @@ namespace gregorian
 			EXPECT_FALSE(cal4b.is_non_business_day(2002y / May / 27d)); // Spring bank holiday
 			EXPECT_TRUE(cal4b.is_non_business_day(2002y / June / 3d)); // Queen's Golden Jubilee
 			EXPECT_TRUE(cal4b.is_non_business_day(2002y / June / 4d)); // Queen's Golden Jubilee
+			EXPECT_TRUE(cal4b.is_non_business_day(2011y / April / 29d)); // Royal wedding
 			EXPECT_FALSE(cal4b.is_non_business_day(2012y / May / 28d)); // Spring bank holiday
 			EXPECT_TRUE(cal4b.is_non_business_day(2012y / June / 5d)); // Queen's Diamond Jubilee
 			EXPECT_TRUE(cal4b.is_non_business_day(2020y / May / 4d)); // Early May bank holiday
