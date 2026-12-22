@@ -105,6 +105,9 @@ namespace gregorian
 				// to be added later (as separate calendars): the general holidays of the Canada Labour Code (federally regulated employers, e.g. banks) -
 				// as Federal, but with Boxing Day and without Easter Monday, and the holidays of the federal public service (collective agreements), the closest counterpart of America/USA
 
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - National Day for Truth and Reconciliation, a new rule from 2021 - the law was passed on June 3, 2021 (see make_Federal_calendar_versions)
+
 				static auto _make_generated_schedule(util::years_period period, bool with_NDTR) -> schedule
 				{
 					// holidays which are not moved (Sunday is a holiday anyway, Saturday is not a holiday, but the holiday is not moved)
@@ -135,6 +138,19 @@ namespace gregorian
 					cal2.substitute(SundayFollowing);
 
 					return s1 | cal2.get_schedule();
+				}
+
+				static auto _make_generated_schedule_0() -> schedule // before National Day for Truth and Reconciliation
+				{
+					return _make_generated_schedule(util::years_period{ Epoch.get_from().year(), Epoch.get_until().year() }, false);
+				}
+
+				static auto _make_generated_schedule_1() -> schedule // after National Day for Truth and Reconciliation
+				{
+					// there are no known dates, so the previous rules are used for the years before the new one
+					return
+						_make_generated_schedule(util::years_period{ Epoch.get_from().year(), 2020y }, false) +
+						_make_generated_schedule(util::years_period{ 2021y, Epoch.get_until().year() }, true);
 				}
 
 			}
@@ -644,19 +660,14 @@ namespace gregorian
 
 			auto make_Federal_calendar_versions() -> _calendar_versions
 			{
-				const auto before_NDTR = util::years_period{ Epoch.get_from().year(), 2020y };
-				const auto after_NDTR = util::years_period{ 2021y, Epoch.get_until().year() };
-				const auto all_years = util::years_period{ Epoch.get_from().year(), Epoch.get_until().year() };
-
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					Federal::_make_generated_schedule(all_years, false)
+					Federal::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					Federal::_make_generated_schedule(before_NDTR, false) +
-					Federal::_make_generated_schedule(after_NDTR, true)
+					Federal::_make_generated_schedule_1()
 				};
 
 				return {
