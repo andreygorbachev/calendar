@@ -109,9 +109,15 @@ namespace gregorian
 		[[nodiscard]] auto make_Zurich_calendar_versions() -> _calendar_versions;
 
 
-		// from https://its-poland.com/travel-tips/polish-bank-holidays
+		namespace Poland
+		{
 
-		[[nodiscard]] auto make_Warsaw_calendar_versions() -> _calendar_versions;
+			// from Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy (the Act of 18 January 1951 on days off work) - https://eli.gov.pl/eli/DU/2020/1920/ogl
+			// and its amendments, see Poland.cpp
+
+			[[nodiscard]] auto make_Warsaw_calendar_versions() -> _calendar_versions;
+
+		}
 
 
 		namespace USA

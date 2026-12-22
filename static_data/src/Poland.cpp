@@ -45,25 +45,29 @@ namespace gregorian
 	namespace static_data
 	{
 
-		// should these be in their own namespace?
-		const auto _ThreeKingsDay = named_holiday{ January / 6d };
-		const auto _LabourDay = named_holiday{ May / 1d };
-		const auto _ConstitutionDay = named_holiday{ May / 3d };
-		const auto _CorpusChristi = offset_holiday{ &_Easter, days{ 60 } }; // should it be in the main library?
-		const auto _AssumptionDay = named_holiday{ August / 15d };
-		const auto _AllSaintsDay = named_holiday{ November / 1d };
-		const auto _IndependenceDay = named_holiday{ November / 11d };
-
-		// Pursuant to the Act of 6 December 2024 amending the Act on Public Holidays, Christmas Eve has been a statutory public holiday since 2025.
-
-		static auto _make_Warsaw_known_schedule_part0() -> schedule
+		namespace Poland
 		{
-			auto holidays = schedule::dates{ // should we include day of the week into comments?
 
-				// Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy, art. 1 pkt 1 (consolidated text Dz. U. 2020 poz. 1920)
-				// https://eli.gov.pl/eli/DU/2020/1920/ogl
-				// (originally implied from PolSTR history; all dates match the Act)
+			const auto _ThreeKingsDay = named_holiday{ January / 6d };
+			const auto _LabourDay = named_holiday{ May / 1d };
+			const auto _ConstitutionDay = named_holiday{ May / 3d };
+			const auto _CorpusChristi = offset_holiday{ &_Easter, days{ 60 } }; // should it be in the main library?
+			const auto _AssumptionDay = named_holiday{ August / 15d };
+			const auto _AllSaintsDay = named_holiday{ November / 1d };
+			const auto _IndependenceDay = named_holiday{ November / 11d };
 
+			// Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy, art. 1 pkt 1 (consolidated text Dz. U. 2020 poz. 1920)
+			// https://eli.gov.pl/eli/DU/2020/1920/ogl
+			// (the known dates were originally implied from PolSTR history; all dates match the Act)
+
+			// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+			// 1 - Christmas Eve, a new rule from 2025 (_2025b and _2026) - announced on 27 December 2024, when the President's office announced
+			//     that the Act of 6 December 2024 was signed (on 24 December 2024)
+			//     Ustawa z dnia 6 grudnia 2024 r. (Dz. U. 2024 poz. 1965) - https://eli.gov.pl/eli/DU/2024/1965/ogl
+			//     (consolidated text Dz. U. 2025 poz. 296)
+
+			const auto _2021 = schedule::dates
+			{
 				2021y / January / 1d, // New Year's Day
 				2021y / January / 6d, // Epiphany
 				2021y / April / 5d, // Easter Monday
@@ -75,7 +79,10 @@ namespace gregorian
 				2021y / November / 11d, // Independence Day
 				2021y / December / 25d, // Christmas Day
 				2021y / December / 26d, // St.Stephen's Day
+			};
 
+			const auto _2022 = schedule::dates
+			{
 				2022y / January / 1d, // New Year's Day
 				2022y / January / 6d, // Epiphany
 				2022y / April / 18d, // Easter Monday
@@ -87,7 +94,10 @@ namespace gregorian
 				2022y / November / 11d, // Independence Day
 				2022y / December / 25d, // Christmas Day
 				2022y / December / 26d, // St.Stephen's Day
+			};
 
+			const auto _2023 = schedule::dates
+			{
 				2023y / January / 1d, // New Year's Day
 				2023y / January / 6d, // Epiphany
 				2023y / April / 10d, // Easter Monday
@@ -99,7 +109,10 @@ namespace gregorian
 				2023y / November / 11d, // Independence Day
 				2023y / December / 25d, // Christmas Day
 				2023y / December / 26d, // St.Stephen's Day
+			};
 
+			const auto _2024 = schedule::dates
+			{
 				2024y / January / 1d, // New Year's Day
 				2024y / January / 6d, // Epiphany
 				2024y / April / 1d, // Easter Monday
@@ -111,7 +124,10 @@ namespace gregorian
 				2024y / November / 11d, // Independence Day
 				2024y / December / 25d, // Christmas Day
 				2024y / December / 26d, // St.Stephen's Day
+			};
 
+			const auto _2025a = schedule::dates
+			{
 				2025y / January / 1d, // New Year's Day
 				2025y / January / 6d, // Epiphany
 				2025y / April / 21d, // Easter Monday
@@ -122,73 +138,11 @@ namespace gregorian
 				2025y / November / 1d, // All Saints' Day
 				2025y / November / 11d, // Independence Day
 				2025y / December / 25d, // Christmas Day
-				2025y / December / 26d // St.Stephen's Day
+				2025y / December / 26d, // St.Stephen's Day
 			};
 
-			return schedule{
-				days_period{ 2021y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
-				std::move(holidays)
-			};
-		}
-
-		static auto _make_Warsaw_known_schedule_part1() -> schedule
-		{
-			auto holidays = schedule::dates{
-
-				// Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy, art. 1 pkt 1 (consolidated text Dz. U. 2020 poz. 1920),
-				// as amended by Ustawa z dnia 6 grudnia 2024 r. (Dz. U. 2024 poz. 1965, 24 December from 2025) - consolidated text Dz. U. 2025 poz. 296
-				// https://eli.gov.pl/eli/DU/2020/1920/ogl
-				// https://eli.gov.pl/eli/DU/2024/1965/ogl
-				// (originally implied from PolSTR history; all dates match the Act)
-
-				2021y / January / 1d, // New Year's Day
-				2021y / January / 6d, // Epiphany
-				2021y / April / 5d, // Easter Monday
-				2021y / May / 1d, // Labor Day
-				2021y / May / 3d, // Constitution Day
-				2021y / June / 3d, // Corpus Christi
-				2021y / August / 15d, // Assumption of the Blessed Virgin Mary
-				2021y / November / 1d, // All Saints' Day
-				2021y / November / 11d, // Independence Day
-				2021y / December / 25d, // Christmas Day
-				2021y / December / 26d, // St.Stephen's Day
-
-				2022y / January / 1d, // New Year's Day
-				2022y / January / 6d, // Epiphany
-				2022y / April / 18d, // Easter Monday
-				2022y / May / 1d, // Labor Day
-				2022y / May / 3d, // Constitution Day
-				2022y / June / 16d, // Corpus Christi
-				2022y / August / 15d, // Assumption of the Blessed Virgin Mary
-				2022y / November / 1d, // All Saints' Day
-				2022y / November / 11d, // Independence Day
-				2022y / December / 25d, // Christmas Day
-				2022y / December / 26d, // St.Stephen's Day
-
-				2023y / January / 1d, // New Year's Day
-				2023y / January / 6d, // Epiphany
-				2023y / April / 10d, // Easter Monday
-				2023y / May / 1d, // Labor Day
-				2023y / May / 3d, // Constitution Day
-				2023y / June / 8d, // Corpus Christi
-				2023y / August / 15d, // Assumption of the Blessed Virgin Mary
-				2023y / November / 1d, // All Saints' Day
-				2023y / November / 11d, // Independence Day
-				2023y / December / 25d, // Christmas Day
-				2023y / December / 26d, // St.Stephen's Day
-
-				2024y / January / 1d, // New Year's Day
-				2024y / January / 6d, // Epiphany
-				2024y / April / 1d, // Easter Monday
-				2024y / May / 1d, // Labor Day
-				2024y / May / 3d, // Constitution Day
-				2024y / May / 30d, // Corpus Christi
-				2024y / August / 15d, // Assumption of the Blessed Virgin Mary
-				2024y / November / 1d, // All Saints' Day
-				2024y / November / 11d, // Independence Day
-				2024y / December / 25d, // Christmas Day
-				2024y / December / 26d, // St.Stephen's Day
-
+			const auto _2025b = schedule::dates
+			{
 				2025y / January / 1d, // New Year's Day
 				2025y / January / 6d, // Epiphany
 				2025y / April / 21d, // Easter Monday
@@ -201,7 +155,10 @@ namespace gregorian
 				2025y / December / 24d, // Christmas Eve
 				2025y / December / 25d, // Christmas Day
 				2025y / December / 26d, // St.Stephen's Day
+			};
 
+			const auto _2026 = schedule::dates
+			{
 				// https://zielonalinia.gov.pl/swieta-wolne-od-pracy-w-2026-roku/
 				2026y / January / 1d, // New Year's Day
 				2026y / January / 6d, // Epiphany
@@ -214,80 +171,91 @@ namespace gregorian
 				2026y / November / 11d, // Independence Day
 				2026y / December / 24d, // Christmas Eve
 				2026y / December / 25d, // Christmas Day
-				2026y / December / 26d // St.Stephen's Day
+				2026y / December / 26d, // St.Stephen's Day
 			};
 
-			return schedule{
-				days_period{ 2021y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
-				std::move(holidays)
-			};
-		}
+
+			static auto _make_known_schedule_0() -> schedule // before Christmas Eve
+			{
+				return _make_known_schedule({
+					_2021, _2022, _2023, _2024, _2025a,
+				}); // 2026 is not here, as its list is by the new rule
+			}
+
+			static auto _make_known_schedule_1() -> schedule // after Christmas Eve
+			{
+				return _make_known_schedule({
+					_2021, _2022, _2023, _2024, _2025b, _2026,
+				});
+			}
 
 
-		static auto _make_Warsaw_generated_schedule_part0() -> schedule
-		{
-			const auto rules = annual_holiday_storage{
-				&NewYearsDay,
-				&_ThreeKingsDay,
-				&_LabourDay,
-				&_ConstitutionDay,
-				&EasterMonday,
-				&_CorpusChristi,
-				&_AssumptionDay,
-				&_AllSaintsDay,
-				&_IndependenceDay,
-				&ChristmasDay,
-				&BoxingDay
-			};
+			static auto _make_generated_schedule_0() -> schedule // before Christmas Eve
+			{
+				const auto rules = annual_holiday_storage{
+					&NewYearsDay,
+					&_ThreeKingsDay,
+					&_LabourDay,
+					&_ConstitutionDay,
+					&EasterMonday,
+					&_CorpusChristi,
+					&_AssumptionDay,
+					&_AllSaintsDay,
+					&_IndependenceDay,
+					&ChristmasDay,
+					&BoxingDay
+				};
 
-			return make_holiday_schedule(
-				util::years_period{ 2026y, Epoch.get_until().year() },
-				rules
-			);
-		}
+				return make_holiday_schedule(
+					util::years_period{ 2026y, Epoch.get_until().year() },
+					rules
+				);
+			}
 
-		static auto _make_Warsaw_generated_schedule_part1() -> schedule
-		{
-			const auto rules = annual_holiday_storage{
-				&NewYearsDay,
-				&_ThreeKingsDay,
-				&_LabourDay,
-				&_ConstitutionDay,
-				&EasterMonday,
-				&_CorpusChristi,
-				&_AssumptionDay,
-				&_AllSaintsDay,
-				&_IndependenceDay,
-				&ChristmasEve,
-				&ChristmasDay,
-				&BoxingDay
-			}; // we can make it from part0
+			static auto _make_generated_schedule_1() -> schedule // after Christmas Eve
+			{
+				const auto rules = annual_holiday_storage{
+					&NewYearsDay,
+					&_ThreeKingsDay,
+					&_LabourDay,
+					&_ConstitutionDay,
+					&EasterMonday,
+					&_CorpusChristi,
+					&_AssumptionDay,
+					&_AllSaintsDay,
+					&_IndependenceDay,
+					&ChristmasEve,
+					&ChristmasDay,
+					&BoxingDay
+				}; // we can make it from 0
 
-			return make_holiday_schedule(
-				util::years_period{ 2027y, Epoch.get_until().year() },
-				rules
-			);
-		}
+				return make_holiday_schedule(
+					util::years_period{ 2027y, Epoch.get_until().year() },
+					rules
+				);
+			}
 
 
-		auto make_Warsaw_calendar_versions() -> _calendar_versions
-		{
-			auto cal0 = calendar{
-				SaturdaySundayWeekend,
-				_make_Warsaw_known_schedule_part0() +
-				_make_Warsaw_generated_schedule_part0()
-			};
+			auto make_Warsaw_calendar_versions() -> _calendar_versions
+			{
+				auto cal0 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_0() +
+					_make_generated_schedule_0()
+				};
 
-			auto cal1 = calendar{
-				SaturdaySundayWeekend,
-				_make_Warsaw_known_schedule_part1() +
-				_make_Warsaw_generated_schedule_part1()
-			};
+				auto cal1 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_1() +
+					_make_generated_schedule_1()
+				};
 
-			return {
-				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-				{ 2024y / December / 27d, std::move(cal1) }, // President's office announced that the Act of 6 December 2024 (Dz. U. 2024 poz. 1965) was signed (on 24 December 2024)
-			};
+				return {
+					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+					{ 2024y / December / 27d, std::move(cal1) },
+				};
+			}
+
 		}
 
 	}

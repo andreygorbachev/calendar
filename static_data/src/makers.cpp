@@ -76,7 +76,7 @@ namespace gregorian
 
 				{ "Europe/Zurich", make_Zurich_calendar_versions() },
 
-				{ "Europe/Warsaw", make_Warsaw_calendar_versions() },
+				{ "Europe/Warsaw", Poland::make_Warsaw_calendar_versions() },
 
 				{ "America/USA", USA::make_Federal_calendar_versions() },
 				{ "America/New_York", USA::make_New_York_calendar_versions() }, // New York (State) public holidays from General Construction Law section 24 (a state named by its city, as for Australia, consistent with tzdata)
