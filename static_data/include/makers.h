@@ -197,7 +197,10 @@ namespace gregorian
 		namespace South_Africa
 		{
 
-			// from
+			// from the Public Holidays Act, 1994 (Act 36 of 1994) - https://www.gov.za/documents/public-holidays-act
+			// and the days declared by the President under its section 2A (added by Act 48 of 1995 - https://www.gov.za/documents/public-holidays-amendment-act),
+			// see South_Africa.cpp for each of them
+			// (the dates are also listed, for convenience, on https://www.gov.za/about-sa/public-holidays)
 
 			[[nodiscard]] auto make_Johannesburg_calendar_versions() -> _calendar_versions;
 

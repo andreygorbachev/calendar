@@ -49,6 +49,9 @@ namespace gregorian
 		namespace South_Africa
 		{
 
+			// the public holidays are national, the same in all the provinces, so there is one calendar for the whole country (Africa/Johannesburg in tzdata);
+			// section 2A of the Public Holidays Act also allows a holiday for a part of the country, but no such holiday was found - if there is one, this calendar should follow Gauteng
+
 			// NOTE: not yet compliant with what the schedule of a calendar of a place should contain (see static_data.h) - to be fixed later:
 			// under the Public Holidays Act (Act 36 of 1994) a public holiday falling on a Sunday remains a public holiday and the following Monday
 			// is an additional public holiday, but
@@ -56,6 +59,8 @@ namespace gregorian
 			//   and the generated part moves the holiday to the Monday (SundayWeekend and substitute) rather than adding the Monday
 			// - holidays falling on a Saturday are missing in 2022 to 2025 (e.g. 16 December 2023, 9 August 2025), as these years are implied from ZARONIA history
 			//   (which only has business days)
+			// - when 25 December is a Sunday, the generated part also has 27 December (as the Monday is already the Day of Goodwill), but this is not in the Act:
+			//   it was declared each time (2011, 2016 and 2022)
 
 			// https://www.openhr.co.za/blog/1092-south-africa-s-2026-public-holidays
 
@@ -70,12 +75,29 @@ namespace gregorian
 			const auto _HeritageDay = named_holiday{ September / 24d };
 			const auto _DayOfReconciliation = named_holiday{ December / 16d };
 
-			// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
-			// 1 - Local Government Elections (_2026b) - declared on 8 September 2026 (see make_Johannesburg_calendar_versions for the source)
-			// ToDo: the one-off holidays of 15 December 2023 (Rugby World Cup Win) and 29 May 2024 (National Elections) should also have their own versions,
-			// at the moment they are in all the versions, as if they were always known
+			// the announcements (numbered in their order, 0 is before any of them, see static_data.h),
+			// all are one-off holidays declared by the President under section 2A of the Public Holidays Act:
+			// 1 - 27 December 2022, in lieu of Christmas Day (_2022b) - announced on 8 December 2022 - https://www.gov.za/speeches/president-cyril-ramaphosa-declares-27-december-public-holiday-8-dec-2022-0000
+			//     (Proclamation 108 of 2022, Government Gazette 47753 - https://www.gov.za/sites/default/files/gcis_document/202212/47753proc108.pdf)
+			// 2 - Rugby World Cup Win (_2023b) - announced on 30 October 2023, in the President's address to the nation - https://www.sanews.gov.za/node/66156
+			//     (Proclamation 143 of 2023, Government Gazette 49773, 28 November 2023 - https://www.gov.za/sites/default/files/gcis_document/202311/49773pr143.pdf)
+			// 3 - National Elections (_2024b) - declared on 23 February 2024 - https://www.gov.za/news/media-statements/president-cyril-ramaphosa-proclaims-election-date-and-public-holiday-23-feb
+			//     (Proclamation 157 of 2024, Government Gazette 50165, 23 February 2024; the date of the elections was announced on 20 February 2024, but not the public holiday)
+			// 4 - Local Government Elections (_2026b) - declared on 8 September 2026 - https://www.gov.za/sites/default/files/gcis_document/202609/55352-rg12046pr346.pdf
+			//     (Proclamation 346 of 2026, Government Gazette 55352, 8 September 2026; Presidency statement on 15 September)
 
-			const auto _2022 = schedule::dates
+			const auto _2022a = schedule::dates
+			{
+				// implied from ZARONIA history, without the holiday announced later
+				// partial, as ZARONIA history starts from 2022-04-28
+				2022y / May / 2d, // Workers' Day (Observed)
+				2022y / June / 16d, // Youth Day
+				2022y / August / 9d, // National Women's Day
+				2022y / December / 16d, // Day of Reconciliation
+				2022y / December / 26d, // Day of Goodwill
+			};
+
+			const auto _2022b = schedule::dates
 			{
 				// implied from ZARONIA history
 				// partial, as ZARONIA history starts from 2022-04-28
@@ -84,10 +106,26 @@ namespace gregorian
 				2022y / August / 9d, // National Women's Day
 				2022y / December / 16d, // Day of Reconciliation
 				2022y / December / 26d, // Day of Goodwill
-				2022y / December / 27d, // Christmas Day (Observed)
+				2022y / December / 27d, // Public holiday in lieu of Christmas Day
 			};
 
-			const auto _2023 = schedule::dates
+			const auto _2023a = schedule::dates
+			{
+				// implied from ZARONIA history, without the holiday announced later
+				2023y / January / 2d, // New Year's Day (Observed)
+				2023y / March / 21d, // Human Rights Day
+				2023y / April / 7d, // Good Friday
+				2023y / April / 10d, // Family Day
+				2023y / April / 27d, // Freedom Day
+				2023y / May / 1d, // Workers' Day
+				2023y / June / 16d, // Youth Day
+				2023y / August / 9d, // National Women's Day
+				2023y / September / 25d, // Heritage Day (Observed)
+				2023y / December / 25d, // Christmas Day
+				2023y / December / 26d, // Day of Goodwill
+			};
+
+			const auto _2023b = schedule::dates
 			{
 				// implied from ZARONIA history
 				2023y / January / 2d, // New Year's Day (Observed)
@@ -104,7 +142,23 @@ namespace gregorian
 				2023y / December / 26d, // Day of Goodwill
 			};
 
-			const auto _2024 = schedule::dates
+			const auto _2024a = schedule::dates
+			{
+				// implied from ZARONIA history, without the holiday announced later
+				2024y / January / 1d, // New Year's Day
+				2024y / March / 21d, // Human Rights Day
+				2024y / March / 29d, // Good Friday
+				2024y / April / 1d, // Family Day
+				2024y / May / 1d, // Workers' Day
+				2024y / June / 17d, // Youth Day (Observed)
+				2024y / August / 9d, // National Women's Day
+				2024y / September / 24d, // Heritage Day
+				2024y / December / 16d, // Day of Reconciliation
+				2024y / December / 25d, // Christmas Day
+				2024y / December / 26d, // Day of Goodwill
+			};
+
+			const auto _2024b = schedule::dates
 			{
 				// implied from ZARONIA history
 				2024y / January / 1d, // New Year's Day
@@ -171,21 +225,43 @@ namespace gregorian
 			};
 
 
-			static auto _make_known_schedule_0() -> schedule // before Local Government Elections
+			static auto _make_known_schedule_0() -> schedule // before the announcements
 			{
 				return _make_known_schedule({
-					_2022, _2023, _2024, _2025, _2026a,
+					_2022a, _2023a, _2024a, _2025, _2026a,
 				});
 			}
 
-			static auto _make_known_schedule_1() -> schedule // after Local Government Elections
+			static auto _make_known_schedule_1() -> schedule // after 27 December 2022
 			{
 				return _make_known_schedule({
-					_2022, _2023, _2024, _2025, _2026b,
+					_2022b, _2023a, _2024a, _2025, _2026a,
 				});
 			}
 
-			// 0 - the rules before any of the announcements, used by all the versions so far (0 and 1), as the only announcement was a one-off
+			static auto _make_known_schedule_2() -> schedule // after Rugby World Cup Win
+			{
+				return _make_known_schedule({
+					_2022b, _2023b, _2024a, _2025, _2026a,
+				});
+			}
+
+			static auto _make_known_schedule_3() -> schedule // after National Elections
+			{
+				return _make_known_schedule({
+					_2022b, _2023b, _2024b, _2025, _2026a,
+				});
+			}
+
+			static auto _make_known_schedule_4() -> schedule // after Local Government Elections
+			{
+				return _make_known_schedule({
+					_2022b, _2023b, _2024b, _2025, _2026b,
+				});
+			}
+
+			// 0 - the rules before any of the announcements, used by all the versions so far (0 to 4), as all the announcements were one-offs
+			// (a new rule would make a new generated schedule, with the number of its announcement)
 			static auto _make_generated_schedule_0() -> schedule
 			{
 				const auto rules = annual_holiday_storage{
@@ -232,11 +308,30 @@ namespace gregorian
 					_make_generated_schedule_0()
 				};
 
+				auto cal2 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_2() +
+					_make_generated_schedule_0()
+				};
+
+				auto cal3 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_3() +
+					_make_generated_schedule_0()
+				};
+
+				auto cal4 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_4() +
+					_make_generated_schedule_0()
+				};
+
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-					// 23 (20?) February 2024 https://www.thepresidency.gov.za/president-proclaims-election-date-and-public-holiday#:~:text=The%20proclamation%20on%20the%20election,public%20holiday%20throughout%20the%20Republic.
-					// 28 (22?) November 2023 PROCLAMATION 143 OF 2023, or should it be October 30, 2023 (announcement by the president)
-					{ 2026y / September / 8d, std::move(cal1) }, // Proclamation 346 of 2026, Government Gazette 55352, 8 September 2026 https://www.gov.za/sites/default/files/gcis_document/202609/55352-rg12046pr346.pdf (Presidency statement on 15 September)
+					{ 2022y / December / 8d, std::move(cal1) },
+					{ 2023y / October / 30d, std::move(cal2) },
+					{ 2024y / February / 23d, std::move(cal3) },
+					{ 2026y / September / 8d, std::move(cal4) },
 				};
 			}
 
