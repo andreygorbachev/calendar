@@ -49,41 +49,25 @@ namespace gregorian
 		namespace UK
 		{
 		
-			// part0 before Millennium Eve
-			// (which was announced on 3 June 1998 - https://hansard.parliament.uk/Commons/1998-06-03/debates/a62c58b8-642b-4c7a-8727-93fee4d70e00/MillenniumBankHoliday)
-			//
-			// part1 - afer Millennium Eve and before Golden Jubilee
-			// (which was announced on 23 November 2000 - https://en.wikipedia.org/wiki/Golden_Jubilee_of_Elizabeth_II)
-			// 
-			// part2a - after Queen's Golden Jubilee and before Royal wedding in 2011
-			// (which was announced on 23 November 2010 - https://www.gov.uk/government/news/pm-welcomes-announcement-of-date-for-royal-wedding)
-			// 
-			// part2b - after Royal wedding in 2011
-			// 
-			// part3 - after Queen's Diamond Jubilee in 2012
-			// (which was announced on 5 January 2010 - https://en.wikipedia.org/wiki/Diamond_Jubilee_of_Elizabeth_II#:~:text=old%20Katherine%20Dewar.-,Extended%20weekend,honour%20of%20the%20Diamond%20Jubilee.)
-			// (it was announced before Royal wedding, so part3 is used first with part2a and then with part2b)
-			// and before 75th anniversary of VE Day
-			// (which was announced on 7 June 2019 - https://www.gov.uk/government/news/2020-may-bank-holiday-will-be-moved-to-mark-75th-anniversary-of-ve-day)
-			// 
-			// part4 - after 75th anniversary of VE Day and before Queen’s Platinum Jubilee in 2022
-			// (which was announced on 12 November 2020 - https://www.gov.uk/government/news/extra-bank-holiday-to-mark-the-queens-platinum-jubilee-in-2022)
-			// 
-			// part5a - after Queen’s Platinum Jubilee in 2022 and before State Funeral of Queen Elizabeth II
-			// (which was announced on 10 September 2022 - https://www.gov.uk/government/news/bank-holiday-announced-for-her-majesty-queen-elizabeth-iis-state-funeral-on-monday-19-september)
-			// 
-			// part5b - after State Funeral of Queen Elizabeth II and before coronation of King Charles III
-			// (which was announced on 6 November 2022 - https://www.gov.uk/government/news/bank-holiday-proclaimed-in-honour-of-the-coronation-of-his-majesty-king-charles-iii)
-			// 
-			// part6 - after coronation of King Charles III
-
-			static auto _make_England_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
+			namespace England
 			{
-				auto holidays = schedule::dates{ // should we include day of the week into comments?
 
+				// each announcement makes a new version of the calendar, numbered in the order of the announcements (0 is before any of them, see static_data.h):
+				// 1 - Millennium Eve (_1999b) - announced on 3 June 1998 - https://hansard.parliament.uk/Commons/1998-06-03/debates/a62c58b8-642b-4c7a-8727-93fee4d70e00/MillenniumBankHoliday
+				// 2 - Queen's Golden Jubilee (_2002b) - announced on 23 November 2000 - https://en.wikipedia.org/wiki/Golden_Jubilee_of_Elizabeth_II
+				// 3 - Queen's Diamond Jubilee (_2012b) - announced on 5 January 2010 - https://en.wikipedia.org/wiki/Diamond_Jubilee_of_Elizabeth_II#:~:text=old%20Katherine%20Dewar.-,Extended%20weekend,honour%20of%20the%20Diamond%20Jubilee.
+				// 4 - Royal wedding (_2011b) - announced on 23 November 2010 - https://www.gov.uk/government/news/pm-welcomes-announcement-of-date-for-royal-wedding
+				// 5 - 75th anniversary of VE Day (_2020b) - announced on 7 June 2019 - https://www.gov.uk/government/news/2020-may-bank-holiday-will-be-moved-to-mark-75th-anniversary-of-ve-day
+				// 6 - Queen’s Platinum Jubilee (_2022b) - announced on 12 November 2020 - https://www.gov.uk/government/news/extra-bank-holiday-to-mark-the-queens-platinum-jubilee-in-2022
+				// 7 - State Funeral of Queen Elizabeth II (_2022c) - announced on 10 September 2022 - https://www.gov.uk/government/news/bank-holiday-announced-for-her-majesty-queen-elizabeth-iis-state-funeral-on-monday-19-september
+				// 8 - coronation of King Charles III (_2023b) - announced on 6 November 2022 - https://www.gov.uk/government/news/bank-holiday-proclaimed-in-honour-of-the-coronation-of-his-majesty-king-charles-iii
+				//
+				// a year changed by an announcement has a list for before (a) and after it (b, then c if it is changed again); the other years are the same in all the versions
+
+				const auto _1997 = schedule::dates
+				{
 					// based on SONIA historical publication dates from https://www.bankofengland.co.uk/boeapps/database/
 					// (SONIA started in March 1997)
-
 					1997y / January / 1d,   // New Year's Day
 					1997y / March / 28d,    // Good Friday
 					1997y / March / 31d,    // Easter Monday
@@ -92,9 +76,11 @@ namespace gregorian
 					1997y / August / 25d,   // Summer bank holiday
 					1997y / December / 25d, // Christmas Day
 					1997y / December / 26d, // Boxing Day
-		
-					// from https://www.dmo.gov.uk/ (file ukbankholidays-nov23a.xls)
+				};
 
+				const auto _1998 = schedule::dates
+				{
+					// from https://www.dmo.gov.uk/ (file ukbankholidays-nov23a.xls)
 					1998y / January / 1d,
 					1998y / April / 10d,
 					1998y / April / 13d,
@@ -102,19 +88,24 @@ namespace gregorian
 					1998y / May / 25d,
 					1998y / August / 31d,
 					1998y / December / 25d,
-					1998y / December / 28d
+					1998y / December / 28d,
 				};
 
-				return schedule{
-					days_period{ 1997y / FirstDayOfJanuary, 1998y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _1999a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					1999y / January / 1d,
+					1999y / April / 2d,
+					1999y / April / 5d,
+					1999y / May / 3d,
+					1999y / May / 31d,
+					1999y / August / 30d,
+					1999y / December / 27d,
+					1999y / December / 28d,
 				};
-			}
 
-
-			static auto _make_England_known_schedule_part1() -> schedule
-			{
-				auto holidays = schedule::dates{
+				const auto _1999b = schedule::dates
+				{
 					1999y / January / 1d,
 					1999y / April / 2d,
 					1999y / April / 5d,
@@ -124,7 +115,10 @@ namespace gregorian
 					1999y / December / 27d,
 					1999y / December / 28d,
 					1999y / December / 31d, // Millennium Eve
+				};
 
+				const auto _2000 = schedule::dates
+				{
 					2000y / January / 3d,
 					2000y / April / 21d,
 					2000y / April / 24d,
@@ -133,7 +127,10 @@ namespace gregorian
 					2000y / August / 28d,
 					2000y / December / 25d,
 					2000y / December / 26d,
+				};
 
+				const auto _2001 = schedule::dates
+				{
 					2001y / January / 1d,
 					2001y / April / 13d,
 					2001y / April / 16d,
@@ -141,19 +138,24 @@ namespace gregorian
 					2001y / May / 28d,
 					2001y / August / 27d,
 					2001y / December / 25d,
-					2001y / December / 26d
+					2001y / December / 26d,
 				};
 
-				return schedule{
-					days_period{ 1999y / FirstDayOfJanuary, 2001y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _2002a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					2002y / January / 1d,
+					2002y / March / 29d,
+					2002y / April / 1d,
+					2002y / May / 6d,
+					2002y / May / 27d, // Spring bank holiday
+					2002y / August / 26d,
+					2002y / December / 25d,
+					2002y / December / 26d,
 				};
-			}
 
-
-			static auto _make_England_known_schedule_part2a() -> schedule
-			{
-				auto holidays = schedule::dates{
+				const auto _2002b = schedule::dates
+				{
 					2002y / January / 1d,
 					2002y / March / 29d,
 					2002y / April / 1d,
@@ -163,7 +165,10 @@ namespace gregorian
 					2002y / August / 26d,
 					2002y / December / 25d,
 					2002y / December / 26d,
+				};
 
+				const auto _2003 = schedule::dates
+				{
 					2003y / January / 1d,
 					2003y / April / 18d,
 					2003y / April / 21d,
@@ -172,7 +177,10 @@ namespace gregorian
 					2003y / August / 25d,
 					2003y / December / 25d,
 					2003y / December / 26d,
+				};
 
+				const auto _2004 = schedule::dates
+				{
 					2004y / January / 1d,
 					2004y / April / 9d,
 					2004y / April / 12d,
@@ -181,7 +189,10 @@ namespace gregorian
 					2004y / August / 30d,
 					2004y / December / 27d,
 					2004y / December / 28d,
+				};
 
+				const auto _2005 = schedule::dates
+				{
 					2005y / January / 3d,
 					2005y / March / 25d,
 					2005y / March / 28d,
@@ -190,7 +201,10 @@ namespace gregorian
 					2005y / August / 29d,
 					2005y / December / 26d,
 					2005y / December / 27d,
+				};
 
+				const auto _2006 = schedule::dates
+				{
 					2006y / January / 2d,
 					2006y / April / 14d,
 					2006y / April / 17d,
@@ -199,7 +213,10 @@ namespace gregorian
 					2006y / August / 28d,
 					2006y / December / 25d,
 					2006y / December / 26d,
+				};
 
+				const auto _2007 = schedule::dates
+				{
 					2007y / January / 1d,
 					2007y / April / 6d,
 					2007y / April / 9d,
@@ -208,7 +225,10 @@ namespace gregorian
 					2007y / August / 27d,
 					2007y / December / 25d,
 					2007y / December / 26d,
+				};
 
+				const auto _2008 = schedule::dates
+				{
 					2008y / January / 1d,
 					2008y / March / 21d,
 					2008y / March / 24d,
@@ -217,7 +237,10 @@ namespace gregorian
 					2008y / August / 25d,
 					2008y / December / 25d,
 					2008y / December / 26d,
+				};
 
+				const auto _2009 = schedule::dates
+				{
 					2009y / January / 1d,
 					2009y / April / 10d,
 					2009y / April / 13d,
@@ -226,7 +249,10 @@ namespace gregorian
 					2009y / August / 31d,
 					2009y / December / 25d,
 					2009y / December / 28d,
+				};
 
+				const auto _2010 = schedule::dates
+				{
 					2010y / January / 1d,
 					2010y / April / 2d,
 					2010y / April / 5d,
@@ -235,7 +261,10 @@ namespace gregorian
 					2010y / August / 30d,
 					2010y / December / 27d,
 					2010y / December / 28d,
+				};
 
+				const auto _2011a = schedule::dates
+				{
 					2011y / January / 3d,
 					2011y / April / 22d,
 					2011y / April / 25d,
@@ -243,101 +272,11 @@ namespace gregorian
 					2011y / May / 30d,
 					2011y / August / 29d,
 					2011y / December / 26d,
-					2011y / December / 27d
+					2011y / December / 27d,
 				};
 
-				return schedule{
-					days_period{ 2002y / FirstDayOfJanuary, 2011y / LastDayOfDecember },
-					std::move(holidays)
-				};
-			}
-
-
-			static auto _make_England_known_schedule_part2b() -> schedule
-			{
-				auto holidays = schedule::dates{
-					2002y / January / 1d,
-					2002y / March / 29d,
-					2002y / April / 1d,
-					2002y / May / 6d,
-					2002y / June / 3d, // Golden Jubilee
-					2002y / June / 4d, // Golden Jubilee
-					2002y / August / 26d,
-					2002y / December / 25d,
-					2002y / December / 26d,
-
-					2003y / January / 1d,
-					2003y / April / 18d,
-					2003y / April / 21d,
-					2003y / May / 5d,
-					2003y / May / 26d,
-					2003y / August / 25d,
-					2003y / December / 25d,
-					2003y / December / 26d,
-
-					2004y / January / 1d,
-					2004y / April / 9d,
-					2004y / April / 12d,
-					2004y / May / 3d,
-					2004y / May / 31d,
-					2004y / August / 30d,
-					2004y / December / 27d,
-					2004y / December / 28d,
-
-					2005y / January / 3d,
-					2005y / March / 25d,
-					2005y / March / 28d,
-					2005y / May / 2d,
-					2005y / May / 30d,
-					2005y / August / 29d,
-					2005y / December / 26d,
-					2005y / December / 27d,
-
-					2006y / January / 2d,
-					2006y / April / 14d,
-					2006y / April / 17d,
-					2006y / May / 1d,
-					2006y / May / 29d,
-					2006y / August / 28d,
-					2006y / December / 25d,
-					2006y / December / 26d,
-
-					2007y / January / 1d,
-					2007y / April / 6d,
-					2007y / April / 9d,
-					2007y / May / 7d,
-					2007y / May / 28d,
-					2007y / August / 27d,
-					2007y / December / 25d,
-					2007y / December / 26d,
-
-					2008y / January / 1d,
-					2008y / March / 21d,
-					2008y / March / 24d,
-					2008y / May / 5d,
-					2008y / May / 26d,
-					2008y / August / 25d,
-					2008y / December / 25d,
-					2008y / December / 26d,
-
-					2009y / January / 1d,
-					2009y / April / 10d,
-					2009y / April / 13d,
-					2009y / May / 4d,
-					2009y / May / 25d,
-					2009y / August / 31d,
-					2009y / December / 25d,
-					2009y / December / 28d,
-
-					2010y / January / 1d,
-					2010y / April / 2d,
-					2010y / April / 5d,
-					2010y / May / 3d,
-					2010y / May / 31d,
-					2010y / August / 30d,
-					2010y / December / 27d,
-					2010y / December / 28d,
-
+				const auto _2011b = schedule::dates
+				{
 					2011y / January / 3d,
 					2011y / April / 22d,
 					2011y / April / 25d,
@@ -346,22 +285,25 @@ namespace gregorian
 					2011y / May / 30d,
 					2011y / August / 29d,
 					2011y / December / 26d,
-					2011y / December / 27d
+					2011y / December / 27d,
 				};
 
-				return schedule{
-					days_period{ 2002y / FirstDayOfJanuary, 2011y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _2012a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					2012y / January / 2d, // New Year’s Day (substitute day)
+					2012y / April / 6d, // Good Friday
+					2012y / April / 9d, // Easter Monday
+					2012y / May / 7d, // Early May bank holiday
+					2012y / May / 28d, // Spring bank holiday
+					2012y / August / 27d, // Summer bank holiday
+					2012y / December / 25d, // Christmas Day
+					2012y / December / 26d, // Boxing Day
 				};
-			}
 
-
-			static auto _make_England_known_schedule_part3() -> schedule
-			{
-				auto holidays = schedule::dates{
-
+				const auto _2012b = schedule::dates
+				{
 					// from https://www.gov.uk/bank-holidays
-
 					2012y / January / 2d, // New Year’s Day (substitute day)
 					2012y / April / 6d, // Good Friday
 					2012y / April / 9d, // Easter Monday
@@ -371,7 +313,10 @@ namespace gregorian
 					2012y / August / 27d, // Summer bank holiday
 					2012y / December / 25d, // Christmas Day
 					2012y / December / 26d, // Boxing Day
+				};
 
+				const auto _2013 = schedule::dates
+				{
 					2013y / January / 1d, // New Year’s Day
 					2013y / March / 29d, // Good Friday
 					2013y / April / 1d, // Easter Monday
@@ -380,7 +325,10 @@ namespace gregorian
 					2013y / August / 26d, // Summer bank holiday
 					2013y / December / 25d, // Christmas Day
 					2013y / December / 26d, // Boxing Day
+				};
 
+				const auto _2014 = schedule::dates
+				{
 					2014y / January / 1d, // New Year’s Day
 					2014y / April / 18d, // Good Friday
 					2014y / April / 21d, // Easter Monday
@@ -389,7 +337,10 @@ namespace gregorian
 					2014y / August / 25d, // Summer bank holiday
 					2014y / December / 25d, // Christmas Day
 					2014y / December / 26d, // Boxing Day
+				};
 
+				const auto _2015 = schedule::dates
+				{
 					2015y / January / 1d, // New Year’s Day
 					2015y / April / 3d, // Good Friday
 					2015y / April / 6d, // Easter Monday
@@ -398,7 +349,10 @@ namespace gregorian
 					2015y / August / 31d, // Summer bank holiday
 					2015y / December / 25d, // Christmas Day
 					2015y / December / 28d, // Boxing Day (substitute day)
+				};
 
+				const auto _2016 = schedule::dates
+				{
 					2016y / January / 1d, // New Year’s Day
 					2016y / March / 25d, // Good Friday
 					2016y / March / 28d, // Easter Monday
@@ -407,7 +361,10 @@ namespace gregorian
 					2016y / August / 29d, // Summer bank holiday
 					2016y / December / 26d, // Boxing Day
 					2016y / December / 27d, // Christmas Day (substitute day)
+				};
 
+				const auto _2017 = schedule::dates
+				{
 					2017y / January / 2d, // New Year’s Day (substitute day)
 					2017y / April / 14d, // Good Friday
 					2017y / April / 17d, // Easter Monday
@@ -416,7 +373,10 @@ namespace gregorian
 					2017y / August / 28d, // Summer bank holiday
 					2017y / December / 25d, // Christmas Day
 					2017y / December / 26d, // Boxing Day
+				};
 
+				const auto _2018 = schedule::dates
+				{
 					2018y / January / 1d, // New Year’s Day
 					2018y / March / 30d, // Good Friday
 					2018y / April / 2d, // Easter Monday
@@ -425,7 +385,10 @@ namespace gregorian
 					2018y / August / 27d, // Summer bank holiday
 					2018y / December / 25d, // Christmas Day
 					2018y / December / 26d, // Boxing Day
+				};
 
+				const auto _2019 = schedule::dates
+				{
 					2019y / January / 1d, // New Year’s Day
 					2019y / April / 19d, // Good Friday
 					2019y / April / 22d, // Easter Monday
@@ -433,19 +396,24 @@ namespace gregorian
 					2019y / May / 27d, // Spring bank holiday
 					2019y / August / 26d, // Summer bank holiday
 					2019y / December / 25d, // Christmas Day
-					2019y / December / 26d // Boxing Day
+					2019y / December / 26d, // Boxing Day
 				};
 
-				return schedule{
-					days_period{ 2012y / FirstDayOfJanuary, 2019y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _2020a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					2020y / January / 1d, // New Year’s Day
+					2020y / April / 10d, // Good Friday
+					2020y / April / 13d, // Easter Monday
+					2020y / May / 4d, // Early May bank holiday
+					2020y / May / 25d, // Spring bank holiday
+					2020y / August / 31d, // Summer bank holiday
+					2020y / December / 25d, // Christmas Day
+					2020y / December / 28d, // Boxing Day (substitute day)
 				};
-			}
 
-
-			static auto _make_England_known_schedule_part4() -> schedule
-			{
-				auto holidays = schedule::dates{ // should we include day of the week into comments?
+				const auto _2020b = schedule::dates
+				{
 					2020y / January / 1d, // New Year’s Day
 					2020y / April / 10d, // Good Friday
 					2020y / April / 13d, // Easter Monday
@@ -454,7 +422,10 @@ namespace gregorian
 					2020y / August / 31d, // Summer bank holiday
 					2020y / December / 25d, // Christmas Day
 					2020y / December / 28d, // Boxing Day (substitute day)
+				};
 
+				const auto _2021 = schedule::dates
+				{
 					2021y / January / 1d, // New Year’s Day
 					2021y / April / 2d, // Good Friday
 					2021y / April / 5d, // Easter Monday
@@ -462,18 +433,24 @@ namespace gregorian
 					2021y / May / 31d, // Spring bank holiday
 					2021y / August / 30d, // Summer bank holiday
 					2021y / December / 27d, // Christmas Day (substitute day)
-					2021y / December / 28d // Boxing Day (substitute day)
+					2021y / December / 28d, // Boxing Day (substitute day)
 				};
 
-				return schedule{
-					days_period{ 2020y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _2022a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					2022y / January / 3d, // New Year’s Day (substitute day)
+					2022y / April / 15d, // Good Friday
+					2022y / April / 18d, // Easter Monday
+					2022y / May / 2d, // Early May bank holiday
+					2022y / May / 30d, // Spring bank holiday
+					2022y / August / 29d, // Summer bank holiday
+					2022y / December / 26d, // Boxing Day
+					2022y / December / 27d, // Christmas Day (substitute day)
 				};
-			}
 
-			static auto _make_England_known_schedule_part5a() -> schedule
-			{
-				auto holidays = schedule::dates{ // should we include day of the week into comments?
+				const auto _2022b = schedule::dates
+				{
 					2022y / January / 3d, // New Year’s Day (substitute day)
 					2022y / April / 15d, // Good Friday
 					2022y / April / 18d, // Easter Monday
@@ -482,18 +459,11 @@ namespace gregorian
 					2022y / June / 3d, // Platinum Jubilee bank holiday
 					2022y / August / 29d, // Summer bank holiday
 					2022y / December / 26d, // Boxing Day
-					2022y / December / 27d // Christmas Day (substitute day)
+					2022y / December / 27d, // Christmas Day (substitute day)
 				};
 
-				return schedule{
-					days_period{ 2022y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
-					std::move(holidays)
-				};
-			}
-
-			static auto _make_England_known_schedule_part5b() -> schedule
-			{
-				auto holidays = schedule::dates{ // should we include day of the week into comments?
+				const auto _2022c = schedule::dates
+				{
 					2022y / January / 3d, // New Year’s Day (substitute day)
 					2022y / April / 15d, // Good Friday
 					2022y / April / 18d, // Easter Monday
@@ -503,18 +473,24 @@ namespace gregorian
 					2022y / August / 29d, // Summer bank holiday
 					2022y / September / 19d, // Bank Holiday for the State Funeral of Queen Elizabeth II
 					2022y / December / 26d, // Boxing Day
-					2022y / December / 27d // Christmas Day (substitute day)
+					2022y / December / 27d, // Christmas Day (substitute day)
 				};
 
-				return schedule{
-					days_period{ 2022y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _2023a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					2023y / January / 2d, // New Year’s Day (substitute day)
+					2023y / April / 7d, // Good Friday
+					2023y / April / 10d, // Easter Monday
+					2023y / May / 1d, // Early May bank holiday
+					2023y / May / 29d, // Spring bank holiday
+					2023y / August / 28d, // Summer bank holiday
+					2023y / December / 25d, // Christmas Day
+					2023y / December / 26d, // Boxing Day
 				};
-			}
 
-			static auto _make_England_known_schedule_part6() -> schedule
-			{
-				auto holidays = schedule::dates{ // should we include day of the week into comments?
+				const auto _2023b = schedule::dates
+				{
 					2023y / January / 2d, // New Year’s Day (substitute day)
 					2023y / April / 7d, // Good Friday
 					2023y / April / 10d, // Easter Monday
@@ -524,7 +500,10 @@ namespace gregorian
 					2023y / August / 28d, // Summer bank holiday
 					2023y / December / 25d, // Christmas Day
 					2023y / December / 26d, // Boxing Day
+				};
 
+				const auto _2024 = schedule::dates
+				{
 					2024y / January / 1d, // New Year’s Day
 					2024y / March / 29d, // Good Friday
 					2024y / April / 1d, // Easter Monday
@@ -533,7 +512,10 @@ namespace gregorian
 					2024y / August / 26d, // Summer bank holiday
 					2024y / December / 25d, // Christmas Day
 					2024y / December / 26d, // Boxing Day
+				};
 
+				const auto _2025 = schedule::dates
+				{
 					2025y / January / 1d, // New Year’s Day
 					2025y / April / 18d, // Good Friday
 					2025y / April / 21d, // Easter Monday
@@ -542,7 +524,10 @@ namespace gregorian
 					2025y / August / 25d, // Summer bank holiday
 					2025y / December / 25d, // Christmas Day
 					2025y / December / 26d, // Boxing Day
+				};
 
+				const auto _2026 = schedule::dates
+				{
 					2026y / January / 1d, // New Year’s Day
 					2026y / April / 3d, // Good Friday
 					2026y / April / 6d, // Easter Monday
@@ -551,7 +536,10 @@ namespace gregorian
 					2026y / August / 31d, // Summer bank holiday
 					2026y / December / 25d, // Christmas Day
 					2026y / December / 28d, // Boxing Day (substitute day)
+				};
 
+				const auto _2027 = schedule::dates
+				{
 					2027y / January / 1d, // New Year’s Day
 					2027y / March / 26d, // Good Friday
 					2027y / March / 29d, // Easter Monday
@@ -560,7 +548,10 @@ namespace gregorian
 					2027y / August / 30d, // Summer bank holiday
 					2027y / December / 27d, // Christmas Day (substitute day)
 					2027y / December / 28d, // Boxing Day (substitute day)
+				};
 
+				const auto _2028 = schedule::dates
+				{
 					2028y / January / 3d, // New Year’s Day (substitute day)
 					2028y / April / 14d, // Good Friday
 					2028y / April / 17d, // Easter Monday
@@ -569,7 +560,10 @@ namespace gregorian
 					2028y / August / 28d, // Summer bank holiday
 					2028y / December / 25d, // Christmas Day
 					2028y / December / 26d, // Boxing Day
+				};
 
+				const auto _2029 = schedule::dates
+				{
 					2029y / January / 1d, // New Year’s Day
 					2029y / March / 30d, // Good Friday
 					2029y / April / 2d, // Easter Monday
@@ -580,44 +574,144 @@ namespace gregorian
 					2029y / December / 26d, // Boxing Day
 				};
 
-				return schedule{
-					days_period{ 2023y / FirstDayOfJanuary, 2029y / LastDayOfDecember },
-					std::move(holidays)
-				};
-			}
 
+				static auto _make_known_schedule(
+					std::initializer_list<schedule::dates> years
+				) -> schedule
+				{
+					auto holidays = schedule::dates{};
+					for (const auto& y : years)
+						holidays.insert(y.cbegin(), y.cend());
 
-			static auto _make_England_generated_schedule(
-				util::years_period period
-			) -> schedule
-			{
-				const auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
-				const auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
-				const auto SummerBankHoliday = weekday_last_holiday{ August / Monday[last] };
+					return schedule{
+						days_period{ 1997y / FirstDayOfJanuary, 2029y / LastDayOfDecember },
+						std::move(holidays)
+					};
+				}
 
-				const auto rules = annual_holiday_storage{
-					&NewYearsDay,
-					&GoodFriday,
-					&EasterMonday,
-					&EarlyMayBankHoliday,
-					&SpringBankHoliday,
-					&SummerBankHoliday,
-					&ChristmasDay,
-					&BoxingDay
-				};
+				static auto _make_known_schedule_0() -> schedule // before Millennium Eve
+				{
+					return _make_known_schedule({
+						_1997, _1998, _1999a,
+						_2000, _2001, _2002a, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011a, _2012a, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020a, _2021, _2022a, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
 
-				const auto s = make_holiday_schedule(
-					period,
-					rules
-				);
+				static auto _make_known_schedule_1() -> schedule // after Millennium Eve
+				{
+					return _make_known_schedule({
+						_1997, _1998, _1999b,
+						_2000, _2001, _2002a, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011a, _2012a, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020a, _2021, _2022a, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
 
-				auto cal = calendar{
-					SaturdaySundayWeekend,
-					s
-				};
-				cal.substitute(Following);
+				static auto _make_known_schedule_2() -> schedule // after Queen's Golden Jubilee
+				{
+					return _make_known_schedule({
+						_1997, _1998, _1999b,
+						_2000, _2001, _2002b, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011a, _2012a, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020a, _2021, _2022a, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
 
-				return cal.get_schedule();
+				static auto _make_known_schedule_3() -> schedule // after Queen's Diamond Jubilee
+				{
+					return _make_known_schedule({
+						_1997, _1998, _1999b,
+						_2000, _2001, _2002b, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011a, _2012b, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020a, _2021, _2022a, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
+
+				static auto _make_known_schedule_4() -> schedule // after Royal wedding
+				{
+					return _make_known_schedule({
+						_1997, _1998, _1999b,
+						_2000, _2001, _2002b, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011b, _2012b, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020a, _2021, _2022a, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
+
+				static auto _make_known_schedule_5() -> schedule // after 75th anniversary of VE Day
+				{
+					return _make_known_schedule({
+						_1997, _1998, _1999b,
+						_2000, _2001, _2002b, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011b, _2012b, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022a, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
+
+				static auto _make_known_schedule_6() -> schedule // after Queen’s Platinum Jubilee
+				{
+					return _make_known_schedule({
+						_1997, _1998, _1999b,
+						_2000, _2001, _2002b, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011b, _2012b, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022b, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
+
+				static auto _make_known_schedule_7() -> schedule // after State Funeral of Queen Elizabeth II
+				{
+					return _make_known_schedule({
+						_1997, _1998, _1999b,
+						_2000, _2001, _2002b, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011b, _2012b, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022c, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
+
+				static auto _make_known_schedule_8() -> schedule // after coronation of King Charles III
+				{
+					return _make_known_schedule({
+						_1997, _1998, _1999b,
+						_2000, _2001, _2002b, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011b, _2012b, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022c, _2023b, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
+
+				// 0 - the rules before any of the announcements, used by all the versions so far (0 to 8), as all the announcements were one-offs
+				// (a new rule would make a new generated schedule, with the number of its announcement)
+				static auto _make_generated_schedule_0() -> schedule
+				{
+					const auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
+					const auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
+					const auto SummerBankHoliday = weekday_last_holiday{ August / Monday[last] };
+
+					const auto rules = annual_holiday_storage{
+						&NewYearsDay,
+						&GoodFriday,
+						&EasterMonday,
+						&EarlyMayBankHoliday,
+						&SpringBankHoliday,
+						&SummerBankHoliday,
+						&ChristmasDay,
+						&BoxingDay
+					};
+
+					const auto s = make_holiday_schedule(
+						years_period{ 2030y, Epoch.get_until().year() },
+						rules
+					);
+
+					auto cal = calendar{
+						SaturdaySundayWeekend,
+						s
+					};
+					cal.substitute(Following);
+
+					return cal.get_schedule();
+				}
+
 			}
 
 
@@ -625,97 +719,68 @@ namespace gregorian
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					_make_England_known_schedule_part0() +
-					_make_England_generated_schedule(years_period{ 1999y, Epoch.get_until().year() })
+					England::_make_known_schedule_0() +
+					England::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					_make_England_known_schedule_part0() +
-					_make_England_known_schedule_part1() +
-					_make_England_generated_schedule(years_period{ 2002y, Epoch.get_until().year() })
+					England::_make_known_schedule_1() +
+					England::_make_generated_schedule_0()
 				};
 
-				auto cal2a = calendar{
+				auto cal2 = calendar{
 					SaturdaySundayWeekend,
-					_make_England_known_schedule_part0() +
-					_make_England_known_schedule_part1() +
-					_make_England_known_schedule_part2a() +
-					_make_England_generated_schedule(years_period{ 2012y, Epoch.get_until().year() })
-				};
-
-				auto cal2b = calendar{
-					SaturdaySundayWeekend,
-					_make_England_known_schedule_part0() +
-					_make_England_known_schedule_part1() +
-					_make_England_known_schedule_part2a() +
-					_make_England_known_schedule_part3() +
-					_make_England_generated_schedule(years_period{ 2020y, Epoch.get_until().year() })
+					England::_make_known_schedule_2() +
+					England::_make_generated_schedule_0()
 				};
 
 				auto cal3 = calendar{
 					SaturdaySundayWeekend,
-					_make_England_known_schedule_part0() +
-					_make_England_known_schedule_part1() +
-					_make_England_known_schedule_part2b() +
-					_make_England_known_schedule_part3() +
-					_make_England_generated_schedule(years_period{ 2020y, Epoch.get_until().year() })
+					England::_make_known_schedule_3() +
+					England::_make_generated_schedule_0()
 				};
 
 				auto cal4 = calendar{
 					SaturdaySundayWeekend,
-					_make_England_known_schedule_part0() +
-					_make_England_known_schedule_part1() +
-					_make_England_known_schedule_part2b() +
-					_make_England_known_schedule_part3() +
-					_make_England_known_schedule_part4() +
-					_make_England_generated_schedule(years_period{ 2022y, Epoch.get_until().year() })
+					England::_make_known_schedule_4() +
+					England::_make_generated_schedule_0()
 				};
 
-				auto cal5a = calendar{
+				auto cal5 = calendar{
 					SaturdaySundayWeekend,
-					_make_England_known_schedule_part0() +
-					_make_England_known_schedule_part1() +
-					_make_England_known_schedule_part2b() +
-					_make_England_known_schedule_part3() +
-					_make_England_known_schedule_part4() +
-					_make_England_known_schedule_part5a() +
-					_make_England_generated_schedule(years_period{ 2023y, Epoch.get_until().year() })
-				};
-
-				auto cal5b = calendar{
-					SaturdaySundayWeekend,
-					_make_England_known_schedule_part0() +
-					_make_England_known_schedule_part1() +
-					_make_England_known_schedule_part2b() +
-					_make_England_known_schedule_part3() +
-					_make_England_known_schedule_part4() +
-					_make_England_known_schedule_part5b() +
-					_make_England_generated_schedule(years_period{ 2023y, Epoch.get_until().year() })
+					England::_make_known_schedule_5() +
+					England::_make_generated_schedule_0()
 				};
 
 				auto cal6 = calendar{
 					SaturdaySundayWeekend,
-					_make_England_known_schedule_part0() +
-					_make_England_known_schedule_part1() +
-					_make_England_known_schedule_part2b() +
-					_make_England_known_schedule_part3() +
-					_make_England_known_schedule_part4() +
-					_make_England_known_schedule_part5b() +
-					_make_England_known_schedule_part6() +
-					_make_England_generated_schedule(years_period{ 2030y, Epoch.get_until().year() })
+					England::_make_known_schedule_6() +
+					England::_make_generated_schedule_0()
+				};
+
+				auto cal7 = calendar{
+					SaturdaySundayWeekend,
+					England::_make_known_schedule_7() +
+					England::_make_generated_schedule_0()
+				};
+
+				auto cal8 = calendar{
+					SaturdaySundayWeekend,
+					England::_make_known_schedule_8() +
+					England::_make_generated_schedule_0()
 				};
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
 					{ 1998y / June / 3d, std::move(cal1) },
-					{ 2000y / November / 23d, std::move(cal2a) },
-					{ 2010y / January / 5d, std::move(cal2b) },
-					{ 2010y / November / 23d, std::move(cal3) },
-					{ 2019y / June / 7d, std::move(cal4) },
-					{ 2020y / November / 12d, std::move(cal5a) },
-					{ 2022y / September / 10d, std::move(cal5b) },
-					{ 2022y / November / 6d, std::move(cal6) },
+					{ 2000y / November / 23d, std::move(cal2) },
+					{ 2010y / January / 5d, std::move(cal3) },
+					{ 2010y / November / 23d, std::move(cal4) },
+					{ 2019y / June / 7d, std::move(cal5) },
+					{ 2020y / November / 12d, std::move(cal6) },
+					{ 2022y / September / 10d, std::move(cal7) },
+					{ 2022y / November / 6d, std::move(cal8) },
 				};
 			}
 
@@ -728,9 +793,18 @@ namespace gregorian
 
 
 
-			static auto _make_Scotland_known_schedule_part0() -> schedule
+			namespace Scotland
 			{
-				auto holidays = schedule::dates{
+
+				// the announcements (numbered in their order, as for England above, which has the sources unless given here; Queen's Diamond Jubilee in 2012 is already in 0):
+				// 1 - 75th anniversary of VE Day (_2020b) - announced on 7 June 2019
+				// 2 - Queen’s Platinum Jubilee (_2022b) - announced on 12 November 2020
+				// 3 - State Funeral of Queen Elizabeth II (_2022c) - announced on 10 September 2022
+				// 4 - coronation of King Charles III (_2023b) - announced on 6 November 2022
+				// 5 - World Cup bank holiday (_2026b) - announced on 5 February 2026 - https://www.gov.scot/news/world-cup-bank-holiday-confirmed/
+
+				const auto _2012 = schedule::dates
+				{
 					2012y / January / 2d, // 2nd January
 					2012y / January / 3d, // New Year’s Day (substitute day)
 					2012y / April / 6d, // Good Friday
@@ -741,7 +815,10 @@ namespace gregorian
 					2012y / November / 30d, // St Andrew’s Day
 					2012y / December / 25d, // Christmas Day
 					2012y / December / 26d, // Boxing Day
+				};
 
+				const auto _2013 = schedule::dates
+				{
 					2013y / January / 1d, // New Year’s Day
 					2013y / January / 2d, // 2nd January
 					2013y / March / 29d, // Good Friday
@@ -751,7 +828,10 @@ namespace gregorian
 					2013y / December / 2d, // St Andrew’s Day (substitute day)
 					2013y / December / 25d, // Christmas Day
 					2013y / December / 26d, // Boxing Day
+				};
 
+				const auto _2014 = schedule::dates
+				{
 					2014y / January / 1d, // New Year’s Day
 					2014y / January / 2d, // 2nd January
 					2014y / April / 18d, // Good Friday
@@ -761,7 +841,10 @@ namespace gregorian
 					2014y / December / 1d, // St Andrew’s Day (substitute day)
 					2014y / December / 25d, // Christmas Day
 					2014y / December / 26d, // Boxing Day
+				};
 
+				const auto _2015 = schedule::dates
+				{
 					2015y / January / 1d, // New Year’s Day
 					2015y / January / 2d, // 2nd January
 					2015y / April / 3d, // Good Friday
@@ -771,7 +854,10 @@ namespace gregorian
 					2015y / November / 30d, // St Andrew’s Day
 					2015y / December / 25d, // Christmas Day
 					2015y / December / 28d, // Boxing Day (substitute day)
+				};
 
+				const auto _2016 = schedule::dates
+				{
 					2016y / January / 1d, // New Year’s Day
 					2016y / January / 4d, // 2nd January (subsitute day)
 					2016y / March / 25d, // Good Friday
@@ -781,7 +867,10 @@ namespace gregorian
 					2016y / November / 30d, // St Andrew’s Day
 					2016y / December / 26d, // Boxing Day
 					2016y / December / 27d, // Christmas Day (substitute day)
+				};
 
+				const auto _2017 = schedule::dates
+				{
 					2017y / January / 2d, // 2nd January
 					2017y / January / 3d, // New Year’s Day (subsitute day)
 					2017y / April / 14d, // Good Friday
@@ -791,7 +880,10 @@ namespace gregorian
 					2017y / November / 30d, // St Andrew’s Day
 					2017y / December / 25d, // Christmas Day
 					2017y / December / 26d, // Boxing Day
+				};
 
+				const auto _2018 = schedule::dates
+				{
 					2018y / January / 1d, // New Year’s Day
 					2018y / January / 2d, // 2nd January
 					2018y / March / 30d, // Good Friday
@@ -801,7 +893,10 @@ namespace gregorian
 					2018y / November / 30d, // St Andrew’s Day
 					2018y / December / 25d, // Christmas Day
 					2018y / December / 26d, // Boxing Day
+				};
 
+				const auto _2019 = schedule::dates
+				{
 					2019y / January / 1d, // New Year’s Day
 					2019y / January / 2d, // 2nd January
 					2019y / April / 19d, // Good Friday
@@ -813,15 +908,22 @@ namespace gregorian
 					2019y / December / 26d, // Boxing Day
 				};
 
-				return schedule{
-					days_period{ 2012y / FirstDayOfJanuary, 2019y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _2020a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					2020y / January / 1d, // New Year’s Day
+					2020y / January / 2d, // 2nd January
+					2020y / April / 10d, // Good Friday
+					2020y / May / 4d, // Early May bank holiday
+					2020y / May / 25d, // Spring bank holiday
+					2020y / August / 3d, // Summer bank holiday
+					2020y / November / 30d, // St Andrew’s Day
+					2020y / December / 25d, // Christmas Day
+					2020y / December / 28d, // Boxing Day (substitute day)
 				};
-			}
 
-			static auto _make_Scotland_known_schedule_part1() -> schedule
-			{
-				auto holidays = schedule::dates{
+				const auto _2020b = schedule::dates
+				{
 					2020y / January / 1d, // New Year’s Day
 					2020y / January / 2d, // 2nd January
 					2020y / April / 10d, // Good Friday
@@ -831,7 +933,10 @@ namespace gregorian
 					2020y / November / 30d, // St Andrew’s Day
 					2020y / December / 25d, // Christmas Day
 					2020y / December / 28d, // Boxing Day (substitute day)
+				};
 
+				const auto _2021 = schedule::dates
+				{
 					2021y / January / 1d, // New Year’s Day
 					2021y / January / 4d, // 2nd January (substitute day)
 					2021y / April / 2d, // Good Friday
@@ -843,15 +948,22 @@ namespace gregorian
 					2021y / December / 28d, // Boxing Day (substitute day)
 				};
 
-				return schedule{
-					days_period{ 2020y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _2022a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					2022y / January / 3d, // New Year’s Day (substitute day)
+					2022y / January / 4d, // 2nd January (substitute day)
+					2022y / April / 15d, // Good Friday
+					2022y / May / 2d, // Early May bank holiday
+					2022y / May / 30d, // Spring bank holiday
+					2022y / August / 1d, // Summer bank holiday
+					2022y / November / 30d, // St Andrew’s Day
+					2022y / December / 26d, // Boxing Day
+					2022y / December / 27d, // Christmas Day (substitute day)
 				};
-			}
 
-			static auto _make_Scotland_known_schedule_part2a() -> schedule
-			{
-				auto holidays = schedule::dates{
+				const auto _2022b = schedule::dates
+				{
 					2022y / January / 3d, // New Year’s Day (substitute day)
 					2022y / January / 4d, // 2nd January (substitute day)
 					2022y / April / 15d, // Good Friday
@@ -864,15 +976,8 @@ namespace gregorian
 					2022y / December / 27d, // Christmas Day (substitute day)
 				};
 
-				return schedule{
-					days_period{ 2022y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
-					std::move(holidays)
-				};
-			}
-
-			static auto _make_Scotland_known_schedule_part2b() -> schedule
-			{
-				auto holidays = schedule::dates{
+				const auto _2022c = schedule::dates
+				{
 					2022y / January / 3d, // New Year’s Day (substitute day)
 					2022y / January / 4d, // 2nd January (substitute day)
 					2022y / April / 15d, // Good Friday
@@ -886,15 +991,22 @@ namespace gregorian
 					2022y / December / 27d, // Christmas Day (substitute day)
 				};
 
-				return schedule{
-					days_period{ 2022y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _2023a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					2023y / January / 2d, // New Year’s Day (substitute day)
+					2023y / January / 3d, // 2nd January (substitute day)
+					2023y / April / 7d, // Good Friday
+					2023y / May / 1d, // Early May bank holiday
+					2023y / May / 29d, // Spring bank holiday
+					2023y / August / 7d, // Summer bank holiday
+					2023y / November / 30d, // St Andrew’s Day
+					2023y / December / 25d, // Christmas Day
+					2023y / December / 26d, // Boxing Day
 				};
-			}
 
-			static auto _make_Scotland_known_schedule_part3a() -> schedule
-			{
-				auto holidays = schedule::dates{
+				const auto _2023b = schedule::dates
+				{
 					2023y / January / 2d, // New Year’s Day (substitute day)
 					2023y / January / 3d, // 2nd January (substitute day)
 					2023y / April / 7d, // Good Friday
@@ -905,7 +1017,10 @@ namespace gregorian
 					2023y / November / 30d, // St Andrew’s Day
 					2023y / December / 25d, // Christmas Day
 					2023y / December / 26d, // Boxing Day
+				};
 
+				const auto _2024 = schedule::dates
+				{
 					2024y / January / 1d, // New Year’s Day
 					2024y / January / 2d, // 2nd January
 					2024y / March / 29d, // Good Friday
@@ -915,7 +1030,10 @@ namespace gregorian
 					2024y / December / 2d, // St Andrew’s Day (substitute day)
 					2024y / December / 25d, // Christmas Day
 					2024y / December / 26d, // Boxing Day
+				};
 
+				const auto _2025 = schedule::dates
+				{
 					2025y / January / 1d, // New Year’s Day
 					2025y / January / 2d, // 2nd January
 					2025y / April / 18d, // Good Friday
@@ -925,7 +1043,10 @@ namespace gregorian
 					2025y / December / 1d, // St Andrew’s Day (substitute day)
 					2025y / December / 25d, // Christmas Day
 					2025y / December / 26d, // Boxing Day
+				};
 
+				const auto _2026a = schedule::dates
+				{
 					2026y / January / 1d, // New Year’s Day
 					2026y / January / 2d, // 2nd January
 					2026y / April / 3d, // Good Friday
@@ -935,70 +1056,11 @@ namespace gregorian
 					2026y / November / 30d, // St Andrew’s Day
 					2026y / December / 25d, // Christmas Day
 					2026y / December / 28d, // Boxing Day (substitute day)
-
-					2027y / January / 1d, // New Year’s Day
-					2027y / January / 4d, // 2nd January (substitute day)
-					2027y / March / 26d, // Good Friday
-					2027y / May / 3d, // Early May bank holiday
-					2027y / May / 31d, // Spring bank holiday
-					2027y / August / 2d, // Summer bank holiday
-					2027y / November / 30d, // St Andrew’s Day
-					2027y / December / 27d, // Christmas Day (substitute day)
-					2027y / December / 28d, // Boxing Day (substitute day)
-
-					2028y / January / 3d, // New Year’s Day (substitute day)
-					2028y / January / 4d, // 2nd January (substitute day)
-					2028y / April / 14d, // Good Friday
-					2028y / May / 1d, // Early May bank holiday
-					2028y / May / 29d, // Spring bank holiday
-					2028y / August / 7d, // Summer bank holiday
-					2028y / November / 30d, // St Andrew’s Day
-					2028y / December / 25d, // Christmas Day
-					2028y / December / 26d, // Boxing Day
 				};
 
-				return schedule{
-					days_period{ 2023y / FirstDayOfJanuary, 2028y / LastDayOfDecember },
-					std::move(holidays)
-				};
-			}
-
-			// also from https://www.gov.scot/publications/bank-holidays/
-
-			static auto _make_Scotland_known_schedule_part3b() -> schedule
-			{
-				auto holidays = schedule::dates{
-					2023y / January / 2d, // New Year’s Day (substitute day)
-					2023y / January / 3d, // 2nd January (substitute day)
-					2023y / April / 7d, // Good Friday
-					2023y / May / 1d, // Early May bank holiday
-					2023y / May / 8d, // Bank holiday for the coronation of King Charles III
-					2023y / May / 29d, // Spring bank holiday
-					2023y / August / 7d, // Summer bank holiday
-					2023y / November / 30d, // St Andrew’s Day
-					2023y / December / 25d, // Christmas Day
-					2023y / December / 26d, // Boxing Day
-
-					2024y / January / 1d, // New Year’s Day
-					2024y / January / 2d, // 2nd January
-					2024y / March / 29d, // Good Friday
-					2024y / May / 6d, // Early May bank holiday
-					2024y / May / 27d, // Spring bank holiday
-					2024y / August / 5d, // Summer bank holiday
-					2024y / December / 2d, // St Andrew’s Day (substitute day)
-					2024y / December / 25d, // Christmas Day
-					2024y / December / 26d, // Boxing Day
-
-					2025y / January / 1d, // New Year’s Day
-					2025y / January / 2d, // 2nd January
-					2025y / April / 18d, // Good Friday
-					2025y / May / 5d, // Early May bank holiday
-					2025y / May / 26d, // Spring bank holiday
-					2025y / August / 4d, // Summer bank holiday
-					2025y / December / 1d, // St Andrew’s Day (substitute day)
-					2025y / December / 25d, // Christmas Day
-					2025y / December / 26d, // Boxing Day
-
+				const auto _2026b = schedule::dates
+				{
+					// also from https://www.gov.scot/publications/bank-holidays/
 					2026y / January / 1d, // New Year’s Day
 					2026y / January / 2d, // 2nd January
 					2026y / April / 3d, // Good Friday
@@ -1009,7 +1071,10 @@ namespace gregorian
 					2026y / November / 30d, // St Andrew’s Day
 					2026y / December / 25d, // Christmas Day
 					2026y / December / 28d, // Boxing Day (substitute day)
+				};
 
+				const auto _2027 = schedule::dates
+				{
 					2027y / January / 1d, // New Year’s Day
 					2027y / January / 4d, // 2nd January (substitute day)
 					2027y / March / 26d, // Good Friday
@@ -1019,7 +1084,10 @@ namespace gregorian
 					2027y / November / 30d, // St Andrew’s Day
 					2027y / December / 27d, // Christmas Day (substitute day)
 					2027y / December / 28d, // Boxing Day (substitute day)
+				};
 
+				const auto _2028 = schedule::dates
+				{
 					2028y / January / 3d, // New Year’s Day (substitute day)
 					2028y / January / 4d, // 2nd January (substitute day)
 					2028y / April / 14d, // Good Friday
@@ -1029,7 +1097,10 @@ namespace gregorian
 					2028y / November / 30d, // St Andrew’s Day
 					2028y / December / 25d, // Christmas Day
 					2028y / December / 26d, // Boxing Day
+				};
 
+				const auto _2029 = schedule::dates
+				{
 					2029y / January / 1d, // New Year’s Day
 					2029y / January / 2d, // 2nd January
 					2029y / March / 30d, // Good Friday
@@ -1041,47 +1112,105 @@ namespace gregorian
 					2029y / December / 26d, // Boxing Day
 				};
 
-				return schedule{
-					days_period{ 2023y / FirstDayOfJanuary, 2029y / LastDayOfDecember },
-					std::move(holidays)
-				};
-			}
 
+				static auto _make_known_schedule(
+					std::initializer_list<schedule::dates> years
+				) -> schedule
+				{
+					auto holidays = schedule::dates{};
+					for (const auto& y : years)
+						holidays.insert(y.cbegin(), y.cend());
 
-			static auto _make_Scotland_generated_schedule(
-				util::years_period period
-			) -> schedule
-			{
-				const auto SecondJanuary = offset_holiday{ &NewYearsDay, days{ 1 } };
-				const auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
-				const auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
-				const auto SummerBankHoliday = weekday_indexed_holiday{ August / Monday[1] };
-				const auto StAndrewsDay = named_holiday{ November / 30d };
+					return schedule{
+						days_period{ 2012y / FirstDayOfJanuary, 2029y / LastDayOfDecember },
+						std::move(holidays)
+					};
+				}
 
-				const auto rules = annual_holiday_storage{
-					&NewYearsDay,
-					&SecondJanuary,
-					&GoodFriday,
-					&EarlyMayBankHoliday,
-					&SpringBankHoliday,
-					&SummerBankHoliday,
-					&StAndrewsDay,
-					&ChristmasDay,
-					&BoxingDay
-				};
+				static auto _make_known_schedule_0() -> schedule // before 75th anniversary of VE Day
+				{
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020a, _2021, _2022a, _2023a, _2024, _2025, _2026a, _2027, _2028, _2029,
+					});
+				}
 
-				const auto s = make_holiday_schedule(
-					period,
-					rules
-				);
+				static auto _make_known_schedule_1() -> schedule // after 75th anniversary of VE Day
+				{
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022a, _2023a, _2024, _2025, _2026a, _2027, _2028, _2029,
+					});
+				}
 
-				auto cal = calendar{
-					SaturdaySundayWeekend,
-					s
-				};
-				cal.substitute(Following);
+				static auto _make_known_schedule_2() -> schedule // after Queen’s Platinum Jubilee
+				{
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022b, _2023a, _2024, _2025, _2026a, _2027, _2028, _2029,
+					});
+				}
 
-				return cal.get_schedule();
+				static auto _make_known_schedule_3() -> schedule // after State Funeral of Queen Elizabeth II
+				{
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022c, _2023a, _2024, _2025, _2026a, _2027, _2028, _2029,
+					});
+				}
+
+				static auto _make_known_schedule_4() -> schedule // after coronation of King Charles III
+				{
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022c, _2023b, _2024, _2025, _2026a, _2027, _2028, _2029,
+					});
+				}
+
+				static auto _make_known_schedule_5() -> schedule // after World Cup bank holiday
+				{
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022c, _2023b, _2024, _2025, _2026b, _2027, _2028, _2029,
+					});
+				}
+
+				// 0 - the rules before any of the announcements, used by all the versions so far (0 to 5), as all the announcements were one-offs
+				// (a new rule would make a new generated schedule, with the number of its announcement)
+				static auto _make_generated_schedule_0() -> schedule
+				{
+					const auto SecondJanuary = offset_holiday{ &NewYearsDay, days{ 1 } };
+					const auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
+					const auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
+					const auto SummerBankHoliday = weekday_indexed_holiday{ August / Monday[1] };
+					const auto StAndrewsDay = named_holiday{ November / 30d };
+
+					const auto rules = annual_holiday_storage{
+						&NewYearsDay,
+						&SecondJanuary,
+						&GoodFriday,
+						&EarlyMayBankHoliday,
+						&SpringBankHoliday,
+						&SummerBankHoliday,
+						&StAndrewsDay,
+						&ChristmasDay,
+						&BoxingDay
+					};
+
+					const auto s = make_holiday_schedule(
+						years_period{ 2030y, Epoch.get_until().year() },
+						rules
+					);
+
+					auto cal = calendar{
+						SaturdaySundayWeekend,
+						s
+					};
+					cal.substitute(Following);
+
+					return cal.get_schedule();
+				}
+
 			}
 
 
@@ -1089,53 +1218,39 @@ namespace gregorian
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					_make_Scotland_known_schedule_part0() +
-					_make_Scotland_generated_schedule(years_period{ 2020y, Epoch.get_until().year() })
+					Scotland::_make_known_schedule_0() +
+					Scotland::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					_make_Scotland_known_schedule_part0() +
-					_make_Scotland_known_schedule_part1() +
-					_make_Scotland_generated_schedule(years_period{ 2022y, Epoch.get_until().year() })
+					Scotland::_make_known_schedule_1() +
+					Scotland::_make_generated_schedule_0()
 				};
 
 				auto cal2 = calendar{
 					SaturdaySundayWeekend,
-					_make_Scotland_known_schedule_part0() +
-					_make_Scotland_known_schedule_part1() +
-					_make_Scotland_known_schedule_part2a() +
-					_make_Scotland_generated_schedule(years_period{ 2023y, Epoch.get_until().year() })
+					Scotland::_make_known_schedule_2() +
+					Scotland::_make_generated_schedule_0()
 				};
 
 				auto cal3 = calendar{
 					SaturdaySundayWeekend,
-					_make_Scotland_known_schedule_part0() +
-					_make_Scotland_known_schedule_part1() +
-					_make_Scotland_known_schedule_part2b() +
-					_make_Scotland_generated_schedule(years_period{ 2023y, Epoch.get_until().year() })
+					Scotland::_make_known_schedule_3() +
+					Scotland::_make_generated_schedule_0()
 				};
 
 				auto cal4 = calendar{
 					SaturdaySundayWeekend,
-					_make_Scotland_known_schedule_part0() +
-					_make_Scotland_known_schedule_part1() +
-					_make_Scotland_known_schedule_part2b() +
-					_make_Scotland_known_schedule_part3a() +
-					_make_Scotland_generated_schedule(years_period{ 2029y, Epoch.get_until().year() })
+					Scotland::_make_known_schedule_4() +
+					Scotland::_make_generated_schedule_0()
 				};
 
 				auto cal5 = calendar{
 					SaturdaySundayWeekend,
-					_make_Scotland_known_schedule_part0() +
-					_make_Scotland_known_schedule_part1() +
-					_make_Scotland_known_schedule_part2b() +
-					_make_Scotland_known_schedule_part3b() +
-					_make_Scotland_generated_schedule(years_period{ 2030y, Epoch.get_until().year() })
+					Scotland::_make_known_schedule_5() +
+					Scotland::_make_generated_schedule_0()
 				};
-
-				// or should we consider having known part for each year? (more functions, but maybe more clear?)
-				// (and generated schedule for each small "epoch")
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
@@ -1149,9 +1264,17 @@ namespace gregorian
 
 
 
-			static auto _make_Northern_Ireland_known_schedule_part0() -> schedule
+			namespace Northern_Ireland
 			{
-				auto holidays = schedule::dates{
+
+				// the announcements (numbered in their order, as for England above, which has the sources; Queen's Diamond Jubilee in 2012 is already in 0):
+				// 1 - 75th anniversary of VE Day (_2020b) - announced on 7 June 2019
+				// 2 - Queen’s Platinum Jubilee (_2022b) - announced on 12 November 2020
+				// 3 - State Funeral of Queen Elizabeth II (_2022c) - announced on 10 September 2022
+				// 4 - coronation of King Charles III (_2023b) - announced on 6 November 2022
+
+				const auto _2012 = schedule::dates
+				{
 					2012y / January / 2d, // New Year’s Day (substitute day)
 					2012y / March / 19d, // St Patrick’s Day (substitute day)
 					2012y / April / 6d, // Good Friday
@@ -1163,7 +1286,10 @@ namespace gregorian
 					2012y / August / 27d, // Summer bank holiday
 					2012y / December / 25d, // Christmas Day
 					2012y / December / 26d, // Boxing Day
+				};
 
+				const auto _2013 = schedule::dates
+				{
 					2013y / January / 1d, // New Year’s Day
 					2013y / March / 18d, // St Patrick’s Day (substitute day)
 					2013y / March / 29d, // Good Friday
@@ -1174,7 +1300,10 @@ namespace gregorian
 					2013y / August / 26d, // Summer bank holiday
 					2013y / December / 25d, // Christmas Day
 					2013y / December / 26d, // Boxing Day
+				};
 
+				const auto _2014 = schedule::dates
+				{
 					2014y / January / 1d, // New Year’s Day
 					2014y / March / 17d, // St Patrick’s Day
 					2014y / April / 18d, // Good Friday
@@ -1185,7 +1314,10 @@ namespace gregorian
 					2014y / August / 25d, // Summer bank holiday
 					2014y / December / 25d, // Christmas Day
 					2014y / December / 26d, // Boxing Day
+				};
 
+				const auto _2015 = schedule::dates
+				{
 					2015y / January / 1d, // New Year’s Day
 					2015y / March / 17d, // St Patrick’s Day
 					2015y / April / 3d, // Good Friday
@@ -1196,7 +1328,10 @@ namespace gregorian
 					2015y / August / 31d, // Summer bank holiday
 					2015y / December / 25d, // Christmas Day
 					2015y / December / 28d, // Boxing Day (substitite day)
+				};
 
+				const auto _2016 = schedule::dates
+				{
 					2016y / January / 1d, // New Year’s Day
 					2016y / March / 17d, // St Patrick’s Day
 					2016y / March / 25d, // Good Friday
@@ -1207,7 +1342,10 @@ namespace gregorian
 					2016y / August / 29d, // Summer bank holiday
 					2016y / December / 26d, // Boxing Day
 					2016y / December / 27d, // Christmas Day (substitute day)
+				};
 
+				const auto _2017 = schedule::dates
+				{
 					2017y / January / 2d, // New Year’s Day (substitute day)
 					2017y / March / 17d, // St Patrick’s Day
 					2017y / April / 14d, // Good Friday
@@ -1218,7 +1356,10 @@ namespace gregorian
 					2017y / August / 28d, // Summer bank holiday
 					2017y / December / 25d, // Christmas Day
 					2017y / December / 26d, // Boxing Day
+				};
 
+				const auto _2018 = schedule::dates
+				{
 					2018y / January / 1d, // New Year’s Day
 					2018y / March / 19d, // St Patrick’s Day (substitute day)
 					2018y / March / 30d, // Good Friday
@@ -1229,7 +1370,10 @@ namespace gregorian
 					2018y / August / 27d, // Summer bank holiday
 					2018y / December / 25d, // Christmas Day
 					2018y / December / 26d, // Boxing Day
+				};
 
+				const auto _2019 = schedule::dates
+				{
 					2019y / January / 1d, // New Year’s Day
 					2019y / March / 18d, // St Patrick’s Day (substitute day)
 					2019y / April / 19d, // Good Friday
@@ -1239,18 +1383,26 @@ namespace gregorian
 					2019y / July / 12d, // Battle of the Boyne (Orangemen’s Day)
 					2019y / August / 26d, // Summer bank holiday
 					2019y / December / 25d, // Christmas Day
-					2019y / December / 26d // Boxing Day
+					2019y / December / 26d, // Boxing Day
 				};
 
-				return schedule{
-					days_period{ 2012y / FirstDayOfJanuary, 2019y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _2020a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					2020y / January / 1d, // New Year’s Day
+					2020y / March / 17d, // St Patrick’s Day
+					2020y / April / 10d, // Good Friday
+					2020y / April / 13d, // Easter Monday
+					2020y / May / 4d, // Early May bank holiday
+					2020y / May / 25d, // Spring bank holiday
+					2020y / July / 13d, // Battle of the Boyne (Orangemen’s Day) (substitute day)
+					2020y / August / 31d, // Summer bank holiday
+					2020y / December / 25d, // Christmas Day
+					2020y / December / 28d, // Boxing Day (substitute day)
 				};
-			}
 
-			static auto _make_Northern_Ireland_known_schedule_part1() -> schedule
-			{
-				auto holidays = schedule::dates{
+				const auto _2020b = schedule::dates
+				{
 					2020y / January / 1d, // New Year’s Day
 					2020y / March / 17d, // St Patrick’s Day
 					2020y / April / 10d, // Good Friday
@@ -1261,7 +1413,10 @@ namespace gregorian
 					2020y / August / 31d, // Summer bank holiday
 					2020y / December / 25d, // Christmas Day
 					2020y / December / 28d, // Boxing Day (substitute day)
+				};
 
+				const auto _2021 = schedule::dates
+				{
 					2021y / January / 1d, // New Year’s Day
 					2021y / March / 17d, // St Patrick’s Day
 					2021y / April / 2d, // Good Friday
@@ -1271,18 +1426,26 @@ namespace gregorian
 					2021y / July / 12d, // Battle of the Boyne (Orangemen’s Day)
 					2021y / August / 30d, // Summer bank holiday
 					2021y / December / 27d, // Christmas Day (substitute day)
-					2021y / December / 28d // Boxing Day (substitute day)
+					2021y / December / 28d, // Boxing Day (substitute day)
 				};
 
-				return schedule{
-					days_period{ 2020y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _2022a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					2022y / January / 3d, // New Year’s Day (substitute day)
+					2022y / March / 17d, // St Patrick’s Day
+					2022y / April / 15d, // Good Friday
+					2022y / April / 18d, // Easter Monday
+					2022y / May / 2d, // Early May bank holiday
+					2022y / May / 30d, // Spring bank holiday
+					2022y / July / 12d, // Battle of the Boyne (Orangemen’s Day)
+					2022y / August / 29d, // Summer bank holiday
+					2022y / December / 26d, // Boxing Day
+					2022y / December / 27d, // Christmas Day (substitute day)
 				};
-			}
 
-			static auto _make_Northern_Ireland_known_schedule_part2a() -> schedule
-			{
-				auto holidays = schedule::dates{
+				const auto _2022b = schedule::dates
+				{
 					2022y / January / 3d, // New Year’s Day (substitute day)
 					2022y / March / 17d, // St Patrick’s Day
 					2022y / April / 15d, // Good Friday
@@ -1293,18 +1456,11 @@ namespace gregorian
 					2022y / July / 12d, // Battle of the Boyne (Orangemen’s Day)
 					2022y / August / 29d, // Summer bank holiday
 					2022y / December / 26d, // Boxing Day
-					2022y / December / 27d // Christmas Day (substitute day)
+					2022y / December / 27d, // Christmas Day (substitute day)
 				};
 
-				return schedule{
-					days_period{ 2022y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
-					std::move(holidays)
-				};
-			}
-
-			static auto _make_Northern_Ireland_known_schedule_part2b() -> schedule
-			{
-				auto holidays = schedule::dates{
+				const auto _2022c = schedule::dates
+				{
 					2022y / January / 3d, // New Year’s Day (substitute day)
 					2022y / March / 17d, // St Patrick’s Day
 					2022y / April / 15d, // Good Friday
@@ -1316,18 +1472,26 @@ namespace gregorian
 					2022y / August / 29d, // Summer bank holiday
 					2022y / September / 19d, // Bank Holiday for the State Funeral of Queen Elizabeth II
 					2022y / December / 26d, // Boxing Day
-					2022y / December / 27d // Christmas Day (substitute day)
+					2022y / December / 27d, // Christmas Day (substitute day)
 				};
 
-				return schedule{
-					days_period{ 2022y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
-					std::move(holidays)
+				const auto _2023a = schedule::dates
+				{
+					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					2023y / January / 2d, // New Year’s Day (substitute day)
+					2023y / March / 17d, // St Patrick’s Day
+					2023y / April / 7d, // Good Friday
+					2023y / April / 10d, // Easter Monday
+					2023y / May / 1d, // Early May bank holiday
+					2023y / May / 29d, // Spring bank holiday
+					2023y / July / 12d, // Battle of the Boyne (Orangemen’s Day)
+					2023y / August / 28d, // Summer bank holiday
+					2023y / December / 25d, // Christmas Day
+					2023y / December / 26d, // Boxing Day
 				};
-			}
 
-			static auto _make_Northern_Ireland_known_schedule_part3() -> schedule
-			{
-				auto holidays = schedule::dates{
+				const auto _2023b = schedule::dates
+				{
 					2023y / January / 2d, // New Year’s Day (substitute day)
 					2023y / March / 17d, // St Patrick’s Day
 					2023y / April / 7d, // Good Friday
@@ -1339,7 +1503,10 @@ namespace gregorian
 					2023y / August / 28d, // Summer bank holiday
 					2023y / December / 25d, // Christmas Day
 					2023y / December / 26d, // Boxing Day
+				};
 
+				const auto _2024 = schedule::dates
+				{
 					2024y / January / 1d, // New Year’s Day
 					2024y / March / 18d, // St Patrick’s Day (substitute day)
 					2024y / March / 29d, // Good Friday
@@ -1350,7 +1517,10 @@ namespace gregorian
 					2024y / August / 26d, // Summer bank holiday
 					2024y / December / 25d, // Christmas Day
 					2024y / December / 26d, // Boxing Day
+				};
 
+				const auto _2025 = schedule::dates
+				{
 					2025y / January / 1d, // New Year’s Day
 					2025y / March / 17d, // St Patrick’s Day
 					2025y / April / 18d, // Good Friday
@@ -1361,7 +1531,10 @@ namespace gregorian
 					2025y / August / 25d, // Summer bank holiday
 					2025y / December / 25d, // Christmas Day
 					2025y / December / 26d, // Boxing Day
+				};
 
+				const auto _2026 = schedule::dates
+				{
 					2026y / January / 1d, // New Year’s Day
 					2026y / March / 17d, // St Patrick’s Day
 					2026y / April / 3d, // Good Friday
@@ -1372,7 +1545,10 @@ namespace gregorian
 					2026y / August / 31d, // Summer bank holiday
 					2026y / December / 25d, // Christmas Day
 					2026y / December / 28d, // Boxing Day (substitute day)
+				};
 
+				const auto _2027 = schedule::dates
+				{
 					2027y / January / 1d, // New Year’s Day
 					2027y / March / 17d, // St Patrick’s Day
 					2027y / March / 26d, // Good Friday
@@ -1383,7 +1559,10 @@ namespace gregorian
 					2027y / August / 30d, // Summer bank holiday
 					2027y / December / 27d, // Christmas Day (substitute day)
 					2027y / December / 28d, // Boxing Day (substitute day)
+				};
 
+				const auto _2028 = schedule::dates
+				{
 					2028y / January / 3d, // New Year’s Day (substitute day)
 					2028y / March / 17d, // St Patrick’s Day
 					2028y / April / 14d, // Good Friday
@@ -1394,7 +1573,10 @@ namespace gregorian
 					2028y / August / 28d, // Summer bank holiday
 					2028y / December / 25d, // Christmas Day
 					2028y / December / 26d, // Boxing Day
+				};
 
+				const auto _2029 = schedule::dates
+				{
 					2029y / January / 1d, // New Year’s Day
 					2029y / March / 19d, // St Patrick’s Day (substitute day)
 					2029y / March / 30d, // Good Friday
@@ -1407,47 +1589,98 @@ namespace gregorian
 					2029y / December / 26d, // Boxing Day
 				};
 
-				return schedule{
-					days_period{ 2023y / FirstDayOfJanuary, 2029y / LastDayOfDecember },
-					std::move(holidays)
-				};
-			}
 
-			static auto _make_Northern_Ireland_generated_schedule(
-				util::years_period period
-			) -> schedule
-			{
-				const auto StPatricsDay = named_holiday{ March / 17d };
-				const auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
-				const auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
-				const auto OrangemensDay = named_holiday{ July / 12d };
-				const auto SummerBankHoliday = weekday_last_holiday{ August / Monday[last] };
+				static auto _make_known_schedule(
+					std::initializer_list<schedule::dates> years
+				) -> schedule
+				{
+					auto holidays = schedule::dates{};
+					for (const auto& y : years)
+						holidays.insert(y.cbegin(), y.cend());
 
-				const auto rules = annual_holiday_storage{
-					&NewYearsDay,
-					&StPatricsDay,
-					&GoodFriday,
-					&EasterMonday,
-					&EarlyMayBankHoliday,
-					&SpringBankHoliday,
-					&OrangemensDay,
-					&SummerBankHoliday,
-					&ChristmasDay,
-					&BoxingDay
-				};
+					return schedule{
+						days_period{ 2012y / FirstDayOfJanuary, 2029y / LastDayOfDecember },
+						std::move(holidays)
+					};
+				}
 
-				const auto s = make_holiday_schedule(
-					period,
-					rules
-				);
+				static auto _make_known_schedule_0() -> schedule // before 75th anniversary of VE Day
+				{
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020a, _2021, _2022a, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
 
-				auto cal = calendar{
-					SaturdaySundayWeekend,
-					s
-				};
-				cal.substitute(Following);
+				static auto _make_known_schedule_1() -> schedule // after 75th anniversary of VE Day
+				{
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022a, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
 
-				return cal.get_schedule();
+				static auto _make_known_schedule_2() -> schedule // after Queen’s Platinum Jubilee
+				{
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022b, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
+
+				static auto _make_known_schedule_3() -> schedule // after State Funeral of Queen Elizabeth II
+				{
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022c, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
+
+				static auto _make_known_schedule_4() -> schedule // after coronation of King Charles III
+				{
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020b, _2021, _2022c, _2023b, _2024, _2025, _2026, _2027, _2028, _2029,
+					});
+				}
+
+				// 0 - the rules before any of the announcements, used by all the versions so far (0 to 4), as all the announcements were one-offs
+				// (a new rule would make a new generated schedule, with the number of its announcement)
+				static auto _make_generated_schedule_0() -> schedule
+				{
+					const auto StPatricsDay = named_holiday{ March / 17d };
+					const auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
+					const auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
+					const auto OrangemensDay = named_holiday{ July / 12d };
+					const auto SummerBankHoliday = weekday_last_holiday{ August / Monday[last] };
+
+					const auto rules = annual_holiday_storage{
+						&NewYearsDay,
+						&StPatricsDay,
+						&GoodFriday,
+						&EasterMonday,
+						&EarlyMayBankHoliday,
+						&SpringBankHoliday,
+						&OrangemensDay,
+						&SummerBankHoliday,
+						&ChristmasDay,
+						&BoxingDay
+					};
+
+					const auto s = make_holiday_schedule(
+						years_period{ 2030y, Epoch.get_until().year() },
+						rules
+					);
+
+					auto cal = calendar{
+						SaturdaySundayWeekend,
+						s
+					};
+					cal.substitute(Following);
+
+					return cal.get_schedule();
+				}
+
 			}
 
 
@@ -1455,40 +1688,32 @@ namespace gregorian
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					_make_Northern_Ireland_known_schedule_part0() +
-					_make_Northern_Ireland_generated_schedule(years_period{ 2020y, Epoch.get_until().year() })
+					Northern_Ireland::_make_known_schedule_0() +
+					Northern_Ireland::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					_make_Northern_Ireland_known_schedule_part0() +
-					_make_Northern_Ireland_known_schedule_part1() +
-					_make_Northern_Ireland_generated_schedule(years_period{ 2022y, Epoch.get_until().year() })
+					Northern_Ireland::_make_known_schedule_1() +
+					Northern_Ireland::_make_generated_schedule_0()
 				};
 
 				auto cal2 = calendar{
 					SaturdaySundayWeekend,
-					_make_Northern_Ireland_known_schedule_part0() +
-					_make_Northern_Ireland_known_schedule_part1() +
-					_make_Northern_Ireland_known_schedule_part2a() +
-					_make_Northern_Ireland_generated_schedule(years_period{ 2023y, Epoch.get_until().year() })
+					Northern_Ireland::_make_known_schedule_2() +
+					Northern_Ireland::_make_generated_schedule_0()
 				};
 
 				auto cal3 = calendar{
 					SaturdaySundayWeekend,
-					_make_Northern_Ireland_known_schedule_part0() +
-					_make_Northern_Ireland_known_schedule_part1() +
-					_make_Northern_Ireland_known_schedule_part2b() +
-					_make_Northern_Ireland_generated_schedule(years_period{ 2023y, Epoch.get_until().year() })
+					Northern_Ireland::_make_known_schedule_3() +
+					Northern_Ireland::_make_generated_schedule_0()
 				};
 
 				auto cal4 = calendar{
 					SaturdaySundayWeekend,
-					_make_Northern_Ireland_known_schedule_part0() +
-					_make_Northern_Ireland_known_schedule_part1() +
-					_make_Northern_Ireland_known_schedule_part2b() +
-					_make_Northern_Ireland_known_schedule_part3() +
-					_make_Northern_Ireland_generated_schedule(years_period{ 2030y, Epoch.get_until().year() })
+					Northern_Ireland::_make_known_schedule_4() +
+					Northern_Ireland::_make_generated_schedule_0()
 				};
 
 				return {

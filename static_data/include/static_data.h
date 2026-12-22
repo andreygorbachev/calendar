@@ -79,16 +79,19 @@ namespace gregorian
 		// - when we do not know when a year was first published, but it is the same as the generated one, it does not need a separate version (see NFP in USA.cpp)
 		// - a suspension (e.g. of a publication) is a version with no future dates and no generated part (see NFP in USA.cpp)
 
-		// how a new version is made from the previous one:
-		// - a new (or changed) regular rule: a new generated part, and a new known part if the known part covers any year from the introduction of the rule
-		//   (e.g. Juneteenth in USA.cpp)
-		// - a one-off holiday (or a one-off move of a holiday): the generated rules stay the same, and
-		//   - if the year is in the known part, that part is split into before and after the announcement (part_a and part_b),
-		//     the generated part does not change (e.g. the State Funeral in 2022 in UK.cpp)
-		//   - if the year is the first generated one, the known part is extended to include it, and the generated part starts later
-		//     (e.g. the Diamond Jubilee in 2012 in UK.cpp), so there is no part_a: the generated part was the "before"
-		//   - if the year is further in the future, either the known part is extended through the years in between (if they are published),
-		//     or the one-off is applied on top of the generated part, until the known part covers that year (no such case in UK.cpp so far)
+		// how a new version is made from the previous one (see UK.cpp; the other calendars still have the older layout, with parts and a/b splits):
+		// - the announcements are numbered in their order (0 is before any of them), and the number of a version, a known schedule and a generated schedule
+		//   is the number of the announcement which introduced it: a version uses the latest known and generated schedules up to its own number
+		// - a known schedule is made of a list of dates per year; a year changed by an announcement has a list for before (a) and after it (b, then c if it is changed again),
+		//   the other years are shared by all the versions
+		// - a one-off holiday (or a one-off move of a holiday): a new known schedule (in all the versions the years affected are in the known schedule), the same generated schedule
+		// - a new (or changed) regular rule: a new generated schedule, and a new known schedule if it covers any year from the introduction of the rule
+		//   (if the rule starts after the known years, the previous rules are used for the years in between)
+		// - known dates are used as far as possible before the generated ones, in all the versions: a further known year is added to every version whose rules give the same dates
+		//   (not to the versions before a new rule, which have different dates for that year)
+		// - where the holidays are defined by law, regulations, proclamations etc, these are the source, and a published list of dates (e.g. https://www.gov.uk/bank-holidays)
+		//   is just a convenience: a further year on such a list is not a new version, and how far the known years go is a convention;
+		//   if the list does not agree with the rules and the announcements, it is checked against the source, and if the list is wrong it is corrected here, with a comment
 
 		// calendars which are announced year by year and have no rule beyond the announced years (e.g. the MPC dates, see UK.cpp):
 		// - such a calendar has only a known part (no generated part, as there is no rule to generate it from),
