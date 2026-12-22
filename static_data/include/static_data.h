@@ -79,6 +79,17 @@ namespace gregorian
 		// - when we do not know when a year was first published, but it is the same as the generated one, it does not need a separate version (see NFP in USA.cpp)
 		// - a suspension (e.g. of a publication) is a version with no future dates and no generated part (see NFP in USA.cpp)
 
+		// how a new version is made from the previous one:
+		// - a new (or changed) regular rule: a new generated part, and a new known part if the known part covers any year from the introduction of the rule
+		//   (e.g. Juneteenth in USA.cpp)
+		// - a one-off holiday (or a one-off move of a holiday): the generated rules stay the same, and
+		//   - if the year is in the known part, that part is split into before and after the announcement (part_a and part_b),
+		//     the generated part does not change (e.g. the State Funeral in 2022 in UK.cpp)
+		//   - if the year is the first generated one, the known part is extended to include it, and the generated part starts later
+		//     (e.g. the Diamond Jubilee in 2012 in UK.cpp), so there is no part_a: the generated part was the "before"
+		//   - if the year is further in the future, either the known part is extended through the years in between (if they are published),
+		//     or the one-off is applied on top of the generated part, until the known part covers that year (no such case in UK.cpp so far)
+
 		// calendars which are announced year by year and have no rule beyond the announced years (e.g. the MPC dates, see UK.cpp):
 		// - such a calendar has only a known part (no generated part, as there is no rule to generate it from),
 		//   so it ends at the end of the furthest year announced (or should it be the last date announced?), and a request beyond that throws std::out_of_range
