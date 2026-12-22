@@ -100,7 +100,7 @@ namespace gregorian
 
 				{ "Asia/SHIR", make_SHIR_calendar_versions() }, // is this a correct name?
 
-				{ "Africa/Johannesburg", make_Johannesburg_calendar_versions() },
+				{ "Africa/Johannesburg", South_Africa::make_Johannesburg_calendar_versions() },
 
 				{ "Australia/Sydney", Australia::make_Sydney_calendar_versions() }, // Australia/NSW is a link to Australia/Sydney in tzdata
 				{ "Australia/NSWBankHoliday", Australia::make_NSW_Bank_Holiday_calendar_versions() }, // only NSW Bank Holidays (not public holidays) - to be combined with Australia/Sydney

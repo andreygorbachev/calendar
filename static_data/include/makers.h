@@ -194,9 +194,14 @@ namespace gregorian
 		[[nodiscard]] auto make_SHIR_calendar_versions() -> _calendar_versions;
 
 
-		// from
+		namespace South_Africa
+		{
 
-		[[nodiscard]] auto make_Johannesburg_calendar_versions() -> _calendar_versions;
+			// from
+
+			[[nodiscard]] auto make_Johannesburg_calendar_versions() -> _calendar_versions;
+
+		}
 
 
 		namespace Australia
