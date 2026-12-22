@@ -575,20 +575,6 @@ namespace gregorian
 				};
 
 
-				static auto _make_known_schedule(
-					std::initializer_list<schedule::dates> years
-				) -> schedule
-				{
-					auto holidays = schedule::dates{};
-					for (const auto& y : years)
-						holidays.insert(y.cbegin(), y.cend());
-
-					return schedule{
-						days_period{ 1997y / FirstDayOfJanuary, 2029y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
 				static auto _make_known_schedule_0() -> schedule // before Millennium Eve
 				{
 					return _make_known_schedule({
@@ -1113,20 +1099,6 @@ namespace gregorian
 				};
 
 
-				static auto _make_known_schedule(
-					std::initializer_list<schedule::dates> years
-				) -> schedule
-				{
-					auto holidays = schedule::dates{};
-					for (const auto& y : years)
-						holidays.insert(y.cbegin(), y.cend());
-
-					return schedule{
-						days_period{ 2012y / FirstDayOfJanuary, 2029y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
 				static auto _make_known_schedule_0() -> schedule // before 75th anniversary of VE Day
 				{
 					return _make_known_schedule({
@@ -1589,20 +1561,6 @@ namespace gregorian
 					2029y / December / 26d, // Boxing Day
 				};
 
-
-				static auto _make_known_schedule(
-					std::initializer_list<schedule::dates> years
-				) -> schedule
-				{
-					auto holidays = schedule::dates{};
-					for (const auto& y : years)
-						holidays.insert(y.cbegin(), y.cend());
-
-					return schedule{
-						days_period{ 2012y / FirstDayOfJanuary, 2029y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
 
 				static auto _make_known_schedule_0() -> schedule // before 75th anniversary of VE Day
 				{

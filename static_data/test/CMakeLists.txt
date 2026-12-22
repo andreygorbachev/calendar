@@ -13,6 +13,7 @@ add_executable(${PROJECT_NAME}
   New_Zealand_test.cpp
   matariki_holiday_test.cpp
   anniversary_day_holiday_test.cpp
+  makers_test.cpp
   environment.cpp
 )
 
