@@ -51,6 +51,8 @@ namespace gregorian
 			const auto _ThreeKingsDay = named_holiday{ January / 6d };
 			const auto _LabourDay = named_holiday{ May / 1d };
 			const auto _ConstitutionDay = named_holiday{ May / 3d };
+			const auto _EasterSunday = offset_holiday{ &_Easter, days{ 0 } };
+			const auto _Pentecost = offset_holiday{ &_Easter, days{ 49 } }; // should it be in the main library?
 			const auto _CorpusChristi = offset_holiday{ &_Easter, days{ 60 } }; // should it be in the main library?
 			const auto _AssumptionDay = named_holiday{ August / 15d };
 			const auto _AllSaintsDay = named_holiday{ November / 1d };
@@ -58,7 +60,8 @@ namespace gregorian
 
 			// Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy, art. 1 pkt 1 (consolidated text Dz. U. 2020 poz. 1920)
 			// https://eli.gov.pl/eli/DU/2020/1920/ogl
-			// (the known dates were originally implied from PolSTR history; all dates match the Act)
+			// (the known dates were originally implied from PolSTR history; all dates match the Act,
+			// including Easter Sunday and Pentecost, which are listed there although they are always on a Sunday - lit. c and g)
 
 			// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
 			// 1 - Christmas Eve, a new rule from 2025 (_2025b and _2026) - announced on 27 December 2024, when the President's office announced
@@ -70,9 +73,11 @@ namespace gregorian
 			{
 				2021y / January / 1d, // New Year's Day
 				2021y / January / 6d, // Epiphany
+				2021y / April / 4d, // Easter Sunday
 				2021y / April / 5d, // Easter Monday
 				2021y / May / 1d, // Labor Day
 				2021y / May / 3d, // Constitution Day
+				2021y / May / 23d, // Pentecost
 				2021y / June / 3d, // Corpus Christi
 				2021y / August / 15d, // Assumption of the Blessed Virgin Mary
 				2021y / November / 1d, // All Saints' Day
@@ -85,9 +90,11 @@ namespace gregorian
 			{
 				2022y / January / 1d, // New Year's Day
 				2022y / January / 6d, // Epiphany
+				2022y / April / 17d, // Easter Sunday
 				2022y / April / 18d, // Easter Monday
 				2022y / May / 1d, // Labor Day
 				2022y / May / 3d, // Constitution Day
+				2022y / June / 5d, // Pentecost
 				2022y / June / 16d, // Corpus Christi
 				2022y / August / 15d, // Assumption of the Blessed Virgin Mary
 				2022y / November / 1d, // All Saints' Day
@@ -100,9 +107,11 @@ namespace gregorian
 			{
 				2023y / January / 1d, // New Year's Day
 				2023y / January / 6d, // Epiphany
+				2023y / April / 9d, // Easter Sunday
 				2023y / April / 10d, // Easter Monday
 				2023y / May / 1d, // Labor Day
 				2023y / May / 3d, // Constitution Day
+				2023y / May / 28d, // Pentecost
 				2023y / June / 8d, // Corpus Christi
 				2023y / August / 15d, // Assumption of the Blessed Virgin Mary
 				2023y / November / 1d, // All Saints' Day
@@ -115,9 +124,11 @@ namespace gregorian
 			{
 				2024y / January / 1d, // New Year's Day
 				2024y / January / 6d, // Epiphany
+				2024y / March / 31d, // Easter Sunday
 				2024y / April / 1d, // Easter Monday
 				2024y / May / 1d, // Labor Day
 				2024y / May / 3d, // Constitution Day
+				2024y / May / 19d, // Pentecost
 				2024y / May / 30d, // Corpus Christi
 				2024y / August / 15d, // Assumption of the Blessed Virgin Mary
 				2024y / November / 1d, // All Saints' Day
@@ -130,9 +141,11 @@ namespace gregorian
 			{
 				2025y / January / 1d, // New Year's Day
 				2025y / January / 6d, // Epiphany
+				2025y / April / 20d, // Easter Sunday
 				2025y / April / 21d, // Easter Monday
 				2025y / May / 1d, // Labor Day
 				2025y / May / 3d, // Constitution Day
+				2025y / June / 8d, // Pentecost
 				2025y / June / 19d, // Corpus Christi
 				2025y / August / 15d, // Assumption of the Blessed Virgin Mary
 				2025y / November / 1d, // All Saints' Day
@@ -145,9 +158,11 @@ namespace gregorian
 			{
 				2025y / January / 1d, // New Year's Day
 				2025y / January / 6d, // Epiphany
+				2025y / April / 20d, // Easter Sunday
 				2025y / April / 21d, // Easter Monday
 				2025y / May / 1d, // Labor Day
 				2025y / May / 3d, // Constitution Day
+				2025y / June / 8d, // Pentecost
 				2025y / June / 19d, // Corpus Christi
 				2025y / August / 15d, // Assumption of the Blessed Virgin Mary
 				2025y / November / 1d, // All Saints' Day
@@ -162,9 +177,11 @@ namespace gregorian
 				// https://zielonalinia.gov.pl/swieta-wolne-od-pracy-w-2026-roku/
 				2026y / January / 1d, // New Year's Day
 				2026y / January / 6d, // Epiphany
+				2026y / April / 5d, // Easter Sunday
 				2026y / April / 6d, // Easter Monday
 				2026y / May / 1d, // Labor Day
 				2026y / May / 3d, // Constitution Day
+				2026y / May / 24d, // Pentecost
 				2026y / June / 4d, // Corpus Christi
 				2026y / August / 15d, // Assumption of the Blessed Virgin Mary
 				2026y / November / 1d, // All Saints' Day
@@ -197,7 +214,9 @@ namespace gregorian
 					&_ThreeKingsDay,
 					&_LabourDay,
 					&_ConstitutionDay,
+					&_EasterSunday,
 					&EasterMonday,
+					&_Pentecost,
 					&_CorpusChristi,
 					&_AssumptionDay,
 					&_AllSaintsDay,
@@ -219,7 +238,9 @@ namespace gregorian
 					&_ThreeKingsDay,
 					&_LabourDay,
 					&_ConstitutionDay,
+					&_EasterSunday,
 					&EasterMonday,
+					&_Pentecost,
 					&_CorpusChristi,
 					&_AssumptionDay,
 					&_AllSaintsDay,
