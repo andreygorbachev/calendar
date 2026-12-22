@@ -42,11 +42,13 @@ namespace gregorian
 	namespace static_data
 	{
 
-		// should these be in their own namespace?
-
-		static auto _make_SHIR_known_schedule_part0() -> schedule // or should it be a "proper" function (without _)?
+		namespace Israel
 		{
-			auto holidays = schedule::dates{ // should we include day of the week into comments?
+
+			// the dates are announced by the Bank of Israel and there is no rule beyond them, so there is no generated part (see static_data.h)
+
+			const auto _2022 = schedule::dates
+			{
 				// are we missing any dates for 2022 before SHIR started? (how do we see calendars which not starting on 1st of January?)
 				2022y / March / 17d, // Purim (Tel Aviv)
 				2022y / March / 18d, // Purim (Jerusalem)
@@ -63,7 +65,10 @@ namespace gregorian
 				2022y / October / 17d, // Rejoicing of the Law Festival (Simchat Torah)
 				2022y / November / 1d, // Election Day
 				2022y / December / 26d, // Holiday abroad
+			};
 
+			const auto _2023 = schedule::dates
+			{
 				2023y / January / 2d, // Holiday abroad
 				2023y / March / 7d, // Purim (Tel Aviv)
 				2023y / March / 8d, // Purim (Jerusalem)
@@ -81,7 +86,10 @@ namespace gregorian
 				// 2023y / October / 31d, // Municipals Elections
 				2023y / December / 25d, // Holiday abroad
 				2023y / December / 26d, // Holiday abroad
+			};
 
+			const auto _2024 = schedule::dates
+			{
 				2024y / January / 1d, // Holiday abroad
 				2024y / February / 27d, // Municipals Elections
 				2024y / March / 25d, // Purim (Jerusalem)
@@ -101,7 +109,10 @@ namespace gregorian
 				2024y / October / 24d, // Rejoicing of the Law Festival (Simchat Torah)
 				2024y / December / 25d, // Holiday abroad
 				2024y / December / 26d, // Holiday abroad
+			};
 
+			const auto _2025 = schedule::dates
+			{
 				2025y / January / 1d, // Holiday abroad
 				2025y / March / 14d, // Purim
 				2025y / April / 18d, // Holiday abroad
@@ -117,7 +128,10 @@ namespace gregorian
 				2025y / October / 14d, // Rejoicing of the Law Festival (Simchat Torah)
 				2025y / December / 25d, // Holiday abroad
 				2025y / December / 26d, // Holiday abroad
+			};
 
+			const auto _2026 = schedule::dates
+			{
 				2026y / January / 1d, // Holiday abroad
 				2026y / March / 3d, // Purim
 				2026y / March / 4d, // Purim
@@ -135,7 +149,10 @@ namespace gregorian
 				2026y / October / 27d, // General Election day
 				2026y / December / 25d, // Holiday abroad
 				2026y / December / 28d, // Holiday abroad
+			};
 
+			const auto _2027 = schedule::dates
+			{
 				// from "The dates in 2026-2027, when SHIR will not be published" (Bank of Israel, 2 July 2026)
 				// (no "Holiday abroad" dates are listed for 2027 yet)
 				2027y / March / 23d, // Purim
@@ -150,23 +167,27 @@ namespace gregorian
 				2027y / October / 11d, // Day of Atonement (Yom Kippur)
 			};
 
-			return schedule{
-				days_period{ 2022y / FirstDayOfJanuary, 2027y / LastDayOfDecember },
-				std::move(holidays)
-			};
-		}
+
+			static auto _make_known_schedule_0() -> schedule
+			{
+				return _make_known_schedule({
+					_2022, _2023, _2024, _2025, _2026, _2027,
+				});
+			}
 
 
-		auto make_SHIR_calendar_versions() -> _calendar_versions
-		{
-			auto cal0 = calendar{
-				SaturdaySundayWeekend,
-				_make_SHIR_known_schedule_part0()
-			};
+			auto make_SHIR_calendar_versions() -> _calendar_versions
+			{
+				auto cal0 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_0()
+				};
 
-			return {
-				{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-			};
+				return {
+					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+				};
+			}
+
 		}
 
 	}
