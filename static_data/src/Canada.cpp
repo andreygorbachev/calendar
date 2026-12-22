@@ -298,6 +298,9 @@ namespace gregorian
 			namespace IIAC
 			{
 
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - National Day for Truth and Reconciliation, a new rule from 2021 (_2021b and the later years) - announced on 25 June 2021 (see make_IIAC_calendar_versions for the source)
+
 				// Holiday Schedule 2012 member advisory (http://www.iiac.ca/welcome-to-iiac/resources/holiday-schedule/ as captured by the Wayback Machine on
 				// August 31, 2012, https://web.archive.org/web/20120831113118/http://www.iiac.ca/welcome-to-iiac/resources/holiday-schedule/;
 				// the page captured on December 22, 2011 already links to the 2012 advisory)
@@ -574,50 +577,20 @@ namespace gregorian
 				// no 2027 schedule has been published yet (checked on December 20, 2026)
 
 
-				static auto _make_known_schedule_part0() -> schedule
+				static auto _make_known_schedule_0() -> schedule // before National Day for Truth and Reconciliation
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2012.cbegin(), _2012.cend());
-					holidays.insert(_2013.cbegin(), _2013.cend());
-					holidays.insert(_2014.cbegin(), _2014.cend());
-					holidays.insert(_2015.cbegin(), _2015.cend());
-					holidays.insert(_2016.cbegin(), _2016.cend());
-					holidays.insert(_2017.cbegin(), _2017.cend());
-					holidays.insert(_2018.cbegin(), _2018.cend());
-					holidays.insert(_2019.cbegin(), _2019.cend());
-					holidays.insert(_2020.cbegin(), _2020.cend());
-
-					return schedule{
-						days_period{ 2012y / FirstDayOfJanuary, 2020y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021a,
+					}); // 2022 to 2026 are not here, as their lists are by the new rule
 				}
 
-				static auto _make_known_schedule_part1a() -> schedule
+				static auto _make_known_schedule_1() -> schedule // after National Day for Truth and Reconciliation
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2021a.cbegin(), _2021a.cend());
-
-					return schedule{
-						days_period{ 2021y / FirstDayOfJanuary, 2021y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
-				static auto _make_known_schedule_part1b() -> schedule
-				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2021b.cbegin(), _2021b.cend());
-					holidays.insert(_2022.cbegin(), _2022.cend());
-					holidays.insert(_2023.cbegin(), _2023.cend());
-					holidays.insert(_2024.cbegin(), _2024.cend());
-					holidays.insert(_2025.cbegin(), _2025.cend());
-					holidays.insert(_2026.cbegin(), _2026.cend());
-
-					return schedule{
-						days_period{ 2021y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021b, _2022, _2023, _2024, _2025, _2026,
+					});
 				}
 
 				// the same rule gives every published year from 2012 to 2026
@@ -653,6 +626,16 @@ namespace gregorian
 					cal.substitute(Following);
 
 					return cal.get_schedule();
+				}
+
+				static auto _make_generated_schedule_0() -> schedule // before National Day for Truth and Reconciliation
+				{
+					return _make_generated_schedule(util::years_period{ 2022y, Epoch.get_until().year() }, false);
+				}
+
+				static auto _make_generated_schedule_1() -> schedule // after National Day for Truth and Reconciliation
+				{
+					return _make_generated_schedule(util::years_period{ 2027y, Epoch.get_until().year() }, true);
 				}
 
 			}
@@ -717,16 +700,14 @@ namespace gregorian
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					IIAC::_make_known_schedule_part0() +
-					IIAC::_make_known_schedule_part1a() +
-					IIAC::_make_generated_schedule(util::years_period{ 2022y, Epoch.get_until().year() }, false)
+					IIAC::_make_known_schedule_0() +
+					IIAC::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					IIAC::_make_known_schedule_part0() +
-					IIAC::_make_known_schedule_part1b() +
-					IIAC::_make_generated_schedule(util::years_period{ 2027y, Epoch.get_until().year() }, true)
+					IIAC::_make_known_schedule_1() +
+					IIAC::_make_generated_schedule_1()
 				};
 
 				// we do not know when each annual schedule was first published (each one seems to come out in November of the year before),
