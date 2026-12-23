@@ -210,9 +210,14 @@ namespace gregorian
 		}
 
 
-		// from https://www.boj.or.jp/en/about/outline/holi.htm
+		namespace Japan
+		{
 
-		[[nodiscard]] auto make_Tokyo_calendar_versions() -> _calendar_versions;
+			// from https://www.boj.or.jp/en/about/outline/holi.htm
+
+			[[nodiscard]] auto make_Tokyo_calendar_versions() -> _calendar_versions;
+
+		}
 
 
 		namespace Israel
