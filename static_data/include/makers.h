@@ -185,9 +185,14 @@ namespace gregorian
 		}
 
 
-		// from https://www.anbima.com.br/feriados/arqs/feriados_nacionais.xls
+		namespace Brazil
+		{
 
-		[[nodiscard]] auto make_ANBIMA_calendar_versions() -> _calendar_versions; // should this go to the fin-calendar?
+			// from https://www.anbima.com.br/feriados/arqs/feriados_nacionais.xls
+
+			[[nodiscard]] auto make_ANBIMA_calendar_versions() -> _calendar_versions; // should this go to the fin-calendar?
+
+		}
 
 
 		namespace Mexico
