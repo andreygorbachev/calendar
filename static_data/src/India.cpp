@@ -28,9 +28,14 @@ namespace gregorian
 	namespace static_data
 	{
 
-		// Mumbai, India - as needed for SORR (maybe a version without 1st of April also)
+		namespace India
+		{
 
-		// Mumbai, India - with (some) Saturdays as business days - as used by the government bonds
+			// Mumbai, India - as needed for SORR (maybe a version without 1st of April also)
+
+			// Mumbai, India - with (some) Saturdays as business days - as used by the government bonds
+
+		}
 
 	}
 

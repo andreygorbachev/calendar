@@ -44,37 +44,42 @@ namespace gregorian
 	namespace static_data
 	{
 
-		auto make_T2_calendar_versions() -> _calendar_versions // should we give it a full name of TARGET2?
+		namespace EU
 		{
-			constexpr auto from = 2007y; // Actually the calendar became effective from November 2007, so not 100% sure about 2007 prior to that
-			constexpr auto until = Epoch.get_until().year();
-			static_assert(from <= Epoch.get_from().year(), "Non-standard [from, until] should cover Epoch");
 
-			const auto LabourDay = named_holiday{ std::chrono::May / std::chrono::day{ 1u } };
+			auto make_T2_calendar_versions() -> _calendar_versions // should we give it a full name of TARGET2?
+			{
+				constexpr auto from = 2007y; // Actually the calendar became effective from November 2007, so not 100% sure about 2007 prior to that
+				constexpr auto until = Epoch.get_until().year();
+				static_assert(from <= Epoch.get_from().year(), "Non-standard [from, until] should cover Epoch");
 
-			const auto rules = annual_holiday_storage{
-				&NewYearsDay,
-				&GoodFriday,
-				&EasterMonday,
-				&LabourDay,
-				&ChristmasDay,
-				&BoxingDay
-			};
+				const auto LabourDay = named_holiday{ std::chrono::May / std::chrono::day{ 1u } };
 
-			const auto s = make_holiday_schedule(
-				years_period{ from, until },
-				rules
-			);
+				const auto rules = annual_holiday_storage{
+					&NewYearsDay,
+					&GoodFriday,
+					&EasterMonday,
+					&LabourDay,
+					&ChristmasDay,
+					&BoxingDay
+				};
 
-			auto cal = calendar{
-				SaturdaySundayWeekend,
-				s
-			};
-			// please note that holidays are not adjusted in T2
+				const auto s = make_holiday_schedule(
+					years_period{ from, until },
+					rules
+				);
 
-			return {
-				{ cal.get_schedule().get_period().get_from(), std::move(cal) },
-			};
+				auto cal = calendar{
+					SaturdaySundayWeekend,
+					s
+				};
+				// please note that holidays are not adjusted in T2
+
+				return {
+					{ cal.get_schedule().get_period().get_from(), std::move(cal) },
+				};
+			}
+
 		}
 
 	}

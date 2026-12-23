@@ -98,9 +98,14 @@ namespace gregorian
 		}
 
 
-		// from https://www.ecb.europa.eu/paym/target/t2/html/index.en.html
+		namespace EU
+		{
 
-		[[nodiscard]] auto make_T2_calendar_versions() -> _calendar_versions; // example of a calendar which did not exist in 2000 // should this go to the fin-calendar?
+			// from https://www.ecb.europa.eu/paym/target/t2/html/index.en.html
+
+			[[nodiscard]] auto make_T2_calendar_versions() -> _calendar_versions; // example of a calendar which did not exist in 2000 // should this go to the fin-calendar?
+
+		}
 
 
 		namespace Switzerland

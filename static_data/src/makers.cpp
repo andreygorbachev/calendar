@@ -72,7 +72,7 @@ namespace gregorian
 				{ "Europe/MPC", UK::make_MPC_calendar_versions() }, // or should it be Europe/UK/MPC? or should it be in etcetera?
 				// or should financial calendars be in the fin-calendar project?
 
-				{ "Europe/T2", make_T2_calendar_versions() }, // or should it be Europe/EU/TARGET2? or should it be in etcetera?
+				{ "Europe/T2", EU::make_T2_calendar_versions() }, // or should it be Europe/EU/TARGET2? or should it be in etcetera?
 
 				{ "Europe/Zurich", Switzerland::make_Zurich_calendar_versions() },
 

@@ -79,7 +79,7 @@ namespace gregorian
 		// - when we do not know when a year was first published, but it is the same as the generated one, it does not need a separate version (see NFP in USA.cpp)
 		// - a suspension (e.g. of a publication) is a version with no future dates and no generated part (see NFP in USA.cpp)
 
-		// how a new version is made from the previous one (see England in UK.cpp; some of the other calendars still have the older layout):
+		// how a new version is made from the previous one (see England in UK.cpp; only Japan still has the older layout):
 		// - the announcements are numbered in their order (0 is before any of them), and the number of a version, a known schedule and a generated schedule
 		//   is the number of the announcement which introduced it: a version uses the latest known and generated schedules up to its own number
 		// - a known schedule is made of a list of dates per year, shared by the versions; a year which has different dates in the known schedules of different versions
