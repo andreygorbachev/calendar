@@ -69,10 +69,6 @@ namespace gregorian
 			};
 
 
-			// part0 - before Juneteenth
-			// part1 - after Juneteenth
-
-
 			// is it better to generate holidays for all dates (including known),
 			// but adjust them from time to time for "unexpected" non-business days, like hurricane?
 
@@ -80,9 +76,16 @@ namespace gregorian
 			namespace Federal
 			{
 
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - Juneteenth, a new rule from 2021 - signed into law on June 17, 2021 (Pub. L. 117-17)
+
+				const auto _2010 = schedule{ // only the last day of 2010 is covered, as New Year's Day 2011 (a Saturday) is observed on it
+					days_period{ 2010y / December / 31d, 2010y / December / 31d },
+					schedule::dates{ 2010y / December / 31d } // New Year's Day
+				};
+
 				const auto _2011 = schedule::dates
 				{
-					2010y / December / 31d, // New Year's Day
 					2011y / January / 17d, // Birthday of Martin Luther King, Jr.
 					2011y / February / 21d, // Washington’s Birthday
 					2011y / May / 30d, // Memorial Day
@@ -232,12 +235,12 @@ namespace gregorian
 					2021y / October / 11d, // Columbus Day
 					2021y / November / 11d, // Veterans Day
 					2021y / November / 25d, // Thanksgiving Day
-					2021y / December / 24d // Christmas Day
+					2021y / December / 24d, // Christmas Day
+					2021y / December / 31d // New Year's Day (January 1, 2022 is a Saturday)
 				};
 
 				const auto _2022 = schedule::dates
 				{
-					2021y / December / 31d, // New Year's Day
 					2022y / January / 17d, // Birthday of Martin Luther King, Jr.
 					2022y / February / 21d, // Washington’s Birthday
 					2022y / May / 30d, // Memorial Day
@@ -322,12 +325,12 @@ namespace gregorian
 					2027y / October / 11d, // Columbus Day
 					2027y / November / 11d, // Veterans Day
 					2027y / November / 25d, // Thanksgiving Day
-					2027y / December / 24d // Christmas Day
+					2027y / December / 24d, // Christmas Day
+					2027y / December / 31d // New Year's Day (January 1, 2028 is a Saturday)
 				};
 
 				const auto _2028 = schedule::dates
 				{
-					2027y / December / 31d, // New Year's Day
 					2028y / January / 17d, // Birthday of Martin Luther King, Jr.
 					2028y / February / 21d, // Washington’s Birthday
 					2028y / May / 29d, // Memorial Day
@@ -370,44 +373,21 @@ namespace gregorian
 					2030y / December / 25d // Christmas Day
 				};
 					
-				static auto _make_known_schedule_part0() -> schedule
+				static auto _make_known_schedule_0() -> schedule // before Juneteenth
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2011.cbegin(), _2011.cend()); // is there a faster way to do this?
-					holidays.insert(_2012.cbegin(), _2012.cend());
-					holidays.insert(_2013.cbegin(), _2013.cend());
-					holidays.insert(_2014.cbegin(), _2014.cend());
-					holidays.insert(_2015.cbegin(), _2015.cend());
-					holidays.insert(_2016.cbegin(), _2016.cend());
-					holidays.insert(_2017.cbegin(), _2017.cend());
-					holidays.insert(_2018.cbegin(), _2018.cend());
-					holidays.insert(_2019.cbegin(), _2019.cend());
-					holidays.insert(_2020.cbegin(), _2020.cend());
-
-					return schedule{
-						days_period{ 2010y / December / 31d, 2020y / LastDayOfDecember }, // we pay attention to 2011y / January / 1d adjusting to 2010y / December / 31d
-						std::move(holidays)
-					};
+					return _2010 + _make_known_schedule({
+						_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020,
+					}); // the later years are not here, as their lists are by the new rule (with Juneteenth)
 				}
 
-				static auto _make_known_schedule_part1() -> schedule
+				static auto _make_known_schedule_1() -> schedule // after Juneteenth
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2021.cbegin(), _2021.cend());
-					holidays.insert(_2022.cbegin(), _2022.cend());
-					holidays.insert(_2023.cbegin(), _2023.cend());
-					holidays.insert(_2024.cbegin(), _2024.cend());
-					holidays.insert(_2025.cbegin(), _2025.cend());
-					holidays.insert(_2026.cbegin(), _2026.cend());
-					holidays.insert(_2027.cbegin(), _2027.cend());
-					holidays.insert(_2028.cbegin(), _2028.cend());
-					holidays.insert(_2029.cbegin(), _2029.cend());
-					holidays.insert(_2030.cbegin(), _2030.cend());
-
-					return schedule{
-						days_period{ 2021y / January / 1d, 2030y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _2010 + _make_known_schedule({
+						_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021, _2022, _2023, _2024, _2025, _2026, _2027, _2028, _2029,
+						_2030,
+					});
 				}
 
 				// from the same documentation:
@@ -425,7 +405,7 @@ namespace gregorian
 				// https ://www.opm.gov/policy-data-oversight/pay-leave/work-schedules/fact-sheets/Federal-Holidays-In-Lieu-Of-Determination.
 
 
-				static auto _make_generated_schedule_part0() -> schedule
+				static auto _make_generated_schedule_0() -> schedule // before Juneteenth
 				{
 					const auto rules = annual_holiday_storage{
 						&NewYearsDay,
@@ -454,7 +434,7 @@ namespace gregorian
 					return cal.get_schedule();
 				}
 
-				static auto _make_generated_schedule_part1() -> schedule
+				static auto _make_generated_schedule_1() -> schedule // after Juneteenth
 				{
 					const auto rules = annual_holiday_storage{
 						&NewYearsDay,
@@ -468,7 +448,7 @@ namespace gregorian
 						&_VeteransDay,
 						&_ThanksgivingDay,
 						&ChristmasDay
-					}; // we can make it from part0
+					}; // we can make it from 0
 
 					const auto s = make_holiday_schedule(
 						util::years_period{ 2031y, Epoch.get_until().year() },
@@ -490,38 +470,30 @@ namespace gregorian
 			namespace Washington_DC_Federal
 			{
 
-				static auto _make_known_schedule_part0() -> schedule
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - Juneteenth (as for Federal above)
+
+				static auto _make_known_schedule_0() -> schedule // before Juneteenth
 				{
-					auto holidays = schedule::dates{
+					const auto inauguration_days = schedule::dates{ // observed
 						2013y / January / 21d,
-
-						2017y / January / 20d
+						2017y / January / 20d,
 					};
 
-					const auto s = schedule{
-						days_period{ 2010y / December / 31d, 2020y / LastDayOfDecember }, // we pay attention to 2011y / January / 1d adjusting to 2010y / December / 31d
-						std::move(holidays)
-					};
-
-					return Federal::_make_known_schedule_part0() | s;
+					return Federal::_make_known_schedule_0() | schedule{ inauguration_days };
 				}
 
-				static auto _make_known_schedule_part1() -> schedule
+				static auto _make_known_schedule_1() -> schedule // after Juneteenth
 				{
-					auto holidays = schedule::dates{
+					const auto inauguration_days = schedule::dates{ // observed
+						2013y / January / 21d,
+						2017y / January / 20d,
 						2021y / January / 20d,
-
 						2025y / January / 20d,
-
 						2029y / January / 19d,
 					};
 
-					const auto s = schedule{
-						days_period{ 2021y / January / 1d, 2030y / LastDayOfDecember },
-						std::move(holidays)
-					};
-
-					return Federal::_make_known_schedule_part1() | s;
+					return Federal::_make_known_schedule_1() | schedule{ inauguration_days };
 				}
 
 				// from the same documentation:
@@ -533,7 +505,7 @@ namespace gregorian
 
 
 				// I think we might need a Sunday-to-Monday rule for InaugurationDay
-				static auto _make_generated_schedule_part0() -> schedule
+				static auto _make_generated_schedule_0() -> schedule // before Juneteenth
 				{
 					const auto rules = annual_holiday_storage{
 						&NewYearsDay,
@@ -563,7 +535,7 @@ namespace gregorian
 					return cal.get_schedule();
 				}
 
-				static auto _make_generated_schedule_part1() -> schedule
+				static auto _make_generated_schedule_1() -> schedule // after Juneteenth
 				{
 					const auto rules = annual_holiday_storage{
 						&NewYearsDay,
@@ -578,7 +550,7 @@ namespace gregorian
 						&_VeteransDay,
 						&_ThanksgivingDay,
 						&ChristmasDay
-					}; // we can make it from part0
+					}; // we can make it from 0
 
 					const auto s = make_holiday_schedule(
 						util::years_period{ 2031y, Epoch.get_until().year() },
@@ -641,6 +613,9 @@ namespace gregorian
 			// or both, e.g. an FpML alias for each calendar - see the naming conventions in static_data.h)
 			namespace FRBNY
 			{
+
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - Juneteenth (as for Federal above)
 
 				// Saturday holidays are not moved (the Banks are open the Friday before), Sunday holidays move to the following Monday (SundayFollowing)
 
@@ -1147,58 +1122,26 @@ namespace gregorian
 				};
 
 
-				static auto _make_known_schedule_part0() -> schedule
+				static auto _make_known_schedule_0() -> schedule // before Juneteenth
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2000.cbegin(), _2000.cend());
-					holidays.insert(_2001.cbegin(), _2001.cend());
-					holidays.insert(_2002.cbegin(), _2002.cend());
-					holidays.insert(_2003.cbegin(), _2003.cend());
-					holidays.insert(_2004.cbegin(), _2004.cend());
-					holidays.insert(_2005.cbegin(), _2005.cend());
-					holidays.insert(_2006.cbegin(), _2006.cend());
-					holidays.insert(_2007.cbegin(), _2007.cend());
-					holidays.insert(_2008.cbegin(), _2008.cend());
-					holidays.insert(_2009.cbegin(), _2009.cend());
-					holidays.insert(_2010.cbegin(), _2010.cend());
-					holidays.insert(_2011.cbegin(), _2011.cend());
-					holidays.insert(_2012.cbegin(), _2012.cend());
-					holidays.insert(_2013.cbegin(), _2013.cend());
-					holidays.insert(_2014.cbegin(), _2014.cend());
-					holidays.insert(_2015.cbegin(), _2015.cend());
-					holidays.insert(_2016.cbegin(), _2016.cend());
-					holidays.insert(_2017.cbegin(), _2017.cend());
-					holidays.insert(_2018.cbegin(), _2018.cend());
-					holidays.insert(_2019.cbegin(), _2019.cend());
-					holidays.insert(_2020.cbegin(), _2020.cend());
-
-					return schedule{
-						days_period{ 2000y / FirstDayOfJanuary, 2020y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020,
+					}); // the later years are not here, as their lists are by the new rule (with Juneteenth)
 				}
 
-				static auto _make_known_schedule_part1() -> schedule
+				static auto _make_known_schedule_1() -> schedule // after Juneteenth
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2021.cbegin(), _2021.cend());
-					holidays.insert(_2022.cbegin(), _2022.cend());
-					holidays.insert(_2023.cbegin(), _2023.cend());
-					holidays.insert(_2024.cbegin(), _2024.cend());
-					holidays.insert(_2025.cbegin(), _2025.cend());
-					holidays.insert(_2026.cbegin(), _2026.cend());
-					holidays.insert(_2027.cbegin(), _2027.cend());
-					holidays.insert(_2028.cbegin(), _2028.cend());
-					holidays.insert(_2029.cbegin(), _2029.cend());
-					holidays.insert(_2030.cbegin(), _2030.cend());
-
-					return schedule{
-						days_period{ 2021y / FirstDayOfJanuary, 2030y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021, _2022, _2023, _2024, _2025, _2026, _2027, _2028, _2029,
+						_2030,
+					});
 				}
 
-				static auto _make_generated_schedule_part0() -> schedule
+				static auto _make_generated_schedule_0() -> schedule // before Juneteenth
 				{
 					const auto rules = annual_holiday_storage{
 						&NewYearsDay,
@@ -1227,7 +1170,7 @@ namespace gregorian
 					return cal.get_schedule();
 				}
 
-				static auto _make_generated_schedule_part1() -> schedule
+				static auto _make_generated_schedule_1() -> schedule // after Juneteenth
 				{
 					const auto rules = annual_holiday_storage{
 						&NewYearsDay,
@@ -1287,6 +1230,9 @@ namespace gregorian
 			// - the known part starts in 2000, as America/FRBNY
 			namespace New_York
 			{
+
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - Juneteenth, a new rule from 2021 - signed into law on October 14, 2020 (chapter 249 of the laws of 2020, see above)
 
 				const auto _LincolnsBirthday = named_holiday{ February / 12d };
 				const auto _FlagDay = weekday_indexed_holiday{ June / Sunday[2] };
@@ -1922,55 +1868,23 @@ namespace gregorian
 				};
 
 
-				static auto _make_known_schedule_part0() -> schedule
+				static auto _make_known_schedule_0() -> schedule // before Juneteenth
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2000.cbegin(), _2000.cend());
-					holidays.insert(_2001.cbegin(), _2001.cend());
-					holidays.insert(_2002.cbegin(), _2002.cend());
-					holidays.insert(_2003.cbegin(), _2003.cend());
-					holidays.insert(_2004.cbegin(), _2004.cend());
-					holidays.insert(_2005.cbegin(), _2005.cend());
-					holidays.insert(_2006.cbegin(), _2006.cend());
-					holidays.insert(_2007.cbegin(), _2007.cend());
-					holidays.insert(_2008.cbegin(), _2008.cend());
-					holidays.insert(_2009.cbegin(), _2009.cend());
-					holidays.insert(_2010.cbegin(), _2010.cend());
-					holidays.insert(_2011.cbegin(), _2011.cend());
-					holidays.insert(_2012.cbegin(), _2012.cend());
-					holidays.insert(_2013.cbegin(), _2013.cend());
-					holidays.insert(_2014.cbegin(), _2014.cend());
-					holidays.insert(_2015.cbegin(), _2015.cend());
-					holidays.insert(_2016.cbegin(), _2016.cend());
-					holidays.insert(_2017.cbegin(), _2017.cend());
-					holidays.insert(_2018.cbegin(), _2018.cend());
-					holidays.insert(_2019.cbegin(), _2019.cend());
-					holidays.insert(_2020.cbegin(), _2020.cend());
-
-					return schedule{
-						days_period{ 2000y / FirstDayOfJanuary, 2020y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020,
+					}); // the later years are not here, as their lists are by the new rule (with Juneteenth)
 				}
 
-				static auto _make_known_schedule_part1() -> schedule
+				static auto _make_known_schedule_1() -> schedule // after Juneteenth
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2021.cbegin(), _2021.cend());
-					holidays.insert(_2022.cbegin(), _2022.cend());
-					holidays.insert(_2023.cbegin(), _2023.cend());
-					holidays.insert(_2024.cbegin(), _2024.cend());
-					holidays.insert(_2025.cbegin(), _2025.cend());
-					holidays.insert(_2026.cbegin(), _2026.cend());
-					holidays.insert(_2027.cbegin(), _2027.cend());
-					holidays.insert(_2028.cbegin(), _2028.cend());
-					holidays.insert(_2029.cbegin(), _2029.cend());
-					holidays.insert(_2030.cbegin(), _2030.cend());
-
-					return schedule{
-						days_period{ 2021y / FirstDayOfJanuary, 2030y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
+						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021, _2022, _2023, _2024, _2025, _2026, _2027, _2028, _2029,
+						_2030,
+					});
 				}
 
 				static auto _make_generated_schedule(util::years_period period, bool with_Juneteenth) -> schedule
@@ -2013,11 +1927,29 @@ namespace gregorian
 					return s1 | cal1.get_schedule() | s2;
 				}
 
+				static auto _make_generated_schedule_0() -> schedule // before Juneteenth
+				{
+					return _make_generated_schedule(util::years_period{ 2021y, Epoch.get_until().year() }, false);
+				}
+
+				static auto _make_generated_schedule_1() -> schedule // after Juneteenth
+				{
+					return _make_generated_schedule(util::years_period{ 2031y, Epoch.get_until().year() }, true);
+				}
+
 			}
 
 
 			namespace SIFMA
 			{
+
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - Hurricane Sandy (_2012b), a one-off - October 29, 2012
+				// 2 - the first 2015 recommendations, with a full close on Good Friday (_2015a) - known by January 2, 2014
+				// 3 - the changed 2015 recommendations, with a noon early close on Good Friday (_2015b), as the rules give - known by December 23, 2014
+				// 4 - the National Day of Mourning for President George H.W. Bush (_2018b), a one-off - December 1, 2018
+				// 5 - Juneteenth, a new rule from 2022 (_2022b and the later years) - July 14, 2021
+				// (see make_SIFMA_calendar_versions for the sources)
 
 				const auto _2012a = schedule::dates
 				{
@@ -2481,127 +2413,54 @@ namespace gregorian
 				};
 
 
-				static auto _make_known_schedule_part0a() -> schedule
+				static auto _make_known_schedule_0() -> schedule // before the announcements
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2012a.cbegin(), _2012a.cend());
-
-					return schedule{
-						days_period{ 2012y / FirstDayOfJanuary, 2012y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012a,
+					});
 				}
 
-				static auto _make_known_schedule_part0b() -> schedule
+				static auto _make_known_schedule_1() -> schedule // after Hurricane Sandy
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2012b.cbegin(), _2012b.cend());
-
-					return schedule{
-						days_period{ 2012y / FirstDayOfJanuary, 2012y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012b, _2013, _2014, _2015b, _2016, _2017, _2018a,
+					}); // _2015b, as before SIFMA published its 2015 recommendations it is the same as the rules give (see _2015b)
 				}
 
-				static auto _make_known_schedule_part1a() -> schedule
+				static auto _make_known_schedule_2() -> schedule // after the first 2015 recommendations
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2013.cbegin(), _2013.cend());
-					holidays.insert(_2014.cbegin(), _2014.cend());
-					holidays.insert(_2015b.cbegin(), _2015b.cend()); // before SIFMA published its 2015 recommendations: the same as the rules give (see _2015b)
-					holidays.insert(_2016.cbegin(), _2016.cend());
-					holidays.insert(_2017.cbegin(), _2017.cend());
-					holidays.insert(_2018a.cbegin(), _2018a.cend());
-
-					return schedule{
-						days_period{ 2013y / FirstDayOfJanuary, 2018y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012b, _2013, _2014, _2015a, _2016, _2017, _2018a,
+					});
 				}
 
-				static auto _make_known_schedule_part1b() -> schedule
+				static auto _make_known_schedule_3() -> schedule // after the changed 2015 recommendations
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2013.cbegin(), _2013.cend());
-					holidays.insert(_2014.cbegin(), _2014.cend());
-					holidays.insert(_2015a.cbegin(), _2015a.cend());
-					holidays.insert(_2016.cbegin(), _2016.cend());
-					holidays.insert(_2017.cbegin(), _2017.cend());
-					holidays.insert(_2018a.cbegin(), _2018a.cend());
-
-					return schedule{
-						days_period{ 2013y / FirstDayOfJanuary, 2018y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012b, _2013, _2014, _2015b, _2016, _2017, _2018a,
+					}); // the same as 1
 				}
 
-				static auto _make_known_schedule_part1c() -> schedule
+				static auto _make_known_schedule_4() -> schedule // after the National Day of Mourning for President George H.W. Bush
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2013.cbegin(), _2013.cend());
-					holidays.insert(_2014.cbegin(), _2014.cend());
-					holidays.insert(_2015b.cbegin(), _2015b.cend());
-					holidays.insert(_2016.cbegin(), _2016.cend());
-					holidays.insert(_2017.cbegin(), _2017.cend());
-					holidays.insert(_2018b.cbegin(), _2018b.cend());
-
-					return schedule{
-						days_period{ 2013y / FirstDayOfJanuary, 2018y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012b, _2013, _2014, _2015b, _2016, _2017, _2018b, _2019,
+						_2020, _2021, _2022a,
+					});
 				}
 
-				static auto _make_known_schedule_part2a() -> schedule
+				static auto _make_known_schedule_5() -> schedule // after Juneteenth
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2019.cbegin(), _2019.cend());
-					holidays.insert(_2020.cbegin(), _2020.cend());
-					holidays.insert(_2021.cbegin(), _2021.cend());
-					holidays.insert(_2022a.cbegin(), _2022a.cend());
-
-					return schedule{
-						days_period{ 2019y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
-				static auto _make_known_schedule_part2b() -> schedule
-				{
-
-					auto holidays = schedule::dates{};
-					holidays.insert(_2019.cbegin(), _2019.cend());
-					holidays.insert(_2020.cbegin(), _2020.cend());
-					holidays.insert(_2021.cbegin(), _2021.cend());
-					holidays.insert(_2022b.cbegin(), _2022b.cend());
-
-					return schedule{
-						days_period{ 2019y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
-				static auto _make_known_schedule_part3() -> schedule
-				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2023.cbegin(), _2023.cend());
-					holidays.insert(_2024.cbegin(), _2024.cend());
-					holidays.insert(_2025.cbegin(), _2025.cend());
-					holidays.insert(_2026.cbegin(), _2026.cend());
-					holidays.insert(_2027.cbegin(), _2027.cend());
-					holidays.insert(_2028.cbegin(), _2028.cend());
-
-					return schedule{
-						days_period{ 2023y / January / 1d, 2028y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012b, _2013, _2014, _2015b, _2016, _2017, _2018b, _2019,
+						_2020, _2021, _2022b, _2023, _2024, _2025, _2026, _2027, _2028,
+					});
 				}
 
 
 				// is there a way to forecast when full days are demoted to half days?
-				static auto _make_generated_schedule_part0() -> schedule
+				static auto _make_generated_schedule(util::years_period p, bool with_Juneteenth) -> schedule
 				{
-					const auto p = util::years_period{ 2013y, Epoch.get_until().year() };
-
 					const auto rules0 = annual_holiday_storage{
 						&NewYearsDay,
 						&_MartinLutherKing, // Martin Luther King Day
@@ -2631,10 +2490,12 @@ namespace gregorian
 					cal0.substitute(Following);
 
 					// here we do not follow K.8 calendar (sometimes we'll have a K.8 business day, but not a business day in SIFMA)
-					const auto rules1 = annual_holiday_storage{
+					auto rules1 = annual_holiday_storage{
 						&_IndependenceDay, // U.S. Independence Day
 						&ChristmasDay
 					};
+					if (with_Juneteenth)
+						rules1.push_back(&_Juneteenth);
 
 					auto s1 = make_holiday_schedule(p, rules1);
 
@@ -2646,147 +2507,15 @@ namespace gregorian
 					return cal.get_schedule();
 				}
 
-				static auto _make_generated_schedule_part1() -> schedule
+				// (the period is a parameter, as the versions have different known years)
+				static auto _make_generated_schedule_0(util::years_period period) -> schedule // before Juneteenth
 				{
-					const auto p = util::years_period{ 2019y, Epoch.get_until().year() };
-
-					const auto rules0 = annual_holiday_storage{
-						&NewYearsDay,
-						&_MartinLutherKing, // Martin Luther King Day
-						&_Washington, // Presidents Day
-						&_MemorialDay,
-						&_LaborDay,
-						&_ColumbusDay,
-						&_VeteransDay,
-						&_ThanksgivingDay
-					};
-
-					// Good Friday is a full close, apart from the years when the Employment Situation (NFP) is released on it,
-					// when SIFMA recommends an early close at noon instead (so the day is a business day, see static_data.h):
-					// "Good Friday, which is normally a full market close, is sometimes changed to a recommended open with an early close of noon
-					// if the Bureau of Labor Statistics is scheduled to release monthly non-farm payroll numbers"
-					// (https://www.sifma.org/news/blog/closing-time, 23 May 2013; also each Good Friday release, e.g. 9 March 2015, 17 March 2021, 23 March 2023,
-					// "Consistent with past practice, SIFMA is making an early close, rather than a full close, recommendation due to the scheduled release ...")
-					// (only the release for March can fall on Good Friday - it is the first or second Friday of April -, and neither day is a federal holiday,
-					// so the federal adjustment of the release date does not matter here; the next such years are 2034 and 2037)
-					// (America/SOFR has no such exception: the New York Fed does not publish SOFR on Good Friday, as the repo market observes the holiday)
-					const auto good_friday = make_holiday_schedule(p, annual_holiday_storage{ &GoodFriday });
-					const auto march_employment_situation = make_holiday_schedule(p, annual_holiday_storage{ &_EmploymentSituationAprilRelease });
-
-					auto s0 = make_holiday_schedule(p, rules0) | (good_friday & ~march_employment_situation);
-
-					auto cal0 = calendar{ SundayWeekend, std::move(s0) };
-					cal0.substitute(Following);
-
-					const auto rules1 = annual_holiday_storage{
-						&_IndependenceDay, // U.S. Independence Day
-						&ChristmasDay
-					};
-
-					auto s1 = make_holiday_schedule(p, rules1);
-
-					auto cal1 = calendar{ SaturdaySundayWeekend, std::move(s1) };
-					cal1.substitute(Nearest);
-
-					const auto cal = cal0 | cal1;
-
-					return cal.get_schedule();
+					return _make_generated_schedule(period, false);
 				}
 
-				static auto _make_generated_schedule_part2() -> schedule
+				static auto _make_generated_schedule_5() -> schedule // after Juneteenth
 				{
-					const auto p = util::years_period{ 2023y, Epoch.get_until().year() };
-
-					const auto rules0 = annual_holiday_storage{
-						&NewYearsDay,
-						&_MartinLutherKing, // Martin Luther King Day
-						&_Washington, // Presidents Day
-						&_MemorialDay,
-						&_LaborDay,
-						&_ColumbusDay,
-						&_VeteransDay,
-						&_ThanksgivingDay
-					};
-
-					// Good Friday is a full close, apart from the years when the Employment Situation (NFP) is released on it,
-					// when SIFMA recommends an early close at noon instead (so the day is a business day, see static_data.h):
-					// "Good Friday, which is normally a full market close, is sometimes changed to a recommended open with an early close of noon
-					// if the Bureau of Labor Statistics is scheduled to release monthly non-farm payroll numbers"
-					// (https://www.sifma.org/news/blog/closing-time, 23 May 2013; also each Good Friday release, e.g. 9 March 2015, 17 March 2021, 23 March 2023,
-					// "Consistent with past practice, SIFMA is making an early close, rather than a full close, recommendation due to the scheduled release ...")
-					// (only the release for March can fall on Good Friday - it is the first or second Friday of April -, and neither day is a federal holiday,
-					// so the federal adjustment of the release date does not matter here; the next such years are 2034 and 2037)
-					// (America/SOFR has no such exception: the New York Fed does not publish SOFR on Good Friday, as the repo market observes the holiday)
-					const auto good_friday = make_holiday_schedule(p, annual_holiday_storage{ &GoodFriday });
-					const auto march_employment_situation = make_holiday_schedule(p, annual_holiday_storage{ &_EmploymentSituationAprilRelease });
-
-					auto s0 = make_holiday_schedule(p, rules0) | (good_friday & ~march_employment_situation);
-
-					auto cal0 = calendar{ SundayWeekend, std::move(s0) };
-					cal0.substitute(Following);
-
-					const auto rules1 = annual_holiday_storage{
-						&_IndependenceDay, // U.S. Independence Day
-						&ChristmasDay
-					};
-
-					auto s1 = make_holiday_schedule(p, rules1);
-
-					auto cal1 = calendar{ SaturdaySundayWeekend, std::move(s1) };
-					cal1.substitute(Nearest);
-
-					const auto cal = cal0 | cal1;
-
-					return cal.get_schedule();
-				}
-
-				static auto _make_generated_schedule_part3() -> schedule
-				{
-//					const auto p = util::years_period{ 2028y, Epoch.get_until().year() };
-					const auto p = util::years_period{ 2029y, Epoch.get_until().year() };
-
-					const auto rules0 = annual_holiday_storage{
-						&NewYearsDay,
-						&_MartinLutherKing, // Martin Luther King Day
-						&_Washington, // Presidents Day
-						&_MemorialDay,
-						&_LaborDay,
-						&_ColumbusDay,
-						&_VeteransDay,
-						&_ThanksgivingDay
-					};
-
-					// Good Friday is a full close, apart from the years when the Employment Situation (NFP) is released on it,
-					// when SIFMA recommends an early close at noon instead (so the day is a business day, see static_data.h):
-					// "Good Friday, which is normally a full market close, is sometimes changed to a recommended open with an early close of noon
-					// if the Bureau of Labor Statistics is scheduled to release monthly non-farm payroll numbers"
-					// (https://www.sifma.org/news/blog/closing-time, 23 May 2013; also each Good Friday release, e.g. 9 March 2015, 17 March 2021, 23 March 2023,
-					// "Consistent with past practice, SIFMA is making an early close, rather than a full close, recommendation due to the scheduled release ...")
-					// (only the release for March can fall on Good Friday - it is the first or second Friday of April -, and neither day is a federal holiday,
-					// so the federal adjustment of the release date does not matter here; the next such years are 2034 and 2037)
-					// (America/SOFR has no such exception: the New York Fed does not publish SOFR on Good Friday, as the repo market observes the holiday)
-					const auto good_friday = make_holiday_schedule(p, annual_holiday_storage{ &GoodFriday });
-					const auto march_employment_situation = make_holiday_schedule(p, annual_holiday_storage{ &_EmploymentSituationAprilRelease });
-
-					auto s0 = make_holiday_schedule(p, rules0) | (good_friday & ~march_employment_situation);
-
-					auto cal0 = calendar{ SundayWeekend, std::move(s0) };
-					cal0.substitute(Following);
-
-					const auto rules1 = annual_holiday_storage{
-						&_Juneteenth,
-						&_IndependenceDay, // U.S. Independence Day
-						&ChristmasDay
-					};
-
-					auto s1 = make_holiday_schedule(p, rules1);
-
-					auto cal1 = calendar{ SaturdaySundayWeekend, std::move(s1) };
-					cal1.substitute(Nearest);
-
-					const auto cal = cal0 | cal1;
-
-					return cal.get_schedule();
+					return _make_generated_schedule(util::years_period{ 2029y, Epoch.get_until().year() }, true);
 				}
 
 			}
@@ -2794,6 +2523,10 @@ namespace gregorian
 
 			namespace NFP
 			{
+
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 to 7 - the publication is suspended or resumed, or some releases are rescheduled, because of the government shutdowns
+				//          of October 2013 (1 and 2), October 2025 (3 to 5) and 2026 (6 and 7) - see make_NFP_calendar_versions for the dates and the sources
 
 				// https://www.bls.gov/bls/news-release/empsit.htm (archived news releases)
 				// https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm
@@ -3122,78 +2855,68 @@ namespace gregorian
 				};
 
 
-				static auto _make_known_schedule(
-					const year& from,
-					const year& until,
-					std::initializer_list<schedule::dates> years
-				) -> schedule
+				static auto _make_known_schedule_0() -> schedule // before the announcements
 				{
-					auto holidays = schedule::dates{};
-					for (const auto& y : years)
-						holidays.insert(y.cbegin(), y.cend());
-
-					return schedule{
-						days_period{ from / FirstDayOfJanuary, until / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012,
+					});
 				}
 
-				static auto _make_known_schedule_part0() -> schedule
+				static auto _make_known_schedule_1() -> schedule // after the October 2013 government shutdown started, the publication is suspended
 				{
-					return _make_known_schedule(2012y, 2012y, { _2012 });
+					return _make_known_schedule({
+						_2012, _2013b,
+					});
 				}
 
-				static auto _make_known_schedule_part1a() -> schedule // government shutdown
+				static auto _make_known_schedule_2() -> schedule // after it ended
 				{
-					return _make_known_schedule(2013y, 2013y, { _2013b });
+					return _make_known_schedule({
+						_2012, _2013c,
+					});
 				}
 
-				static auto _make_known_schedule_part1b() -> schedule
+				static auto _make_known_schedule_3() -> schedule // after the October 2025 government shutdown started, the publication is suspended
 				{
-					return _make_known_schedule(2013y, 2013y, { _2013c });
+					return _make_known_schedule({
+						_2012, _2013c, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021, _2022, _2023, _2024, _2025b,
+					});
 				}
 
-				static auto _make_known_schedule_part2() -> schedule
+				static auto _make_known_schedule_4() -> schedule // after the September 2025 release was rescheduled
 				{
-					return _make_known_schedule(2014y, 2024y, { _2014, _2015, _2016, _2017, _2018, _2019, _2020, _2021, _2022, _2023, _2024 });
+					return _make_known_schedule({
+						_2012, _2013c, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021, _2022, _2023, _2024, _2025c, _2026a,
+					});
 				}
 
-				static auto _make_known_schedule_part3a() -> schedule // government shutdown
+				static auto _make_known_schedule_5() -> schedule // after the October and November 2025 releases were rescheduled
 				{
-					return _make_known_schedule(2025y, 2025y, { _2025b });
+					return _make_known_schedule({
+						_2012, _2013c, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021, _2022, _2023, _2024, _2025d, _2026a,
+					});
 				}
 
-				static auto _make_known_schedule_part3b() -> schedule
+				static auto _make_known_schedule_6() -> schedule // after the 2026 government shutdown started, the publication is suspended
 				{
-					return _make_known_schedule(2025y, 2025y, { _2025c });
+					return _make_known_schedule({
+						_2012, _2013c, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021, _2022, _2023, _2024, _2025d, _2026b,
+					});
 				}
 
-				static auto _make_known_schedule_part3c() -> schedule
+				static auto _make_known_schedule_7() -> schedule // after it ended
 				{
-					return _make_known_schedule(2025y, 2025y, { _2025d });
+					return _make_known_schedule({
+						_2012, _2013c, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021, _2022, _2023, _2024, _2025d, _2026c, _2027,
+					});
 				}
 
-				static auto _make_known_schedule_part4a() -> schedule
-				{
-					return _make_known_schedule(2026y, 2026y, { _2026a });
-				}
-
-				static auto _make_known_schedule_part4b() -> schedule // government shutdown
-				{
-					return _make_known_schedule(2026y, 2026y, { _2026b });
-				}
-
-				static auto _make_known_schedule_part4c() -> schedule
-				{
-					return _make_known_schedule(2026y, 2026y, { _2026c });
-				}
-
-				static auto _make_known_schedule_part5() -> schedule
-				{
-					return _make_known_schedule(2027y, 2027y, { _2027 });
-				}
-
-				static auto _make_generated_schedule(const years_period& period) -> schedule
+				static auto _make_generated_schedule_0(const years_period& period) -> schedule // used by all the versions with a generated schedule, as the rules did not change
 				{
 					const auto s = make_holiday_schedule(
 						period,
@@ -3217,6 +2940,12 @@ namespace gregorian
 
 			namespace SOFR
 			{
+
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - Hurricane Sandy (_2012b), a one-off - October 29, 2012
+				// 2 - the National Day of Mourning for President George H.W. Bush (_2018b), a one-off - December 1, 2018
+				// 3 - Juneteenth, a new rule from 2022 (_2022b and the later years) - July 14, 2021
+				// (see make_SOFR_calendar_versions for the sources)
 
 				const auto _2012a = schedule::dates
 				{
@@ -3639,110 +3368,40 @@ namespace gregorian
 
 				// these at the moment are just a copy of SIFMA dates (with some Good Friday differences as SOFR history shows)
 				// can we use a common source somehow to prevent copy/paste?
-				static auto _make_known_schedule_part0a() -> schedule
+				static auto _make_known_schedule_0() -> schedule // before the announcements
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2012a.cbegin(), _2012a.cend());
-
-					return schedule{
-						days_period{ 2012y / FirstDayOfJanuary, 2012y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012a,
+					});
 				}
 
-				static auto _make_known_schedule_part0b() -> schedule
+				static auto _make_known_schedule_1() -> schedule // after Hurricane Sandy
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2012b.cbegin(), _2012b.cend());
-
-					return schedule{
-						days_period{ 2012y / FirstDayOfJanuary, 2012y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012b, _2013, _2014, _2015, _2016, _2017, _2018a,
+					});
 				}
 
-				static auto _make_known_schedule_part1a() -> schedule
+				static auto _make_known_schedule_2() -> schedule // after the National Day of Mourning for President George H.W. Bush
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2013.cbegin(), _2013.cend());
-					holidays.insert(_2014.cbegin(), _2014.cend());
-					holidays.insert(_2015.cbegin(), _2015.cend());
-					holidays.insert(_2016.cbegin(), _2016.cend());
-					holidays.insert(_2017.cbegin(), _2017.cend());
-					holidays.insert(_2018a.cbegin(), _2018a.cend());
-
-					return schedule{
-						days_period{ 2013y / FirstDayOfJanuary, 2018y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012b, _2013, _2014, _2015, _2016, _2017, _2018b, _2019,
+						_2020, _2021, _2022a,
+					});
 				}
 
-				static auto _make_known_schedule_part1b() -> schedule
+				static auto _make_known_schedule_3() -> schedule // after Juneteenth
 				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2013.cbegin(), _2013.cend());
-					holidays.insert(_2014.cbegin(), _2014.cend());
-					holidays.insert(_2015.cbegin(), _2015.cend());
-					holidays.insert(_2016.cbegin(), _2016.cend());
-					holidays.insert(_2017.cbegin(), _2017.cend());
-					holidays.insert(_2018b.cbegin(), _2018b.cend());
-
-					return schedule{
-						days_period{ 2013y / FirstDayOfJanuary, 2018y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
-				static auto _make_known_schedule_part2a() -> schedule
-				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2019.cbegin(), _2019.cend());
-					holidays.insert(_2020.cbegin(), _2020.cend());
-					holidays.insert(_2021.cbegin(), _2021.cend());
-					holidays.insert(_2022a.cbegin(), _2022a.cend());
-
-					return schedule{
-						days_period{ 2019y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
-				static auto _make_known_schedule_part2b() -> schedule
-				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2019.cbegin(), _2019.cend());
-					holidays.insert(_2020.cbegin(), _2020.cend());
-					holidays.insert(_2021.cbegin(), _2021.cend());
-					holidays.insert(_2022b.cbegin(), _2022b.cend());
-
-					return schedule{
-						days_period{ 2019y / FirstDayOfJanuary, 2022y / LastDayOfDecember },
-						std::move(holidays)
-					};
-				}
-
-				static auto _make_known_schedule_part3() -> schedule
-				{
-					auto holidays = schedule::dates{};
-					holidays.insert(_2023.cbegin(), _2023.cend());
-					holidays.insert(_2024.cbegin(), _2024.cend());
-					holidays.insert(_2025.cbegin(), _2025.cend());
-					holidays.insert(_2026.cbegin(), _2026.cend());
-					holidays.insert(_2027.cbegin(), _2027.cend());
-					holidays.insert(_2028.cbegin(), _2028.cend());
-
-					return schedule{
-						days_period{ 2023y / January / 1d, 2028y / LastDayOfDecember },
-						std::move(holidays)
-					};
+					return _make_known_schedule({
+						_2012b, _2013, _2014, _2015, _2016, _2017, _2018b, _2019,
+						_2020, _2021, _2022b, _2023, _2024, _2025, _2026, _2027, _2028,
+					});
 				}
 
 
 				// is there a way to forecast when full days are demoted to half days?
-				static auto _make_generated_schedule_part0() -> schedule
+				static auto _make_generated_schedule(util::years_period p, bool with_Juneteenth) -> schedule
 				{
-					const auto p = util::years_period{ 2013y, Epoch.get_until().year() };
-
 					const auto rules0 = annual_holiday_storage{
 						&NewYearsDay,
 						&_MartinLutherKing, // Martin Luther King Day
@@ -3761,10 +3420,12 @@ namespace gregorian
 					cal0.substitute(Following);
 
 					// here we do not follow K.8 calendar (sometimes we'll have a K.8 business day, but not a business day in SIFMA)
-					const auto rules1 = annual_holiday_storage{
+					auto rules1 = annual_holiday_storage{
 						&_IndependenceDay, // U.S. Independence Day
 						&ChristmasDay
 					};
+					if (with_Juneteenth)
+						rules1.push_back(&_Juneteenth);
 
 					auto s1 = make_holiday_schedule(p, rules1);
 
@@ -3776,114 +3437,15 @@ namespace gregorian
 					return cal.get_schedule();
 				}
 
-				static auto _make_generated_schedule_part1() -> schedule
+				// (the period is a parameter, as the versions have different known years)
+				static auto _make_generated_schedule_0(util::years_period period) -> schedule // before Juneteenth
 				{
-					const auto p = util::years_period{ 2019y, Epoch.get_until().year() };
-
-					const auto rules0 = annual_holiday_storage{
-						&NewYearsDay,
-						&_MartinLutherKing, // Martin Luther King Day
-						&_Washington, // Presidents Day
-						&GoodFriday,
-						&_MemorialDay,
-						&_LaborDay,
-						&_ColumbusDay,
-						&_VeteransDay,
-						&_ThanksgivingDay
-					};
-
-					auto s0 = make_holiday_schedule(p, rules0);
-
-					auto cal0 = calendar{ SundayWeekend, std::move(s0) };
-					cal0.substitute(Following);
-
-					const auto rules1 = annual_holiday_storage{
-						&_IndependenceDay, // U.S. Independence Day
-						&ChristmasDay
-					};
-
-					auto s1 = make_holiday_schedule(p, rules1);
-
-					auto cal1 = calendar{ SaturdaySundayWeekend, std::move(s1) };
-					cal1.substitute(Nearest);
-
-					const auto cal = cal0 | cal1;
-
-					return cal.get_schedule();
+					return _make_generated_schedule(period, false);
 				}
 
-				static auto _make_generated_schedule_part2() -> schedule
+				static auto _make_generated_schedule_3() -> schedule // after Juneteenth
 				{
-					const auto p = util::years_period{ 2023y, Epoch.get_until().year() };
-
-					const auto rules0 = annual_holiday_storage{
-						&NewYearsDay,
-						&_MartinLutherKing, // Martin Luther King Day
-						&_Washington, // Presidents Day
-						&GoodFriday,
-						&_MemorialDay,
-						&_LaborDay,
-						&_ColumbusDay,
-						&_VeteransDay,
-						&_ThanksgivingDay
-					};
-
-					auto s0 = make_holiday_schedule(p, rules0);
-
-					auto cal0 = calendar{ SundayWeekend, std::move(s0) };
-					cal0.substitute(Following);
-
-					const auto rules1 = annual_holiday_storage{
-						&_IndependenceDay, // U.S. Independence Day
-						&ChristmasDay
-					};
-
-					auto s1 = make_holiday_schedule(p, rules1);
-
-					auto cal1 = calendar{ SaturdaySundayWeekend, std::move(s1) };
-					cal1.substitute(Nearest);
-
-					const auto cal = cal0 | cal1;
-
-					return cal.get_schedule();
-				}
-
-				static auto _make_generated_schedule_part3() -> schedule
-				{
-//					const auto p = util::years_period{ 2028y, Epoch.get_until().year() };
-					const auto p = util::years_period{ 2029y, Epoch.get_until().year() };
-
-					const auto rules0 = annual_holiday_storage{
-						&NewYearsDay,
-						&_MartinLutherKing, // Martin Luther King Day
-						&_Washington, // Presidents Day
-						&GoodFriday,
-						&_MemorialDay,
-						&_LaborDay,
-						&_ColumbusDay,
-						&_VeteransDay,
-						&_ThanksgivingDay
-					};
-
-					auto s0 = make_holiday_schedule(p, rules0);
-
-					auto cal0 = calendar{ SundayWeekend, std::move(s0) };
-					cal0.substitute(Following);
-
-					const auto rules1 = annual_holiday_storage{
-						&_Juneteenth,
-						&_IndependenceDay, // U.S. Independence Day
-						&ChristmasDay
-					};
-
-					auto s1 = make_holiday_schedule(p, rules1);
-
-					auto cal1 = calendar{ SaturdaySundayWeekend, std::move(s1) };
-					cal1.substitute(Nearest);
-
-					const auto cal = cal0 | cal1;
-
-					return cal.get_schedule();
+					return _make_generated_schedule(util::years_period{ 2029y, Epoch.get_until().year() }, true);
 				}
 
 			}
@@ -3901,15 +3463,14 @@ namespace gregorian
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					Federal::_make_known_schedule_part0() +
-					Federal::_make_generated_schedule_part0()
+					Federal::_make_known_schedule_0() +
+					Federal::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					Federal::_make_known_schedule_part0() +
-					Federal::_make_known_schedule_part1() +
-					Federal::_make_generated_schedule_part1()
+					Federal::_make_known_schedule_1() +
+					Federal::_make_generated_schedule_1()
 				};
 
 				return {
@@ -3923,15 +3484,14 @@ namespace gregorian
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					Washington_DC_Federal::_make_known_schedule_part0() +
-					Washington_DC_Federal::_make_generated_schedule_part0()
+					Washington_DC_Federal::_make_known_schedule_0() +
+					Washington_DC_Federal::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					Washington_DC_Federal::_make_known_schedule_part0() +
-					Washington_DC_Federal::_make_known_schedule_part1() +
-					Washington_DC_Federal::_make_generated_schedule_part1()
+					Washington_DC_Federal::_make_known_schedule_1() +
+					Washington_DC_Federal::_make_generated_schedule_1()
 				};
 
 				return {
@@ -3945,15 +3505,14 @@ namespace gregorian
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					FRBNY::_make_known_schedule_part0() +
-					FRBNY::_make_generated_schedule_part0()
+					FRBNY::_make_known_schedule_0() +
+					FRBNY::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					FRBNY::_make_known_schedule_part0() +
-					FRBNY::_make_known_schedule_part1() +
-					FRBNY::_make_generated_schedule_part1()
+					FRBNY::_make_known_schedule_1() +
+					FRBNY::_make_generated_schedule_1()
 				};
 
 				return {
@@ -3968,20 +3527,19 @@ namespace gregorian
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					New_York::_make_known_schedule_part0() +
-					New_York::_make_generated_schedule(util::years_period{ 2021y, Epoch.get_until().year() }, false)
+					New_York::_make_known_schedule_0() +
+					New_York::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					New_York::_make_known_schedule_part0() +
-					New_York::_make_known_schedule_part1() +
-					New_York::_make_generated_schedule(util::years_period{ 2031y, Epoch.get_until().year() }, true)
+					New_York::_make_known_schedule_1() +
+					New_York::_make_generated_schedule_1()
 				};
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-					{ 2020y / October / 14d, std::move(cal1) }, // Juneteenth became a public holiday (chapter 249 of the laws of 2020, in effect immediately)
+					{ 2020y / October / 14d, std::move(cal1) }, // Governor Cuomo signed the bill (chapter 249 of the laws of 2020) on October 14, 2020, and announced it on the same day (https://orleanshub.com/?p=132608 has the press release)
 				};
 			}
 
@@ -4006,56 +3564,48 @@ namespace gregorian
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_part0a() +
-					SIFMA::_make_generated_schedule_part0()
+					SIFMA::_make_known_schedule_0() +
+					SIFMA::_make_generated_schedule_0(util::years_period{ 2013y, Epoch.get_until().year() })
 				};
 
-				auto cal1a = calendar{
+				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_part0b() +
-					SIFMA::_make_known_schedule_part1a() +
-					SIFMA::_make_generated_schedule_part1()
-				};
-
-				auto cal1b = calendar{
-					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_part0b() +
-					SIFMA::_make_known_schedule_part1b() +
-					SIFMA::_make_generated_schedule_part1()
-				};
-
-				auto cal1c = calendar{
-					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_part0b() +
-					SIFMA::_make_known_schedule_part1a() +
-					SIFMA::_make_generated_schedule_part1()
+					SIFMA::_make_known_schedule_1() +
+					SIFMA::_make_generated_schedule_0(util::years_period{ 2019y, Epoch.get_until().year() })
 				};
 
 				auto cal2 = calendar{
 					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_part0b() +
-					SIFMA::_make_known_schedule_part1c() +
-					SIFMA::_make_known_schedule_part2a() +
-					SIFMA::_make_generated_schedule_part2()
+					SIFMA::_make_known_schedule_2() +
+					SIFMA::_make_generated_schedule_0(util::years_period{ 2019y, Epoch.get_until().year() })
 				};
 
 				auto cal3 = calendar{
 					SaturdaySundayWeekend,
-					SIFMA::_make_known_schedule_part0b() +
-					SIFMA::_make_known_schedule_part1c() +
-					SIFMA::_make_known_schedule_part2b() +
-					SIFMA::_make_known_schedule_part3() +
-					SIFMA::_make_generated_schedule_part3()
+					SIFMA::_make_known_schedule_3() +
+					SIFMA::_make_generated_schedule_0(util::years_period{ 2019y, Epoch.get_until().year() })
+				};
+
+				auto cal4 = calendar{
+					SaturdaySundayWeekend,
+					SIFMA::_make_known_schedule_4() +
+					SIFMA::_make_generated_schedule_0(util::years_period{ 2023y, Epoch.get_until().year() })
+				};
+
+				auto cal5 = calendar{
+					SaturdaySundayWeekend,
+					SIFMA::_make_known_schedule_5() +
+					SIFMA::_make_generated_schedule_5()
 				};
 
 				// should we consider Hurricane Sandy, Honor of Former President George H.W.Bush, etc as a separate (unscheduled?) calendar?
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
 
-					{ 2012y / October / 29d, std::move(cal1a) },
+					{ 2012y / October / 29d, std::move(cal1) },
 					// https://www.isda.org/a/uViDE/hurricane-sandy-guidance-oct-29-2012.pdf
 
-					{ 2014y / January / 2d, std::move(cal1b) },
+					{ 2014y / January / 2d, std::move(cal2) },
 					// SIFMA's first 2015 recommendations: a full close on Good Friday, April 3, 2015 (see _2015a), although the rules (and the final recommendation) give a business day
 					// (from the Wayback Machine capture of January 2, 2014, the first one found with the 2015 recommendations;
 					// to be checked: the date of SIFMA's December 2013 release with the 2014 and 2015 recommendations, which would be the date of this version;
@@ -4063,15 +3613,15 @@ namespace gregorian
 					// the full close was on the page for almost a year, changed with the next December recommendations and is in SIFMA's own 1996-2019 compilation,
 					// so it looks like a recommendation corrected later, not an error on the page - if the releases show otherwise, this version should be removed, see static_data.h)
 
-					{ 2014y / December / 23d, std::move(cal1c) },
+					{ 2014y / December / 23d, std::move(cal3) },
 					// Good Friday, April 3, 2015 changed from a full close to a noon early close (see _2015b), as the rules give
 
-					{ 2018y / December / 1d, std::move(cal2) },
+					{ 2018y / December / 1d, std::move(cal4) },
 					// * Press Releases
 					// SIFMA Recommends Full Market Close Wednesday December 5 In Honor of Former President George H.W.Bush
 					// Published on : December 1, 2018
 
-					{ 2021y / July / 14d, std::move(cal3) },
+					{ 2021y / July / 14d, std::move(cal5) },
 					// https://www.sifma.org/news/press-releases/sifma-revises-2022-fixed-income-market-close-recommendations-in-the-u-s-to-include-full-close-for-juneteenth-national-independence-day
 					// * Press Releases
 					// SIFMA Revises 2022 Fixed Income Market Close Recommendations in the U.S. to Include Full Close for Juneteenth National Independence Day
@@ -4104,8 +3654,8 @@ namespace gregorian
 				// the 2013 schedule was known at the latest on December 7, 2012 ("... Friday, January 4, 2013", https://www.bls.gov/news.release/archives/empsit_12072012.htm),
 				// but it is the same as the generated one, so it does not need a separate version
 				const auto NFP_dates0 =
-					NFP::_make_known_schedule_part0() +
-					NFP::_make_generated_schedule(years_period{ 2013y, Epoch.get_until().year() });
+					NFP::_make_known_schedule_0() +
+					NFP::_make_generated_schedule_0(years_period{ 2013y, Epoch.get_until().year() });
 
 				auto cal0 = calendar{ NoWeekend, ~NFP_dates0 };
 
@@ -4114,9 +3664,7 @@ namespace gregorian
 				// (to be decided later: should such a version extend to the end of Epoch with no release dates, i.e. "no releases until further notice",
 				// rather than throwing; applies to all suspended versions)
 
-				const auto NFP_dates1 =
-					NFP::_make_known_schedule_part0() +
-					NFP::_make_known_schedule_part1a(); // we are saying that publication of NFP was stopped indefinitely
+				const auto NFP_dates1 = NFP::_make_known_schedule_1(); // we are saying that publication of NFP was stopped indefinitely
 
 				auto cal1 = calendar{ NoWeekend, ~NFP_dates1 };
 
@@ -4124,17 +3672,12 @@ namespace gregorian
 				// we have not found when the 2014 schedule was first published (it was not on the BLS calendar in February 2013, and it was known by December 6, 2013),
 				// so 2014 onwards is generated here
 				const auto NFP_dates2 =
-					NFP::_make_known_schedule_part0() +
-					NFP::_make_known_schedule_part1b() +
-					NFP::_make_generated_schedule(years_period{ 2014y, Epoch.get_until().year() });
+					NFP::_make_known_schedule_2() +
+					NFP::_make_generated_schedule_0(years_period{ 2014y, Epoch.get_until().year() });
 
 				auto cal2 = calendar{ NoWeekend, ~NFP_dates2 };
 
-				const auto NFP_dates3 =
-					NFP::_make_known_schedule_part0() +
-					NFP::_make_known_schedule_part1b() +
-					NFP::_make_known_schedule_part2() +
-					NFP::_make_known_schedule_part3a(); // we are saying that publication of NFP was stopped indefinitely
+				const auto NFP_dates3 = NFP::_make_known_schedule_3(); // we are saying that publication of NFP was stopped indefinitely
 
 				auto cal3 = calendar{ NoWeekend, ~NFP_dates3 };
 
@@ -4146,44 +3689,26 @@ namespace gregorian
 				// (https://edd.ca.gov/en/about_edd/news_releases_and_announcements/californias-december-2025-labor-market-data-release-on-schedule-for-january-23/),
 				// we think this is about the state data schedule, as the BLS calendar above already had the national 2026 dates
 				const auto NFP_dates4 =
-					NFP::_make_known_schedule_part0() +
-					NFP::_make_known_schedule_part1b() +
-					NFP::_make_known_schedule_part2() +
-					NFP::_make_known_schedule_part3b() +
-					NFP::_make_known_schedule_part4a() +
-					NFP::_make_generated_schedule(years_period{ 2027y, Epoch.get_until().year() });
+					NFP::_make_known_schedule_4() +
+					NFP::_make_generated_schedule_0(years_period{ 2027y, Epoch.get_until().year() });
 
 				auto cal4 = calendar{ NoWeekend, ~NFP_dates4 };
 
 				const auto NFP_dates5 =
-					NFP::_make_known_schedule_part0() +
-					NFP::_make_known_schedule_part1b() +
-					NFP::_make_known_schedule_part2() +
-					NFP::_make_known_schedule_part3c() +
-					NFP::_make_known_schedule_part4a() +
-					NFP::_make_generated_schedule(years_period{ 2027y, Epoch.get_until().year() });
+					NFP::_make_known_schedule_5() +
+					NFP::_make_generated_schedule_0(years_period{ 2027y, Epoch.get_until().year() });
 
 				auto cal5 = calendar{ NoWeekend, ~NFP_dates5 };
 
-				const auto NFP_dates6 =
-					NFP::_make_known_schedule_part0() +
-					NFP::_make_known_schedule_part1b() +
-					NFP::_make_known_schedule_part2() +
-					NFP::_make_known_schedule_part3c() +
-					NFP::_make_known_schedule_part4b(); // we are saying that publication of NFP was stopped indefinitely
+				const auto NFP_dates6 = NFP::_make_known_schedule_6(); // we are saying that publication of NFP was stopped indefinitely
 
 				auto cal6 = calendar{ NoWeekend, ~NFP_dates6 };
 
 				// to be checked: was the 2027 schedule already published on February 4, 2026? (if not, 2027 should be generated in this version,
 				// with a separate version when it was published, although the dates are the same)
 				const auto NFP_dates7 =
-					NFP::_make_known_schedule_part0() +
-					NFP::_make_known_schedule_part1b() +
-					NFP::_make_known_schedule_part2() +
-					NFP::_make_known_schedule_part3c() +
-					NFP::_make_known_schedule_part4c() +
-					NFP::_make_known_schedule_part5() +
-					NFP::_make_generated_schedule(years_period{ 2028y, Epoch.get_until().year() });
+					NFP::_make_known_schedule_7() +
+					NFP::_make_generated_schedule_0(years_period{ 2028y, Epoch.get_until().year() });
 
 				auto cal7 = calendar{ NoWeekend, ~NFP_dates7 };
 
@@ -4246,32 +3771,26 @@ namespace gregorian
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					SOFR::_make_known_schedule_part0a() +
-					SOFR::_make_generated_schedule_part0()
+					SOFR::_make_known_schedule_0() +
+					SOFR::_make_generated_schedule_0(util::years_period{ 2013y, Epoch.get_until().year() })
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					SOFR::_make_known_schedule_part0b() +
-					SOFR::_make_known_schedule_part1a() +
-					SOFR::_make_generated_schedule_part1()
+					SOFR::_make_known_schedule_1() +
+					SOFR::_make_generated_schedule_0(util::years_period{ 2019y, Epoch.get_until().year() })
 				};
 
 				auto cal2 = calendar{
 					SaturdaySundayWeekend,
-					SOFR::_make_known_schedule_part0b() +
-					SOFR::_make_known_schedule_part1b() +
-					SOFR::_make_known_schedule_part2a() +
-					SOFR::_make_generated_schedule_part2()
+					SOFR::_make_known_schedule_2() +
+					SOFR::_make_generated_schedule_0(util::years_period{ 2023y, Epoch.get_until().year() })
 				};
 
 				auto cal3 = calendar{
 					SaturdaySundayWeekend,
-					SOFR::_make_known_schedule_part0b() +
-					SOFR::_make_known_schedule_part1b() +
-					SOFR::_make_known_schedule_part2b() +
-					SOFR::_make_known_schedule_part3() +
-					SOFR::_make_generated_schedule_part3()
+					SOFR::_make_known_schedule_3() +
+					SOFR::_make_generated_schedule_3()
 				};
 
 				// should we consider Hurricane Sandy, Honor of Former President George H.W.Bush, etc as a separate (unscheduled?) calendar?
