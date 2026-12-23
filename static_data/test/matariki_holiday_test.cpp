@@ -79,7 +79,7 @@ namespace gregorian
 		TEST(_tangaroa_start, _tangaroa_start)
 		{
 			for (const auto& r : _matariki_rows)
-				EXPECT_EQ(r.tangaroa_start, year_month_day{ _tangaroa_start(astronomy::moon_phases::_last_quarter_moon(sys_days{ r.tangaroa_start })) });
+				EXPECT_EQ(r.tangaroa_start, year_month_day{ _tangaroa_start(astronomy::moon_phases::last_quarter_moon(sys_days{ r.tangaroa_start })) });
 		}
 
 		TEST(_closest_friday, _closest_friday)
