@@ -29,6 +29,7 @@
 #include <weekend.h>
 #include <annual_holiday_interface.h>
 #include <annual_holidays.h>
+#include <business_day_adjusters.h>
 
 #include <utility>
 #include <chrono>
@@ -62,6 +63,16 @@ namespace gregorian
 			const auto _CultureDay = named_holiday{ November / 3d };
 			const auto _LaborThanksgivingDay = named_holiday{ November / 23d };
 			const auto _EmperorAkihitoBirthday = named_holiday{ December / 23d };
+
+			// Vernal Equinox Day and Autumnal Equinox Day: "the day of the vernal equinox" (春分日) and "the day of the autumnal equinox" (秋分日) in Article 2,
+			// that is the date of the equinox in Japan - Japan Standard Time, UTC+9 (with no daylight saving time since 1952, so no time zone database is needed;
+			// the equinoxes are in TD rather than UT, but delta T, under 3 minutes in these years, does not change any date from 1955 to 2112,
+			// as no equinox is that close to midnight in Japan - the closest are September 2012, 9.8 minutes before midnight, and September 2074, 5.7 minutes after)
+			// the law gives no dates for them: the National Astronomical Observatory of Japan calculates them and announces them in the Official Gazette
+			// in February of the year before (in its Rekiyoko, https://eco.mtk.nao.ac.jp/koyomi/yoko/), so the generated dates are our best guess
+			// (they match all 146 official dates from 1955 to 2027 in the Cabinet Office list, and the Python holidays package from 2028 to 2099)
+			const auto _VernalEquinoxDay = vernal_equinox{ std::chrono::hours{ 9 } };
+			const auto _AutumnalEquinoxDay = autumnal_equinox{ std::chrono::hours{ 9 } };
 
 
 
@@ -453,44 +464,43 @@ namespace gregorian
 				});
 			}
 
+			// substitute holidays (Article 3(2), in this wording since 2007): when a national holiday falls on a Sunday,
+			// the nearest following day which is not a national holiday is a holiday
+			static auto _make_substitute_holidays(const schedule& national) -> schedule
+			{
+				auto cal = calendar{ SaturdaySundayWeekend, national };
+				cal.substitute(SundayFollowing); // (Following would also skip a Saturday, but that could only matter after 5 national holidays in a row from a Monday)
+
+				return cal.get_schedule() | national; // the national holidays on a Sunday stay as well (as in the Cabinet Office list)
+			}
+
+			// citizens' holidays (Article 3(3)): a day between two national holidays (which is not a national holiday itself) is a holiday
+			// (from national holidays only, so not from substitute holidays)
+			static auto _make_citizens_holidays(const schedule& national) -> schedule
+			{
+				auto citizens = schedule::dates{};
+				for (const auto& d : national.get_dates())
+				{
+					const auto next = year_month_day{ sys_days{ d } + days{ 1 } };
+					const auto after_next = year_month_day{ sys_days{ d } + days{ 2 } };
+					if (!national.contains(next) && national.contains(after_next))
+						citizens.insert(next);
+				}
+
+				return schedule{ national.get_period(), std::move(citizens) };
+			}
+
+
+			// the national holidays (Article 2), as in force since 1 January 2020 (Act No. 57 of 2018 renamed Health and Sports Day as Sports Day,
+			// and Act No. 63 of 2017 moved the Emperor's Birthday to 23 February), with the substitute and citizens' holidays (Article 3)
 			static auto _make_generated_schedule_0() -> schedule
 			{
 				const auto rules = annual_holiday_storage{
 					&NewYearsDay,
 					&_ComingOfAgeDay,
 					&_NationalFoundationDay,
-					&MarchEquinox,
-					&_ShowaDay,
-					&_ConstitutionDay,
-					&_GreeneryDay,
-					&_ChildrensDay,
-					&_MarineDay,
-					&_MountainDay,
-					&_RespectForTheAgedDay,
-					&SeptemberEquinox,
-					&_SportsDay,
-					&_CultureDay,
-					&_LaborThanksgivingDay,
-					&_EmperorAkihitoBirthday
-				};
-
-				// need to adjust (at least some holidays) Sunday->Monday
-
-				return make_holiday_schedule(
-					util::years_period{ 2028y, Epoch.get_until().year() },
-					rules
-				);
-			}
-
-			// not used yet: the rules with the Emperor Naruhito's birthday (23 February, from 2020), for when the generated part is fixed
-			static auto _make_generated_schedule_unused() -> schedule
-			{
-				const auto rules = annual_holiday_storage{
-					&NewYearsDay,
-					&_ComingOfAgeDay,
-					&_NationalFoundationDay,
 					&_EmperorNaruhitoBirthday,
-					&MarchEquinox,
+					&_VernalEquinoxDay,
 					&_ShowaDay,
 					&_ConstitutionDay,
 					&_GreeneryDay,
@@ -498,18 +508,18 @@ namespace gregorian
 					&_MarineDay,
 					&_MountainDay,
 					&_RespectForTheAgedDay,
-					&SeptemberEquinox,
+					&_AutumnalEquinoxDay,
 					&_SportsDay,
 					&_CultureDay,
 					&_LaborThanksgivingDay
 				};
 
-				// need to adjust (at least some holidays) Sunday->Monday
-
-				return make_holiday_schedule(
+				const auto national = make_holiday_schedule(
 					util::years_period{ 2028y, Epoch.get_until().year() },
 					rules
 				);
+
+				return _make_substitute_holidays(national) | _make_citizens_holidays(national);
 			}
 
 
