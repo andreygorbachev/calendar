@@ -2,6 +2,7 @@
 
 add_library(${PROJECT_NAME} INTERFACE
   equinoxes_solstices.h
+  moon_phases.h
 )
 
 target_include_directories(${PROJECT_NAME} INTERFACE .)

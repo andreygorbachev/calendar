@@ -2,6 +2,7 @@ project("${PROJECT_NAME}_test" LANGUAGES CXX)
 
 add_executable(${PROJECT_NAME}
   equinoxes_solstices.cpp
+  moon_phases.cpp
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
