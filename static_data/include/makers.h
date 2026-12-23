@@ -213,7 +213,8 @@ namespace gregorian
 		namespace Japan
 		{
 
-			// from https://www.boj.or.jp/en/about/outline/holi.htm
+			// the national holidays, from the Act on National Holidays (Act No. 178 of 1948)
+			// (for now the known dates are from https://www.boj.or.jp/en/about/outline/holi.htm, without the Bank of Japan's own holidays - see Japan.cpp)
 
 			[[nodiscard]] auto make_Tokyo_calendar_versions() -> _calendar_versions;
 

@@ -48,8 +48,6 @@ namespace gregorian
 		namespace Japan
 		{
 
-			const auto _NewYearsDay2 = named_holiday{ January / 2d };
-			const auto _NewYearsDay3 = named_holiday{ January / 3d };
 			const auto _ComingOfAgeDay = weekday_indexed_holiday{ January / Monday[2] };
 			const auto _NationalFoundationDay = named_holiday{ February / 11d };
 			const auto _EmperorNaruhitoBirthday = named_holiday{ February / 23d };
@@ -67,13 +65,18 @@ namespace gregorian
 
 
 
+			// the dates were from the Bank of Japan holiday schedule, https://www.boj.or.jp/en/about/outline/holi.htm (2026 and 2027, commit ef677d6),
+			// and from Wayback Machine captures (2011 to 2025, commit 5de56bf - which pages was not recorded, probably earlier versions of the same page);
+			// the Bank of Japan's own holidays (2 January, 3 January and 31 December) were taken out (on 23 December 2026), as they are not holidays
+			// under the Act on National Holidays (they are bank holidays, under the Enforcement Order of the Banking Act) - except 2 January 2012, 2017 and 2023,
+			// substitute holidays under Article 3(2), as 1 January was a Sunday
+			// (to do: the known dates from the Cabinet Office list instead, which also fixes their errors in 2018, 2019, 2021 and 2026)
+
 			// should we include day of the week into comments?
 
 			const auto _2011 = schedule::dates
 			{
 				2011y / January / 1d, // New Year's Day
-				2011y / January / 2d, // Bank Holidays
-				2011y / January / 3d,
 				2011y / January / 10d, // Coming-of-Age Day
 				2011y / February / 11d, // National Foundation Day
 				2011y / March / 21d, // Vernal Equinox Day
@@ -88,14 +91,12 @@ namespace gregorian
 				2011y / November / 3d, // Culture Day
 				2011y / November / 23d, // Labor Thanksgiving Day
 				2011y / December / 23d, // The Emperor's Birthday
-				2011y / December / 31d, // Bank Holiday
 			};
 
 			const auto _2012 = schedule::dates
 			{
 				2012y / January / 1d, // New Year's Day
 				2012y / January / 2d, // New Year's Day Observed
-				2012y / January / 3d, // Bank Holiday
 				2012y / January / 9d, // Coming-of-Age Day
 				2012y / February / 11d, // National Foundation Day
 				2012y / March / 20d, // Vernal Equinox Day
@@ -112,14 +113,11 @@ namespace gregorian
 				2012y / November / 23d, // Labor Thanksgiving Day
 				2012y / December / 23d, // The Emperor's Birthday
 				2012y / December / 24d, // The Emperor's Birthday Observed
-				2012y / December / 31d, // Bank Holiday
 			};
 
 			const auto _2013 = schedule::dates
 			{
 				2013y / January / 1d, // New Year's Day
-				2013y / January / 2d, // Bank Holidays
-				2013y / January / 3d,
 				2013y / January / 14d, // Coming-of-Age Day
 				2013y / February / 11d, // National Foundation Day
 				2013y / March / 20d, // Vernal Equinox Day
@@ -136,14 +134,11 @@ namespace gregorian
 				2013y / November / 4d, // Culture Day Observed
 				2013y / November / 23d, // Labor Thanksgiving Day
 				2013y / December / 23d, // The Emperor's Birthday
-				2013y / December / 31d, // Bank Holiday
 			};
 
 			const auto _2014 = schedule::dates
 			{
 				2014y / January / 1d, // New Year's Day
-				2014y / January / 2d, // Bank Holidays
-				2014y / January / 3d,
 				2014y / January / 13d, // Coming-of-Age Day
 				2014y / February / 11d, // National Foundation Day
 				2014y / March / 21d, // Vernal Equinox Day
@@ -160,14 +155,11 @@ namespace gregorian
 				2014y / November / 23d, // Labor Thanksgiving Day
 				2014y / November / 24d, // Labor Thanksgiving Day Observed
 				2014y / December / 23d, // The Emperor's Birthday
-				2014y / December / 31d, // Bank Holiday
 			};
 
 			const auto _2015 = schedule::dates
 			{
 				2015y / January / 1d, // New Year's Day
-				2015y / January / 2d, // Bank Holidays
-				2015y / January / 3d,
 				2015y / January / 12d, // Coming-of-Age Day
 				2015y / February / 11d, // National Foundation Day
 				2015y / March / 21d, // Vernal Equinox Day
@@ -184,14 +176,11 @@ namespace gregorian
 				2015y / November / 3d, // Culture Day
 				2015y / November / 23d, // Labor Thanksgiving Day
 				2015y / December / 23d, // The Emperor's Birthday
-				2015y / December / 31d, // Bank Holiday
 			};
 
 			const auto _2016 = schedule::dates
 			{
 				2016y / January / 1d, // New Year's Day
-				2016y / January / 2d, // Bank Holidays
-				2016y / January / 3d,
 				2016y / January / 11d, // Coming-of-Age Day
 				2016y / February / 11d, // National Foundation Day
 				2016y / March / 20d, // Vernal Equinox Day
@@ -208,14 +197,12 @@ namespace gregorian
 				2016y / November / 3d, // Culture Day
 				2016y / November / 23d, // Labor Thanksgiving Day
 				2016y / December / 23d, // The Emperor's Birthday
-				2016y / December / 31d, // Bank Holiday
 			};
 
 			const auto _2017 = schedule::dates
 			{
 				2017y / January / 1d, // New Year's Day
-				2017y / January / 2d, // Bank Holidays
-				2017y / January / 3d,
+				2017y / January / 2d, // New Year's Day Observed
 				2017y / January / 9d, // Coming-of-Age Day
 				2017y / February / 11d, // National Foundation Day
 				2017y / March / 20d, // Vernal Equinox Day
@@ -231,14 +218,11 @@ namespace gregorian
 				2017y / November / 3d, // Culture Day
 				2017y / November / 23d, // Labor Thanksgiving Day
 				2017y / December / 23d, // The Emperor's Birthday
-				2017y / December / 31d, // Bank Holiday
 			};
 
 			const auto _2018 = schedule::dates
 			{
 				2018y / January / 1d, // New Year's Day
-				2018y / January / 2d, // Bank Holidays
-				2018y / January / 3d,
 				2018y / January / 8d, // Coming-of-Age Day
 				2018y / February / 11d, // National Foundation Day
 				2018y / February / 11d, // National Foundation Day Observed
@@ -257,14 +241,11 @@ namespace gregorian
 				2018y / November / 23d, // Labor Thanksgiving Day
 				2018y / December / 23d, // The Emperor's Birthday
 				2018y / December / 23d, // The Emperor's Birthday Observed
-				2018y / December / 31d, // Bank Holiday
 			};
 
 			const auto _2019 = schedule::dates
 			{
 				2019y / January / 1d, // New Year's Day
-				2019y / January / 2d, // Bank Holidays
-				2019y / January / 3d,
 				2019y / January / 14d, // Coming-of-Age Day
 				2019y / February / 11d, // National Foundation Day
 				2019y / March / 21d, // Vernal Equinox Day
@@ -281,14 +262,11 @@ namespace gregorian
 				2019y / November / 3d, // Culture Day
 				2019y / November / 4d, // Culture Day Observed
 				2019y / November / 23d, // Labor Thanksgiving Day
-				2019y / December / 31d, // Bank Holiday
 			};
 
 			const auto _2020 = schedule::dates
 			{
 				2020y / January / 1d,
-				2020y / January / 2d,
-				2020y / January / 3d,
 				2020y / January / 13d,
 				2020y / February / 11d,
 				2020y / February / 23d,
@@ -306,14 +284,11 @@ namespace gregorian
 				2020y / September / 22d,
 				2020y / November / 3d,
 				2020y / November / 23d,
-				2020y / December / 31d,
 			};
 
 			const auto _2021 = schedule::dates
 			{
 				2021y / January / 1d,
-				2021y / January / 2d,
-				2021y / January / 3d,
 				2021y / January / 11d,
 				2021y / February / 11d,
 				2021y / February / 23d,
@@ -329,14 +304,11 @@ namespace gregorian
 				2021y / October / 11d,
 				2021y / November / 3d,
 				2021y / November / 23d,
-				2021y / December / 31d,
 			};
 
 			const auto _2022 = schedule::dates
 			{
 				2022y / January / 1d,
-				2022y / January / 2d,
-				2022y / January / 3d,
 				2022y / January / 10d,
 				2022y / February / 11d,
 				2022y / February / 23d,
@@ -352,14 +324,12 @@ namespace gregorian
 				2022y / October / 10d,
 				2022y / November / 3d,
 				2022y / November / 23d,
-				2022y / December / 31d,
 			};
 
 			const auto _2023 = schedule::dates
 			{
 				2023y / January / 1d,
-				2023y / January / 2d,
-				2023y / January / 3d,
+				2023y / January / 2d, // New Year's Day Observed
 				2023y / January / 9d,
 				2023y / February / 11d,
 				2023y / February / 23d,
@@ -375,14 +345,11 @@ namespace gregorian
 				2023y / October / 9d,
 				2023y / November / 3d,
 				2023y / November / 23d,
-				2023y / December / 31d,
 			};
 
 			const auto _2024 = schedule::dates
 			{
 				2024y / January / 1d,
-				2024y / January / 2d,
-				2024y / January / 3d,
 				2024y / January / 8d,
 				2024y / February / 11d,
 				2024y / February / 12d,
@@ -403,14 +370,11 @@ namespace gregorian
 				2024y / November / 3d,
 				2024y / November / 4d,
 				2024y / November / 23d,
-				2024y / December / 31d,
 			};
 
 			const auto _2025 = schedule::dates
 			{
 				2025y / January / 1d,
-				2025y / January / 2d,
-				2025y / January / 3d,
 				2025y / January / 13d,
 				2025y / February / 11d,
 				2025y / February / 23d,
@@ -429,14 +393,11 @@ namespace gregorian
 				2025y / November / 3d,
 				2025y / November / 23d,
 				2025y / November / 24d,
-				2025y / December / 31d,
 			};
 
 			const auto _2026 = schedule::dates
 			{
 				2026y / January / 1d,
-				2026y / January / 2d,
-				2026y / January / 3d,
 				2026y / January / 11d,
 				2026y / February / 11d,
 				2026y / February / 23d,
@@ -454,14 +415,11 @@ namespace gregorian
 				2026y / October / 12d,
 				2026y / November / 3d,
 				2026y / November / 23d,
-				2026y / December / 31d,
 			};
 
 			const auto _2027 = schedule::dates
 			{
 				2027y / January / 1d,
-				2027y / January / 2d,
-				2027y / January / 3d,
 				2027y / January / 11d,
 				2027y / February / 11d,
 				2027y / February / 23d,
@@ -478,7 +436,6 @@ namespace gregorian
 				2027y / October / 11d,
 				2027y / November / 3d,
 				2027y / November / 23d,
-				2027y / December / 31d,
 			};
 
 
@@ -494,8 +451,6 @@ namespace gregorian
 			{
 				const auto rules = annual_holiday_storage{
 					&NewYearsDay,
-					&_NewYearsDay2,
-					&_NewYearsDay3,
 					&_ComingOfAgeDay,
 					&_NationalFoundationDay,
 					&MarchEquinox,
@@ -510,8 +465,7 @@ namespace gregorian
 					&_SportsDay,
 					&_CultureDay,
 					&_LaborThanksgivingDay,
-					&_EmperorAkihitoBirthday,
-					&NewYearsEve
+					&_EmperorAkihitoBirthday
 				};
 
 				// need to adjust (at least some holidays) Sunday->Monday
@@ -527,8 +481,6 @@ namespace gregorian
 			{
 				const auto rules = annual_holiday_storage{
 					&NewYearsDay,
-					&_NewYearsDay2,
-					&_NewYearsDay3,
 					&_ComingOfAgeDay,
 					&_NationalFoundationDay,
 					&_EmperorNaruhitoBirthday,
@@ -543,8 +495,7 @@ namespace gregorian
 					&SeptemberEquinox,
 					&_SportsDay,
 					&_CultureDay,
-					&_LaborThanksgivingDay,
-					& NewYearsEve
+					&_LaborThanksgivingDay
 				};
 
 				// need to adjust (at least some holidays) Sunday->Monday
