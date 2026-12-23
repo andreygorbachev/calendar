@@ -30,6 +30,7 @@ target_sources(${PROJECT_NAME} PRIVATE
   ../include/victoria_day_holiday.h
   ../include/employment_situation_publication_day_holiday.h
   ../include/matariki_holiday.h
+  ../include/citizens_holiday.h
   ../include/anniversary_day_holiday.h
 )
 

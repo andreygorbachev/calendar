@@ -31,6 +31,8 @@
 #include <annual_holidays.h>
 #include <business_day_adjusters.h>
 
+#include "citizens_holiday.h"
+
 #include <utility>
 #include <chrono>
 
@@ -464,23 +466,6 @@ namespace gregorian
 				});
 			}
 
-			// citizens' holidays (Article 3(3)): a day between two national holidays (which is not a national holiday itself) is a holiday
-			// (from national holidays only, so not from substitute holidays)
-			static auto _make_citizens_holidays(const schedule& national) -> schedule
-			{
-				auto citizens = schedule::dates{};
-				for (const auto& d : national.get_dates())
-				{
-					const auto next = year_month_day{ sys_days{ d } + days{ 1 } };
-					const auto after_next = year_month_day{ sys_days{ d } + days{ 2 } };
-					if (!national.contains(next) && national.contains(after_next))
-						citizens.insert(next);
-				}
-
-				return schedule{ national.get_period(), std::move(citizens) };
-			}
-
-
 			// the national holidays (Article 2), as in force since 1 January 2020 (Act No. 57 of 2018 renamed Health and Sports Day as Sports Day,
 			// and Act No. 63 of 2017 moved the Emperor's Birthday to 23 February), with the substitute and citizens' holidays (Article 3)
 			static auto _make_generated_schedule_0() -> schedule
@@ -514,7 +499,7 @@ namespace gregorian
 				auto cal = calendar{ SaturdaySundayWeekend, national };
 				cal.add_substitutes(SundayFollowing); // (Following would also skip a Saturday, but that could only matter after 5 national holidays in a row from a Monday)
 
-				return cal.get_schedule() | _make_citizens_holidays(national);
+				return cal.get_schedule() | _make_citizens_holidays_2007(national); // citizens' holidays (Article 3(3), see citizens_holiday.h)
 			}
 
 
