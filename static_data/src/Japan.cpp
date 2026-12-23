@@ -78,6 +78,19 @@ namespace gregorian
 
 
 
+			// each announcement makes a new version of the calendar, numbered in the order of the announcements (0 is before any of them, see static_data.h):
+			// the National Astronomical Observatory of Japan's Rekiyoko for the next year, which confirms its equinoxes (so its national holidays),
+			// published in the first Official Gazette of February (https://eco.mtk.nao.ac.jp/koyomi/yoko/archives.html, the dates are from each year's PDF there),
+			// and the changes to the law; a Rekiyoko which confirms what was generated makes the same calendar, so the registry drops it (see makers.cpp)
+			// 1 - Rekiyoko for 2012 (_2012) - published on 1 February 2011 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2012.pdf
+			// 2 - Rekiyoko for 2013 (_2013) - published on 1 February 2012 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2013.pdf
+			// 3 - Rekiyoko for 2014 (_2014) - published on 1 February 2013 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2014.pdf
+			// 4 - Rekiyoko for 2015 (_2015) - published on 3 February 2014 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2015.pdf
+			// 5 to 20 - from the Mountain Day law (passed on 23 May 2014) to the Rekiyoko for 2026 - not yet here
+			// 21 - Rekiyoko for 2027 (_2027) - published on 2 February 2026 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2027.pdf
+			//
+			// the known schedule of a version ends with the year of its latest Rekiyoko, and the later years are generated (see static_data.h)
+
 			// the known dates are from the Cabinet Office list of national holidays and other holidays (国民の祝日・休日):
 			// https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv ("昭和30年（1955年）から令和9年（2027年）国民の祝日", in Shift_JIS),
 			// linked from https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html, retrieved on 20 December 2026
@@ -458,7 +471,42 @@ namespace gregorian
 			};
 
 
-			static auto _make_known_schedule_0() -> schedule
+			static auto _make_known_schedule_0() -> schedule // before the Rekiyoko for 2012
+			{
+				return _make_known_schedule({
+					_2011,
+				});
+			}
+
+			static auto _make_known_schedule_1() -> schedule // after the Rekiyoko for 2012
+			{
+				return _make_known_schedule({
+					_2011, _2012,
+				});
+			}
+
+			static auto _make_known_schedule_2() -> schedule // after the Rekiyoko for 2013
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013,
+				});
+			}
+
+			static auto _make_known_schedule_3() -> schedule // after the Rekiyoko for 2014
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013, _2014,
+				});
+			}
+
+			static auto _make_known_schedule_4() -> schedule // after the Rekiyoko for 2015
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013, _2014, _2015,
+				});
+			}
+
+			static auto _make_known_schedule_21() -> schedule // after the Rekiyoko for 2027
 			{
 				return _make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019, _2020,
@@ -466,9 +514,50 @@ namespace gregorian
 				});
 			}
 
-			// the national holidays (Article 2), as in force since 1 January 2020 (Act No. 57 of 2018 renamed Health and Sports Day as Sports Day,
-			// and Act No. 63 of 2017 moved the Emperor's Birthday to 23 February), with the substitute and citizens' holidays (Article 3)
-			static auto _make_generated_schedule_0() -> schedule
+			// the national holidays (Article 2) from the rules, with the substitute and citizens' holidays (Article 3) in their wording since 2007
+			static auto _make_generated_schedule(const years_period& period, const annual_holiday_storage& rules) -> schedule
+			{
+				const auto national = make_holiday_schedule(
+					period,
+					rules
+				);
+
+				// substitute holidays (Article 3(2), in this wording since 2007): when a national holiday falls on a Sunday,
+				// the nearest following day which is not a national holiday is a holiday - and the Sunday remains a holiday, so add_substitutes (not substitute)
+				auto cal = calendar{ SaturdaySundayWeekend, national };
+				cal.add_substitutes(SundayFollowing); // (Following would also skip a Saturday, but that could only matter after 5 national holidays in a row from a Monday)
+
+				return cal.get_schedule() | _make_citizens_holidays_2007(national); // citizens' holidays (Article 3(3), see citizens_holiday.h)
+			}
+
+			// 0 - the rules before any of the announcements: as in force since 1 January 2007 (Act No. 43 of 2005 made 29 April Showa Day,
+			// moved Greenery Day to 4 May, and gave Article 3 its present wording), used by the versions 0 to 4, as the Rekiyoko changes no rule
+			static auto _make_generated_schedule_0(const years_period& period) -> schedule
+			{
+				const auto rules = annual_holiday_storage{
+					&NewYearsDay,
+					&_ComingOfAgeDay,
+					&_NationalFoundationDay,
+					&_VernalEquinoxDay,
+					&_ShowaDay,
+					&_ConstitutionDay,
+					&_GreeneryDay,
+					&_ChildrensDay,
+					&_MarineDay,
+					&_RespectForTheAgedDay,
+					&_AutumnalEquinoxDay,
+					&_SportsDay, // Health and Sports Day then, on the same day
+					&_CultureDay,
+					&_LaborThanksgivingDay,
+					&_EmperorAkihitoBirthday
+				};
+
+				return _make_generated_schedule(period, rules);
+			}
+
+			// 9 - the national holidays as in force since 1 January 2020 (Act No. 57 of 2018 renamed Health and Sports Day as Sports Day,
+			// and Act No. 63 of 2017 moved the Emperor's Birthday to 23 February), used by the version 21 (for now numbered ahead of the versions 5 to 20)
+			static auto _make_generated_schedule_9(const years_period& period) -> schedule
 			{
 				const auto rules = annual_holiday_storage{
 					&NewYearsDay,
@@ -489,17 +578,7 @@ namespace gregorian
 					&_LaborThanksgivingDay
 				};
 
-				const auto national = make_holiday_schedule(
-					util::years_period{ 2028y, Epoch.get_until().year() },
-					rules
-				);
-
-				// substitute holidays (Article 3(2), in this wording since 2007): when a national holiday falls on a Sunday,
-				// the nearest following day which is not a national holiday is a holiday - and the Sunday remains a holiday, so add_substitutes (not substitute)
-				auto cal = calendar{ SaturdaySundayWeekend, national };
-				cal.add_substitutes(SundayFollowing); // (Following would also skip a Saturday, but that could only matter after 5 national holidays in a row from a Monday)
-
-				return cal.get_schedule() | _make_citizens_holidays_2007(national); // citizens' holidays (Article 3(3), see citizens_holiday.h)
+				return _make_generated_schedule(period, rules);
 			}
 
 
@@ -508,11 +587,46 @@ namespace gregorian
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
 					_make_known_schedule_0() +
-					_make_generated_schedule_0()
+					_make_generated_schedule_0(years_period{ 2012y, Epoch.get_until().year() })
+				};
+
+				auto cal1 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_1() +
+					_make_generated_schedule_0(years_period{ 2013y, Epoch.get_until().year() })
+				};
+
+				auto cal2 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_2() +
+					_make_generated_schedule_0(years_period{ 2014y, Epoch.get_until().year() })
+				};
+
+				auto cal3 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_3() +
+					_make_generated_schedule_0(years_period{ 2015y, Epoch.get_until().year() })
+				};
+
+				auto cal4 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_4() +
+					_make_generated_schedule_0(years_period{ 2016y, Epoch.get_until().year() })
+				};
+
+				auto cal21 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_21() +
+					_make_generated_schedule_9(years_period{ 2028y, Epoch.get_until().year() })
 				};
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+					{ 2011y / February / 1d, std::move(cal1) },
+					{ 2012y / February / 1d, std::move(cal2) },
+					{ 2013y / February / 1d, std::move(cal3) },
+					{ 2014y / February / 3d, std::move(cal4) },
+					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 4 lasts until this one, as the versions 5 to 20 are not yet here)
 				};
 			}
 
