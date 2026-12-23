@@ -766,7 +766,7 @@ namespace gregorian
 				// 1 - Easter Sunday 2015 (_2015a), a one-off - 17 February 2015
 				// 2 - the Friday before the AFL Grand Final and Easter Sunday every year (_2015b), a new rule - 18 August 2015
 				// 3 to 6 - the AFL Grand Final dates for 2016, 2017, 2018 and 2019, with the fixtures - 29 October 2015, 27 October 2016, 31 October 2017 and 1 November 2018
-				// 7 - Public Holidays Amendment Act 2019 (Christmas Day gets an additional day), a new rule - 11 September 2019
+				// 7 - Public Holidays Amendment Act 2019 (Christmas Day gets an additional day), a new rule - 29 August 2019 (passed by Parliament; in force from 11 September 2019)
 				// 8 - the AFL Grand Final date for 2020 (_2020a), in the original fixture - 31 October 2019
 				// 9 - the new AFL Grand Final date for 2020 (_2020b) - 2 September 2020
 				// 10 and 11 - the AFL Grand Final dates for 2021 and 2022 (_2022a) - 10 March 2021 and 20 May 2022
@@ -1468,7 +1468,7 @@ namespace gregorian
 				}
 
 				// 2 - as 0, plus Easter Sunday and the Friday before the AFL Grand Final, which were made annual public holidays by notices in the Government Gazette
-				// from 18 August 2015 (see the history of the Act above); used by the calendar versions from 18 August 2015 to 10 September 2019
+				// from 18 August 2015 (see the history of the Act above); used by the calendar versions from 18 August 2015 to 28 August 2019
 				// (Christmas Day is still moved - section 6(k) was only replaced by Public Holidays Amendment Act 2019)
 
 				static auto _make_generated_schedule_2(
@@ -1561,7 +1561,7 @@ namespace gregorian
 					return cal1.get_schedule() | s1 | s2 | cal2.get_schedule() | cal3.get_schedule() | s4;
 				}
 
-				// 7 - the current rules (used by the calendar versions from 11 September 2019)
+				// 7 - the current rules (used by the calendar versions from 29 August 2019)
 				//
 				// rules from section 6 of Public Holidays Act 1993 (https://www.legislation.vic.gov.au/in-force/acts/public-holidays-act-1993/027)
 				// (overview of all states and territories, including substitute holidays for holidays falling on a weekend: https://en.wikipedia.org/wiki/Public_holidays_in_Australia)
@@ -1775,7 +1775,7 @@ namespace gregorian
 					{ 2016y / October / 27d, std::move(cal4) }, // the day the 2017 fixture was released, with the 2017 AFL Grand Final date (https://www.afl.com.au/news/152153/afl-releases-fixture-for-2017-toyota-afl-premiership-season) - the date was also in the earlier (undated) key dates for 2017
 					{ 2017y / October / 31d, std::move(cal5) }, // the day the 2018 fixture was released, with the 2018 AFL Grand Final date (https://www.sbs.com.au/news/article/premiership-tigers-rewarded-in-afl-fixture/e57cj3a99) - the date was also in the earlier (undated) key dates for 2018
 					{ 2018y / November / 1d, std::move(cal6) }, // the day the 2019 fixture was released, with the 2019 AFL Grand Final date (https://www.sbs.com.au/news/article/facts-and-figures-from-the-afl-fixture/gtx14r7re) - the date was also in the earlier (undated) key dates for 2019
-					{ 2019y / September / 11d, std::move(cal7) }, // the day Public Holidays Amendment Act 2019 commenced (Easter Sunday and the Friday before the AFL Grand Final in the Act, Christmas Day gets an additional day) - the rules change
+					{ 2019y / August / 29d, std::move(cal7) }, // the day the Public Holidays Amendment Bill 2019 was passed by Parliament (third reading in the Legislative Council, after the Legislative Assembly on 20 June 2019, https://www.legislation.vic.gov.au/bills/public-holidays-amendment-bill-2019; royal assent on 10 September 2019, commenced on 11 September 2019) - Easter Sunday and the Friday before the AFL Grand Final in the Act, Christmas Day gets an additional day - the rules change
 					{ 2019y / October / 31d, std::move(cal8) }, // the day the 2020 fixture was released, with the 2020 AFL Grand Final date (https://mcg.org.au/AFL2020)
 					{ 2020y / September / 2d, std::move(cal9) }, // the day the AFL announced the new date of the 2020 Grand Final (and the Victorian Government confirmed the public holiday)
 					{ 2021y / March / 10d, std::move(cal10) }, // temporary - the AFL announced the 2021 Grand Final start time (with its date) on this day (https://www.afl.com.au/news/560906/statement-2021-toyota-afl-grand-final-start-time)
