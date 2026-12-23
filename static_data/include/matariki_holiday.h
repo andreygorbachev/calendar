@@ -74,9 +74,9 @@ namespace gregorian
 			// (the earliest start of a Tangaroa lunar period in Schedule 1, in 2025 and 2044)
 			const auto earliest_start = std::chrono::sys_days{ y / std::chrono::June / std::chrono::day{ 19u } };
 
-			auto start = _tangaroa_start(astronomy::moon_phases::last_quarter_moon(earliest_start));
+			auto start = _tangaroa_start(astronomy::last_quarter_moon(earliest_start));
 			if (start < earliest_start)
-				start = _tangaroa_start(astronomy::moon_phases::last_quarter_moon(start + std::chrono::days{ 29 })); // the next last quarter (a lunar month is 29.27 to 29.84 days)
+				start = _tangaroa_start(astronomy::last_quarter_moon(start + std::chrono::days{ 29 })); // the next last quarter (a lunar month is 29.27 to 29.84 days)
 
 			return _closest_friday(start);
 		}

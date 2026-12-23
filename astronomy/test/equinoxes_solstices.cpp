@@ -38,10 +38,10 @@ namespace gregorian
 	namespace astronomy
 	{
 
-		TEST(_calculate_date, _calculate_date)
+		TEST(calculate_date, calculate_date)
 		{
 			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 7 "Julian Day", Example 7.c (p. 64)
-			const auto [d, m, y] = _calculate_date(2'436'116.31);
+			const auto [d, m, y] = _equinoxes_solstices::calculate_date(2'436'116.31);
 			EXPECT_EQ(1957, y);
 			EXPECT_EQ(10, m); // October
 			EXPECT_NEAR(4.81, d, 0.01);

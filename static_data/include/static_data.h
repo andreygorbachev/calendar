@@ -64,6 +64,10 @@ namespace gregorian
 		// - C++ names for a calendar (namespaces, make_..._calendar_versions functions) and the names of the files they are in use the same spelling,
 		//   with '_' for a space (New_Zealand, New_Zealand.cpp, New_Zealand_test.cpp)
 		// - CMake project and target names use '_' for "belongs to" and '-' to join words (calendar_static-data, calendar_static-data_test)
+		// - a leading '_' marks something internal (a function, a class or a namespace); in astronomy, the internal functions of each chapter of Meeus
+		//   are in an internal namespace (astronomy::_equinoxes_solstices, astronomy::_moon_phases), so they can be named after the symbols in the book
+		//   without a '_' of their own (T, E, M, JDE0 - also, names starting with '_' and an upper-case letter are reserved in C++),
+		//   and the interface (e.g. astronomy::march_equinox, astronomy::new_moon) is in astronomy itself
 		// - to be decided for fin-calendar: whether financial calendars keep tz-like names (America/SIFMA), use FpML business center codes (USGS), or both (see USA.cpp)
 
 		// versions:
