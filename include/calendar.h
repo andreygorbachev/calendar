@@ -34,6 +34,8 @@
 #include <chrono>
 #include <compare>
 #include <ranges>
+#include <flat_set>
+#include <type_traits>
 
 
 namespace gregorian // should the namespace be called civil?
@@ -183,6 +185,15 @@ namespace gregorian // should the namespace be called civil?
 		return _we.is_weekend(ymd) || _hols.contains(ymd);
 	}
 
+
+	// substitute and add_substitutes rely on going through the holidays in date order: a substitute day is taken in turn, so a later holiday skips it
+	// (e.g. Christmas Day on a Saturday and Boxing Day on a Sunday become Monday and Tuesday, not both Monday);
+	// they get that order from schedule::dates being a std::flat_set sorted by the default (ascending) order, so this checks it still is one
+	// (if it ever changes, substitute needs to sort the holidays itself)
+	static_assert(
+		std::is_same_v<schedule::dates, std::flat_set<schedule::dates::key_type>>,
+		"calendar::substitute needs schedule::dates in ascending date order"
+	);
 
 	inline void calendar::add_substitutes(const business_day_adjuster& a)
 	{

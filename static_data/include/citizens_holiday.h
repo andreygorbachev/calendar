@@ -26,6 +26,7 @@
 
 #include <chrono>
 #include <utility>
+#include <cassert>
 
 
 namespace gregorian
@@ -47,6 +48,8 @@ namespace gregorian
 
 		inline auto _make_citizens_holidays_1985(const schedule& national, const schedule& substitutes) -> schedule
 		{
+			assert(national.get_period() == substitutes.get_period()); // otherwise the substitute holidays would not be excluded in the years missing from substitutes
+
 			auto citizens = schedule::dates{};
 			for (const auto& d : national.get_dates())
 			{
