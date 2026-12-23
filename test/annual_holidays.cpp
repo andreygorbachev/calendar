@@ -105,6 +105,26 @@ namespace gregorian
 	}
 
 
+	TEST(vernal_equinox, make_holiday)
+	{
+		EXPECT_EQ(2024y / March / 20d, MarchEquinox.make_holiday(2024y)); // the dates themselves are tested in astronomy (equinoxes_solstices.cpp)
+	}
+
+	TEST(summer_solstice, make_holiday)
+	{
+		EXPECT_EQ(2024y / June / 20d, JuneSolstice.make_holiday(2024y));
+	}
+
+	TEST(autumnal_equinox, make_holiday)
+	{
+		EXPECT_EQ(2024y / September / 22d, SeptemberEquinox.make_holiday(2024y));
+	}
+
+	TEST(winter_solstice, make_holiday)
+	{
+		EXPECT_EQ(2024y / December / 21d, DecemberSolstice.make_holiday(2024y));
+	}
+
 	TEST(annual_holiday, make_holiday_schedule1)
 	{
 		const auto p = years_period{ 2023y, 2023y };

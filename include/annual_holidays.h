@@ -25,6 +25,8 @@
 #include "annual_holiday_interface.h"
 #include "schedule.h"
 
+#include <equinoxes_solstices.h>
+
 #include <chrono>
 #include <utility>
 
@@ -120,6 +122,84 @@ namespace gregorian
 
 
 
+	// equinoxes and solstices (from "Astronomical Algorithms" second edition 1998 by J.Meeus, see equinoxes_solstices.h in astronomy)
+
+	class vernal_equinox final : public annual_holiday
+	{
+
+	public:
+
+//		explicit vernal_equinox() noexcept;
+
+	private:
+
+		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+
+//	private:
+//
+//		std::chrono::month_day _md;
+
+	};
+
+
+
+	class summer_solstice final : public annual_holiday
+	{
+
+	public:
+
+//		explicit summer_solstice() noexcept;
+
+	private:
+
+		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+
+//	private:
+//
+//		std::chrono::month_day _md;
+
+	};
+
+
+
+	class autumnal_equinox final : public annual_holiday
+	{
+
+	public:
+
+//		explicit autumnal_equinox() noexcept;
+
+	private:
+
+		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+
+//	private:
+//
+//		std::chrono::month_day _md;
+
+	};
+
+
+
+	class winter_solstice final : public annual_holiday
+	{
+
+	public:
+
+//		explicit winter_solstice() noexcept;
+
+	private:
+
+		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+
+//	private:
+//
+//		std::chrono::month_day _md;
+
+	};
+
+
+
 	inline constexpr named_holiday::named_holiday(std::chrono::month_day md) noexcept :
 		_md{ std::move(md) }
 	{
@@ -210,6 +290,30 @@ namespace gregorian
 	}
 
 
+	inline auto vernal_equinox::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	{
+		return astronomy::march_equinox(y);
+	}
+
+
+	inline auto summer_solstice::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	{
+		return astronomy::june_solstice(y);
+	}
+
+
+	inline auto autumnal_equinox::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	{
+		return astronomy::september_equinox(y);
+	}
+
+
+	inline auto winter_solstice::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	{
+		return astronomy::december_solstice(y);
+	}
+
+
 
 	inline constexpr auto NewYearsDay = named_holiday{ FirstDayOfJanuary };
 	inline constexpr auto ChristmasDay = named_holiday{ std::chrono::December / std::chrono::day{ 25u } };
@@ -226,5 +330,10 @@ namespace gregorian
 	inline constexpr auto WhitMonday = offset_holiday{ &_Easter, std::chrono::days{ 50 } };
 	inline constexpr auto ChristmasEve = offset_holiday{ &ChristmasDay, std::chrono::days{ -1 } };
 	inline constexpr auto BoxingDay = offset_holiday{ &ChristmasDay, std::chrono::days{ 1 } };
+
+	inline const auto MarchEquinox = vernal_equinox{}; // should be constexpr
+	inline const auto JuneSolstice = summer_solstice{};
+	inline const auto SeptemberEquinox = autumnal_equinox{};
+	inline const auto DecemberSolstice = winter_solstice{};
 
 }

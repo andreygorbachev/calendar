@@ -34,6 +34,8 @@ endif()
 
 add_subdirectory(util)
 
+add_subdirectory(astronomy)
+
 add_subdirectory(include)
 
 add_subdirectory(static_data)
