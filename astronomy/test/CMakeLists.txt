@@ -1,6 +1,8 @@
 project("${PROJECT_NAME}_test" LANGUAGES CXX)
 
 add_executable(${PROJECT_NAME}
+  julian_day.cpp
+  angles.cpp
   equinoxes_solstices.cpp
   moon_phases.cpp
 )

@@ -1,6 +1,8 @@
 # project "calendar_astronomy"
 
 add_library(${PROJECT_NAME} INTERFACE
+  julian_day.h
+  angles.h
   equinoxes_solstices.h
   moon_phases.h
 )

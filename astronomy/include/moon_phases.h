@@ -20,8 +20,10 @@
 
 #pragma once
 
+#include "julian_day.h"
+#include "angles.h"
+
 #include <chrono>
-#include <numbers>
 #include <cmath>
 #include <ranges>
 
@@ -109,23 +111,10 @@ namespace gregorian
 			}
 
 
-			// reduced to the interval 0-360 degrees
-			inline auto reduce_degrees(const double degrees) noexcept -> double
-			{
-				const auto d = std::fmod(degrees, 360.0);
-				return d < 0.0 ? d + 360.0 : d;
-			}
-
-			inline auto radians(const double degrees) noexcept -> double
-			{
-				return degrees * std::numbers::pi / 180.0;
-			}
-
-
 			// (49.4) Sun's mean anomaly, in degrees
 			inline auto M(const double k, const double T) noexcept -> double
 			{
-				return reduce_degrees(
+				return _angles::reduce_degrees(
 					2.5534 +
 					29.10535670 * k -
 					0.0000014 * T * T -
@@ -136,7 +125,7 @@ namespace gregorian
 			// (49.5) Moon's mean anomaly, in degrees
 			inline auto M_prime(const double k, const double T) noexcept -> double
 			{
-				return reduce_degrees(
+				return _angles::reduce_degrees(
 					201.5643 +
 					385.81693528 * k +
 					0.0107582 * T * T +
@@ -148,7 +137,7 @@ namespace gregorian
 			// (49.6) Moon's argument of latitude, in degrees
 			inline auto F(const double k, const double T) noexcept -> double
 			{
-				return reduce_degrees(
+				return _angles::reduce_degrees(
 					160.7108 +
 					390.67050284 * k -
 					0.0016118 * T * T -
@@ -160,7 +149,7 @@ namespace gregorian
 			// (49.7) longitude of the ascending node of the lunar orbit, in degrees
 			inline auto Omega(const double k, const double T) noexcept -> double
 			{
-				return reduce_degrees(
+				return _angles::reduce_degrees(
 					124.7746 -
 					1.56375588 * k +
 					0.0020672 * T * T +
@@ -215,7 +204,7 @@ namespace gregorian
 				for (const auto& t : terms)
 				{
 					const auto argument = t.M_prime * M_prime + t.M * M + t.F * F + t.Omega * Omega;
-					sum += t.coefficient * std::pow(E, t.E_power) * std::sin(radians(argument)); // are these noexcept? should we handle (assert) errors from there
+					sum += t.coefficient * std::pow(E, t.E_power) * std::sin(_angles::radians(argument)); // are these noexcept? should we handle (assert) errors from there
 				}
 
 				return sum;
@@ -268,7 +257,7 @@ namespace gregorian
 				for (const auto& t : terms)
 				{
 					const auto argument = t.M_prime * M_prime + t.M * M + t.F * F + t.Omega * Omega;
-					sum += t.coefficient * std::pow(E, t.E_power) * std::sin(radians(argument)); // are these noexcept? should we handle (assert) errors from there
+					sum += t.coefficient * std::pow(E, t.E_power) * std::sin(_angles::radians(argument)); // are these noexcept? should we handle (assert) errors from there
 				}
 
 				return sum;
@@ -321,7 +310,7 @@ namespace gregorian
 				for (const auto& t : terms)
 				{
 					const auto argument = t.M_prime * M_prime + t.M * M + t.F * F + t.Omega * Omega;
-					sum += t.coefficient * std::pow(E, t.E_power) * std::sin(radians(argument)); // are these noexcept? should we handle (assert) errors from there
+					sum += t.coefficient * std::pow(E, t.E_power) * std::sin(_angles::radians(argument)); // are these noexcept? should we handle (assert) errors from there
 				}
 
 				return sum;
@@ -333,11 +322,11 @@ namespace gregorian
 			{
 				return
 					0.00306 -
-					0.00038 * E * std::cos(radians(M)) +
-					0.00026 * std::cos(radians(M_prime)) -
-					0.00002 * std::cos(radians(M_prime - M)) +
-					0.00002 * std::cos(radians(M_prime + M)) +
-					0.00002 * std::cos(radians(2.0 * F));
+					0.00038 * E * std::cos(_angles::radians(M)) +
+					0.00026 * std::cos(_angles::radians(M_prime)) -
+					0.00002 * std::cos(_angles::radians(M_prime - M)) +
+					0.00002 * std::cos(_angles::radians(M_prime + M)) +
+					0.00002 * std::cos(_angles::radians(2.0 * F));
 			}
 
 
@@ -380,7 +369,7 @@ namespace gregorian
 
 				auto sum = 0.0;
 				for (const auto [a, c] : std::views::zip(A, coefficients))
-					sum += c * std::sin(radians(a));
+					sum += c * std::sin(_angles::radians(a));
 
 				return sum;
 			}
@@ -456,14 +445,6 @@ namespace gregorian
 			}
 
 
-			// a JDE as a point in time (the Julian Day of 1970-01-01 00:00, the epoch of sys_days, is 2440587.5)
-			inline auto to_sys_seconds(const double JDE) noexcept -> std::chrono::sys_seconds
-			{
-				const auto s = std::llround((JDE - 2'440'587.5) * 86'400.0);
-				return std::chrono::sys_seconds{ std::chrono::seconds{ s } };
-			}
-
-
 			// (49.2) needs the year with decimals, so take it from the day
 			inline auto year_with_decimals(const std::chrono::sys_days& d) noexcept -> double
 			{
@@ -484,7 +465,7 @@ namespace gregorian
 		{
 			const auto k = _moon_phases::k_new_moon(_moon_phases::k_approximate(_moon_phases::year_with_decimals(d)));
 
-			return _moon_phases::to_sys_seconds(_moon_phases::new_moon_JDE(k));
+			return _julian_day::to_sys_seconds(_moon_phases::new_moon_JDE(k));
 		}
 
 		// the instant (in TD) of the first quarter moon nearest to the given day
@@ -492,7 +473,7 @@ namespace gregorian
 		{
 			const auto k = _moon_phases::k_first_quarter(_moon_phases::k_approximate(_moon_phases::year_with_decimals(d)));
 
-			return _moon_phases::to_sys_seconds(_moon_phases::first_quarter_JDE(k));
+			return _julian_day::to_sys_seconds(_moon_phases::first_quarter_JDE(k));
 		}
 
 		// the instant (in TD) of the full moon nearest to the given day
@@ -500,7 +481,7 @@ namespace gregorian
 		{
 			const auto k = _moon_phases::k_full_moon(_moon_phases::k_approximate(_moon_phases::year_with_decimals(d)));
 
-			return _moon_phases::to_sys_seconds(_moon_phases::full_moon_JDE(k));
+			return _julian_day::to_sys_seconds(_moon_phases::full_moon_JDE(k));
 		}
 
 		// the instant (in TD) of the last quarter moon nearest to the given day
@@ -508,7 +489,7 @@ namespace gregorian
 		{
 			const auto k = _moon_phases::k_last_quarter(_moon_phases::k_approximate(_moon_phases::year_with_decimals(d)));
 
-			return _moon_phases::to_sys_seconds(_moon_phases::last_quarter_JDE(k));
+			return _julian_day::to_sys_seconds(_moon_phases::last_quarter_JDE(k));
 		}
 
 	}

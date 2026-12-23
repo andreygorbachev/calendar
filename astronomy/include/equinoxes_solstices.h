@@ -22,8 +22,10 @@
 
 #pragma once
 
+#include "julian_day.h"
+#include "angles.h"
+
 #include <chrono>
-#include <numbers>
 #include <cmath>
 #include <cassert>
 #include <ranges>
@@ -36,7 +38,7 @@ namespace gregorian
 	{
 
 		// from "Astronomical Algorithms" second edition 1998
-		// by J.Meeus, chapter 27 "Equinoxes and Solstices" (and chapter 7 "Julian Day")
+		// by J.Meeus, chapter 27 "Equinoxes and Solstices" (chapter 7 "Julian Day" is in julian_day.h)
 		//
 		// march_equinox, june_solstice, september_equinox and december_solstice are the interface (below),
 		// the rest is internal (in _equinoxes_solstices, named after the symbols in the book)
@@ -59,7 +61,7 @@ namespace gregorian
 
 			inline auto W(const double T) noexcept -> double
 			{
-				return (35'999.373 * T - 2.47) * std::numbers::pi / 180.0;
+				return _angles::radians(35'999.373 * T - 2.47);
 			}
 
 
@@ -155,8 +157,8 @@ namespace gregorian
 				auto S = 0.0;
 				for (const auto [A, B, C] : std::views::zip(A_values, B_values, C_values))
 				{
-					const auto b = B * std::numbers::pi / 180.0; // factor out?
-					const auto c = C * std::numbers::pi / 180.0;
+					const auto b = _angles::radians(B);
+					const auto c = _angles::radians(C);
 
 					S += A * std::cos(b + c * T); // are these noexcept? should we handle (assert) errors from there
 				}
@@ -172,78 +174,8 @@ namespace gregorian
 
 
 
-			inline auto alfa(const int Z) noexcept -> int
-			{
-				return static_cast<int>((static_cast<double>(Z) - 1'867'216.25) / 36'524.25);
-			}
-
-			inline auto A(const int Z) noexcept -> int
-			{
-				const auto alfa = _equinoxes_solstices::alfa(Z);
-
-				return Z + 1 + alfa - static_cast<int>(static_cast<double>(alfa) / 4.0);
-			}
-
-			inline auto B(const int A) noexcept -> int
-			{
-				return A + 1524;
-			}
-
-			inline auto C(const int B) noexcept -> int
-			{
-				return static_cast<int>((static_cast<double>(B) - 122.1) / 365.25);
-			}
-
-			inline auto D(const int C) noexcept -> int
-			{
-				return static_cast<int>(365.25 * static_cast<double>(C));
-			}
-
-			inline auto E(const int B, const int D) noexcept -> int
-			{
-				return static_cast<int>((static_cast<double>(B - D)) / 30.6001);
-			}
-
-			struct day_month_year
-			{
-				double day;
-				int month;
-				int year;
-			};
-
-			inline auto calculate_date(double JD) noexcept -> day_month_year
-			{
-				assert(JD > 0.0);
-
-				JD += 0.5;
-
-				auto integral = double{};
-				const auto F = std::modf(JD, &integral);
-				const auto Z = static_cast<int>(integral);
-
-				const auto A = Z < 2'299'161 ? Z : _equinoxes_solstices::A(Z);
-
-				const auto B = _equinoxes_solstices::B(A);
-
-				const auto C = _equinoxes_solstices::C(B);
-
-				const auto D = _equinoxes_solstices::D(C);
-
-				const auto E = _equinoxes_solstices::E(B, D);
-
-				const auto day = static_cast<double>(B - D - static_cast<int>(30.6001 * static_cast<double>(E))) + F;
-
-				const auto month = E < 14 ? E - 1 : E - 13;
-
-				const auto year = month > 2 ? C - 4716 : C - 4715;
-
-				return { day, month, year };
-			}
-
-
-
 			template<const double C0, const double C1, const double C2, const double C3, const double C4>
-			auto equinox_solstice(const int year) noexcept -> day_month_year
+			auto equinox_solstice(const int year) noexcept -> _julian_day::day_month_year
 			{
 				const auto Y = _equinoxes_solstices::Y(year);
 
@@ -259,7 +191,7 @@ namespace gregorian
 
 				const auto JDE = _equinoxes_solstices::JDE(JDE0, delta_lambda, S);
 
-				return calculate_date(JDE);
+				return _julian_day::calculate_date(JDE);
 			}
 
 
@@ -269,7 +201,7 @@ namespace gregorian
 				return static_cast<int>(y);
 			}
 		
-			inline auto to_std_chrono(const day_month_year& dmy) noexcept -> std::chrono::year_month_day
+			inline auto to_std_chrono(const _julian_day::day_month_year& dmy) noexcept -> std::chrono::year_month_day
 			{
 				const auto [d, m, y] = dmy;
 				assert(y >= 1 && y <= 9999);

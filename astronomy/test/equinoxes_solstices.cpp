@@ -38,15 +38,6 @@ namespace gregorian
 	namespace astronomy
 	{
 
-		TEST(calculate_date, calculate_date)
-		{
-			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 7 "Julian Day", Example 7.c (p. 64)
-			const auto [d, m, y] = _equinoxes_solstices::calculate_date(2'436'116.31);
-			EXPECT_EQ(1957, y);
-			EXPECT_EQ(10, m); // October
-			EXPECT_NEAR(4.81, d, 0.01);
-		}
-
 		// Fred Espenak, "Solstices and Equinoxes: 2001 to 2100" - https://astropixels.com/ephemeris/soleq2001.html
 		// ("Solstice and Equinox Table Courtesy of Fred Espenak, www.Astropixels.com")
 		// times are in Greenwich Mean Time (GMT) to the minute (in the comments), while these functions give the date of the instant in Dynamical Time (TD),
