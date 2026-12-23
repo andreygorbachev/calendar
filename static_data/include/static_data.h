@@ -77,6 +77,8 @@ namespace gregorian
 		// - a version's date is the day a change first became publicly known for certain:
 		//   for a law, the day it was passed (not royal assent, which is a formality), or the day its signature was publicly announced (not an unannounced signing date);
 		//   for a decree or a proclamation, its official publication or declaration; for a published schedule, its publication (e.g. the date of the news release)
+		// - a version comes when a new date or rule becomes known, not when the change is first decided: a law which leaves its start date to a later decree
+		//   has its version at the decree (see the Emperor's Birthday in Japan.cpp), and a postponement with no new dates yet is not a version
 		// - a version follows an announcement (a law, a decree, a news release); a web page is a source only as the record of an announcement
 		//   (e.g. a release which refers to its website for the dates), so a change on a web page without an announcement is not a version (it might be an error on the page),
 		//   while an announcement which is wrong and corrected later is a version with the wrong dates, until the version with the correction (see SIFMA 2015 in USA.cpp)
