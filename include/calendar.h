@@ -91,7 +91,13 @@ namespace gregorian // should the namespace be called civil?
 
 	public:
 
+		// a schedule may have holidays on weekend days (e.g. Christmas Day on a Saturday), and when a law says what happens to such a holiday there are 2 cases:
+		// - the holiday is moved: the weekend day stops being a holiday and the substitute day is the holiday instead (e.g. federal holidays in the USA, Australia Day) - substitute
+		// - a day is added: the weekend day remains a holiday and the substitute day is a holiday as well (e.g. New Year's Day in New South Wales, substitute holidays in Japan) - add_substitutes
+		// both give the same business days (the weekend day is not a business day either way), so the calendars are equivalent, but their schedules differ, so they are not ==
+		// (in both, each holiday on a non business day gets its substitute day from the adjuster, in date order, so a substitute day already taken is skipped)
 		void substitute(const business_day_adjuster& a);
+		void add_substitutes(const business_day_adjuster& a);
 
 	public:
 
@@ -177,6 +183,15 @@ namespace gregorian // should the namespace be called civil?
 		return _we.is_weekend(ymd) || _hols.contains(ymd);
 	}
 
+
+	inline void calendar::add_substitutes(const business_day_adjuster& a)
+	{
+		const auto original = _hols;
+
+		substitute(a);
+
+		*this = calendar{ _we, _hols | original }; // the holidays on non business days stay as well
+	}
 
 	inline void calendar::substitute(const business_day_adjuster& a)
 	{

@@ -1900,15 +1900,12 @@ namespace gregorian
 					if (with_Juneteenth)
 						rules_with_next_day.push_back(&_Juneteenth);
 
-					const auto s1 = make_holiday_schedule(period, rules_with_next_day);
-
-					// substitute moves Sunday holidays to the next day (and leaves Saturday ones),
-					// so s1 is included as well to keep the Sunday holidays
+					// a Sunday holiday remains a holiday and the next day is added (Saturday ones are left), so add_substitutes (not substitute)
 					auto cal1 = calendar{
 						SaturdaySundayWeekend,
-						s1
+						make_holiday_schedule(period, rules_with_next_day)
 					};
-					cal1.substitute(SundayFollowing);
+					cal1.add_substitutes(SundayFollowing);
 
 					// holidays which are always on a weekday, or (Flag Day) always on a Sunday and not followed by another day
 					const auto rules_not_moved = annual_holiday_storage{
@@ -1924,7 +1921,7 @@ namespace gregorian
 
 					const auto s2 = make_holiday_schedule(period, rules_not_moved);
 
-					return s1 | cal1.get_schedule() | s2;
+					return cal1.get_schedule() | s2;
 				}
 
 				static auto _make_generated_schedule_0() -> schedule // before Juneteenth

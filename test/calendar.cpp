@@ -137,6 +137,91 @@ namespace gregorian
 		EXPECT_EQ(expected, c);
 	}
 
+	TEST(calendar, add_substitutes1)
+	{
+		// Japan, Golden Week 2026: Constitution Memorial Day on a Sunday adds the nearest following day which is not a national holiday
+		// (Monday and Tuesday are Greenery Day and Children's Day, so it is Wednesday 6 May), and Sunday 3 May remains a holiday
+		const auto expected = calendar{
+			SaturdaySundayWeekend,
+			schedule{
+				period{ 2026y / May / 1d, 2026y / May / 31d },
+				schedule::dates{
+					2026y / May / 3d, // Constitution Memorial Day (Sunday)
+					2026y / May / 4d, // Greenery Day
+					2026y / May / 5d, // Children's Day
+					2026y / May / 6d, // substitute holiday
+				}
+			}
+		};
+
+		auto c = calendar{
+			SaturdaySundayWeekend,
+			schedule{
+				period{ 2026y / May / 1d, 2026y / May / 31d },
+				schedule::dates{
+					2026y / May / 3d,
+					2026y / May / 4d,
+					2026y / May / 5d,
+				}
+			}
+		};
+		c.add_substitutes(SundayFollowing);
+
+		EXPECT_EQ(expected, c);
+	}
+
+	TEST(calendar, add_substitutes2)
+	{
+		// Christmas Day on Saturday and Boxing Day on Sunday, each with an additional day (as in New South Wales) - the weekend days remain holidays
+		const auto expected = calendar{
+			SaturdaySundayWeekend,
+			schedule{
+				period{ 2027y / December / 1d, 2027y / December / 31d },
+				schedule::dates{
+					2027y / December / 25d, // Christmas Day (Saturday)
+					2027y / December / 26d, // Boxing Day (Sunday)
+					2027y / December / 27d, // additional day for Christmas Day
+					2027y / December / 28d, // additional day for Boxing Day
+				}
+			}
+		};
+
+		auto c = calendar{
+			SaturdaySundayWeekend,
+			schedule{
+				period{ 2027y / December / 1d, 2027y / December / 31d },
+				schedule::dates{
+					2027y / December / 25d,
+					2027y / December / 26d,
+				}
+			}
+		};
+		c.add_substitutes(Following);
+
+		EXPECT_EQ(expected, c);
+	}
+
+	TEST(calendar, add_substitutes3)
+	{
+		// substitute and add_substitutes give the same business days (equivalent calendars), but different schedules (not ==)
+		const auto s = schedule{
+			period{ 2027y / December / 1d, 2027y / December / 31d },
+			schedule::dates{
+				2027y / December / 25d,
+				2027y / December / 26d,
+			}
+		};
+
+		auto moved = calendar{ SaturdaySundayWeekend, s };
+		moved.substitute(Following);
+
+		auto added = calendar{ SaturdaySundayWeekend, s };
+		added.add_substitutes(Following);
+
+		EXPECT_TRUE(equivalent(moved, added));
+		EXPECT_NE(moved, added);
+	}
+
 	TEST(calendar, substitute2)
 	{
 		auto c = calendar{

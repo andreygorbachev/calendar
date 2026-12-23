@@ -40,7 +40,7 @@ namespace gregorian
 		// - for a calendar of a place (a country, state, province or city) - the days which are public holidays there by law, whether or not they fall on a weekend:
 		//   when the law moves a holiday falling on a weekend to another day (e.g. bank holidays in the UK, Australia Day in Australia), only the day it is moved to
 		//   is included, and when the law adds another day while the original day remains a public holiday (e.g. Boxing Day in Australia, a Sunday holiday in Japan),
-		//   both days are included
+		//   both days are included (calendar::substitute and calendar::add_substitutes, see calendar.h)
 		// - for a calendar of an institution or a market (e.g. TARGET2, SIFMA, or the publication of a rate) - the days it is closed (or does not publish),
 		//   as published by it; a day with an early close (a half day) is not closed, so it is a business day (an early close can be noted in a comment)
 		// (so calendars with the same business days can still be different - see operator== and equivalent in calendar.h)

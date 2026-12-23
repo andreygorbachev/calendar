@@ -546,18 +546,15 @@ namespace gregorian
 						&BoxingDay, // (k) 26 December - if it falls on a Saturday, the following Monday is an additional public holiday, if it falls on a Sunday, the following Tuesday is an additional public holiday
 					};
 
-					const auto s1 = make_holiday_schedule(
-						period,
-						rules_with_additional_day
-					);
-
-					// substitute moves weekend holidays to the following business day,
-					// so the original (weekend) holidays are added back to keep them as holidays
+					// the weekend day remains a public holiday and an additional day is added, so add_substitutes (not substitute)
 					auto cal1 = calendar{
 						SaturdaySundayWeekend,
-						s1
+						make_holiday_schedule(
+							period,
+							rules_with_additional_day
+						)
 					};
-					cal1.substitute(Following);
+					cal1.add_substitutes(Following);
 
 					// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
 					const auto AustraliaDay = named_holiday{ January / 26d }; // https://en.wikipedia.org/wiki/Australia_Day - official national day of Australia, marks the 1788 landing of the First Fleet at Sydney Cove
@@ -604,9 +601,7 @@ namespace gregorian
 						rules_not_moved
 					);
 
-					// s1 (before substitution) and cal1 (after substitution) are both included, because in NSW an additional public holiday is created
-					// (the weekend day remains a public holiday), rather than the holiday being moved to the substitute day
-					return s1 | cal1.get_schedule() | cal2.get_schedule() | s3;
+					return cal1.get_schedule() | cal2.get_schedule() | s3;
 				}
 
 			}
@@ -1415,16 +1410,14 @@ namespace gregorian
 						&NewYearsDay, // (a) 1 January (New Year's Day), (b) the Monday after 1 January (New Year's Day) when New Year's Day is a Saturday or Sunday
 					};
 
-					const auto s2 = make_holiday_schedule(
-						period,
-						rules_with_additional_day
-					);
-
 					auto cal2 = calendar{
 						SaturdaySundayWeekend,
-						s2
+						make_holiday_schedule(
+							period,
+							rules_with_additional_day
+						)
 					};
-					cal2.substitute(Following);
+					cal2.add_substitutes(Following); // New Year's Day remains a public holiday
 
 					// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
 					const auto AustraliaDay = named_holiday{ January / 26d };
@@ -1464,7 +1457,7 @@ namespace gregorian
 						rules_not_moved
 					);
 
-					return cal1.get_schedule() | s1 | s2 | cal2.get_schedule() | cal3.get_schedule() | s4;
+					return cal1.get_schedule() | s1 | cal2.get_schedule() | cal3.get_schedule() | s4;
 				}
 
 				// 2 - as 0, plus Easter Sunday and the Friday before the AFL Grand Final, which were made annual public holidays by notices in the Government Gazette
@@ -1505,16 +1498,14 @@ namespace gregorian
 						&NewYearsDay, // (a) 1 January (New Year's Day), (b) the Monday after 1 January (New Year's Day) when New Year's Day is a Saturday or Sunday
 					};
 
-					const auto s2 = make_holiday_schedule(
-						period,
-						rules_with_additional_day
-					);
-
 					auto cal2 = calendar{
 						SaturdaySundayWeekend,
-						s2
+						make_holiday_schedule(
+							period,
+							rules_with_additional_day
+						)
 					};
-					cal2.substitute(Following);
+					cal2.add_substitutes(Following); // New Year's Day remains a public holiday
 
 					// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
 					const auto AustraliaDay = named_holiday{ January / 26d };
@@ -1558,7 +1549,7 @@ namespace gregorian
 						rules_not_moved
 					);
 
-					return cal1.get_schedule() | s1 | s2 | cal2.get_schedule() | cal3.get_schedule() | s4;
+					return cal1.get_schedule() | s1 | cal2.get_schedule() | cal3.get_schedule() | s4;
 				}
 
 				// 7 - the current rules (used by the calendar versions from 29 August 2019)
@@ -1582,18 +1573,15 @@ namespace gregorian
 						&BoxingDay, // (l) 26 December, (m) the Monday after Boxing Day when Boxing Day is a Saturday or the Tuesday after Boxing Day when Boxing Day is a Sunday
 					};
 
-					const auto s1 = make_holiday_schedule(
-						period,
-						rules_with_additional_day
-					);
-
-					// substitute moves weekend holidays to the following business day,
-					// so the original (weekend) holidays are added back to keep them as holidays
+					// the weekend day remains a public holiday and an additional day is added, so add_substitutes (not substitute)
 					auto cal1 = calendar{
 						SaturdaySundayWeekend,
-						s1
+						make_holiday_schedule(
+							period,
+							rules_with_additional_day
+						)
 					};
-					cal1.substitute(Following);
+					cal1.add_substitutes(Following);
 
 					// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
 					const auto AustraliaDay = named_holiday{ January / 26d }; // https://en.wikipedia.org/wiki/Australia_Day - official national day of Australia, marks the 1788 landing of the First Fleet at Sydney Cove
@@ -1646,9 +1634,7 @@ namespace gregorian
 						rules_not_moved
 					);
 
-					// s1 (before substitution) and cal1 (after substitution) are both included, because in Victoria an additional public holiday is created
-					// (the weekend day remains a public holiday), rather than the holiday being moved to the substitute day
-					return s1 | cal1.get_schedule() | cal2.get_schedule() | s3;
+					return cal1.get_schedule() | cal2.get_schedule() | s3;
 				}
 
 			}

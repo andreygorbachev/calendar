@@ -464,16 +464,6 @@ namespace gregorian
 				});
 			}
 
-			// substitute holidays (Article 3(2), in this wording since 2007): when a national holiday falls on a Sunday,
-			// the nearest following day which is not a national holiday is a holiday
-			static auto _make_substitute_holidays(const schedule& national) -> schedule
-			{
-				auto cal = calendar{ SaturdaySundayWeekend, national };
-				cal.substitute(SundayFollowing); // (Following would also skip a Saturday, but that could only matter after 5 national holidays in a row from a Monday)
-
-				return cal.get_schedule() | national; // the national holidays on a Sunday stay as well (as in the Cabinet Office list)
-			}
-
 			// citizens' holidays (Article 3(3)): a day between two national holidays (which is not a national holiday itself) is a holiday
 			// (from national holidays only, so not from substitute holidays)
 			static auto _make_citizens_holidays(const schedule& national) -> schedule
@@ -519,7 +509,12 @@ namespace gregorian
 					rules
 				);
 
-				return _make_substitute_holidays(national) | _make_citizens_holidays(national);
+				// substitute holidays (Article 3(2), in this wording since 2007): when a national holiday falls on a Sunday,
+				// the nearest following day which is not a national holiday is a holiday - and the Sunday remains a holiday, so add_substitutes (not substitute)
+				auto cal = calendar{ SaturdaySundayWeekend, national };
+				cal.add_substitutes(SundayFollowing); // (Following would also skip a Saturday, but that could only matter after 5 national holidays in a row from a Monday)
+
+				return cal.get_schedule() | _make_citizens_holidays(national);
 			}
 
 
