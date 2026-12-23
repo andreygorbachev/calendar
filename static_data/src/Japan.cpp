@@ -86,7 +86,8 @@ namespace gregorian
 			// 2 - Rekiyoko for 2013 (_2013) - published on 1 February 2012 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2013.pdf
 			// 3 - Rekiyoko for 2014 (_2014) - published on 1 February 2013 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2014.pdf
 			// 4 - Rekiyoko for 2015 (_2015) - published on 3 February 2014 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2015.pdf
-			// 5 to 20 - from the Mountain Day law (passed on 23 May 2014) to the Rekiyoko for 2026 - not yet here
+			// 5 - Mountain Day, 11 August from 2016 (Act No. 43 of 2014) - passed on 23 May 2014 - https://www.sangiin.go.jp/japanese/joho1/kousei/gian/186/meisai/m186090186009.htm
+			// 6 to 20 - from the Rekiyoko for 2016 to the Rekiyoko for 2026 - not yet here
 			// 21 - Rekiyoko for 2027 (_2027) - published on 2 February 2026 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2027.pdf
 			//
 			// the known schedule of a version ends with the year of its latest Rekiyoko, and the later years are generated (see static_data.h)
@@ -555,8 +556,33 @@ namespace gregorian
 				return _make_generated_schedule(period, rules);
 			}
 
+			// 5 - with Mountain Day (Act No. 43 of 2014, in force from 1 January 2016), used by the version 5
+			static auto _make_generated_schedule_5(const years_period& period) -> schedule
+			{
+				const auto rules = annual_holiday_storage{
+					&NewYearsDay,
+					&_ComingOfAgeDay,
+					&_NationalFoundationDay,
+					&_VernalEquinoxDay,
+					&_ShowaDay,
+					&_ConstitutionDay,
+					&_GreeneryDay,
+					&_ChildrensDay,
+					&_MarineDay,
+					&_MountainDay,
+					&_RespectForTheAgedDay,
+					&_AutumnalEquinoxDay,
+					&_SportsDay, // Health and Sports Day then, on the same day
+					&_CultureDay,
+					&_LaborThanksgivingDay,
+					&_EmperorAkihitoBirthday
+				};
+
+				return _make_generated_schedule(period, rules);
+			}
+
 			// 9 - the national holidays as in force since 1 January 2020 (Act No. 57 of 2018 renamed Health and Sports Day as Sports Day,
-			// and Act No. 63 of 2017 moved the Emperor's Birthday to 23 February), used by the version 21 (for now numbered ahead of the versions 5 to 20)
+			// and Act No. 63 of 2017 moved the Emperor's Birthday to 23 February), used by the version 21 (for now numbered ahead of the versions 6 to 20)
 			static auto _make_generated_schedule_9(const years_period& period) -> schedule
 			{
 				const auto rules = annual_holiday_storage{
@@ -614,6 +640,12 @@ namespace gregorian
 					_make_generated_schedule_0(years_period{ 2016y, Epoch.get_until().year() })
 				};
 
+				auto cal5 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_4() + // a law adds no known year
+					_make_generated_schedule_5(years_period{ 2016y, Epoch.get_until().year() })
+				};
+
 				auto cal21 = calendar{
 					SaturdaySundayWeekend,
 					_make_known_schedule_21() +
@@ -626,7 +658,8 @@ namespace gregorian
 					{ 2012y / February / 1d, std::move(cal2) },
 					{ 2013y / February / 1d, std::move(cal3) },
 					{ 2014y / February / 3d, std::move(cal4) },
-					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 4 lasts until this one, as the versions 5 to 20 are not yet here)
+					{ 2014y / May / 23d, std::move(cal5) },
+					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 5 lasts until this one, as the versions 6 to 20 are not yet here)
 				};
 			}
 
