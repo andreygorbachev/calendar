@@ -122,22 +122,24 @@ namespace gregorian
 
 
 
-	// equinoxes and solstices (from "Astronomical Algorithms" second edition 1998 by J.Meeus, see equinoxes_solstices.h in astronomy)
+	// equinoxes and solstices (from "Astronomical Algorithms" second edition 1998 by J.Meeus, see equinoxes_solstices.h in astronomy):
+	// the holiday is the date of the instant at a UTC offset - 0 by default (e.g. 9 hours for Japan, whose Equinox Days are the dates in JST);
+	// the instants are in TD, not UT, but that is within minutes, so it changes a date only for an equinox or solstice within minutes of midnight
 
 	class vernal_equinox final : public annual_holiday
 	{
 
 	public:
 
-//		explicit vernal_equinox() noexcept;
+		explicit constexpr vernal_equinox(const std::chrono::minutes utc_offset = std::chrono::minutes{ 0 }) noexcept;
 
 	private:
 
 		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
 
-//	private:
-//
-//		std::chrono::month_day _md;
+	private:
+
+		std::chrono::minutes _utc_offset;
 
 	};
 
@@ -148,15 +150,15 @@ namespace gregorian
 
 	public:
 
-//		explicit summer_solstice() noexcept;
+		explicit constexpr summer_solstice(const std::chrono::minutes utc_offset = std::chrono::minutes{ 0 }) noexcept;
 
 	private:
 
 		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
 
-//	private:
-//
-//		std::chrono::month_day _md;
+	private:
+
+		std::chrono::minutes _utc_offset;
 
 	};
 
@@ -167,15 +169,15 @@ namespace gregorian
 
 	public:
 
-//		explicit autumnal_equinox() noexcept;
+		explicit constexpr autumnal_equinox(const std::chrono::minutes utc_offset = std::chrono::minutes{ 0 }) noexcept;
 
 	private:
 
 		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
 
-//	private:
-//
-//		std::chrono::month_day _md;
+	private:
+
+		std::chrono::minutes _utc_offset;
 
 	};
 
@@ -186,15 +188,15 @@ namespace gregorian
 
 	public:
 
-//		explicit winter_solstice() noexcept;
+		explicit constexpr winter_solstice(const std::chrono::minutes utc_offset = std::chrono::minutes{ 0 }) noexcept;
 
 	private:
 
 		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
 
-//	private:
-//
-//		std::chrono::month_day _md;
+	private:
+
+		std::chrono::minutes _utc_offset;
 
 	};
 
@@ -290,27 +292,47 @@ namespace gregorian
 	}
 
 
-	inline auto vernal_equinox::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	inline constexpr vernal_equinox::vernal_equinox(const std::chrono::minutes utc_offset) noexcept :
+		_utc_offset{ utc_offset }
 	{
-		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::march_equinox(y)) }; // the date of the instant in TD
 	}
 
+	inline auto vernal_equinox::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	{
+		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::march_equinox(y) + _utc_offset) }; // the date of the instant in TD, at the UTC offset
+	}
+
+
+	inline constexpr summer_solstice::summer_solstice(const std::chrono::minutes utc_offset) noexcept :
+		_utc_offset{ utc_offset }
+	{
+	}
 
 	inline auto summer_solstice::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
-		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::june_solstice(y)) }; // the date of the instant in TD
+		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::june_solstice(y) + _utc_offset) }; // the date of the instant in TD, at the UTC offset
 	}
 
+
+	inline constexpr autumnal_equinox::autumnal_equinox(const std::chrono::minutes utc_offset) noexcept :
+		_utc_offset{ utc_offset }
+	{
+	}
 
 	inline auto autumnal_equinox::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
-		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::september_equinox(y)) }; // the date of the instant in TD
+		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::september_equinox(y) + _utc_offset) }; // the date of the instant in TD, at the UTC offset
 	}
 
 
+	inline constexpr winter_solstice::winter_solstice(const std::chrono::minutes utc_offset) noexcept :
+		_utc_offset{ utc_offset }
+	{
+	}
+
 	inline auto winter_solstice::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
-		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::december_solstice(y)) }; // the date of the instant in TD
+		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::december_solstice(y) + _utc_offset) }; // the date of the instant in TD, at the UTC offset
 	}
 
 

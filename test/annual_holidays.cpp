@@ -125,6 +125,21 @@ namespace gregorian
 		EXPECT_EQ(2024y / December / 21d, DecemberSolstice.make_holiday(2024y));
 	}
 
+	TEST(vernal_equinox, utc_offset)
+	{
+		// the March equinox of 2014 was on 20 March in UTC but on 21 March in Japan (UTC+9), where Vernal Equinox Day was 21 March
+		// (the Cabinet Office list, https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv)
+		EXPECT_EQ(2014y / March / 20d, vernal_equinox{}.make_holiday(2014y));
+		EXPECT_EQ(2014y / March / 21d, vernal_equinox{ 9h }.make_holiday(2014y));
+	}
+
+	TEST(autumnal_equinox, utc_offset)
+	{
+		// the September equinox of 2013: 22 September in UTC, 23 September in Japan (Autumnal Equinox Day was 23 September)
+		EXPECT_EQ(2013y / September / 22d, autumnal_equinox{}.make_holiday(2013y));
+		EXPECT_EQ(2013y / September / 23d, autumnal_equinox{ 9h }.make_holiday(2013y));
+	}
+
 	TEST(annual_holiday, make_holiday_schedule1)
 	{
 		const auto p = years_period{ 2023y, 2023y };
