@@ -79,16 +79,22 @@ namespace gregorian
 		// - when we do not know when a year was first published, but it is the same as the generated one, it does not need a separate version (see NFP in USA.cpp)
 		// - a suspension (e.g. of a publication) is a version with no future dates and no generated part (see NFP in USA.cpp)
 
-		// how a new version is made from the previous one (see UK.cpp; the other calendars still have the older layout, with parts and a/b splits):
+		// how a new version is made from the previous one (see England in UK.cpp; some of the other calendars still have the older layout):
 		// - the announcements are numbered in their order (0 is before any of them), and the number of a version, a known schedule and a generated schedule
 		//   is the number of the announcement which introduced it: a version uses the latest known and generated schedules up to its own number
-		// - a known schedule is made of a list of dates per year; a year changed by an announcement has a list for before (a) and after it (b, then c if it is changed again),
-		//   the other years are shared by all the versions
-		// - a one-off holiday (or a one-off move of a holiday): a new known schedule (in all the versions the years affected are in the known schedule), the same generated schedule
+		// - a known schedule is made of a list of dates per year, shared by the versions; a year which has different dates in the known schedules of different versions
+		//   has a list for each of them (a, then b, c)
+		// - the known schedule of a version grows (a further year is added) only while the version is the latest: when the next version comes it stays as it was,
+		//   as an older version should not have what was not known at its time; so it ends with the year when the next version came, or with a later year
+		//   if that was already announced (e.g. the Diamond Jubilee of 2012, announced in January 2010) or is known to have been already published;
+		//   the years after that are generated, so the start of the generated schedule depends on the version
+		// - the older versions (their data) are not touched unless there is a need to: an error found against the source, or a missing announcement or an earlier history found;
+		//   a new version, a further known year or a tidier layout is not such a need (so some older versions have longer known schedules than described above, from before this rule)
+		// - the years between an announcement and the year it is for are in the known schedule as well (as there are no gaps in it), as they were known then
+		//   (e.g. 2011 before the Royal wedding was announced)
+		// - a one-off holiday (or a one-off move of a holiday): a new known schedule, which goes at least to the year affected, the same rules for the generated schedule
 		// - a new (or changed) regular rule: a new generated schedule, and a new known schedule if it covers any year from the introduction of the rule
 		//   (if the rule starts after the known years, the previous rules are used for the years in between)
-		// - known dates are used as far as possible before the generated ones, in all the versions: a further known year is added to every version whose rules give the same dates
-		//   (not to the versions before a new rule, which have different dates for that year)
 		// - where the holidays are defined by law, regulations, proclamations etc, these are the source, and a published list of dates (e.g. https://www.gov.uk/bank-holidays)
 		//   is just a convenience: a further year on such a list is not a new version, and how far the known years go is a convention;
 		//   if the list does not agree with the rules and the announcements, it is checked against the source, and if the list is wrong it is corrected here, with a comment
