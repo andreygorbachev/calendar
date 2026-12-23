@@ -40,7 +40,7 @@ namespace gregorian
 
 		// Fred Espenak, "Solstices and Equinoxes: 2001 to 2100" - https://astropixels.com/ephemeris/soleq2001.html
 		// ("Solstice and Equinox Table Courtesy of Fred Espenak, www.Astropixels.com")
-		// times are in Greenwich Mean Time (GMT) to the minute (in the comments), while these functions give the date of the instant in Dynamical Time (TD),
+		// times are in Greenwich Mean Time (GMT) to the minute (in the comments), while the tests use the date of the instant in Dynamical Time (TD),
 		// which is 0 to 5 minutes later here (delta T and the accuracy of the method) - the dates are the same either way for all of these instants (e.g. June 21, 2008, 00:00 GMT)
 		// (the page notes that its algorithms are based on Meeus, Astronomical Algorithms, 1998)
 		struct _equinoxes_solstices_row final
@@ -189,13 +189,13 @@ namespace gregorian
 			};
 
 			for (const auto& [y, d] : std::views::zip(year, day))
-				EXPECT_EQ( y / March / d, march_equinox(y));
+				EXPECT_EQ( y / March / d, year_month_day{ floor<days>(march_equinox(y)) });
 		}
 
 		TEST(march_equinox, date2)
 		{
 			for (const auto& r : _equinoxes_solstices_2001_2100)
-				EXPECT_EQ(r.y / r.march, march_equinox(r.y));
+				EXPECT_EQ(r.y / r.march, year_month_day{ floor<days>(march_equinox(r.y)) });
 		}
 
 		TEST(june_solstice, date1)
@@ -231,19 +231,19 @@ namespace gregorian
 			};
 
 			for (const auto& [y, d] : std::views::zip(year, day))
-				EXPECT_EQ(y / June / d, june_solstice(y));
+				EXPECT_EQ(y / June / d, year_month_day{ floor<days>(june_solstice(y)) });
 		}
 
 		TEST(june_solstice, date2)
 		{
 			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 27 "Equinoxes and Solstices", Example 27.a (p. 180)
-			EXPECT_EQ(1962y / June / 21d, june_solstice(1962y));
+			EXPECT_EQ(1962y / June / 21d, year_month_day{ floor<days>(june_solstice(1962y)) });
 		}
 
 		TEST(june_solstice, date3)
 		{
 			for (const auto& r : _equinoxes_solstices_2001_2100)
-				EXPECT_EQ(r.y / r.june, june_solstice(r.y));
+				EXPECT_EQ(r.y / r.june, year_month_day{ floor<days>(june_solstice(r.y)) });
 		}
 
 		TEST(september_equinox, date1)
@@ -279,13 +279,13 @@ namespace gregorian
 			};
 
 			for (const auto& [y, d] : std::views::zip(year, day))
-				EXPECT_EQ(y / September / d, september_equinox(y));
+				EXPECT_EQ(y / September / d, year_month_day{ floor<days>(september_equinox(y)) });
 		}
 
 		TEST(september_equinox, date2)
 		{
 			for (const auto& r : _equinoxes_solstices_2001_2100)
-				EXPECT_EQ(r.y / r.september, september_equinox(r.y));
+				EXPECT_EQ(r.y / r.september, year_month_day{ floor<days>(september_equinox(r.y)) });
 		}
 
 		TEST(december_solstice, date1)
@@ -321,13 +321,13 @@ namespace gregorian
 			};
 
 			for (const auto& [y, d] : std::views::zip(year, day))
-				EXPECT_EQ(y / December / d, december_solstice(y));
+				EXPECT_EQ(y / December / d, year_month_day{ floor<days>(december_solstice(y)) });
 		}
 
 		TEST(december_solstice, date2)
 		{
 			for (const auto& r : _equinoxes_solstices_2001_2100)
-				EXPECT_EQ(r.y / r.december, december_solstice(r.y));
+				EXPECT_EQ(r.y / r.december, year_month_day{ floor<days>(december_solstice(r.y)) });
 		}
 
 	}

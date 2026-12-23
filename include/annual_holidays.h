@@ -292,25 +292,25 @@ namespace gregorian
 
 	inline auto vernal_equinox::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
-		return astronomy::march_equinox(y);
+		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::march_equinox(y)) }; // the date of the instant in TD
 	}
 
 
 	inline auto summer_solstice::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
-		return astronomy::june_solstice(y);
+		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::june_solstice(y)) }; // the date of the instant in TD
 	}
 
 
 	inline auto autumnal_equinox::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
-		return astronomy::september_equinox(y);
+		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::september_equinox(y)) }; // the date of the instant in TD
 	}
 
 
 	inline auto winter_solstice::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
-		return astronomy::december_solstice(y);
+		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::december_solstice(y)) }; // the date of the instant in TD
 	}
 
 

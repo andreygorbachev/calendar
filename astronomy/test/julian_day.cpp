@@ -35,18 +35,9 @@ namespace gregorian
 	namespace astronomy
 	{
 
-		TEST(calculate_date, calculate_date)
-		{
-			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 7 "Julian Day", Example 7.c (p. 64)
-			const auto [d, m, y] = _julian_day::calculate_date(2'436'116.31);
-			EXPECT_EQ(1957, y);
-			EXPECT_EQ(10, m); // October
-			EXPECT_NEAR(4.81, d, 0.01);
-		}
-
 		TEST(to_sys_seconds, to_sys_seconds)
 		{
-			// the same example (Meeus, Example 7.c): JD 2436116.31 is 1957 October 4.81 (the launch of Sputnik 1), that is 19:26:24
+			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 7 "Julian Day", Example 7.c (p. 64): JD 2436116.31 is 1957 October 4.81 (the launch of Sputnik 1), that is 19:26:24
 			const auto expected = sys_seconds{ sys_days{ 1957y / October / 4d } + 19h + 26min + 24s };
 			EXPECT_EQ(expected, _julian_day::to_sys_seconds(2'436'116.31));
 

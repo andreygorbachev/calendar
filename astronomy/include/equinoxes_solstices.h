@@ -27,7 +27,6 @@
 
 #include <chrono>
 #include <cmath>
-#include <cassert>
 #include <ranges>
 
 
@@ -174,10 +173,11 @@ namespace gregorian
 
 
 
+			// the instant (in TD) of an equinox or a solstice
 			template<const double C0, const double C1, const double C2, const double C3, const double C4>
-			auto equinox_solstice(const int year) noexcept -> _julian_day::day_month_year
+			auto equinox_solstice(const std::chrono::year& y) noexcept -> std::chrono::sys_seconds
 			{
-				const auto Y = _equinoxes_solstices::Y(year);
+				const auto Y = _equinoxes_solstices::Y(static_cast<int>(y));
 
 				const auto JDE0 = C0 + C1 * Y + C2 * Y * Y + C3 * Y * Y * Y + C4 * Y * Y * Y * Y; // use std::pow?
 
@@ -191,64 +191,32 @@ namespace gregorian
 
 				const auto JDE = _equinoxes_solstices::JDE(JDE0, delta_lambda, S);
 
-				return _julian_day::calculate_date(JDE);
-			}
-
-
-
-			inline auto from_std_chrono(const std::chrono::year y) noexcept -> int
-			{
-				return static_cast<int>(y);
-			}
-		
-			inline auto to_std_chrono(const _julian_day::day_month_year& dmy) noexcept -> std::chrono::year_month_day
-			{
-				const auto [d, m, y] = dmy;
-				assert(y >= 1 && y <= 9999);
-				assert(m >= 1 && m <= 12);
-				assert(d >= 1.0 && d <= 31.0);
-
-				// convert TD->UT?
-
-				return {
-					std::chrono::year{ y },
-					std::chrono::month{ static_cast<unsigned int>(m) },
-					std::chrono::day{ static_cast<unsigned int>(d) }
-				};
-			}
-
-			template<const double C0, const double C1, const double C2, const double C3, const double C4>
-			auto equinox_solstice(const std::chrono::year& y) noexcept -> std::chrono::year_month_day
-			{
-				const auto year = from_std_chrono(y);
-
-				const auto dmy = equinox_solstice<C0, C1, C2, C3, C4>(year);
-
-				return to_std_chrono(dmy);
+				return _julian_day::to_sys_seconds(JDE);
 			}
 
 		}
 
 
 
-		// the dates of the equinoxes and solstices of a year (the date of the instant in Dynamical Time, TD, which is within minutes of UT)
+		// the instants of the equinoxes and solstices of a year (in Dynamical Time, TD, not in Universal Time, UT - as the phases of the moon in moon_phases.h;
+		// std::chrono has no clock for TD, so sys_seconds is used to hold it - to get UT, subtract delta T, which is 1 to 3 minutes from 2001 to 2100)
 
-		inline auto march_equinox(const std::chrono::year& y) noexcept -> std::chrono::year_month_day
+		inline auto march_equinox(const std::chrono::year& y) noexcept -> std::chrono::sys_seconds
 		{
 			return _equinoxes_solstices::equinox_solstice<2'451'623.80984, 365'242.37404, 0.05169, -0.00411, -0.00057>(y);
 		}
 
-		inline auto june_solstice(const std::chrono::year& y) noexcept -> std::chrono::year_month_day
+		inline auto june_solstice(const std::chrono::year& y) noexcept -> std::chrono::sys_seconds
 		{
 			return _equinoxes_solstices::equinox_solstice<2'451'716.56767, 365241.62603, 0.00325, 0.00888, -0.00030>(y);
 		}
 
-		inline auto september_equinox(const std::chrono::year& y) noexcept -> std::chrono::year_month_day
+		inline auto september_equinox(const std::chrono::year& y) noexcept -> std::chrono::sys_seconds
 		{
 			return _equinoxes_solstices::equinox_solstice<2'451'810.21715, 365'242.01767, -0.11575, 0.00337, 0.00078>(y);
 		}
 
-		inline auto december_solstice(const std::chrono::year& y) noexcept -> std::chrono::year_month_day
+		inline auto december_solstice(const std::chrono::year& y) noexcept -> std::chrono::sys_seconds
 		{
 			return _equinoxes_solstices::equinox_solstice<2'451'900.05952, 365'242.74049, -0.06223, -0.00823, 0.00032>(y);
 		}
