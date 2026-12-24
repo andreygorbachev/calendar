@@ -105,7 +105,10 @@ namespace gregorian
 			// 13 - Rekiyoko for 2020 (_2020, known already from the version 11) - published on 1 February 2019 - https://eco.mtk.nao.ac.jp/koyomi/yoko/archives.html
 			// 14 - Rekiyoko for 2021 (_2021a) - published on 3 February 2020 - https://eco.mtk.nao.ac.jp/koyomi/yoko/archives.html
 			//      (yoko2021.pdf there is its revised web version, see _2021a)
-			// 15 to 20 - from the 2021 Olympic moves (27 November 2020) to the Rekiyoko for 2026 - not yet here
+			// 15 - the 2021 Olympic moves (_2021b): Marine Day on 22 July, Sports Day on 23 July and Mountain Day on 8 August 2021, so 9 August a substitute holiday
+			//      (Act No. 68 of 2020, amending the Tokyo 2020 special measures act; in force from 28 December 2020, but the dates are in the act itself)
+			//      - passed on 27 November 2020 - https://www.sangiin.go.jp/japanese/joho1/kousei/gian/203/meisai/m203080201056.htm
+			// 16 to 20 - from the Rekiyoko for 2022 to the Rekiyoko for 2026 - not yet here
 			// 21 - Rekiyoko for 2027 (_2027) - published on 2 February 2026 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2027.pdf
 			//
 			// the known schedule of a version ends with the year of its latest Rekiyoko, or with a later year which has a one-off change,
@@ -628,6 +631,14 @@ namespace gregorian
 				});
 			}
 
+			static auto _make_known_schedule_15() -> schedule // after the 2021 Olympic moves
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
+					_2021b,
+				});
+			}
+
 			static auto _make_known_schedule_21() -> schedule // after the Rekiyoko for 2027
 			{
 				return _make_known_schedule({
@@ -704,7 +715,7 @@ namespace gregorian
 			}
 
 			// 9 - the Emperor's Birthday on 23 February from 2020 (Act No. 63 of 2017 moved it from 23 December, from 1 May 2019, so 2019 has none),
-			// used by the versions 9 to 14, and by the version 21 (for now, as the versions 15 to 20 are not yet here);
+			// used by the versions 9 to 15, and by the version 21 (for now, as the versions 16 to 20 are not yet here);
 			// Act No. 57 of 2018 renamed Health and Sports Day as Sports Day from 2020, on the same day, so it is not a new rule
 			static auto _make_generated_schedule_9(const years_period& period) -> schedule
 			{
@@ -850,6 +861,12 @@ namespace gregorian
 					_make_generated_schedule_9(years_period{ 2022y, Epoch.get_until().year() })
 				};
 
+				auto cal15 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_15() +
+					_make_generated_schedule_9(years_period{ 2022y, Epoch.get_until().year() })
+				};
+
 				auto cal21 = calendar{
 					SaturdaySundayWeekend,
 					_make_known_schedule_21() +
@@ -872,7 +889,8 @@ namespace gregorian
 					{ 2018y / December / 8d, std::move(cal12) },
 					{ 2019y / February / 1d, std::move(cal13) },
 					{ 2020y / February / 3d, std::move(cal14) },
-					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 14 lasts until this one, as the versions 15 to 20 are not yet here)
+					{ 2020y / November / 27d, std::move(cal15) },
+					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 15 lasts until this one, as the versions 16 to 20 are not yet here)
 				};
 			}
 
