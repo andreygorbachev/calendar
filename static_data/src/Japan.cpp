@@ -81,7 +81,8 @@ namespace gregorian
 
 			// each announcement makes a new version of the calendar, numbered in the order of the announcements (0 is before any of them, see static_data.h):
 			// the National Astronomical Observatory of Japan's Rekiyoko for the next year, which confirms its equinoxes (so its national holidays),
-			// published in the first Official Gazette of February (https://eco.mtk.nao.ac.jp/koyomi/yoko/archives.html, the dates are from each year's PDF there),
+			// published in the first Official Gazette of February (https://eco.mtk.nao.ac.jp/koyomi/yoko/archives.html; the dates are from each year's PDF there - its Gazette line
+			// to 2018, its header from 2022 - or, for 2019 to 2021, from the archives page),
 			// and the changes to the law; a Rekiyoko which confirms what was generated makes the same calendar, so the registry drops it (see makers.cpp)
 			// 1 - Rekiyoko for 2012 (_2012) - published on 1 February 2011 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2012.pdf
 			// 2 - Rekiyoko for 2013 (_2013) - published on 1 February 2012 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2013.pdf
@@ -108,7 +109,11 @@ namespace gregorian
 			// 15 - the 2021 Olympic moves (_2021b): Marine Day on 22 July, Sports Day on 23 July and Mountain Day on 8 August 2021, so 9 August a substitute holiday
 			//      (Act No. 68 of 2020, amending the Tokyo 2020 special measures act; in force from 28 December 2020, but the dates are in the act itself)
 			//      - passed on 27 November 2020 - https://www.sangiin.go.jp/japanese/joho1/kousei/gian/203/meisai/m203080201056.htm
-			// 16 to 20 - from the Rekiyoko for 2022 to the Rekiyoko for 2026 - not yet here
+			// 16 - Rekiyoko for 2022 (_2022) - published on 1 February 2021 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2022.pdf
+			// 17 - Rekiyoko for 2023 (_2023) - published on 1 February 2022 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2023.pdf
+			// 18 - Rekiyoko for 2024 (_2024) - published on 1 February 2023 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2024.pdf
+			// 19 - Rekiyoko for 2025 (_2025) - published on 1 February 2024 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2025.pdf
+			// 20 - Rekiyoko for 2026 (_2026) - published on 3 February 2025 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2026.pdf
 			// 21 - Rekiyoko for 2027 (_2027) - published on 2 February 2026 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2027.pdf
 			//
 			// the known schedule of a version ends with the year of its latest Rekiyoko, or with a later year which has a one-off change,
@@ -639,6 +644,46 @@ namespace gregorian
 				});
 			}
 
+			static auto _make_known_schedule_16() -> schedule // after the Rekiyoko for 2022
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
+					_2021b, _2022,
+				});
+			}
+
+			static auto _make_known_schedule_17() -> schedule // after the Rekiyoko for 2023
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
+					_2021b, _2022, _2023,
+				});
+			}
+
+			static auto _make_known_schedule_18() -> schedule // after the Rekiyoko for 2024
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
+					_2021b, _2022, _2023, _2024,
+				});
+			}
+
+			static auto _make_known_schedule_19() -> schedule // after the Rekiyoko for 2025
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
+					_2021b, _2022, _2023, _2024, _2025,
+				});
+			}
+
+			static auto _make_known_schedule_20() -> schedule // after the Rekiyoko for 2026
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
+					_2021b, _2022, _2023, _2024, _2025, _2026,
+				});
+			}
+
 			static auto _make_known_schedule_21() -> schedule // after the Rekiyoko for 2027
 			{
 				return _make_known_schedule({
@@ -715,7 +760,7 @@ namespace gregorian
 			}
 
 			// 9 - the Emperor's Birthday on 23 February from 2020 (Act No. 63 of 2017 moved it from 23 December, from 1 May 2019, so 2019 has none),
-			// used by the versions 9 to 15, and by the version 21 (for now, as the versions 16 to 20 are not yet here);
+			// used by the versions 9 to 21;
 			// Act No. 57 of 2018 renamed Health and Sports Day as Sports Day from 2020, on the same day, so it is not a new rule
 			static auto _make_generated_schedule_9(const years_period& period) -> schedule
 			{
@@ -867,6 +912,36 @@ namespace gregorian
 					_make_generated_schedule_9(years_period{ 2022y, Epoch.get_until().year() })
 				};
 
+				auto cal16 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_16() +
+					_make_generated_schedule_9(years_period{ 2023y, Epoch.get_until().year() })
+				};
+
+				auto cal17 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_17() +
+					_make_generated_schedule_9(years_period{ 2024y, Epoch.get_until().year() })
+				};
+
+				auto cal18 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_18() +
+					_make_generated_schedule_9(years_period{ 2025y, Epoch.get_until().year() })
+				};
+
+				auto cal19 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_19() +
+					_make_generated_schedule_9(years_period{ 2026y, Epoch.get_until().year() })
+				};
+
+				auto cal20 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_20() +
+					_make_generated_schedule_9(years_period{ 2027y, Epoch.get_until().year() })
+				};
+
 				auto cal21 = calendar{
 					SaturdaySundayWeekend,
 					_make_known_schedule_21() +
@@ -890,7 +965,12 @@ namespace gregorian
 					{ 2019y / February / 1d, std::move(cal13) },
 					{ 2020y / February / 3d, std::move(cal14) },
 					{ 2020y / November / 27d, std::move(cal15) },
-					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 15 lasts until this one, as the versions 16 to 20 are not yet here)
+					{ 2021y / February / 1d, std::move(cal16) },
+					{ 2022y / February / 1d, std::move(cal17) },
+					{ 2023y / February / 1d, std::move(cal18) },
+					{ 2024y / February / 1d, std::move(cal19) },
+					{ 2025y / February / 3d, std::move(cal20) },
+					{ 2026y / February / 2d, std::move(cal21) },
 				};
 			}
 
