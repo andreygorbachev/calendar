@@ -97,10 +97,14 @@ namespace gregorian
 			//     but it left the date to the Cabinet Order, so it is not a version, see static_data.h)
 			// 10 - Rekiyoko for 2019 (_2019a) - published on 1 February 2018 - https://eco.mtk.nao.ac.jp/koyomi/yoko/archives.html
 			//      (yoko2019.pdf there is its revised web version, see _2019a)
-			// 11 to 20 - from the 2020 Olympic laws (13 June 2018) to the Rekiyoko for 2026 - not yet here
+			// 11 - the 2020 Olympic moves (_2020): Marine Day on 23 July, Sports Day on 24 July and Mountain Day on 10 August 2020 (Act No. 55 of 2018,
+			//      amending the Tokyo 2020 special measures act) - passed on 13 June 2018 - https://www.sangiin.go.jp/japanese/joho1/kousei/gian/196/meisai/m196090196027.htm
+			//      (with it Act No. 57 of 2018, renaming Health and Sports Day as Sports Day from 2020, on the same day, so not a new rule, see _make_generated_schedule_9)
+			// 12 to 20 - from the enthronement holidays (8 December 2018) to the Rekiyoko for 2026 - not yet here
 			// 21 - Rekiyoko for 2027 (_2027) - published on 2 February 2026 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2027.pdf
 			//
-			// the known schedule of a version ends with the year of its latest Rekiyoko, and the later years are generated (see static_data.h);
+			// the known schedule of a version ends with the year of its latest Rekiyoko, or with a later year which has a one-off change,
+			// and the later years are generated (see static_data.h);
 			// a year which has different lists in the known schedules of different versions has a list for each of them (a, then b)
 
 			// the known dates are from the Cabinet Office list of national holidays and other holidays (国民の祝日・休日):
@@ -335,6 +339,7 @@ namespace gregorian
 
 			const auto _2020 = schedule::dates
 			{
+				// known from the version 11 (the Olympic moves), so before the Rekiyoko for 2020 confirmed its equinoxes, as generated
 				2020y / January / 1d, // 元日 (New Year's Day)
 				2020y / January / 13d, // 成人の日 (Coming of Age Day)
 				2020y / February / 11d, // 建国記念の日 (National Foundation Day)
@@ -572,6 +577,13 @@ namespace gregorian
 				});
 			}
 
+			static auto _make_known_schedule_11() -> schedule // after the 2020 Olympic moves
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019a, _2020,
+				});
+			}
+
 			static auto _make_known_schedule_21() -> schedule // after the Rekiyoko for 2027
 			{
 				return _make_known_schedule({
@@ -648,7 +660,7 @@ namespace gregorian
 			}
 
 			// 9 - the Emperor's Birthday on 23 February from 2020 (Act No. 63 of 2017 moved it from 23 December, from 1 May 2019, so 2019 has none),
-			// used by the versions 9 and 10, and by the version 21 (for now, as the versions 11 to 20 are not yet here);
+			// used by the versions 9 to 11, and by the version 21 (for now, as the versions 12 to 20 are not yet here);
 			// Act No. 57 of 2018 renamed Health and Sports Day as Sports Day from 2020, on the same day, so it is not a new rule
 			static auto _make_generated_schedule_9(const years_period& period) -> schedule
 			{
@@ -770,6 +782,12 @@ namespace gregorian
 					_make_generated_schedule_9(years_period{ 2020y, Epoch.get_until().year() })
 				};
 
+				auto cal11 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_11() +
+					_make_generated_schedule_9(years_period{ 2021y, Epoch.get_until().year() })
+				};
+
 				auto cal21 = calendar{
 					SaturdaySundayWeekend,
 					_make_known_schedule_21() +
@@ -788,7 +806,8 @@ namespace gregorian
 					{ 2017y / February / 1d, std::move(cal8) },
 					{ 2017y / December / 13d, std::move(cal9) },
 					{ 2018y / February / 1d, std::move(cal10) },
-					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 10 lasts until this one, as the versions 11 to 20 are not yet here)
+					{ 2018y / June / 13d, std::move(cal11) },
+					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 11 lasts until this one, as the versions 12 to 20 are not yet here)
 				};
 			}
 
