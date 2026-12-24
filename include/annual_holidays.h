@@ -127,6 +127,29 @@ namespace gregorian
 	};
 
 
+	// the last given weekday on or before another holiday (e.g. Victoria Day in Canada, the Monday immediately preceding May 25,
+	// is the last Monday on or before May 24: weekday_on_or_before_holiday{ &May24, Monday }, with May24 a named_holiday)
+	// as offset_holiday, it can give a day in the previous year (e.g. the last Saturday on or before January 2)
+	class weekday_on_or_before_holiday final : public annual_holiday
+	{
+
+	public:
+
+		// weekday_on_or_before_holiday stores a pointer to holiday (as offset_holiday does)
+		explicit constexpr weekday_on_or_before_holiday(const annual_holiday* const holiday, std::chrono::weekday wd) noexcept;
+
+	private:
+
+		constexpr auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+
+	private:
+
+		const annual_holiday* _holiday;
+		std::chrono::weekday _wd;
+
+	};
+
+
 	class weekday_last_holiday final : public annual_holiday
 	{
 
@@ -327,6 +350,20 @@ namespace gregorian
 	{
 		const auto d = std::chrono::sys_days{ _holiday->make_holiday(y) };
 		return d + (_wd - std::chrono::weekday{ d }); // weekday difference is from 0 to 6 days
+	}
+
+
+	inline constexpr weekday_on_or_before_holiday::weekday_on_or_before_holiday(const annual_holiday* const holiday, std::chrono::weekday wd) noexcept :
+		_holiday{ holiday },
+		_wd{ std::move(wd) }
+	{
+	}
+
+
+	inline constexpr auto weekday_on_or_before_holiday::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	{
+		const auto d = std::chrono::sys_days{ _holiday->make_holiday(y) };
+		return d - (std::chrono::weekday{ d } - _wd); // weekday difference is from 0 to 6 days
 	}
 
 

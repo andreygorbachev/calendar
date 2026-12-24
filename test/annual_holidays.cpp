@@ -164,6 +164,38 @@ namespace gregorian
 	}
 
 
+	TEST(weekday_on_or_before_holiday, make_holiday1)
+	{
+		// Victoria Day in Canada (the Holidays Act, section 4: "The first Monday immediately preceding May 25")
+		static constexpr auto May24 = named_holiday{ May / 24d };
+		constexpr auto h = weekday_on_or_before_holiday{ &May24, Monday };
+
+		static_assert(2026y / May / 18d == h.make_holiday(2026y)); // May 25 is a Monday, so the Monday immediately preceding it is May 18
+		static_assert(2020y / May / 18d == h.make_holiday(2020y)); // the same (no CORRA was published on May 18, 2020)
+		static_assert(2023y / May / 22d == h.make_holiday(2023y)); // May 25 is a Thursday
+		static_assert(2024y / May / 20d == h.make_holiday(2024y)); // May 25 is a Saturday
+		static_assert(2025y / May / 19d == h.make_holiday(2025y)); // May 25 is a Sunday
+		static_assert(2027y / May / 24d == h.make_holiday(2027y)); // May 25 is a Tuesday, so May 24 itself (Bank of Canada holiday schedule)
+	}
+
+	TEST(weekday_on_or_before_holiday, make_holiday2)
+	{
+		static constexpr auto June2 = named_holiday{ June / 2d };
+		constexpr auto h = weekday_on_or_before_holiday{ &June2, Friday };
+
+		static_assert(2026y / May / 29d == h.make_holiday(2026y)); // into the previous month
+	}
+
+	TEST(weekday_on_or_before_holiday, make_holiday3)
+	{
+		static constexpr auto January2 = named_holiday{ January / 2d };
+		constexpr auto h = weekday_on_or_before_holiday{ &January2, Saturday };
+
+		static_assert(2027y / January / 2d == h.make_holiday(2027y)); // the day itself
+		static_assert(2025y / December / 27d == h.make_holiday(2026y)); // into the previous year
+	}
+
+
 	TEST(vernal_equinox, make_holiday)
 	{
 		EXPECT_EQ(2024y / March / 20d, MarchEquinox.make_holiday(2024y)); // the dates themselves are tested in astronomy (equinoxes_solstices.cpp)

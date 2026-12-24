@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "static_data.h"
-#include "victoria_day_holiday.h"
 #include "makers.h"
 
 #include <period.h>
@@ -60,6 +59,12 @@ namespace gregorian
 			// (a province is named by its city, as Australia/Sydney is for New South Wales and America/New_York for the State of New York, consistent with tzdata;
 			// Toronto and Montreal have no holidays of their own by law - see Toronto and Montreal)
 
+
+			// Victoria Day - the Holidays Act, section 4 (https://laws-lois.justice.gc.ca/eng/acts/H-5/FullText.html): "The first Monday immediately preceding May 25",
+			// so when May 25 is a Monday the holiday is May 18 (e.g. 2020 and 2026 - also the CORRA publication days and the Bank of Canada holiday schedule),
+			// not May 25 (as GitHub Copilot's first version of the earlier _victoria_day_holiday class had it); so the last Monday on or before May 24
+			const auto _May24 = named_holiday{ May / 24d };
+			const auto _VictoriaDay = weekday_on_or_before_holiday{ &_May24, Monday };
 
 			// from Wikipedia
 			const auto _CanadaDay = named_holiday{ July / 1d }; // celebrates the anniversary of Canadian Confederation which occurred on July 1, 1867
