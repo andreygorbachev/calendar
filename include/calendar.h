@@ -98,6 +98,8 @@ namespace gregorian // should the namespace be called civil?
 		// - a day is added: the weekend day remains a holiday and the substitute day is a holiday as well (e.g. New Year's Day in New South Wales, substitute holidays in Japan) - add_substitutes
 		// both give the same business days (the weekend day is not a business day either way), so the calendars are equivalent, but their schedules differ, so they are not ==
 		// (in both, each holiday on a non business day gets its substitute day from the adjuster, in date order, so a substitute day already taken is skipped)
+		// ToDo: decide before version 1 whether to keep both or merge them into one: it depends on whether we care about holidays on weekend days
+		// (only the schedules differ, e.g. whether a Sunday holiday is listed - which matters for showing holidays, not for business days)
 		void substitute(const business_day_adjuster& a);
 		void add_substitutes(const business_day_adjuster& a);
 
@@ -195,15 +197,6 @@ namespace gregorian // should the namespace be called civil?
 		"calendar::substitute needs schedule::dates in ascending date order"
 	);
 
-	inline void calendar::add_substitutes(const business_day_adjuster& a)
-	{
-		const auto original = _hols;
-
-		substitute(a);
-
-		*this = calendar{ _we, _hols | original }; // the holidays on non business days stay as well
-	}
-
 	inline void calendar::substitute(const business_day_adjuster& a)
 	{
 		auto sub_cal = *this;
@@ -224,6 +217,15 @@ namespace gregorian // should the namespace be called civil?
 		}
 
 		*this = std::move(sub_cal);
+	}
+
+	inline void calendar::add_substitutes(const business_day_adjuster& a)
+	{
+		const auto original = _hols;
+
+		substitute(a);
+
+		*this = calendar{ _we, _hols | original }; // the holidays on non business days stay as well
 	}
 
 
