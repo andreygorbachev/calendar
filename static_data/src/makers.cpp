@@ -98,6 +98,8 @@ namespace gregorian
 
 				{ "Asia/Tokyo", Japan::make_Tokyo_calendar_versions() },
 
+				{ "Asia/BOJ", Japan::make_BOJ_calendar_versions() }, // Bank of Japan business days (the national holidays and 31 December to 3 January): TONA publication - a financial calendar, might move to fin-calendar
+
 				{ "Asia/SHIR", Israel::make_SHIR_calendar_versions() }, // is this a correct name?
 
 				{ "Africa/Johannesburg", South_Africa::make_Johannesburg_calendar_versions() },

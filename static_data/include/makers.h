@@ -218,6 +218,10 @@ namespace gregorian
 
 			[[nodiscard]] auto make_Tokyo_calendar_versions() -> _calendar_versions;
 
+			// from https://www.boj.or.jp/about/boj_law/ghousyo.htm (Statement of Business Procedures, Article 4) - might move to fin-calendar
+
+			[[nodiscard]] auto make_BOJ_calendar_versions() -> _calendar_versions;
+
 		}
 
 
