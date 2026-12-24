@@ -75,7 +75,7 @@ namespace gregorian
 				//   Christmas Eve or New Year's Eve moves to the next weekday) - so not days of this calendar, but likely of the financial calendar
 				//   (SFS 2026:1659 amends section 2 again, from a day the Government decides - to be checked when the financial calendar is added)
 				//
-				// to be added later (as a separate calendar): the financial calendar (Stockholm and the days above), which SWESTR follows
+				// the financial calendar (Stockholm and the days above) is Riksbank below, which SWESTR follows
 
 				const auto _Epiphany = named_holiday{ January / 6d }; // trettondedag jul
 				const auto _EasterDay = offset_holiday{ &_Easter, days{ 0 } }; // påskdagen
@@ -112,6 +112,26 @@ namespace gregorian
 
 
 
+			namespace Riksbank // the Riksbank's banking days (a financial calendar, might move to fin-calendar)
+			{
+
+				// from Villkor för RIX och penningpolitiska instrument, Bilaga H1 - Definitioner (the Terms and Conditions for RIX and Monetary Policy Instruments,
+				// Appendix H1 - Definitions), April 2025 (https://www.riksbank.se/globalassets/media/rix/svenska/2025/bilaga-h1-definitioner---gallande-fran-9-april.pdf,
+				// retrieved on December 24, 2026; the same definition in April 2019, https://www.riksbank.se/globalassets/media/rix/svenska/2019/villkor-for-rix-och-penningpolitiska-instrument-bilaga-h1--definitioner.pdf):
+				// « Bankdag » (banking day) is every day except Saturdays, Sundays, trettondag jul, långfredagen, annandag påsk, första maj, Kristi himmelsfärdsdag,
+				// nationaldagen, midsommarafton, julafton, juldagen, annandag jul, nyårsafton and nyårsdagen, by the Swedish calendar
+				// - so the public holidays of Stockholm (above; the ones it does not list are always on a Saturday or a Sunday) and Midsummer Eve, Christmas Eve and New Year's Eve,
+				//   the days which Lag (1930:173) treats like holidays for time limits (see Stockholm above)
+				//
+				// SWESTR is published "every banking day" (https://www.riksbank.se/en-gb/statistics/swestr/process-for-the-publication-of-swestr/),
+				// its averages and index too (Regel för administration av Swestr, section 1: « Riksbanken ska varje bankdag tillhandahålla noteringar för Swestr »)
+
+				const auto _MidsummerEve = offset_holiday{ &Stockholm::_MidsummerDay, days{ -1 } }; // midsommarafton, the Friday from June 19 to June 25
+
+			}
+
+
+
 			// Sweden's public holidays by law (the Act on Public Holidays, see Stockholm above), from 2012
 			auto make_Stockholm_calendar_versions() -> _calendar_versions
 			{
@@ -123,6 +143,36 @@ namespace gregorian
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
 				};
+			}
+
+
+
+			// the Riksbank's banking days (see Riksbank above): each Stockholm version and Midsummer Eve, Christmas Eve and New Year's Eve, the same version dates
+			// - might move to fin-calendar
+			auto make_Riksbank_calendar_versions() -> _calendar_versions
+			{
+				const auto eves = annual_holiday_storage{
+					&Riksbank::_MidsummerEve, // midsommarafton
+					&ChristmasEve, // julafton
+					&NewYearsEve // nyårsafton
+				};
+
+				auto result = _calendar_versions{};
+				for (const auto& [date, cal] : make_Stockholm_calendar_versions())
+				{
+					const auto& s = cal.get_schedule();
+					const auto& p = s.get_period();
+
+					result.emplace(
+						date,
+						calendar{
+							SaturdaySundayWeekend,
+							s | make_holiday_schedule(years_period{ p.get_from().year(), p.get_until().year() }, eves)
+						}
+					);
+				}
+
+				return result;
 			}
 
 		}

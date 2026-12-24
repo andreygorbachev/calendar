@@ -137,6 +137,10 @@ namespace gregorian
 
 			[[nodiscard]] auto make_Stockholm_calendar_versions() -> _calendar_versions;
 
+			// from https://www.riksbank.se/globalassets/media/rix/svenska/2025/bilaga-h1-definitioner---gallande-fran-9-april.pdf (the definition of « Bankdag ») - might move to fin-calendar
+
+			[[nodiscard]] auto make_Riksbank_calendar_versions() -> _calendar_versions;
+
 		}
 
 
