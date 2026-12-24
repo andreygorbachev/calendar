@@ -105,6 +105,65 @@ namespace gregorian
 	}
 
 
+	TEST(weekday_on_or_after_holiday, make_holiday1)
+	{
+		static constexpr auto June20 = named_holiday{ June / 20d };
+		constexpr auto h = weekday_on_or_after_holiday{ &June20, Saturday }; // Midsummer Day in Sweden
+
+		static_assert(2026y / June / 20d == h.make_holiday(2026y)); // June 20 itself is a Saturday
+		static_assert(2025y / June / 21d == h.make_holiday(2025y));
+		static_assert(2027y / June / 26d == h.make_holiday(2027y)); // June 20 is a Sunday, so the latest day
+	}
+
+	TEST(weekday_on_or_after_holiday, make_holiday2)
+	{
+		static constexpr auto October31 = named_holiday{ October / 31d };
+		constexpr auto h = weekday_on_or_after_holiday{ &October31, Saturday }; // All Saints' Day in Sweden
+
+		static_assert(2026y / October / 31d == h.make_holiday(2026y));
+		static_assert(2025y / November / 1d == h.make_holiday(2025y)); // into the next month
+		static_assert(2027y / November / 6d == h.make_holiday(2027y));
+	}
+
+	TEST(weekday_on_or_after_holiday, make_holiday3)
+	{
+		static constexpr auto December29 = named_holiday{ December / 29d };
+		constexpr auto h = weekday_on_or_after_holiday{ &December29, Saturday };
+
+		static_assert(2023y / December / 30d == h.make_holiday(2023y));
+		static_assert(2025y / January / 4d == h.make_holiday(2024y)); // into the next year
+	}
+
+	TEST(weekday_on_or_after_holiday, nearest_monday)
+	{
+		// the Monday nearest to a day is the first Monday on or after 3 days before it (never more than 3 days away, never a tie),
+		// as for a New Zealand anniversary day
+		static constexpr auto January22 = named_holiday{ January / 22d }; // Wellington
+		static constexpr auto from = offset_holiday{ &January22, days{ -3 } };
+		constexpr auto h = weekday_on_or_after_holiday{ &from, Monday };
+
+		// 22 January on each day of the week
+		static_assert(2018y / January / 22d == h.make_holiday(2018y)); // Monday - the same day
+		static_assert(2013y / January / 21d == h.make_holiday(2013y)); // Tuesday - the Monday before
+		static_assert(2014y / January / 20d == h.make_holiday(2014y)); // Wednesday - the Monday before
+		static_assert(2015y / January / 19d == h.make_holiday(2015y)); // Thursday - the Monday before
+		static_assert(2010y / January / 25d == h.make_holiday(2010y)); // Friday - the Monday after
+		static_assert(2011y / January / 24d == h.make_holiday(2011y)); // Saturday - the Monday after
+		static_assert(2012y / January / 23d == h.make_holiday(2012y)); // Sunday - the Monday after
+	}
+
+	TEST(weekday_on_or_after_holiday, nearest_monday_next_month)
+	{
+		static constexpr auto February1 = named_holiday{ February / 1d }; // Nelson
+		static constexpr auto from = offset_holiday{ &February1, days{ -3 } }; // into the previous month
+		constexpr auto h = weekday_on_or_after_holiday{ &from, Monday };
+
+		static_assert(2027y / February / 1d == h.make_holiday(2027y)); // Monday - the same day
+		static_assert(2025y / February / 3d == h.make_holiday(2025y)); // Saturday - the Monday after
+		static_assert(2024y / January / 29d == h.make_holiday(2024y)); // Thursday - the Monday before, in January
+	}
+
+
 	TEST(vernal_equinox, make_holiday)
 	{
 		EXPECT_EQ(2024y / March / 20d, MarchEquinox.make_holiday(2024y)); // the dates themselves are tested in astronomy (equinoxes_solstices.cpp)

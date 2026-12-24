@@ -32,7 +32,6 @@
 #include <business_day_adjusters.h>
 
 #include "matariki_holiday.h"
-#include "anniversary_day_holiday.h"
 
 #include <utility>
 #include <chrono>
@@ -715,6 +714,21 @@ namespace gregorian
 			}
 
 
+			// provincial anniversary days - section 44(1)(k) of the Holidays Act 2003: "the day of the anniversary of a province or the day locally observed as that day";
+			// from https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates
+			// "Provincial anniversary days are generally observed on the Monday nearest to the actual day"
+			// (some provinces have exceptions - not covered here);
+			// the nearest Monday is never more than 3 days away (and there is never a tie), so it is the first Monday on or after 3 days before the actual day
+
+			const auto _WellingtonActualDay = named_holiday{ January / 22d };
+			const auto _WellingtonFrom = offset_holiday{ &_WellingtonActualDay, days{ -3 } };
+			const auto _WellingtonAnniversaryDay = weekday_on_or_after_holiday{ &_WellingtonFrom, Monday }; // "observed on the Monday nearest to the actual day"
+
+			const auto _AucklandActualDay = named_holiday{ January / 29d };
+			const auto _AucklandFrom = offset_holiday{ &_AucklandActualDay, days{ -3 } };
+			const auto _AucklandAnniversaryDay = weekday_on_or_after_holiday{ &_AucklandFrom, Monday }; // "observed on the Monday nearest to the actual day"
+
+
 			// Wellington - national public holidays (as Pacific/New_Zealand above) and Wellington Anniversary Day
 			// (the whole province is closed on that day)
 			//
@@ -772,10 +786,8 @@ namespace gregorian
 				// the same for all the versions, as the anniversary day rule was the same in all the years covered
 				static auto _make_anniversary_schedule() -> schedule
 				{
-					const auto AnniversaryDay = _anniversary_day_holiday{ January / 22d }; // "observed on the Monday nearest to the actual day"
-
 					const auto rules = annual_holiday_storage{
-						&AnniversaryDay, // section 44(1)(k) - always a Monday from 19 to 25 January, so never on another public holiday
+						&_WellingtonAnniversaryDay, // section 44(1)(k) - always a Monday from 19 to 25 January, so never on another public holiday
 					};
 
 					return schedule{ _anniversary_days } + make_holiday_schedule(years_period{ 2028y, Epoch.get_until().year() }, rules);
@@ -877,10 +889,8 @@ namespace gregorian
 				// the same for all the versions, as the anniversary day rule was the same in all the years covered
 				static auto _make_anniversary_schedule() -> schedule
 				{
-					const auto AnniversaryDay = _anniversary_day_holiday{ January / 29d }; // "observed on the Monday nearest to the actual day"
-
 					const auto rules = annual_holiday_storage{
-						&AnniversaryDay, // section 44(1)(k) - always a Monday from 26 January to 1 February, so never on another public holiday
+						&_AucklandAnniversaryDay, // section 44(1)(k) - always a Monday from 26 January to 1 February, so never on another public holiday
 					};
 
 					return schedule{ _anniversary_days } + make_holiday_schedule(years_period{ 2028y, Epoch.get_until().year() }, rules);
@@ -1904,12 +1914,9 @@ namespace gregorian
 				{
 					const auto period = years_period{ 2053y, Epoch.get_until().year() };
 
-					const auto WellingtonAnniversaryDay = _anniversary_day_holiday{ January / 22d }; // "observed on the Monday nearest to the actual day"
-					const auto AucklandAnniversaryDay = _anniversary_day_holiday{ January / 29d }; // "observed on the Monday nearest to the actual day"
-
 					const auto rules = annual_holiday_storage{
-						&WellingtonAnniversaryDay, // section 44(1)(k) - always a Monday from 19 to 25 January, so never on another public holiday
-						&AucklandAnniversaryDay, // section 44(1)(k) - always a Monday from 26 January to 1 February, so never on another public holiday
+						&_WellingtonAnniversaryDay, // section 44(1)(k) - always a Monday from 19 to 25 January, so never on another public holiday
+						&_AucklandAnniversaryDay, // section 44(1)(k) - always a Monday from 26 January to 1 February, so never on another public holiday
 					};
 
 					return National::_make_generated_schedule(period, true, true) | make_holiday_schedule(period, rules);

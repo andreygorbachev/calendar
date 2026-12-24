@@ -103,6 +103,30 @@ namespace gregorian
 	};
 
 
+	// the first given weekday on or after another holiday (e.g. Midsummer Day in Sweden, the Saturday from June 20 to June 26,
+	// is the first Saturday on or after June 20: weekday_on_or_after_holiday{ &June20, Saturday }, with June20 a named_holiday);
+	// with offset_holiday it also makes the nearest weekday (e.g. a New Zealand anniversary day, see New_Zealand.cpp)
+	// as offset_holiday, it can give a day in the next year (e.g. the first Saturday on or after December 29), see make_holiday_schedule
+	class weekday_on_or_after_holiday final : public annual_holiday
+	{
+
+	public:
+
+		// weekday_on_or_after_holiday stores a pointer to holiday (as offset_holiday does)
+		explicit constexpr weekday_on_or_after_holiday(const annual_holiday* const holiday, std::chrono::weekday wd) noexcept;
+
+	private:
+
+		constexpr auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+
+	private:
+
+		const annual_holiday* _holiday;
+		std::chrono::weekday _wd;
+
+	};
+
+
 	class weekday_last_holiday final : public annual_holiday
 	{
 
@@ -289,6 +313,20 @@ namespace gregorian
 	inline constexpr auto weekday_last_holiday::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
 		return { _mwd.weekday_last() / _mwd.month() / y };
+	}
+
+
+	inline constexpr weekday_on_or_after_holiday::weekday_on_or_after_holiday(const annual_holiday* const holiday, std::chrono::weekday wd) noexcept :
+		_holiday{ holiday },
+		_wd{ std::move(wd) }
+	{
+	}
+
+
+	inline constexpr auto weekday_on_or_after_holiday::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	{
+		const auto d = std::chrono::sys_days{ _holiday->make_holiday(y) };
+		return d + (_wd - std::chrono::weekday{ d }); // weekday difference is from 0 to 6 days
 	}
 
 
