@@ -144,6 +144,16 @@ namespace gregorian
 		}
 
 
+		namespace Norway
+		{
+
+			// from https://lovdata.no/dokument/NL/lov/1995-02-24-12 (Lov om helligdager og helligdagsfred, section 2) and https://lovdata.no/dokument/NL/lov/1947-04-26-1 (Lov om 1 og 17 mai som høgtidsdager)
+
+			[[nodiscard]] auto make_Oslo_calendar_versions() -> _calendar_versions;
+
+		}
+
+
 		namespace USA
 		{
 
