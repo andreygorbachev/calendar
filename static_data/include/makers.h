@@ -151,6 +151,10 @@ namespace gregorian
 
 			[[nodiscard]] auto make_Oslo_calendar_versions() -> _calendar_versions;
 
+			// from https://www.norges-bank.no/en/topics/Norges-Banks-settlement-system/Settlement-days/ - might move to fin-calendar
+
+			[[nodiscard]] auto make_Norges_Bank_calendar_versions() -> _calendar_versions;
+
 		}
 
 

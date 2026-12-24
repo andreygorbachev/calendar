@@ -82,6 +82,7 @@ namespace gregorian
 				{ "Europe/Riksbank", Sweden::make_Riksbank_calendar_versions() }, // the Riksbank's banking days (Stockholm and Midsummer Eve, Christmas Eve and New Year's Eve): SWESTR publication - a financial calendar, might move to fin-calendar
 
 				{ "Europe/Oslo", Norway::make_Oslo_calendar_versions() }, // Norwegian public holidays by law (helligdagsfredloven and the Act on 1 and 17 May), from 2012 - the country named by its capital
+				{ "Europe/Norges_Bank", Norway::make_Norges_Bank_calendar_versions() }, // Norges Bank's settlement days (Oslo and Christmas Eve): Nowa publication - a financial calendar, might move to fin-calendar
 
 				{ "America/USA", USA::make_Federal_calendar_versions() },
 				{ "America/New_York", USA::make_New_York_calendar_versions() }, // New York (State) public holidays from General Construction Law section 24 (a state named by its city, as for Australia, consistent with tzdata)
