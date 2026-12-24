@@ -102,7 +102,10 @@ namespace gregorian
 			//      (with it Act No. 57 of 2018, renaming Health and Sports Day as Sports Day from 2020, on the same day, so not a new rule, see _make_generated_schedule_9)
 			// 12 - the enthronement holidays (_2019b): 1 May and 22 October 2019, treated as national holidays for Article 3(2) and (3), so also 30 April and 2 May
 			//      (Act No. 99 of 2018) - passed on 8 December 2018 - https://www.sangiin.go.jp/japanese/joho1/kousei/gian/197/meisai/m197080197013.htm
-			// 13 to 20 - from the Rekiyoko for 2020 to the Rekiyoko for 2026 - not yet here
+			// 13 - Rekiyoko for 2020 (_2020, known already from the version 11) - published on 1 February 2019 - https://eco.mtk.nao.ac.jp/koyomi/yoko/archives.html
+			// 14 - Rekiyoko for 2021 (_2021a) - published on 3 February 2020 - https://eco.mtk.nao.ac.jp/koyomi/yoko/archives.html
+			//      (yoko2021.pdf there is its revised web version, see _2021a)
+			// 15 to 20 - from the 2021 Olympic moves (27 November 2020) to the Rekiyoko for 2026 - not yet here
 			// 21 - Rekiyoko for 2027 (_2027) - published on 2 February 2026 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2027.pdf
 			//
 			// the known schedule of a version ends with the year of its latest Rekiyoko, or with a later year which has a one-off change,
@@ -362,8 +365,32 @@ namespace gregorian
 				2020y / November / 23d, // 勤労感謝の日 (Labour Thanksgiving Day)
 			};
 
-			const auto _2021 = schedule::dates
+			const auto _2021a = schedule::dates
 			{
+				// the Rekiyoko for 2021 as in the Official Gazette of 3 February 2020, with the usual days for Marine Day, Mountain Day and Sports Day,
+				// that is yoko2021.pdf without the change its web version of 4 December 2020 made for the 2021 Olympic moves (see _2021b)
+				// (the archives page lists the revisions); the names are as in the Cabinet Office list
+				2021y / January / 1d, // 元日 (New Year's Day)
+				2021y / January / 11d, // 成人の日 (Coming of Age Day)
+				2021y / February / 11d, // 建国記念の日 (National Foundation Day)
+				2021y / February / 23d, // 天皇誕生日 (The Emperor's Birthday)
+				2021y / March / 20d, // 春分の日 (Vernal Equinox Day)
+				2021y / April / 29d, // 昭和の日 (Showa Day)
+				2021y / May / 3d, // 憲法記念日 (Constitution Memorial Day)
+				2021y / May / 4d, // みどりの日 (Greenery Day)
+				2021y / May / 5d, // こどもの日 (Children's Day)
+				2021y / July / 19d, // 海の日 (Marine Day)
+				2021y / August / 11d, // 山の日 (Mountain Day)
+				2021y / September / 20d, // 敬老の日 (Respect for the Aged Day)
+				2021y / September / 23d, // 秋分の日 (Autumnal Equinox Day)
+				2021y / October / 11d, // スポーツの日 (Sports Day)
+				2021y / November / 3d, // 文化の日 (Culture Day)
+				2021y / November / 23d, // 勤労感謝の日 (Labour Thanksgiving Day)
+			};
+
+			const auto _2021b = schedule::dates
+			{
+				// the Cabinet Office list, with the 2021 Olympic moves (Act No. 68 of 2020)
 				2021y / January / 1d, // 元日 (New Year's Day)
 				2021y / January / 11d, // 成人の日 (Coming of Age Day)
 				2021y / February / 11d, // 建国記念の日 (National Foundation Day)
@@ -593,11 +620,19 @@ namespace gregorian
 				});
 			}
 
+			static auto _make_known_schedule_14() -> schedule // after the Rekiyoko for 2021
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
+					_2021a,
+				});
+			}
+
 			static auto _make_known_schedule_21() -> schedule // after the Rekiyoko for 2027
 			{
 				return _make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
-					_2021, _2022, _2023, _2024, _2025, _2026, _2027,
+					_2021b, _2022, _2023, _2024, _2025, _2026, _2027,
 				});
 			}
 
@@ -669,7 +704,7 @@ namespace gregorian
 			}
 
 			// 9 - the Emperor's Birthday on 23 February from 2020 (Act No. 63 of 2017 moved it from 23 December, from 1 May 2019, so 2019 has none),
-			// used by the versions 9 to 12, and by the version 21 (for now, as the versions 13 to 20 are not yet here);
+			// used by the versions 9 to 14, and by the version 21 (for now, as the versions 15 to 20 are not yet here);
 			// Act No. 57 of 2018 renamed Health and Sports Day as Sports Day from 2020, on the same day, so it is not a new rule
 			static auto _make_generated_schedule_9(const years_period& period) -> schedule
 			{
@@ -803,6 +838,18 @@ namespace gregorian
 					_make_generated_schedule_9(years_period{ 2021y, Epoch.get_until().year() })
 				};
 
+				auto cal13 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_12() + // the Rekiyoko for 2020 adds no known year, as 2020 was known from the version 11
+					_make_generated_schedule_9(years_period{ 2021y, Epoch.get_until().year() })
+				};
+
+				auto cal14 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_14() +
+					_make_generated_schedule_9(years_period{ 2022y, Epoch.get_until().year() })
+				};
+
 				auto cal21 = calendar{
 					SaturdaySundayWeekend,
 					_make_known_schedule_21() +
@@ -823,7 +870,9 @@ namespace gregorian
 					{ 2018y / February / 1d, std::move(cal10) },
 					{ 2018y / June / 13d, std::move(cal11) },
 					{ 2018y / December / 8d, std::move(cal12) },
-					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 12 lasts until this one, as the versions 13 to 20 are not yet here)
+					{ 2019y / February / 1d, std::move(cal13) },
+					{ 2020y / February / 3d, std::move(cal14) },
+					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 14 lasts until this one, as the versions 15 to 20 are not yet here)
 				};
 			}
 
