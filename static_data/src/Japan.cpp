@@ -95,10 +95,13 @@ namespace gregorian
 			//     as Cabinet Order No. 302 of 2017 set the abdication for 30 April 2019 - published on 13 December 2017
 			//     (the act was passed on 9 June 2017, https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/19320170616063.htm,
 			//     but it left the date to the Cabinet Order, so it is not a version, see static_data.h)
-			// 10 to 20 - from the Rekiyoko for 2019 to the Rekiyoko for 2026 - not yet here
+			// 10 - Rekiyoko for 2019 (_2019a) - published on 1 February 2018 - https://eco.mtk.nao.ac.jp/koyomi/yoko/archives.html
+			//      (yoko2019.pdf there is its revised web version, see _2019a)
+			// 11 to 20 - from the 2020 Olympic laws (13 June 2018) to the Rekiyoko for 2026 - not yet here
 			// 21 - Rekiyoko for 2027 (_2027) - published on 2 February 2026 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2027.pdf
 			//
-			// the known schedule of a version ends with the year of its latest Rekiyoko, and the later years are generated (see static_data.h)
+			// the known schedule of a version ends with the year of its latest Rekiyoko, and the later years are generated (see static_data.h);
+			// a year which has different lists in the known schedules of different versions has a list for each of them (a, then b)
 
 			// the known dates are from the Cabinet Office list of national holidays and other holidays (国民の祝日・休日):
 			// https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv ("昭和30年（1955年）から令和9年（2027年）国民の祝日", in Shift_JIS),
@@ -278,8 +281,34 @@ namespace gregorian
 				2018y / December / 24d, // 休日 (substitute holiday, Article 3(2))
 			};
 
-			const auto _2019 = schedule::dates
+			const auto _2019a = schedule::dates
 			{
+				// the Rekiyoko for 2019 as in the Official Gazette of 1 February 2018 (its 15 national holidays and the 3 days it says become holidays),
+				// that is yoko2019.pdf without the note its web version of 14 December 2018 added on 30 April, 1 May, 2 May and 22 October (Act No. 99 of 2018, see _2019b)
+				// (the archives page lists the revisions); the names are as in the Cabinet Office list, but for 14 October, named as in the Rekiyoko
+				2019y / January / 1d, // 元日 (New Year's Day)
+				2019y / January / 14d, // 成人の日 (Coming of Age Day)
+				2019y / February / 11d, // 建国記念の日 (National Foundation Day)
+				2019y / March / 21d, // 春分の日 (Vernal Equinox Day)
+				2019y / April / 29d, // 昭和の日 (Showa Day)
+				2019y / May / 3d, // 憲法記念日 (Constitution Memorial Day)
+				2019y / May / 4d, // みどりの日 (Greenery Day)
+				2019y / May / 5d, // こどもの日 (Children's Day)
+				2019y / May / 6d, // 休日 (substitute holiday, Article 3(2))
+				2019y / July / 15d, // 海の日 (Marine Day)
+				2019y / August / 11d, // 山の日 (Mountain Day)
+				2019y / August / 12d, // 休日 (substitute holiday, Article 3(2))
+				2019y / September / 16d, // 敬老の日 (Respect for the Aged Day)
+				2019y / September / 23d, // 秋分の日 (Autumnal Equinox Day)
+				2019y / October / 14d, // 体育の日 (Health and Sports Day)
+				2019y / November / 3d, // 文化の日 (Culture Day)
+				2019y / November / 4d, // 休日 (substitute holiday, Article 3(2))
+				2019y / November / 23d, // 勤労感謝の日 (Labour Thanksgiving Day)
+			};
+
+			const auto _2019b = schedule::dates
+			{
+				// the Cabinet Office list, with the days of Act No. 99 of 2018 (1 May and 22 October 2019, treated as national holidays, and so 30 April and 2 May)
 				2019y / January / 1d, // 元日 (New Year's Day)
 				2019y / January / 14d, // 成人の日 (Coming of Age Day)
 				2019y / February / 11d, // 建国記念の日 (National Foundation Day)
@@ -536,10 +565,17 @@ namespace gregorian
 				});
 			}
 
+			static auto _make_known_schedule_10() -> schedule // after the Rekiyoko for 2019
+			{
+				return _make_known_schedule({
+					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019a,
+				});
+			}
+
 			static auto _make_known_schedule_21() -> schedule // after the Rekiyoko for 2027
 			{
 				return _make_known_schedule({
-					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019, _2020,
+					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
 					_2021, _2022, _2023, _2024, _2025, _2026, _2027,
 				});
 			}
@@ -612,7 +648,7 @@ namespace gregorian
 			}
 
 			// 9 - the Emperor's Birthday on 23 February from 2020 (Act No. 63 of 2017 moved it from 23 December, from 1 May 2019, so 2019 has none),
-			// used by the version 9 and by the version 21 (for now, as the versions 10 to 20 are not yet here);
+			// used by the versions 9 and 10, and by the version 21 (for now, as the versions 11 to 20 are not yet here);
 			// Act No. 57 of 2018 renamed Health and Sports Day as Sports Day from 2020, on the same day, so it is not a new rule
 			static auto _make_generated_schedule_9(const years_period& period) -> schedule
 			{
@@ -728,6 +764,12 @@ namespace gregorian
 					_make_generated_schedule_9(years_period{ 2019y, Epoch.get_until().year() })
 				};
 
+				auto cal10 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_10() +
+					_make_generated_schedule_9(years_period{ 2020y, Epoch.get_until().year() })
+				};
+
 				auto cal21 = calendar{
 					SaturdaySundayWeekend,
 					_make_known_schedule_21() +
@@ -745,7 +787,8 @@ namespace gregorian
 					{ 2016y / February / 1d, std::move(cal7) },
 					{ 2017y / February / 1d, std::move(cal8) },
 					{ 2017y / December / 13d, std::move(cal9) },
-					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 9 lasts until this one, as the versions 10 to 20 are not yet here)
+					{ 2018y / February / 1d, std::move(cal10) },
+					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 10 lasts until this one, as the versions 11 to 20 are not yet here)
 				};
 			}
 
