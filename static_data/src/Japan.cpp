@@ -35,6 +35,7 @@
 
 #include <utility>
 #include <chrono>
+#include <cassert>
 
 using namespace std;
 using namespace std::chrono;
@@ -90,7 +91,11 @@ namespace gregorian
 			// 6 - Rekiyoko for 2016 (_2016) - published on 2 February 2015 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2016.pdf
 			// 7 - Rekiyoko for 2017 (_2017) - published on 1 February 2016 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2017.pdf
 			// 8 - Rekiyoko for 2018 (_2018) - published on 1 February 2017 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2018.pdf
-			// 9 to 20 - from the Cabinet Order on the Emperor's Birthday (13 December 2017) to the Rekiyoko for 2026 - not yet here
+			// 9 - the Emperor's Birthday on 23 February from 1 May 2019 (Act No. 63 of 2017, Supplementary Provisions Articles 1 and 10, from the day after the abdication),
+			//     as Cabinet Order No. 302 of 2017 set the abdication for 30 April 2019 - published on 13 December 2017
+			//     (the act was passed on 9 June 2017, https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/19320170616063.htm,
+			//     but it left the date to the Cabinet Order, so it is not a version, see static_data.h)
+			// 10 to 20 - from the Rekiyoko for 2019 to the Rekiyoko for 2026 - not yet here
 			// 21 - Rekiyoko for 2027 (_2027) - published on 2 February 2026 - https://eco.mtk.nao.ac.jp/koyomi/yoko/pdf/yoko2027.pdf
 			//
 			// the known schedule of a version ends with the year of its latest Rekiyoko, and the later years are generated (see static_data.h)
@@ -539,20 +544,21 @@ namespace gregorian
 				});
 			}
 
-			// the national holidays (Article 2) from the rules, with the substitute and citizens' holidays (Article 3) in their wording since 2007
-			static auto _make_generated_schedule(const years_period& period, const annual_holiday_storage& rules) -> schedule
+			// the national holidays (Article 2), with the substitute and citizens' holidays (Article 3) in their wording since 2007
+			static auto _make_generated_schedule(const schedule& national) -> schedule
 			{
-				const auto national = make_holiday_schedule(
-					period,
-					rules
-				);
-
 				// substitute holidays (Article 3(2), in this wording since 2007): when a national holiday falls on a Sunday,
 				// the nearest following day which is not a national holiday is a holiday - and the Sunday remains a holiday, so add_substitutes (not substitute)
 				auto cal = calendar{ SaturdaySundayWeekend, national };
 				cal.add_substitutes(SundayFollowing); // (Following would also skip a Saturday, but that could only matter after 5 national holidays in a row from a Monday)
 
 				return cal.get_schedule() | _make_citizens_holidays_2007(national); // citizens' holidays (Article 3(3), see citizens_holiday.h)
+			}
+
+			// the same, with the national holidays from the rules
+			static auto _make_generated_schedule(const years_period& period, const annual_holiday_storage& rules) -> schedule
+			{
+				return _make_generated_schedule(make_holiday_schedule(period, rules));
 			}
 
 			// 0 - the rules before any of the announcements: as in force since 1 January 2007 (Act No. 43 of 2005 made 29 April Showa Day,
@@ -605,8 +611,9 @@ namespace gregorian
 				return _make_generated_schedule(period, rules);
 			}
 
-			// 9 - the national holidays as in force since 1 January 2020 (Act No. 57 of 2018 renamed Health and Sports Day as Sports Day,
-			// and Act No. 63 of 2017 moved the Emperor's Birthday to 23 February), used by the version 21 (for now numbered ahead of the versions 9 to 20)
+			// 9 - the Emperor's Birthday on 23 February from 2020 (Act No. 63 of 2017 moved it from 23 December, from 1 May 2019, so 2019 has none),
+			// used by the version 9 and by the version 21 (for now, as the versions 10 to 20 are not yet here);
+			// Act No. 57 of 2018 renamed Health and Sports Day as Sports Day from 2020, on the same day, so it is not a new rule
 			static auto _make_generated_schedule_9(const years_period& period) -> schedule
 			{
 				const auto rules = annual_holiday_storage{
@@ -628,7 +635,34 @@ namespace gregorian
 					&_LaborThanksgivingDay
 				};
 
-				return _make_generated_schedule(period, rules);
+				if (period.get_from() > 2019y)
+					return _make_generated_schedule(period, rules);
+
+				assert(period.get_from() == 2019y); // the rules before 2019 are in the earlier generated schedules
+
+				// 2019: no Emperor's Birthday (23 December was the last in 2018, 23 February is the first in 2020)
+				const auto rules_2019 = annual_holiday_storage{
+					&NewYearsDay,
+					&_ComingOfAgeDay,
+					&_NationalFoundationDay,
+					&_VernalEquinoxDay,
+					&_ShowaDay,
+					&_ConstitutionDay,
+					&_GreeneryDay,
+					&_ChildrensDay,
+					&_MarineDay,
+					&_MountainDay,
+					&_RespectForTheAgedDay,
+					&_AutumnalEquinoxDay,
+					&_SportsDay, // Health and Sports Day then, on the same day
+					&_CultureDay,
+					&_LaborThanksgivingDay
+				};
+
+				return _make_generated_schedule( // Article 3 once, over both parts
+					make_holiday_schedule(years_period{ 2019y, 2019y }, rules_2019) +
+					make_holiday_schedule(years_period{ 2020y, period.get_until() }, rules)
+				);
 			}
 
 
@@ -688,6 +722,12 @@ namespace gregorian
 					_make_generated_schedule_5(years_period{ 2019y, Epoch.get_until().year() })
 				};
 
+				auto cal9 = calendar{
+					SaturdaySundayWeekend,
+					_make_known_schedule_8() + // a decree adds no known year
+					_make_generated_schedule_9(years_period{ 2019y, Epoch.get_until().year() })
+				};
+
 				auto cal21 = calendar{
 					SaturdaySundayWeekend,
 					_make_known_schedule_21() +
@@ -704,7 +744,8 @@ namespace gregorian
 					{ 2015y / February / 2d, std::move(cal6) },
 					{ 2016y / February / 1d, std::move(cal7) },
 					{ 2017y / February / 1d, std::move(cal8) },
-					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 8 lasts until this one, as the versions 9 to 20 are not yet here)
+					{ 2017y / December / 13d, std::move(cal9) },
+					{ 2026y / February / 2d, std::move(cal21) }, // (for now version 9 lasts until this one, as the versions 10 to 20 are not yet here)
 				};
 			}
 
