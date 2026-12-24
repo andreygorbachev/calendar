@@ -53,6 +53,8 @@ namespace gregorian
 
 	public:
 
+		// the holiday of year y, which can fall in a neighbouring year (e.g. offset_holiday or weekday_on_or_after_holiday close to the year line,
+		// such as the first Saturday on or after December 29) - we do not check for this
 		[[nodiscard]] constexpr auto make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day;
 
 	private:
@@ -67,6 +69,11 @@ namespace gregorian
 	// choice here is influenced by a desire to eventualy be able to apply annual_holiday rules at compile time (constexpr)
 
 
+	// only the holidays of the years in p are made, and a holiday falling outside p is dropped (the schedule's period is p),
+	// so a rule crossing the year line can miss a day at either end of p: the holiday of the year before or after p which falls inside p
+	// (e.g. the day before New Year's Day over 2022 to 2023 gives December 31, 2022 only) - it is not filled in here,
+	// as the year next to p might have known dates rather than these rules (e.g. a generated schedule after a known one),
+	// so it is for whoever joins the schedules to handle (no calendar has such a rule at the moment)
 	inline auto make_holiday_schedule(
 		const util::years_period& p,
 		const annual_holiday_storage& rules
