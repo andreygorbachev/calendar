@@ -51,9 +51,6 @@ namespace gregorian
 			const auto _ThreeKingsDay = named_holiday{ January / 6d };
 			const auto _LabourDay = named_holiday{ May / 1d };
 			const auto _ConstitutionDay = named_holiday{ May / 3d };
-			const auto _EasterSunday = offset_holiday{ &_Easter, days{ 0 } };
-			const auto _Pentecost = offset_holiday{ &_Easter, days{ 49 } }; // should it be in the main library?
-			const auto _CorpusChristi = offset_holiday{ &_Easter, days{ 60 } }; // should it be in the main library?
 			const auto _AssumptionDay = named_holiday{ August / 15d };
 			const auto _AllSaintsDay = named_holiday{ November / 1d };
 			const auto _IndependenceDay = named_holiday{ November / 11d };
@@ -214,10 +211,10 @@ namespace gregorian
 					&_ThreeKingsDay,
 					&_LabourDay,
 					&_ConstitutionDay,
-					&_EasterSunday,
+					&EasterSunday,
 					&EasterMonday,
-					&_Pentecost,
-					&_CorpusChristi,
+					&WhitSunday, // Pentecost (Zielone Świątki)
+					&CorpusChristi,
 					&_AssumptionDay,
 					&_AllSaintsDay,
 					&_IndependenceDay,
@@ -238,10 +235,10 @@ namespace gregorian
 					&_ThreeKingsDay,
 					&_LabourDay,
 					&_ConstitutionDay,
-					&_EasterSunday,
+					&EasterSunday,
 					&EasterMonday,
-					&_Pentecost,
-					&_CorpusChristi,
+					&WhitSunday, // Pentecost (Zielone Świątki)
+					&CorpusChristi,
 					&_AssumptionDay,
 					&_AllSaintsDay,
 					&_IndependenceDay,

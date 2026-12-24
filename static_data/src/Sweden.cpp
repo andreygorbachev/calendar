@@ -78,9 +78,7 @@ namespace gregorian
 				// the financial calendar (Stockholm and the days above) is Riksbank below, which SWESTR follows
 
 				const auto _Epiphany = named_holiday{ January / 6d }; // trettondedag jul
-				const auto _EasterDay = offset_holiday{ &_Easter, days{ 0 } }; // påskdagen
 				const auto _FirstOfMay = named_holiday{ May / 1d }; // första maj
-				const auto _WhitSunday = offset_holiday{ &_Easter, days{ 49 } }; // pingstdagen
 				const auto _NationalDay = named_holiday{ June / 6d }; // nationaldagen
 				const auto _June20 = named_holiday{ June / 20d };
 				const auto _MidsummerDay = weekday_on_or_after_holiday{ &_June20, Saturday }; // midsommardagen, the Saturday from June 20 to June 26
@@ -93,11 +91,11 @@ namespace gregorian
 						&NewYearsDay, // nyårsdagen
 						&_Epiphany,
 						&GoodFriday, // långfredagen
-						&_EasterDay,
+						&EasterSunday, // påskdagen
 						&EasterMonday, // annandag påsk
 						&_FirstOfMay,
 						&AscensionDay, // Kristi himmelsfärdsdag
-						&_WhitSunday,
+						&WhitSunday, // pingstdagen
 						&_NationalDay,
 						&_MidsummerDay,
 						&_AllSaintsDay,
@@ -143,14 +141,13 @@ namespace gregorian
 				//
 				// to check later: the move of RIX-RTGS to the Eurosystem's T2 platform (agreement of November 25, 2026, target February 2030) might change the banking days
 
-				const auto _EasterEve = offset_holiday{ &_Easter, days{ -1 } }; // påskafton (from the Finance Sweden list), always a Saturday
 				const auto _WhitsunEve = offset_holiday{ &_Easter, days{ 48 } }; // pingstafton (from the Finance Sweden list), always a Saturday
 				const auto _MidsummerEve = offset_holiday{ &Stockholm::_MidsummerDay, days{ -1 } }; // midsommarafton, the Friday from June 19 to June 25
 
 				static auto _make_generated_schedule(util::years_period period) -> schedule
 				{
 					const auto eves = annual_holiday_storage{
-						&_EasterEve, // påskafton (from the Finance Sweden list)
+						&HolySaturday, // påskafton (from the Finance Sweden list)
 						&_WhitsunEve, // pingstafton (from the Finance Sweden list)
 						&_MidsummerEve, // midsommarafton
 						&ChristmasEve, // julafton

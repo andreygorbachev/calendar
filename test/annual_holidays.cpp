@@ -88,6 +88,16 @@ namespace gregorian
 		static_assert(2025y / June / 9d == WhitMonday.make_holiday(2025y));
 	}
 
+	TEST(offset_holiday, make_holiday_5)
+	{
+		// Easter Sunday is April 5 in 2026
+		static_assert(2026y / April / 2d == MaundyThursday.make_holiday(2026y));
+		static_assert(2026y / April / 4d == HolySaturday.make_holiday(2026y));
+		static_assert(2026y / April / 5d == EasterSunday.make_holiday(2026y));
+		static_assert(2026y / May / 24d == WhitSunday.make_holiday(2026y));
+		static_assert(2026y / June / 4d == CorpusChristi.make_holiday(2026y));
+	}
+
 
 	TEST(weekday_indexed_holiday, make_holiday)
 	{

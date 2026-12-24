@@ -421,10 +421,19 @@ namespace gregorian
 
 	inline constexpr auto _Easter = _easter_holiday{};
 
+	// the days relative to Easter, named as in Wikipedia (the article titles, or a name they give: https://en.wikipedia.org/wiki/Maundy_Thursday,
+	// https://en.wikipedia.org/wiki/Good_Friday, https://en.wikipedia.org/wiki/Holy_Saturday (also Easter Saturday or Easter Eve), https://en.wikipedia.org/wiki/Easter (Easter Sunday),
+	// https://en.wikipedia.org/wiki/Easter_Monday, https://en.wikipedia.org/wiki/Feast_of_the_Ascension (Ascension Day), https://en.wikipedia.org/wiki/Pentecost (also Whit Sunday),
+	// https://en.wikipedia.org/wiki/Whit_Monday, https://en.wikipedia.org/wiki/Feast_of_Corpus_Christi (Corpus Christi)) - a country's own name is in a comment where it is used
+	inline constexpr auto MaundyThursday = offset_holiday{ &_Easter, std::chrono::days{ -3 } };
 	inline constexpr auto GoodFriday = offset_holiday{ &_Easter, std::chrono::days{ -2 } };
+	inline constexpr auto HolySaturday = offset_holiday{ &_Easter, std::chrono::days{ -1 } };
+	inline constexpr auto EasterSunday = offset_holiday{ &_Easter, std::chrono::days{ 0 } };
 	inline constexpr auto EasterMonday = offset_holiday{ &_Easter, std::chrono::days{ 1 } };
 	inline constexpr auto AscensionDay = offset_holiday{ &_Easter, std::chrono::days{ 39 } };
+	inline constexpr auto WhitSunday = offset_holiday{ &_Easter, std::chrono::days{ 49 } };
 	inline constexpr auto WhitMonday = offset_holiday{ &_Easter, std::chrono::days{ 50 } };
+	inline constexpr auto CorpusChristi = offset_holiday{ &_Easter, std::chrono::days{ 60 } };
 	inline constexpr auto ChristmasEve = offset_holiday{ &ChristmasDay, std::chrono::days{ -1 } };
 	inline constexpr auto BoxingDay = offset_holiday{ &ChristmasDay, std::chrono::days{ 1 } };
 

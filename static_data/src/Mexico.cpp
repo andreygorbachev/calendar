@@ -52,7 +52,6 @@ namespace gregorian
 			// there was also some changes announced in 2005 about shifting holidays to make long weekends - we are not yet handling the histical calendars
 			const auto _ConstitutionDay = weekday_indexed_holiday{ February / Monday[1] }; // Observance
 			const auto _BenitoJuarezsBirthday = weekday_indexed_holiday{ March / Monday[3] }; // Observance
-			const auto _HolyThursday = offset_holiday{ &_Easter, std::chrono::days{ -3 } }; // should it be in the main library?
 			const auto _LabourDay = named_holiday{ May / 1d };
 			const auto _IndependenceDay = named_holiday{ September / 16d };
 			const auto _AllSoulsDay = named_holiday{ November / 2d }; // should it be in the main library?
@@ -482,7 +481,7 @@ namespace gregorian
 					&NewYearsDay,
 					&_ConstitutionDay,
 					&_BenitoJuarezsBirthday,
-					&_HolyThursday,
+					&MaundyThursday, // Jueves Santo
 					&GoodFriday,
 					&_LabourDay,
 					&_IndependenceDay,

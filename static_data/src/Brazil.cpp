@@ -52,7 +52,6 @@ namespace gregorian
 			const auto _LabourDay = named_holiday{ May / 1d };
 			const auto _ShroveMonday = offset_holiday{ &_Easter, days{ -47 - 1 } }; // should it be in the main library?
 			const auto _ShroveTuesday = offset_holiday{ &_Easter, days{ -46 - 1 } }; // should it be in the main library?
-			const auto _CorpusChristi = offset_holiday{ &_Easter, days{ 60 } }; // should it be in the main library?
 			const auto _IndependenceDay = named_holiday{ September / 7d };
 			const auto _OurLadyOfAparecida = named_holiday{ October / 12d };
 			const auto _AllSoulsDay = named_holiday{ November / 2d }; // should it be in the main library?
@@ -1782,7 +1781,7 @@ namespace gregorian
 					&GoodFriday,
 					&_TiradentesDay,
 					&_LabourDay,
-					&_CorpusChristi,
+					&CorpusChristi,
 					&_IndependenceDay,
 					&_OurLadyOfAparecida,
 					&_AllSoulsDay,
@@ -1805,7 +1804,7 @@ namespace gregorian
 					&GoodFriday,
 					&_TiradentesDay,
 					&_LabourDay,
-					&_CorpusChristi,
+					&CorpusChristi,
 					&_IndependenceDay,
 					&_OurLadyOfAparecida,
 					&_AllSoulsDay,

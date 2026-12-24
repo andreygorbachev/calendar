@@ -573,8 +573,6 @@ namespace gregorian
 					cal2.substitute(Following);
 
 					// holidays which are never on a weekend or are not moved from a weekend
-					const auto EasterSaturday = offset_holiday{ &_Easter, days{ -1 } };
-					const auto EasterSunday = offset_holiday{ &_Easter, days{ 0 } };
 					const auto AnzacDay = named_holiday{ April / 25d }; // https://en.wikipedia.org/wiki/Anzac_Day - national day of remembrance, marks the anniversary of the 1915 landing at Gallipoli
 					const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[2] }; // https://en.wikipedia.org/wiki/King's_Official_Birthday - most Australian states and territories (but not Western Australia and Queensland) observe it on the second Monday in June // was Queen's Birthday until the accession of King Charles III in September 2022
 					// the same rule is used in all calendar versions, including the ones from before September 2022 (when it was Queen's Birthday):
@@ -585,7 +583,7 @@ namespace gregorian
 
 					const auto rules_not_moved = annual_holiday_storage{
 						&GoodFriday, // (c) the Friday publicly observed as Good Friday
-						&EasterSaturday, // (d) the day after Good Friday
+						&HolySaturday, // Easter Saturday - (d) the day after Good Friday
 						&EasterSunday, // (e) the Sunday following Good Friday
 						&EasterMonday, // (f) the Monday following Good Friday
 						&AnzacDay, // (g) 25 April - not moved if it falls on a Saturday or Sunday (additional days for 2026 and 2027 were one-off declarations, so they are in the known part only)
@@ -1437,7 +1435,6 @@ namespace gregorian
 
 					// holidays which are never on a weekend or are not moved from a weekend
 					const auto LabourDay = weekday_indexed_holiday{ March / Monday[2] };
-					const auto EasterSaturday = offset_holiday{ &_Easter, days{ -1 } };
 					const auto AnzacDay = named_holiday{ April / 25d };
 					const auto QueensBirthday = weekday_indexed_holiday{ June / Monday[2] }; // the same rule as KingsBirthday in _make_generated_schedule_7 below
 					const auto MelbourneCup = weekday_indexed_holiday{ November / Tuesday[1] };
@@ -1445,7 +1442,7 @@ namespace gregorian
 					const auto rules_not_moved = annual_holiday_storage{
 						&LabourDay, // (d) the second Monday in March (Labour Day)
 						&GoodFriday, // (e) Good Friday
-						&EasterSaturday, // (f) the Saturday before Easter Sunday
+						&HolySaturday, // Easter Saturday - (f) the Saturday before Easter Sunday
 						&EasterMonday, // (g) Easter Monday
 						&AnzacDay, // (h) 25 April (ANZAC Day)
 						&QueensBirthday, // (i) the second Monday in June (the day on which the anniversary of the birthday of the Sovereign is observed)
@@ -1525,8 +1522,6 @@ namespace gregorian
 
 					// holidays which are never on a weekend or are not moved from a weekend
 					const auto LabourDay = weekday_indexed_holiday{ March / Monday[2] };
-					const auto EasterSaturday = offset_holiday{ &_Easter, days{ -1 } };
-					const auto EasterSunday = offset_holiday{ &_Easter, days{ 0 } };
 					const auto GrandFinalFriday = weekday_last_holiday{ September / Friday[last] }; // an approximation - see _make_generated_schedule_7 below
 					const auto AnzacDay = named_holiday{ April / 25d };
 					const auto QueensBirthday = weekday_indexed_holiday{ June / Monday[2] }; // the same rule as KingsBirthday in _make_generated_schedule_7 below
@@ -1535,7 +1530,7 @@ namespace gregorian
 					const auto rules_not_moved = annual_holiday_storage{
 						&LabourDay, // (d) the second Monday in March (Labour Day)
 						&GoodFriday, // (e) Good Friday
-						&EasterSaturday, // (f) the Saturday before Easter Sunday
+						&HolySaturday, // Easter Saturday - (f) the Saturday before Easter Sunday
 						&EasterSunday, // appointed by the Minister by notice in the Government Gazette (not in the Act until 2019)
 						&EasterMonday, // (g) Easter Monday
 						&AnzacDay, // (h) 25 April (ANZAC Day)
@@ -1601,8 +1596,6 @@ namespace gregorian
 
 					// holidays which are never on a weekend or are not moved from a weekend
 					const auto LabourDay = weekday_indexed_holiday{ March / Monday[2] }; // https://en.wikipedia.org/wiki/Labour_Day#Australia - date varies between states and territories, it is the second Monday in March in Victoria (as well as in Tasmania, where it is called Eight Hours Day) // Melbourne stonemasons won the eight-hour day in 1856 (https://en.wikipedia.org/wiki/Eight-hour_day_movement)
-					const auto EasterSaturday = offset_holiday{ &_Easter, days{ -1 } };
-					const auto EasterSunday = offset_holiday{ &_Easter, days{ 0 } };
 					const auto AnzacDay = named_holiday{ April / 25d }; // https://en.wikipedia.org/wiki/Anzac_Day - national day of remembrance, marks the anniversary of the 1915 landing at Gallipoli
 					const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[2] }; // https://en.wikipedia.org/wiki/King's_Official_Birthday - most Australian states and territories (but not Western Australia and Queensland) observe it on the second Monday in June // was Queen's Birthday until the accession of King Charles III in September 2022
 					// the same rule is used in all calendar versions, including the ones from before September 2022 (when it was Queen's Birthday):
@@ -1619,7 +1612,7 @@ namespace gregorian
 					const auto rules_not_moved = annual_holiday_storage{
 						&LabourDay, // (d) the second Monday in March - always a Monday, so never on a weekend
 						&GoodFriday, // (e) Good Friday
-						&EasterSaturday, // (f) the Saturday before Easter Sunday
+						&HolySaturday, // Easter Saturday - (f) the Saturday before Easter Sunday
 						&EasterSunday, // (fa) Easter Sunday
 						&EasterMonday, // (g) Easter Monday
 						&AnzacDay, // (h) 25 April - not moved if it falls on a Saturday or Sunday
