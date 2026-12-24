@@ -130,6 +130,16 @@ namespace gregorian
 		}
 
 
+		namespace Sweden
+		{
+
+			// from https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1989253-om-allmanna-helgdagar_sfs-1989-253/ (Lag (1989:253) om allmänna helgdagar, sections 1 and 2)
+
+			[[nodiscard]] auto make_Stockholm_calendar_versions() -> _calendar_versions;
+
+		}
+
+
 		namespace USA
 		{
 

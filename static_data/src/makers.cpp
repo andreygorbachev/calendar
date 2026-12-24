@@ -78,6 +78,8 @@ namespace gregorian
 
 				{ "Europe/Warsaw", Poland::make_Warsaw_calendar_versions() },
 
+				{ "Europe/Stockholm", Sweden::make_Stockholm_calendar_versions() }, // Swedish public holidays by law (Lag (1989:253) om allmänna helgdagar), from 2012 - the country named by its capital
+
 				{ "America/USA", USA::make_Federal_calendar_versions() },
 				{ "America/New_York", USA::make_New_York_calendar_versions() }, // New York (State) public holidays from General Construction Law section 24 (a state named by its city, as for Australia, consistent with tzdata)
 				{ "America/FRBNY", USA::make_FRBNY_calendar_versions() }, // Federal Reserve Bank of New York business days (FpML NYFD): EFFR and OBFR publication, and so far ISDA New York City Business Days (FpML USNY) for SOFR swap payments - a financial calendar, might move to fin-calendar (see USA.cpp)

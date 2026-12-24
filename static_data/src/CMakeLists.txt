@@ -11,6 +11,7 @@ add_library(${PROJECT_NAME}
   Mexico.cpp
   Israel.cpp
   Poland.cpp
+  Sweden.cpp
   South_Africa.cpp
   India.cpp
   Australia.cpp
