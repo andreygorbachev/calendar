@@ -611,7 +611,7 @@ namespace gregorian
 			//
 			// FpML business center codes (https://www.fpml.org/coding-scheme/business-center, retrieved 19 December 2026): NYFD - New York Fed Business Day (this calendar),
 			// USNY - New York (New York City Business Day, e.g. SOFR swap payments), USGS - U.S. Government Securities Business Day (America/SIFMA, America/SOFR is its SOFR publication variant),
-			// NYSE - New York Stock Exchange Business Day; FpML also has codes which are not cities, e.g. EUTA (TARGET, Europe/T2) and BRBD (Brazil Business Day, America/ANBIMA)
+			// NYSE - New York Stock Exchange Business Day; FpML also has codes which are not cities, e.g. EUTA (TARGET, in fin-calendar) and BRBD (Brazil Business Day, America/ANBIMA)
 			// to be decided for fin-calendar: a naming convention for financial calendars (tz-like names such as America/SIFMA or America/FRBNY, FpML codes such as NYFD,
 			// or both, e.g. an FpML alias for each calendar - see the naming conventions in static_data.h)
 			namespace FRBNY

@@ -49,13 +49,6 @@ namespace gregorian
 
 		}
 
-		namespace EU
-		{
-
-			[[nodiscard]] auto make_T2_calendar_versions() -> _calendar_versions;
-
-		}
-
 		namespace Switzerland
 		{
 

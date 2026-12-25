@@ -2,7 +2,6 @@
 
 add_library(${PROJECT_NAME}
   UK.cpp
-  EU.cpp
   USA.cpp
   Japan.cpp
   Switzerland.cpp
