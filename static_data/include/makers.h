@@ -24,14 +24,6 @@
 
 #include <calendar_versions.h>
 
-#include <calendar.h>
-#include <schedule.h>
-
-#include <cassert>
-#include <chrono>
-#include <initializer_list>
-#include <utility>
-
 
 namespace gregorian
 {
@@ -43,27 +35,6 @@ namespace gregorian
 
 		// exposed for testing purposes only
 		auto _get_calendar_registry() -> const _calendar_registry&;
-
-
-		// a known schedule from a list of dates per year (like a wall calendar for each year),
-		// for the period from the beginning of the first year to the end of the last one
-		[[nodiscard]] inline auto _make_known_schedule(
-			std::initializer_list<schedule::dates> years
-		) -> schedule
-		{
-			auto holidays = schedule::dates{};
-			for (const auto& y : years)
-			{
-				assert(!y.empty());
-				assert(_make_from(y).year() == _make_until(y).year()); // all the dates are in the same year
-				assert(holidays.empty() || _make_from(y).year() == _make_until(holidays).year() + std::chrono::years{ 1 }); // the years follow each other
-
-				holidays.insert(y.cbegin(), y.cend());
-			}
-
-			return schedule{ std::move(holidays) }; // the period is made from the dates
-		}
-
 
 
 		// the sources of the data are in the .cpp file of each country

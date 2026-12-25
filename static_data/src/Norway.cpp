@@ -22,6 +22,8 @@
 #include "static_data.h"
 #include "makers.h"
 
+#include <known_schedule.h>
+
 #include <period.h>
 #include <schedule.h>
 #include <calendar.h>

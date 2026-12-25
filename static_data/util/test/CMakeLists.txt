@@ -2,6 +2,7 @@ project("${PROJECT_NAME}_test" LANGUAGES CXX)
 
 add_executable(${PROJECT_NAME}
   calendar_versions.cpp
+  known_schedule.cpp
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE

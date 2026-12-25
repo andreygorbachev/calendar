@@ -24,6 +24,8 @@
 #include "makers.h"
 #include "cyclical_holiday.h"
 
+#include <known_schedule.h>
+
 #include <period.h>
 #include <schedule.h>
 #include <weekend.h>

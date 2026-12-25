@@ -23,6 +23,8 @@
 #include "static_data.h"
 #include "makers.h"
 
+#include <known_schedule.h>
+
 #include <period.h>
 #include <calendar.h>
 #include <annual_holiday_interface.h>
