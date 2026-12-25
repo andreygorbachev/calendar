@@ -703,7 +703,7 @@ namespace gregorian
 				auto cal = calendar{ SaturdaySundayWeekend, national };
 				cal.add_substitutes(SundayFollowing); // (Following would also skip a Saturday, but that could only matter after 5 national holidays in a row from a Monday)
 
-				return cal.get_schedule() | _make_citizens_holidays_2007(national); // citizens' holidays (Article 3(3), see citizens_holiday.h)
+				return cal.get_schedule() | make_citizens_holidays_2007(national); // citizens' holidays (Article 3(3), see citizens_holiday.h)
 			}
 
 			// the same, with the national holidays from the rules

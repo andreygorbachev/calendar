@@ -47,47 +47,47 @@ namespace gregorian
 		}
 
 
-		TEST(_make_citizens_holidays_2007, make1)
+		TEST(make_citizens_holidays_2007, make1)
 		{
 			// 2026: between Respect for the Aged Day (Monday 21 September) and Autumnal Equinox Day (Wednesday 23 September)
 			const auto national = _year(2026y, { 2026y / September / 21d, 2026y / September / 23d });
-			EXPECT_EQ(_year(2026y, { 2026y / September / 22d }), _make_citizens_holidays_2007(national));
+			EXPECT_EQ(_year(2026y, { 2026y / September / 22d }), make_citizens_holidays_2007(national));
 		}
 
-		TEST(_make_citizens_holidays_2007, make2)
+		TEST(make_citizens_holidays_2007, make2)
 		{
 			// 2019: around the enthronement day (1 May, treated as a national holiday), so 30 April and 2 May
 			const auto national = _year(2019y, { 2019y / April / 29d, 2019y / May / 1d, 2019y / May / 3d, 2019y / May / 4d, 2019y / May / 5d });
-			EXPECT_EQ(_year(2019y, { 2019y / April / 30d, 2019y / May / 2d }), _make_citizens_holidays_2007(national));
+			EXPECT_EQ(_year(2019y, { 2019y / April / 30d, 2019y / May / 2d }), make_citizens_holidays_2007(national));
 		}
 
-		TEST(_make_citizens_holidays_2007, make3)
+		TEST(make_citizens_holidays_2007, make3)
 		{
 			// national holidays next to each other (Golden Week 2026) leave no day between them
 			const auto national = _year(2026y, { 2026y / May / 3d, 2026y / May / 4d, 2026y / May / 5d });
-			EXPECT_EQ(_year(2026y, {}), _make_citizens_holidays_2007(national));
+			EXPECT_EQ(_year(2026y, {}), make_citizens_holidays_2007(national));
 		}
 
-		TEST(_make_citizens_holidays_1985, make1)
+		TEST(make_citizens_holidays_1985, make1)
 		{
 			// 1988: 4 May (a Wednesday) between Constitution Memorial Day and Children's Day - the first year of this
 			const auto national = _year(1988y, { 1988y / May / 3d, 1988y / May / 5d });
-			EXPECT_EQ(_year(1988y, { 1988y / May / 4d }), _make_citizens_holidays_1985(national, _year(1988y, {})));
+			EXPECT_EQ(_year(1988y, { 1988y / May / 4d }), make_citizens_holidays_1985(national, _year(1988y, {})));
 		}
 
-		TEST(_make_citizens_holidays_1985, make2)
+		TEST(make_citizens_holidays_1985, make2)
 		{
 			// 1997: 4 May was a Sunday, so it was not a citizens' holiday (and the list has no 4 May in 1997)
 			const auto national = _year(1997y, { 1997y / May / 3d, 1997y / May / 5d });
-			EXPECT_EQ(_year(1997y, {}), _make_citizens_holidays_1985(national, _year(1997y, {})));
+			EXPECT_EQ(_year(1997y, {}), make_citizens_holidays_1985(national, _year(1997y, {})));
 		}
 
-		TEST(_make_citizens_holidays_1985, make3)
+		TEST(make_citizens_holidays_1985, make3)
 		{
 			// 1992: Constitution Memorial Day was a Sunday, so 4 May was a substitute holiday, and not a citizens' holiday as well
 			const auto national = _year(1992y, { 1992y / May / 3d, 1992y / May / 5d });
 			const auto substitutes = _year(1992y, { 1992y / May / 4d });
-			EXPECT_EQ(_year(1992y, {}), _make_citizens_holidays_1985(national, substitutes));
+			EXPECT_EQ(_year(1992y, {}), make_citizens_holidays_1985(national, substitutes));
 		}
 
 	}
