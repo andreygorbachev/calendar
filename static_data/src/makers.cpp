@@ -25,12 +25,8 @@
 #include <calendar.h>
 #include <period.h>
 
-#include <string>
 #include <string_view>
-#include <stdexcept>
 #include <chrono>
-#include <cassert>
-#include <iterator>
 
 using namespace std;
 using namespace std::chrono;
@@ -44,21 +40,6 @@ namespace gregorian
 
 	namespace static_data
 	{
-
-		// removes the calendar versions which are equal to the previous version (e.g. an announcement which confirms what was already there),
-		// as locate_calendar gives the same answer for any as of date without them
-		// (the make_..._calendar_versions functions still have all the versions explicitly, so it is clear from the code when what was known;
-		// later we might keep all the versions and share the storage of the equal calendars instead)
-		static void _remove_duplicate_versions(_calendar_versions& versions)
-		{
-			for (auto it = versions.begin(); it != versions.end();)
-			{
-				if (it != versions.begin() && std::prev(it)->second == it->second)
-					it = versions.erase(it);
-				else
-					++it;
-			}
-		}
 
 		static auto _make_calendar_registry() -> _calendar_registry
 		{
@@ -137,31 +118,9 @@ namespace gregorian
 		}
 
 
-		static auto _locate_calendar_versions(string_view tz_name) -> const _calendar_versions&
-		{
-			const auto& reg = _get_calendar_registry();
-
-			const auto it = reg.find(tz_name);
-			if (it != reg.cend())
-				return it->second;
-			else
-				throw runtime_error{ "calendar "s + string{ tz_name } + " could not be located"s };
-		}
-
 		auto locate_calendar(string_view tz_name, year_month_day as_of_date) -> const calendar& // should it be in static_data.cpp?
 		{
-			const auto& cal_versions = _locate_calendar_versions(tz_name);
-			assert(!cal_versions.empty());
-
-			const auto earliest_as_of_date = cal_versions.cbegin()->first;
-			if (as_of_date >= earliest_as_of_date)
-			{
-				const auto cal_iter = std::prev(cal_versions.upper_bound(as_of_date));
-
-				return cal_iter->second;
-			}
-			else
-				throw runtime_error{ "calendar's version as of date "s + string{ tz_name } + " could not be located"s };
+			return _locate_calendar(_get_calendar_registry(), tz_name, as_of_date);
 		}
 
 		// not 100% sure about following tz-data, but it seems to be ok for now

@@ -34,8 +34,11 @@ target_sources(${PROJECT_NAME} PRIVATE
   ../include/citizens_holiday.h
 )
 
-target_link_libraries(${PROJECT_NAME} PUBLIC
-  calendar
+target_link_libraries(${PROJECT_NAME}
+  PUBLIC
+    calendar
+  PRIVATE
+    calendar_static-data_util
 )
 
 #export(TARGETS calendar_static-data NAMESPACE Calendar::StaticData:: FILE CalendarStaticDataConfig.cmake)

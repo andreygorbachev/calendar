@@ -73,7 +73,7 @@ namespace gregorian
 
 		TEST(_remove_duplicate_versions, _remove_duplicate_versions1)
 		{
-			// _remove_duplicate_versions is internal to makers.cpp, so it is tested through the registry (_get_calendar_registry) and locate_calendar
+			// that the registry uses _remove_duplicate_versions (which has its own test in util)
 			// a calendar version equal to the previous version is removed from the registry
 			for (const auto& [tz_name, versions] : _get_calendar_registry())
 				for (auto it = versions.begin(); it != versions.end(); ++it)

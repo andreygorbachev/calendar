@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include <calendar_versions.h>
+
 #include <calendar.h>
 #include <schedule.h>
 
@@ -29,8 +31,6 @@
 #include <chrono>
 #include <initializer_list>
 #include <utility>
-#include <map> // for _get_calendar_registry only
-#include <string_view> // for _get_calendar_registry only
 
 
 namespace gregorian
@@ -41,18 +41,7 @@ namespace gregorian
 
 		// calendar names, the namespaces and make_..._calendar_versions functions below and the file names follow the naming conventions in static_data.h
 
-		using _calendar_versions = std::map<std::chrono::year_month_day, calendar>;
-		// ToDo: optimise for storage - the versions of a calendar mostly overlap (the same known parts for the earlier years and usually the same generated part,
-		// e.g. 2028 to 2112 for all the recent versions of Australia/Melbourne), but each version stores a full copy of its schedule and its cache
-		// (a flag for every day of the period); the common parts could be shared between the versions instead
-		// (this would not change the make_..._calendar_versions functions or locate_calendar - see also _remove_duplicate_versions in makers.cpp,
-		// which only removes the versions equal to the previous version)
-
-		// below are exposed for testing purposes only
-		using _calendar_registry = std::map<std::string_view, _calendar_versions>;
-		// should it be string rather than string_view?
-		// is map a correct data structure for this?
-
+		// exposed for testing purposes only
 		auto _get_calendar_registry() -> const _calendar_registry&;
 
 
