@@ -176,6 +176,7 @@ namespace gregorian
 			}
 
 
+			// from https://www.boi.org.il/media/egfjmggc/dates-when-shir-will-not-be-published.pdf
 			auto make_SHIR_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{

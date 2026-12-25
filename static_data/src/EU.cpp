@@ -47,7 +47,9 @@ namespace gregorian
 		namespace EU
 		{
 
-			auto make_T2_calendar_versions() -> _calendar_versions // should we give it a full name of TARGET2?
+			// from https://www.ecb.europa.eu/paym/target/t2/html/index.en.html
+			// (example of a calendar which did not exist in 2000)
+			auto make_T2_calendar_versions() -> _calendar_versions // should we give it a full name of TARGET2? // should this go to the fin-calendar?
 			{
 				constexpr auto from = 2007y; // Actually the calendar became effective from November 2007, so not 100% sure about 2007 prior to that
 				constexpr auto until = Epoch.get_until().year();

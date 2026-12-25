@@ -61,7 +61,7 @@ namespace gregorian
 			// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
 			// 1 - Dia Nacional de Zumbi e da Consciência Negra, a new rule from 2024 - signed into law on December 21, 2023 (Law No. 14,759)
 
-			// 2000 is implied from SELIC history, the other years are from ANBIMA (see the link in makers.h)
+			// 2000 is implied from SELIC history, the other years are from ANBIMA (https://www.anbima.com.br/feriados/arqs/feriados_nacionais.xls)
 
 			const auto _2000 = schedule::dates
 			{
@@ -1820,7 +1820,7 @@ namespace gregorian
 			}
 
 
-			auto make_ANBIMA_calendar_versions() -> _calendar_versions
+			auto make_ANBIMA_calendar_versions() -> _calendar_versions // should this go to the fin-calendar?
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

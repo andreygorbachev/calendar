@@ -499,7 +499,8 @@ namespace gregorian
 			}
 
 
-			auto make_CNBV_calendar_versions() -> _calendar_versions // is it a correct name? (CNBV?)
+			// from https://www.gob.mx/cnbv/acciones-y-programas/calendario-cnbv
+			auto make_CNBV_calendar_versions() -> _calendar_versions // is it a correct name? (CNBV?) // should this go to the fin-calendar?
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

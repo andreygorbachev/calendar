@@ -1890,7 +1890,9 @@ namespace gregorian
 			}
 
 
-			auto make_MPC_calendar_versions() -> _calendar_versions
+			// from https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates
+			// (does not correspond to Epoch)
+			auto make_MPC_calendar_versions() -> _calendar_versions // should this go to the fin-calendar?
 			{
 				// a confirmation without a change is still listed (it is a decision of the maintainers),
 				// the registry removes the versions equal to the previous one (see _remove_duplicate_versions)
