@@ -122,7 +122,6 @@ namespace gregorian
 		{
 
 			[[nodiscard]] auto make_Sydney_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_NSW_Bank_Holiday_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_Melbourne_calendar_versions() -> _calendar_versions;
 
 		}

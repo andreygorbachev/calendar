@@ -81,8 +81,7 @@ namespace gregorian
 			// "New Zealand Business Day" Guidance (28 April 2025, effective from 6 October 2025) -
 			// https://www.nzfma.org/files/market-conventions/NZFMA-New-Zealand-Business-Day-Guidance---28-Apr-2025.pdf
 			// at the moment its non-business days are the national public holidays (anniversary days are business days), as in this calendar,
-			// so it is not a separate calendar here; if business calendars move into fin-calendar, NZBD should be there
-			// (from 6 October 2025, even if just a copy of this calendar)
+			// so NZBD in fin-calendar is a copy of this calendar (from 28 April 2025, when the NZFMA adopted it)
 
 			namespace National
 			{
