@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include <static_data.h>
-#include <makers.h>
 
 #include <gtest/gtest.h>
 
@@ -29,7 +28,6 @@
 
 #include <chrono>
 #include <stdexcept>
-#include <iterator>
 
 using namespace std;
 using namespace std::chrono;
@@ -71,20 +69,9 @@ namespace gregorian
 		}
 
 
-		TEST(_remove_duplicate_versions, _remove_duplicate_versions1)
+		TEST(locate_calendar, duplicate_versions)
 		{
-			// that the registry uses _remove_duplicate_versions (which has its own test in util)
-			// a calendar version equal to the previous version is removed from the registry
-			for (const auto& [tz_name, versions] : _get_calendar_registry())
-				for (auto it = versions.begin(); it != versions.end(); ++it)
-					if (it != versions.begin())
-					{
-						EXPECT_FALSE(std::prev(it)->second == it->second) << tz_name << " " << it->first;
-					}
-		}
-
-		TEST(_remove_duplicate_versions, _remove_duplicate_versions2)
-		{
+			// that the registry uses _remove_duplicate_versions (which has its own test in util):
 			// the 2023 AFL Grand Final date (announced on or before 17 May 2023) confirmed the assumed date,
 			// so the calendar is the same as the version from 11 September 2022 (National Day of Mourning) and is shared
 			const auto& cal1 = locate_calendar("Australia/Melbourne", 2023y / May / 16d);

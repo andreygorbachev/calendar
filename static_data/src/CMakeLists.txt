@@ -27,13 +27,16 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 # to make IDE to show this file as part of the project
 target_sources(${PROJECT_NAME} PRIVATE
   ../include/static_data.h # should target_include_directories take care of a path here?
-  ../include/makers.h
   ../include/adjust.h
   ../include/cyclical_holiday.h
   ../include/employment_situation_publication_day_holiday.h
   ../include/matariki_holiday.h
   ../include/citizens_holiday.h
+  makers.h
 )
+
+# to show it in IDE with the .cpp files, and not with the public headers
+source_group("Source Files" FILES makers.h)
 
 target_link_libraries(${PROJECT_NAME}
   PUBLIC

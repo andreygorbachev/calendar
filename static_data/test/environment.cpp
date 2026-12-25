@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-#include <makers.h>
+#include <static_data.h>
 
 #include <gtest/gtest.h>
 
@@ -50,7 +50,7 @@ namespace gregorian
 			// Override this to define how to set up the environment.
 			void SetUp() override
 			{
-				_get_calendar_registry(); // to initialise the calendars
+				static_cast<void>(locate_calendar("Europe/London", Epoch.get_from())); // any calendar, to initialise all of them
 			}
 
 			// Override this to define how to tear down the environment.

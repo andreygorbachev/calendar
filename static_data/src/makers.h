@@ -22,22 +22,21 @@
 
 #pragma once
 
+// this header is in src and not in include, because only the .cpp files of this library need it:
+// the users of the library (and its tests) should not see it (include is for the public headers)
+
 #include <calendar_versions.h>
 
 
 namespace gregorian
 {
 
-	namespace static_data // should these functions to be internal function only?
+	namespace static_data
 	{
 
 		// calendar names, the namespaces and make_..._calendar_versions functions below and the file names follow the naming conventions in static_data.h
 
-		// exposed for testing purposes only
-		auto _get_calendar_registry() -> const _calendar_registry&;
-
-
-		// the sources of the data are in the .cpp file of each country
+		// the functions which make the calendars in the registry (makers.cpp); the sources of the data are in the .cpp file of each country
 
 		namespace UK
 		{
