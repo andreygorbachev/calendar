@@ -7,8 +7,6 @@ add_executable(${PROJECT_NAME}
   employment_situation_publication_day_holiday_test.cpp
   UK_test.cpp
   USA_test.cpp
-  Brazil_test.cpp
-  Mexico_test.cpp
   Australia_test.cpp
   New_Zealand_test.cpp
   matariki_holiday_test.cpp

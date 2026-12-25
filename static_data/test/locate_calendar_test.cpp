@@ -45,7 +45,7 @@ namespace gregorian
 			EXPECT_THROW(static_cast<void>(locate_calendar("foo", 2025y / LastDayOfDecember)), runtime_error);
 
 			// none existing version
-			EXPECT_THROW(static_cast<void>(locate_calendar("America/ANBIMA", 1999y / LastDayOfDecember)), runtime_error);
+			EXPECT_THROW(static_cast<void>(locate_calendar("America/USA", 1999y / LastDayOfDecember)), runtime_error);
 
 			// also test the first and last date of the applicable epoch
 			// (do we need to do anything special for after the epoch?)
@@ -53,19 +53,17 @@ namespace gregorian
 
 		TEST(locate_calendar, locate_calendar2)
 		{
-			// test 2 different versions of the same calendar (ANBIMA)
-			// Black Consciousness Day
+			// test 2 different versions of the same calendar (London)
+			// State Funeral of Queen Elizabeth II
 
-			const auto& cal_ver1 = locate_calendar("America/ANBIMA", 2023y / December / 20d); // prior to announcement of the new holiday
-			const auto& cal_ver2 = locate_calendar("America/ANBIMA", 2023y / December / 21d); // on the announcement date of the new holiday
+			const auto& cal_ver1 = locate_calendar("Europe/London", 2022y / September / 9d); // prior to announcement of the new holiday
+			const auto& cal_ver2 = locate_calendar("Europe/London", 2022y / September / 10d); // on the announcement date of the new holiday
 			EXPECT_TRUE(cal_ver1 != cal_ver2);
 
 			// holiday did not exist at all before it was announced
-			EXPECT_TRUE(cal_ver1.is_business_day(2023y / November / 20d));
-			EXPECT_TRUE(cal_ver1.is_business_day(2024y / November / 20d));
-			// holiday exists after it was announced (but starting from 2024)
-			EXPECT_TRUE(cal_ver2.is_business_day(2023y / November / 20d));
-			EXPECT_FALSE(cal_ver2.is_business_day(2024y / November / 20d));
+			EXPECT_TRUE(cal_ver1.is_business_day(2022y / September / 19d));
+			// holiday exists after it was announced
+			EXPECT_FALSE(cal_ver2.is_business_day(2022y / September / 19d));
 		}
 
 
@@ -75,10 +73,10 @@ namespace gregorian
 			EXPECT_THROW(static_cast<void>(_locate_calendar_versions("foo")), runtime_error);
 
 			// each version is what locate_calendar returns from its date
-			const auto& versions = _locate_calendar_versions("America/ANBIMA");
-			EXPECT_TRUE(versions.contains(2023y / December / 21d)); // Black Consciousness Day
+			const auto& versions = _locate_calendar_versions("Europe/London");
+			EXPECT_TRUE(versions.contains(2022y / September / 10d)); // State Funeral of Queen Elizabeth II
 			for (const auto& [from, cal] : versions)
-				EXPECT_EQ(&cal, &locate_calendar("America/ANBIMA", from));
+				EXPECT_EQ(&cal, &locate_calendar("Europe/London", from));
 		}
 
 

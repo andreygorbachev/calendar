@@ -69,9 +69,6 @@ namespace gregorian
 			const auto _LaborThanksgivingDay = named_holiday{ November / 23d };
 			const auto _EmperorAkihitoBirthday = named_holiday{ December / 23d };
 
-			const auto _NewYearsDay2 = named_holiday{ January / 2d }; // for Asia/BOJ, not a national holiday
-			const auto _NewYearsDay3 = named_holiday{ January / 3d }; // for Asia/BOJ, not a national holiday
-
 			// Vernal Equinox Day and Autumnal Equinox Day: "the day of the vernal equinox" (春分日) and "the day of the autumnal equinox" (秋分日) in Article 2,
 			// that is the date of the equinox in Japan - Japan Standard Time, UTC+9 (with no daylight saving time since 1952, so no time zone database is needed;
 			// the equinoxes are in TD rather than UT, but delta T, under 3 minutes in these years, does not change any date from 1955 to 2112,
@@ -977,38 +974,6 @@ namespace gregorian
 					{ 2025y / February / 3d, std::move(cal20) },
 					{ 2026y / February / 2d, std::move(cal21) },
 				};
-			}
-
-
-			// the Bank of Japan's holidays (Statement of Business Procedures, Article 4(1), in force since 1 April 1998, https://www.boj.or.jp/about/boj_law/ghousyo.htm):
-			// the holidays of the Act on National Holidays (so the national holidays of Asia/Tokyo, with its versions), 31 December to 3 January,
-			// and Saturdays and Sundays; the banks' holidays (Banking Act, Article 15, and its Enforcement Order, Article 5) are the same days,
-			// so one calendar for both for now (they are in different rules, so they might need separate calendars one day);
-			// Article 4(4) lets the Bank close on other days too, announced at its offices - none from 2011, as TONA was published on every other weekday
-			auto make_BOJ_calendar_versions() -> _calendar_versions
-			{
-				const auto year_end = annual_holiday_storage{
-					&NewYearsEve,
-					&_NewYearsDay2,
-					&_NewYearsDay3
-				};
-
-				auto result = _calendar_versions{};
-				for (const auto& [date, cal] : make_Tokyo_calendar_versions())
-				{
-					const auto& s = cal.get_schedule();
-					const auto& p = s.get_period();
-
-					result.emplace(
-						date,
-						calendar{
-							SaturdaySundayWeekend,
-							s | make_holiday_schedule(years_period{ p.get_from().year(), p.get_until().year() }, year_end)
-						}
-					);
-				}
-
-				return result;
 			}
 
 		}

@@ -67,7 +67,6 @@ namespace gregorian
 		{
 
 			[[nodiscard]] auto make_Stockholm_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Riksbank_calendar_versions() -> _calendar_versions;
 
 		}
 
@@ -75,7 +74,6 @@ namespace gregorian
 		{
 
 			[[nodiscard]] auto make_Oslo_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Norges_Bank_calendar_versions() -> _calendar_versions;
 
 		}
 
@@ -84,9 +82,7 @@ namespace gregorian
 
 			[[nodiscard]] auto make_Federal_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_Washington_DC_Federal_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_FRBNY_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_New_York_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_SIFMA_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_NFP_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_SOFR_calendar_versions() -> _calendar_versions;
 
@@ -98,21 +94,6 @@ namespace gregorian
 			[[nodiscard]] auto make_Federal_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_Toronto_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_Montreal_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_IIAC_calendar_versions() -> _calendar_versions;
-
-		}
-
-		namespace Brazil
-		{
-
-			[[nodiscard]] auto make_ANBIMA_calendar_versions() -> _calendar_versions;
-
-		}
-
-		namespace Mexico
-		{
-
-			[[nodiscard]] auto make_CNBV_calendar_versions() -> _calendar_versions;
 
 		}
 
@@ -120,7 +101,6 @@ namespace gregorian
 		{
 
 			[[nodiscard]] auto make_Tokyo_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_BOJ_calendar_versions() -> _calendar_versions;
 
 		}
 

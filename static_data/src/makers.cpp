@@ -46,6 +46,8 @@ namespace gregorian
 		{
 			// at the moment we create all calendars (needed or not), which might or might not be what we want
 			// this could be changed to lazy creation if needed, but we'll have to deal with synchronization then
+			//
+			// the financial calendars which have an FpML business center code are in the fin-calendar project (e.g. EUTA for TARGET, NYFD for the New York Fed)
 			auto registry = _calendar_registry{
 				{ "Europe/London", UK::make_England_calendar_versions() }, // from UK, only London is in tzdata
 				{ "Europe/Cardiff", UK::make_Wales_calendar_versions() },
@@ -54,39 +56,25 @@ namespace gregorian
 				{ "Europe/MPC", UK::make_MPC_calendar_versions() }, // or should it be Europe/UK/MPC? or should it be in etcetera?
 				// or should financial calendars be in the fin-calendar project?
 
-				// TARGET is a financial calendar, so it is in the fin-calendar project (EUTA)
-
 				{ "Europe/Zurich", Switzerland::make_Zurich_calendar_versions() },
 
 				{ "Europe/Warsaw", Poland::make_Warsaw_calendar_versions() },
 
 				{ "Europe/Stockholm", Sweden::make_Stockholm_calendar_versions() }, // Swedish public holidays by law (Lag (1989:253) om allmänna helgdagar), from 2012 - the country named by its capital
-				{ "Europe/Riksbank", Sweden::make_Riksbank_calendar_versions() }, // the Riksbank's banking days (Stockholm and Midsummer Eve, Christmas Eve and New Year's Eve): SWESTR publication - a financial calendar, might move to fin-calendar
 
 				{ "Europe/Oslo", Norway::make_Oslo_calendar_versions() }, // Norwegian public holidays by law (helligdagsfredloven and the Act on 1 and 17 May), from 2012 - the country named by its capital
-				{ "Europe/Norges_Bank", Norway::make_Norges_Bank_calendar_versions() }, // Norges Bank's settlement days (Oslo and Christmas Eve): Nowa publication - a financial calendar, might move to fin-calendar
 
 				{ "America/USA", USA::make_Federal_calendar_versions() },
 				{ "America/New_York", USA::make_New_York_calendar_versions() }, // New York (State) public holidays from General Construction Law section 24 (a state named by its city, as for Australia, consistent with tzdata)
-				{ "America/FRBNY", USA::make_FRBNY_calendar_versions() }, // Federal Reserve Bank of New York business days (FpML NYFD): EFFR and OBFR publication, and so far ISDA New York City Business Days (FpML USNY) for SOFR swap payments - a financial calendar, might move to fin-calendar (see USA.cpp)
-				// to be added later (probably in fin-calendar): NYSE (FpML NYSE)
 				{ "America/Washington", USA::make_Washington_DC_Federal_calendar_versions() }, // not a city, but federal holidays // wrong name?
-				{ "America/SIFMA", USA::make_SIFMA_calendar_versions() }, // or should it be America/USA/SIFMA? or should it be in etcetera?
 				{ "America/NFP", USA::make_NFP_calendar_versions() }, // or should it be America/USA/NFP? or should it be in etcetera? Does it need a better name than NFP (also remember that these are release dates)?
 				{ "America/SOFR", USA::make_SOFR_calendar_versions() }, // or should it be America/USA/SOFR? or should it be in etcetera?
 
 				{ "America/Canada", Canada::make_Federal_calendar_versions() }, // federal holidays by law (the Interpretation Act), from 2012 - the counterpart of America/USA
 				{ "America/Toronto", Canada::make_Toronto_calendar_versions() }, // Ontario holidays by law (the Legislation Act, 2006), from 2012 - the province named by its capital (Toronto adds no holidays of its own by law)
 				{ "America/Montreal", Canada::make_Montreal_calendar_versions() }, // Quebec holidays by law (the Interpretation Act, CQLR c. I-16), from 2012 - the province named by its largest city (America/Montreal is a link to America/Toronto in tzdata)
-				{ "America/IIAC", Canada::make_IIAC_calendar_versions() }, // IIAC (from 2026 CFFiM) recommended closings of the domestic bond and money markets (the Toronto banking days, which CORRA follows), from 2012 - the SIFMA counterpart, might move to fin-calendar
-
-				{ "America/ANBIMA", Brazil::make_ANBIMA_calendar_versions() }, // or should it be America/Brazil/ANBIMA? or should it be in etcetera?
-
-				{ "America/CNBV", Mexico::make_CNBV_calendar_versions() }, // or should it be America/Mexico/CNBV? or should it be in etcetera?
 
 				{ "Asia/Tokyo", Japan::make_Tokyo_calendar_versions() },
-
-				{ "Asia/BOJ", Japan::make_BOJ_calendar_versions() }, // Bank of Japan business days (the national holidays and 31 December to 3 January): TONA publication - a financial calendar, might move to fin-calendar
 
 				{ "Asia/SHIR", Israel::make_SHIR_calendar_versions() }, // is this a correct name?
 

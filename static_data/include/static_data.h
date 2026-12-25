@@ -64,7 +64,7 @@ namespace gregorian
 		// - calendar names (tz_name below) follow the tz database naming rules (https://data.iana.org/time-zones/theory.html, retrieved 19 December 2026):
 		//   Area/Location, mainstream English spelling, only ASCII letters, '.', '-' and '_' in each component, '_' for a space (America/New_York),
 		//   no component longer than 14 characters or starting with '-', and no two names that differ only in case
-		// - the same rules apply where a calendar is not for a tz location (a state, a country, an institution or a market, e.g. Pacific/New_Zealand, America/SIFMA),
+		// - the same rules apply where a calendar is not for a tz location (a state, a country, an institution or a market, e.g. Pacific/New_Zealand, America/SOFR),
 		//   and a state may be named by its city, as tz does (e.g. Australia/Sydney for New South Wales)
 		// - C++ names for a calendar (namespaces, make_..._calendar_versions functions) and the names of the files they are in use the same spelling,
 		//   with '_' for a space (New_Zealand, New_Zealand.cpp, New_Zealand_test.cpp)
@@ -73,7 +73,7 @@ namespace gregorian
 		//   are in an internal namespace (astronomy::_equinoxes_solstices, astronomy::_moon_phases, and the shared ones in _julian_day and _angles), so they can be named after the symbols in the book
 		//   without a '_' of their own (T, E, M, JDE0 - also, names starting with '_' and an upper-case letter are reserved in C++),
 		//   and the interface (e.g. astronomy::march_equinox, astronomy::new_moon) is in astronomy itself
-		// - to be decided for fin-calendar: whether financial calendars keep tz-like names (America/SIFMA), use FpML business center codes (USGS), or both (see USA.cpp)
+		// - the financial calendars in fin-calendar are named by their FpML business center codes instead (e.g. USGS)
 
 		// versions:
 		// - each version has what was publicly known on its date: the known parts as known then, and after them the generated part, if there is one
@@ -86,7 +86,7 @@ namespace gregorian
 		//   has its version at the decree (see the Emperor's Birthday in Japan.cpp), and a postponement with no new dates yet is not a version
 		// - a version follows an announcement (a law, a decree, a news release); a web page is a source only as the record of an announcement
 		//   (e.g. a release which refers to its website for the dates), so a change on a web page without an announcement is not a version (it might be an error on the page),
-		//   while an announcement which is wrong and corrected later is a version with the wrong dates, until the version with the correction (see SIFMA 2015 in USA.cpp)
+		//   while an announcement which is wrong and corrected later is a version with the wrong dates, until the version with the correction (see SIFMA 2015 in USA.cpp in fin-calendar)
 		// - when we do not know when a year was first published, but it is the same as the generated one, it does not need a separate version (see NFP in USA.cpp)
 		// - a suspension (e.g. of a publication) is a version with no future dates and no generated part (see NFP in USA.cpp)
 
