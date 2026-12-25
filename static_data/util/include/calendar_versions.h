@@ -77,6 +77,23 @@ namespace gregorian
 		}
 
 
+		// all the versions of the calendar
+		[[nodiscard]] inline auto _locate_calendar_versions(
+			const _calendar_registry& registry,
+			std::string_view name
+		) -> const _calendar_versions&
+		{
+			const auto it = registry.find(name);
+			if (it == registry.cend())
+				throw std::runtime_error{ "calendar " + std::string{ name } + " could not be located" };
+
+			const auto& versions = it->second;
+			assert(!versions.empty());
+
+			return versions;
+		}
+
+
 		// the latest version of the calendar whose date is on or before as_of_date
 		[[nodiscard]] inline auto _locate_calendar(
 			const _calendar_registry& registry,
@@ -86,12 +103,7 @@ namespace gregorian
 		{
 			assert(as_of_date.ok());
 
-			const auto it = registry.find(name);
-			if (it == registry.cend())
-				throw std::runtime_error{ "calendar " + std::string{ name } + " could not be located" };
-
-			const auto& versions = it->second;
-			assert(!versions.empty());
+			const auto& versions = _locate_calendar_versions(registry, name);
 
 			const auto next = versions.upper_bound(as_of_date);
 			if (next == versions.cbegin())

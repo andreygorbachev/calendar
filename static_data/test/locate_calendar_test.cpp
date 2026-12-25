@@ -69,6 +69,19 @@ namespace gregorian
 		}
 
 
+		TEST(_locate_calendar_versions, _locate_calendar_versions1)
+		{
+			// none existing name
+			EXPECT_THROW(static_cast<void>(_locate_calendar_versions("foo")), runtime_error);
+
+			// each version is what locate_calendar returns from its date
+			const auto& versions = _locate_calendar_versions("America/ANBIMA");
+			EXPECT_TRUE(versions.contains(2023y / December / 21d)); // Black Consciousness Day
+			for (const auto& [from, cal] : versions)
+				EXPECT_EQ(&cal, &locate_calendar("America/ANBIMA", from));
+		}
+
+
 		TEST(locate_calendar, duplicate_versions)
 		{
 			// that the registry uses _remove_duplicate_versions (which has its own test in util):

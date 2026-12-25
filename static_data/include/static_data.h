@@ -31,6 +31,7 @@
 #include <schedule.h>
 
 #include <chrono>
+#include <map>
 #include <string_view>
 
 
@@ -125,6 +126,10 @@ namespace gregorian
 		// or is it more of a locale thing, rather than a time zone?
 		// has tz_data "as of date" functionality?
 		// should we pass parametes by value or by const reference?
+
+		// all the versions of a calendar, by the date each of them applies from (without the versions which are the same as the previous one)
+		// (internal: it is here only for fin-calendar_static-data, which makes some of its calendars from the calendars here, with all their versions)
+		[[nodiscard]] auto _locate_calendar_versions(std::string_view tz_name) -> const std::map<std::chrono::year_month_day, calendar>&;
 
 
 		constexpr auto Epoch = util::period{

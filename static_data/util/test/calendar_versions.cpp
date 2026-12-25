@@ -78,6 +78,15 @@ namespace gregorian
 		}
 
 
+		TEST(_locate_calendar_versions, _locate_calendar_versions1)
+		{
+			const auto registry = _make_test_registry();
+
+			EXPECT_EQ(&registry.at("foo"), &_locate_calendar_versions(registry, "foo"));
+			EXPECT_THROW(static_cast<void>(_locate_calendar_versions(registry, "bar")), std::runtime_error); // no such calendar
+		}
+
+
 		TEST(_locate_calendar, version)
 		{
 			const auto registry = _make_test_registry();

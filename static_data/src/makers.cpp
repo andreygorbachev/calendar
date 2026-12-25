@@ -27,6 +27,7 @@
 
 #include <string_view>
 #include <chrono>
+#include <map>
 
 using namespace std;
 using namespace std::chrono;
@@ -121,6 +122,11 @@ namespace gregorian
 		auto locate_calendar(string_view tz_name, year_month_day as_of_date) -> const calendar& // should it be in static_data.cpp?
 		{
 			return _locate_calendar(_get_calendar_registry(), tz_name, as_of_date);
+		}
+
+		auto _locate_calendar_versions(string_view tz_name) -> const std::map<year_month_day, calendar>&
+		{
+			return _locate_calendar_versions(_get_calendar_registry(), tz_name);
 		}
 
 		// not 100% sure about following tz-data, but it seems to be ok for now
