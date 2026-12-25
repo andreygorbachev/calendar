@@ -56,7 +56,7 @@ namespace gregorian
 				{ "Europe/MPC", UK::make_MPC_calendar_versions() }, // or should it be Europe/UK/MPC? or should it be in etcetera?
 				// or should financial calendars be in the fin-calendar project?
 
-				{ "Europe/Zurich", Switzerland::make_Zurich_calendar_versions() },
+				{ "Europe/Zurich", Switzerland::make_Zurich_calendar_versions() }, // public holidays of the canton of Zurich by law (Ruhetags- und Ladenöffnungsgesetz), from 2012 - the canton named by its capital
 
 				{ "Europe/Warsaw", Poland::make_Warsaw_calendar_versions() },
 
