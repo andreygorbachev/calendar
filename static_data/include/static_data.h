@@ -22,6 +22,10 @@
 
 #pragma once
 
+// should this header (and the others in this folder) move into a subdirectory, e.g. <calendar/static_data.h>?
+// it would match <fin_calendar/static_data.h> (the financial calendars, in the fin-calendar project), which is in one because both can not be <static_data.h>
+// to be decided before v1.0 for all the public headers of the project, as it changes the includes of all the users
+
 #include <period.h>
 #include <calendar.h>
 #include <schedule.h>
