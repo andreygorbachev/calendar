@@ -63,8 +63,12 @@ namespace gregorian
 		// later we might keep all the versions and share the storage of the equal calendars instead)
 		inline void _remove_duplicate_versions(_calendar_versions& versions)
 		{
+			assert(!versions.empty());
+
 			for (auto it = versions.begin(); it != versions.end();)
 			{
+				assert(it->first.ok()); // e.g. not 30 February
+
 				if (it != versions.begin() && std::prev(it)->second == it->second)
 					it = versions.erase(it);
 				else
@@ -80,6 +84,8 @@ namespace gregorian
 			std::chrono::year_month_day as_of_date
 		) -> const calendar&
 		{
+			assert(as_of_date.ok());
+
 			const auto it = registry.find(name);
 			if (it == registry.cend())
 				throw std::runtime_error{ "calendar " + std::string{ name } + " could not be located" };
