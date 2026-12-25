@@ -36,7 +36,6 @@ namespace gregorian
 		// moves each of the dates which is not a business day in the calendar with the adjuster, the other dates stay
 		// (unlike calendar::substitute, the dates are not the holidays of the calendar, e.g. the Employment Situation release dates and the federal holidays;
 		// dates which are moved to the same day, or to another date in dates, become one)
-		// should it be in algorithms?
 		inline /*constexpr*/ auto adjust(
 			const schedule::dates& dates, // or take a copy and adjust in place?
 			const business_day_adjuster& adjuster,

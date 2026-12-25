@@ -82,7 +82,7 @@ namespace gregorian
 		}
 
 
-		class _matariki_holiday final : public annual_holiday // should it be generalized and moved to annual_holidays.h?
+		class matariki_holiday final : public annual_holiday // should it be generalized and moved to annual_holidays.h?
 		{
 
 		private:
@@ -92,7 +92,7 @@ namespace gregorian
 		};
 
 
-		inline /*constexpr*/ auto _matariki_holiday::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+		inline /*constexpr*/ auto matariki_holiday::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 		{
 			using namespace std::chrono;
 
@@ -141,7 +141,7 @@ namespace gregorian
 
 
 
-		inline constexpr auto _Matariki = _matariki_holiday{};
+		inline constexpr auto Matariki = matariki_holiday{};
 
 	}
 

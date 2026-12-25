@@ -37,9 +37,9 @@ namespace gregorian
 	namespace static_data
 	{
 
-		TEST(_cyclical_holiday, make_holiday1)
+		TEST(cyclical_holiday, make_holiday1)
 		{
-			const auto _InaugurationDay = _cyclical_holiday{
+			const auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ January / 20d },
 				1965y,
 				years{ 4 }
@@ -52,9 +52,9 @@ namespace gregorian
 			EXPECT_EQ(2029y / January / 20d, _InaugurationDay.make_holiday(2029y));
 		}
 
-		TEST(_cyclical_holiday, make_holiday2)
+		TEST(cyclical_holiday, make_holiday2)
 		{
-			const auto _InaugurationDay = _cyclical_holiday{
+			const auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ January / 20d },
 				1965y,
 				years{ 4 }
@@ -67,9 +67,9 @@ namespace gregorian
 			EXPECT_EQ(2021y / January / 20d, _InaugurationDay.make_holiday(2021y));
 		}
 
-		TEST(_cyclical_holiday, make_holiday3)
+		TEST(cyclical_holiday, make_holiday3)
 		{
-			const auto _InaugurationDay = _cyclical_holiday{
+			const auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ January / 20d },
 				1965y,
 				years{ 4 }

@@ -36,12 +36,12 @@ namespace gregorian
 	{
 
 		// is file's name consistent with the name of the class? // should the name hint that the Precceding adjustment is applied externally?
-		class _employment_situation_publication_day_holiday final : public annual_holiday // should it be generalized and moved to annual_holidays.h?
+		class employment_situation_publication_day_holiday final : public annual_holiday // should it be generalized and moved to annual_holidays.h?
 		{
 
 		public:
 
-			explicit constexpr _employment_situation_publication_day_holiday(std::chrono::month reference_month) noexcept;
+			explicit constexpr employment_situation_publication_day_holiday(std::chrono::month reference_month) noexcept;
 
 		private:
 
@@ -55,13 +55,13 @@ namespace gregorian
 
 
 
-		inline constexpr _employment_situation_publication_day_holiday::_employment_situation_publication_day_holiday(std::chrono::month reference_month) noexcept :
+		inline constexpr employment_situation_publication_day_holiday::employment_situation_publication_day_holiday(std::chrono::month reference_month) noexcept :
 			_reference_month{ std::move(reference_month) }
 		{
 		}
 
 
-		inline /*constexpr*/ auto _employment_situation_publication_day_holiday::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+		inline /*constexpr*/ auto employment_situation_publication_day_holiday::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 		{
 			const auto reference_year_month = _reference_month != std::chrono::December ?
 				y / _reference_month :
@@ -105,32 +105,32 @@ namespace gregorian
 
 
 
-		inline constexpr auto _EmploymentSituationJanuaryRelease = _employment_situation_publication_day_holiday{ std::chrono::December };
-		inline constexpr auto _EmploymentSituationFebruaryRelease = _employment_situation_publication_day_holiday{ std::chrono::January };
-		inline constexpr auto _EmploymentSituationMarchRelease = _employment_situation_publication_day_holiday{ std::chrono::February };
-		inline constexpr auto _EmploymentSituationAprilRelease = _employment_situation_publication_day_holiday{ std::chrono::March };
-		inline constexpr auto _EmploymentSituationMayRelease = _employment_situation_publication_day_holiday{ std::chrono::April };
-		inline constexpr auto _EmploymentSituationJuneRelease = _employment_situation_publication_day_holiday{ std::chrono::May };
-		inline constexpr auto _EmploymentSituationJulyRelease = _employment_situation_publication_day_holiday{ std::chrono::June };
-		inline constexpr auto _EmploymentSituationAugustRelease = _employment_situation_publication_day_holiday{ std::chrono::July };
-		inline constexpr auto _EmploymentSituationSeptemberRelease = _employment_situation_publication_day_holiday{ std::chrono::August };
-		inline constexpr auto _EmploymentSituationOctoberRelease = _employment_situation_publication_day_holiday{ std::chrono::September };
-		inline constexpr auto _EmploymentSituationNovemberRelease = _employment_situation_publication_day_holiday{ std::chrono::October };
-		inline constexpr auto _EmploymentSituationDecemberRelease = _employment_situation_publication_day_holiday{ std::chrono::November };
+		inline constexpr auto EmploymentSituationJanuaryRelease = employment_situation_publication_day_holiday{ std::chrono::December };
+		inline constexpr auto EmploymentSituationFebruaryRelease = employment_situation_publication_day_holiday{ std::chrono::January };
+		inline constexpr auto EmploymentSituationMarchRelease = employment_situation_publication_day_holiday{ std::chrono::February };
+		inline constexpr auto EmploymentSituationAprilRelease = employment_situation_publication_day_holiday{ std::chrono::March };
+		inline constexpr auto EmploymentSituationMayRelease = employment_situation_publication_day_holiday{ std::chrono::April };
+		inline constexpr auto EmploymentSituationJuneRelease = employment_situation_publication_day_holiday{ std::chrono::May };
+		inline constexpr auto EmploymentSituationJulyRelease = employment_situation_publication_day_holiday{ std::chrono::June };
+		inline constexpr auto EmploymentSituationAugustRelease = employment_situation_publication_day_holiday{ std::chrono::July };
+		inline constexpr auto EmploymentSituationSeptemberRelease = employment_situation_publication_day_holiday{ std::chrono::August };
+		inline constexpr auto EmploymentSituationOctoberRelease = employment_situation_publication_day_holiday{ std::chrono::September };
+		inline constexpr auto EmploymentSituationNovemberRelease = employment_situation_publication_day_holiday{ std::chrono::October };
+		inline constexpr auto EmploymentSituationDecemberRelease = employment_situation_publication_day_holiday{ std::chrono::November };
 
-		inline const auto _EmploymentSituationRules = annual_holiday_storage{ // should be constexpr?
-			&_EmploymentSituationJanuaryRelease,
-			&_EmploymentSituationFebruaryRelease,
-			&_EmploymentSituationMarchRelease,
-			&_EmploymentSituationAprilRelease,
-			&_EmploymentSituationMayRelease,
-			&_EmploymentSituationJuneRelease,
-			&_EmploymentSituationJulyRelease,
-			&_EmploymentSituationAugustRelease,
-			&_EmploymentSituationSeptemberRelease,
-			&_EmploymentSituationOctoberRelease,
-			&_EmploymentSituationNovemberRelease,
-			&_EmploymentSituationDecemberRelease
+		inline const auto EmploymentSituationRules = annual_holiday_storage{ // should be constexpr?
+			&EmploymentSituationJanuaryRelease,
+			&EmploymentSituationFebruaryRelease,
+			&EmploymentSituationMarchRelease,
+			&EmploymentSituationAprilRelease,
+			&EmploymentSituationMayRelease,
+			&EmploymentSituationJuneRelease,
+			&EmploymentSituationJulyRelease,
+			&EmploymentSituationAugustRelease,
+			&EmploymentSituationSeptemberRelease,
+			&EmploymentSituationOctoberRelease,
+			&EmploymentSituationNovemberRelease,
+			&EmploymentSituationDecemberRelease
 		};
 
 	}

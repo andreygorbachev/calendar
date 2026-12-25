@@ -527,7 +527,7 @@ namespace gregorian
 		};
 
 
-		TEST(_employment_situation_publication_day_holiday, make_holiday_schedule)
+		TEST(employment_situation_publication_day_holiday, make_holiday_schedule)
 		{
 			// 2012 to 2027 include all the special cases: the 12th falls on Sunday in a month of 30 days or less (e.g. April 2015, release on May 8, 2015),
 			// the third Friday after the December reference period falls on January 1 (2016), 2 (2015) or 3 (2014), and the release Friday is a federal holiday
@@ -540,7 +540,7 @@ namespace gregorian
 				SCOPED_TRACE(static_cast<int>(y));
 
 				const auto generated = adjust(
-					make_holiday_schedule(util::years_period{ y, y }, _EmploymentSituationRules).get_dates(),
+					make_holiday_schedule(util::years_period{ y, y }, EmploymentSituationRules).get_dates(),
 					Preceding,
 					federal
 				); // or should we test these separately? (at the moment we have to do adjust on all the dates, so maybe that adjustment should be done in the _make_holiday method, but then we have to pass the calendar to this class, which is not good)

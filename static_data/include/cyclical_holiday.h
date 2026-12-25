@@ -39,12 +39,12 @@ namespace gregorian
 		// is there a different (and better) approach out there - make a templated periodic_holiday (templated on priodicity)
 		// then annual_holiday would follow from that
 		template<typename T>
-		class _cyclical_holiday final : public annual_holiday // should it be moved to annual_holidays.h?
+		class cyclical_holiday final : public annual_holiday // should it be moved to annual_holidays.h?
 		{
 
 		public:
 
-			explicit _cyclical_holiday(
+			explicit cyclical_holiday(
 				T holiday,
 				std::chrono::year start,
 				std::chrono::years period
@@ -64,7 +64,7 @@ namespace gregorian
 
 
 		template<typename T>
-		_cyclical_holiday<T>::_cyclical_holiday(
+		cyclical_holiday<T>::cyclical_holiday(
 			T holiday,
 			std::chrono::year start,
 			std::chrono::years period
@@ -76,7 +76,7 @@ namespace gregorian
 		}
 
 		template<typename T>
-		auto _cyclical_holiday<T>::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+		auto cyclical_holiday<T>::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 		{
 			auto d = _holiday.make_holiday(y);
 

@@ -651,7 +651,7 @@ namespace gregorian
 						&LabourDay, // section 44(1)(j) (section 52(1)(i)) - always a Monday
 					};
 					if (with_Matariki)
-						rules_not_moved.push_back(&_Matariki); // section 44(1)(ia) (section 52(1)(h)) - always a Friday
+						rules_not_moved.push_back(&Matariki); // section 44(1)(ia) (section 52(1)(h)) - always a Friday
 
 					const auto s3 = make_holiday_schedule(
 						period,

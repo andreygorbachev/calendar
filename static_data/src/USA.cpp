@@ -63,7 +63,7 @@ namespace gregorian
 			const auto _VeteransDay = named_holiday{ November / 11d };
 			const auto _ThanksgivingDay = weekday_indexed_holiday{ November / Thursday[4] };
 
-			const auto _InaugurationDay = _cyclical_holiday{
+			const auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ January / 20d },
 				1965y,
 				years{ 4 }
@@ -2480,7 +2480,7 @@ namespace gregorian
 					// so the federal adjustment of the release date does not matter here; the next such years are 2034 and 2037)
 					// (America/SOFR has no such exception: the New York Fed does not publish SOFR on Good Friday, as the repo market observes the holiday)
 					const auto good_friday = make_holiday_schedule(p, annual_holiday_storage{ &GoodFriday });
-					const auto march_employment_situation = make_holiday_schedule(p, annual_holiday_storage{ &_EmploymentSituationAprilRelease });
+					const auto march_employment_situation = make_holiday_schedule(p, annual_holiday_storage{ &EmploymentSituationAprilRelease });
 
 					auto s0 = make_holiday_schedule(p, rules0) | (good_friday & ~march_employment_situation);
 
@@ -2918,7 +2918,7 @@ namespace gregorian
 				{
 					const auto s = make_holiday_schedule(
 						period,
-						_EmploymentSituationRules
+						EmploymentSituationRules
 					);
 
 					auto adjusted_s = adjust(

@@ -94,17 +94,17 @@ namespace gregorian
 				EXPECT_EQ(r.holiday, _matariki(r.holiday.year()));
 		}
 
-		TEST(_matariki_holiday, make_holiday)
+		TEST(matariki_holiday, make_holiday)
 		{
 			// known from Schedule 1
-			EXPECT_EQ(2022y / June / 24d, _Matariki.make_holiday(2022y));
-			EXPECT_EQ(2041y / July / 19d, _Matariki.make_holiday(2041y));
-			EXPECT_EQ(2052y / June / 21d, _Matariki.make_holiday(2052y));
+			EXPECT_EQ(2022y / June / 24d, Matariki.make_holiday(2022y));
+			EXPECT_EQ(2041y / July / 19d, Matariki.make_holiday(2041y));
+			EXPECT_EQ(2052y / June / 21d, Matariki.make_holiday(2052y));
 
 			// calculated before and after Schedule 1
-			EXPECT_EQ(_matariki(2021y), _Matariki.make_holiday(2021y));
-			EXPECT_EQ(_matariki(2053y), _Matariki.make_holiday(2053y));
-			EXPECT_EQ(Friday, weekday{ _Matariki.make_holiday(2053y) });
+			EXPECT_EQ(_matariki(2021y), Matariki.make_holiday(2021y));
+			EXPECT_EQ(_matariki(2053y), Matariki.make_holiday(2053y));
+			EXPECT_EQ(Friday, weekday{ Matariki.make_holiday(2053y) });
 		}
 
 	}

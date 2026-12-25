@@ -58,7 +58,7 @@ namespace gregorian
 			const auto _RevolutionDay = weekday_indexed_holiday{ November / Monday[3] }; // Observance
 			const auto _FeastOfOurLadyOfGuadalupe = named_holiday{ December / 12d };
 
-			const auto _InaugurationDay = _cyclical_holiday{
+			const auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ October / 1d },
 				2024y, // before that it was December 1st, but moved to October 1st in 2024 - we are not yet handling the histical calendars
 				years{ 6 }
