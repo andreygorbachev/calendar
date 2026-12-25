@@ -28,6 +28,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 target_sources(${PROJECT_NAME} PRIVATE
   ../include/static_data.h # should target_include_directories take care of a path here?
   ../include/makers.h
+  ../include/adjust.h
   ../include/cyclical_holiday.h
   ../include/employment_situation_publication_day_holiday.h
   ../include/matariki_holiday.h

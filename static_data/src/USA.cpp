@@ -22,6 +22,7 @@
 
 #include "static_data.h"
 #include "makers.h"
+#include "adjust.h"
 #include "cyclical_holiday.h"
 #include "employment_situation_publication_day_holiday.h"
 

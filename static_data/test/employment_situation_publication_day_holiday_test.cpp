@@ -21,6 +21,7 @@
 // SOFTWARE.
 
 #include <employment_situation_publication_day_holiday.h>
+#include <adjust.h>
 
 #include <period.h>
 #include <schedule.h>
