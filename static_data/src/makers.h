@@ -104,13 +104,6 @@ namespace gregorian
 
 		}
 
-		namespace Israel
-		{
-
-			[[nodiscard]] auto make_SHIR_calendar_versions() -> _calendar_versions;
-
-		}
-
 		namespace South_Africa
 		{
 
