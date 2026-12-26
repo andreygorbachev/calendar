@@ -84,7 +84,6 @@ namespace gregorian
 			[[nodiscard]] auto make_Washington_DC_Federal_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_New_York_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_NFP_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_SOFR_calendar_versions() -> _calendar_versions;
 
 		}
 

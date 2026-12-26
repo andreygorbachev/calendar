@@ -68,7 +68,6 @@ namespace gregorian
 				{ "America/New_York", USA::make_New_York_calendar_versions() }, // New York (State) public holidays from General Construction Law section 24 (a state named by its city, as for Australia, consistent with tzdata)
 				{ "America/Washington", USA::make_Washington_DC_Federal_calendar_versions() }, // not a city, but federal holidays // wrong name?
 				{ "America/NFP", USA::make_NFP_calendar_versions() }, // or should it be America/USA/NFP? or should it be in etcetera? Does it need a better name than NFP (also remember that these are release dates)?
-				{ "America/SOFR", USA::make_SOFR_calendar_versions() }, // or should it be America/USA/SOFR? or should it be in etcetera?
 
 				{ "America/Canada", Canada::make_Federal_calendar_versions() }, // federal holidays by law (the Interpretation Act), from 2012 - the counterpart of America/USA
 				{ "America/Toronto", Canada::make_Toronto_calendar_versions() }, // Ontario holidays by law (the Legislation Act, 2006), from 2012 - the province named by its capital (Toronto adds no holidays of its own by law)
