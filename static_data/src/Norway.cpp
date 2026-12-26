@@ -73,8 +73,6 @@ namespace gregorian
 				// - no holiday is moved: a holiday on a Saturday or a Sunday stays where it is, with no other day
 				// - Easter Day and Whit Sunday are included, although they are always on a Sunday, as the Act names them (as for Poland and Sweden)
 				// - the Act has no way to add other days (e.g. by proclamation), and section 2 has had no other change since 2012, so a single version covers the Epoch
-				//
-				// the financial calendar (Norges Bank) is NOOS in fin-calendar, which NOWA follows
 
 				const auto _FirstOfMay = named_holiday{ May / 1d }; // 1. mai (offentlig høgtidsdag)
 				const auto _ConstitutionDay = named_holiday{ May / 17d }; // 17. mai (offentlig høgtidsdag, grunnlovsdagen)

@@ -73,9 +73,7 @@ namespace gregorian
 				//   « Infaller den tid, då enligt lag eller särskild författning en åtgärd senast ska vidtas, på en söndag, annan allmän helgdag, lördag, midsommarafton,
 				//   julafton eller nyårsafton, får åtgärden vidtas nästa vardag. » (a time limit ending on a Sunday, another public holiday, a Saturday, Midsummer Eve,
 				//   Christmas Eve or New Year's Eve moves to the next weekday) - so not days of this calendar, but likely of the financial calendar
-				//   (SFS 2026:1659 amends section 2 again, from a day the Government decides - to be checked when the financial calendar is added)
-				//
-				// the financial calendar (Stockholm and the days above) is SEST in fin-calendar, which SWESTR follows
+				//   (SFS 2026:1659 amends section 2 again, from a day the Government decides - to be checked)
 
 				const auto _Epiphany = named_holiday{ January / 6d }; // trettondedag jul
 				const auto _FirstOfMay = named_holiday{ May / 1d }; // första maj

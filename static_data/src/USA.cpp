@@ -583,9 +583,9 @@ namespace gregorian
 			// - Juneteenth was added by chapter 249 of the laws of 2020 (https://www.nysenate.gov/legislation/bills/2019/S8598), signed and in effect on October 14, 2020
 			// - New York's Department of Financial Services publishes the list every year as "Public Holidays on Which Banks May Be Closed"
 			//   (e.g. https://www.dfs.ny.gov/industry-guidance/bank-holidays-2026), with a note that
-			//   "Lincoln's Birthday and Election Day are not holidays on which the New York State Department of Financial Services or the Federal Reserve Bank of New York are closed"
-			//   (see NYFD in fin-calendar), so a "banks authorized or required by law to close" definition of a New York business day follows this calendar,
-			//   while a "banks open for general business" one (ISDA, SOFR swap payments) follows NYFD (USNY in fin-calendar is a copy of it)
+			//   "Lincoln's Birthday and Election Day are not holidays on which the New York State Department of Financial Services or the Federal Reserve Bank of New York are closed",
+			//   so a "banks authorized or required by law to close" definition of a New York business day follows this calendar,
+			//   while a "banks open for general business" one (ISDA, SOFR swap payments) follows the holidays of the Federal Reserve Bank of New York
 			// - New York City public schools and city offices close on Election Day as well, but the city has no public holidays of its own in law
 			// - days appointed by the President: national days of mourning (June 11, 2004, January 2, 2007, December 5, 2018, January 9, 2025) are not included yet -
 			//   whether they are "general religious observances" under section 24 (the proclamations call on people to assemble in their places of worship) is to be checked,
@@ -594,7 +594,7 @@ namespace gregorian
 			// - emergencies (e.g. Hurricane Sandy on October 29 and 30, 2012) are not public holidays under section 24: under section 24-a the Governor can declare
 			//   a bank holiday for a "holiday area", and a bank can close an affected office (https://www.dfs.ny.gov/industry_guidance/industry_letters/il20030918_authority_banks_to_close_absent_governor_declaration),
 			//   so such closings are not in this calendar (to be checked whether the Governor declared a bank holiday for Sandy)
-			// - the known part starts in 2000, as NYFD (the New York Fed) in fin-calendar
+			// - the known part starts in 2000
 			namespace New_York
 			{
 
@@ -1310,7 +1310,7 @@ namespace gregorian
 			// or December 24, 2026: https://www.whitehouse.gov/presidential-actions/2026/12/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2026 (of December 11, 2026)),
 			// as they are not federal holidays: the Federal Reserve Banks stay open on such days
 			// (https://www.kansascityfed.org/newsroom/2025-news-releases/federal-reserve-banks-operating-as-scheduled-during-december-holidays/)
-			// and the Employment Situation release dates are adjusted only for designated federal holidays (see US/NFP in fin-calendar)
+			// and the Employment Situation release dates are adjusted only for designated federal holidays
 			// if needed, such closures could be a separate calendar (with this one as a base) - no need for it has been established yet
 			//
 			// from https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/

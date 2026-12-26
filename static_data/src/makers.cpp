@@ -47,7 +47,7 @@ namespace gregorian
 			// at the moment we create all calendars (needed or not), which might or might not be what we want
 			// this could be changed to lazy creation if needed, but we'll have to deal with synchronization then
 			//
-			// the financial calendars are in the fin-calendar project (e.g. EUTA for TARGET, NYFD for the New York Fed, US/SOFR)
+			// only the calendars of places by law are here (countries, states, cities), not the financial ones (e.g. of a central bank, a market or a benchmark)
 			auto registry = _calendar_registry{
 				{ "Europe/London", UK::make_London_calendar_versions() }, // bank holidays in England (from UK, only London is in tzdata)
 				{ "Europe/Cardiff", UK::make_Cardiff_calendar_versions() }, // bank holidays in Wales (the same as in England)

@@ -23,7 +23,7 @@
 #pragma once
 
 // should this header (and the others in this folder) move into a subdirectory, e.g. <calendar/static_data.h>?
-// it would match <fin_calendar/static_data.h> (the financial calendars, in the fin-calendar project), which is in one because both can not be <static_data.h>
+// (a user of this library can not have a <static_data.h> of its own next to this one)
 // to be decided before v1.0 for all the public headers of the project, as it changes the includes of all the users
 
 #include <period.h>
@@ -73,7 +73,6 @@ namespace gregorian
 		//   are in an internal namespace (astronomy::_equinoxes_solstices, astronomy::_moon_phases, and the shared ones in _julian_day and _angles), so they can be named after the symbols in the book
 		//   without a '_' of their own (T, E, M, JDE0 - also, names starting with '_' and an upper-case letter are reserved in C++),
 		//   and the interface (e.g. astronomy::march_equinox, astronomy::new_moon) is in astronomy itself
-		// - the financial calendars in fin-calendar are named by their FpML business center codes instead (e.g. USGS), or by a name of our own if there is no code (e.g. US/SOFR)
 
 		// versions:
 		// - each version has what was publicly known on its date: the known parts as known then, and after them the generated part, if there is one
@@ -86,11 +85,11 @@ namespace gregorian
 		//   has its version at the decree (see the Emperor's Birthday in Japan.cpp), and a postponement with no new dates yet is not a version
 		// - a version follows an announcement (a law, a decree, a news release); a web page is a source only as the record of an announcement
 		//   (e.g. a release which refers to its website for the dates), so a change on a web page without an announcement is not a version (it might be an error on the page),
-		//   while an announcement which is wrong and corrected later is a version with the wrong dates, until the version with the correction (see SIFMA 2015 in USA.cpp in fin-calendar)
-		// - when we do not know when a year was first published, but it is the same as the generated one, it does not need a separate version (see NFP in USA.cpp in fin-calendar)
-		// - a suspension (e.g. of a publication) is a version with no future dates and no generated part (see NFP in USA.cpp in fin-calendar)
+		//   while an announcement which is wrong and corrected later is a version with the wrong dates, until the version with the correction
+		// - when we do not know when a year was first published, but it is the same as the generated one, it does not need a separate version
+		// - a suspension (e.g. of a publication) is a version with no future dates and no generated part
 
-		// how a new version is made from the previous one (see England in UK.cpp):
+		// how a new version is made from the previous one (see London in UK.cpp):
 		// - the announcements are numbered in their order (0 is before any of them), and the number of a version, a known schedule and a generated schedule
 		//   is the number of the announcement which introduced it: a version uses the latest known and generated schedules up to its own number
 		// - a known schedule is made of a list of dates per year, shared by the versions; a year which has different dates in the known schedules of different versions
@@ -110,7 +109,7 @@ namespace gregorian
 		//   is just a convenience: a further year on such a list is not a new version, and how far the known years go is a convention;
 		//   if the list does not agree with the rules and the announcements, it is checked against the source, and if the list is wrong it is corrected here, with a comment
 
-		// calendars which are announced year by year and have no rule beyond the announced years (e.g. the MPC dates, see UK.cpp in fin-calendar):
+		// calendars which are announced year by year and have no rule beyond the announced years (e.g. the dates of the MPC announcements of the Bank of England):
 		// - such a calendar has only a known part (no generated part, as there is no rule to generate it from),
 		//   so it ends at the end of the furthest year announced (or should it be the last date announced?), and a request beyond that throws std::out_of_range
 		// - there is a version for each announcement, from the day it was published (e.g. the date of the news release),
@@ -128,7 +127,7 @@ namespace gregorian
 		// should we pass parametes by value or by const reference?
 
 		// all the versions of a calendar, by the date each of them applies from (without the versions which are the same as the previous one)
-		// (internal: it is here only for fin-calendar_static-data, which makes some of its calendars from the calendars here, with all their versions)
+		// (internal: for a library which makes its own calendars from the calendars here, with all their versions)
 		[[nodiscard]] auto _locate_calendar_versions(std::string_view tz_name) -> const std::map<std::chrono::year_month_day, calendar>&;
 
 

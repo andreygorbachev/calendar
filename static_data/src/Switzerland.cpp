@@ -59,7 +59,7 @@ namespace gregorian
 				// Weihnachtstag (Christmas Day) and Stephanstag (26. Dezember) (St. Stephen's Day)
 				//
 				// - a day which falls on a Saturday or a Sunday is not moved
-				// - Berchtoldstag (January 2) is not in the Act, so it is not here, although the banks are closed on it (see CHZU in fin-calendar)
+				// - Berchtoldstag (January 2) is not in the Act, so it is not here, although the banks are closed on it
 				// - Sechseläuten and Knabenschiessen (Monday afternoons in the city of Zurich) are not in the Act either
 				// - paragraph 2 also names the high holidays (hohe Feiertage), with more restrictions: the ones which are not in the list above are always on a Sunday
 				//   (Ostersonntag, Pfingstsonntag and Eidgenössischer Bettag), so they are not here
