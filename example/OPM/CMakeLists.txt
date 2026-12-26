@@ -1,4 +1,4 @@
-project("${PROJECT_NAME}_K.8" LANGUAGES CXX)
+project("${PROJECT_NAME}_OPM" LANGUAGES CXX)
 
 add_executable(${PROJECT_NAME}
   example.cpp
