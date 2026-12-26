@@ -45,7 +45,6 @@ namespace gregorian
 			[[nodiscard]] auto make_Wales_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_Scotland_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_Northern_Ireland_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_MPC_calendar_versions() -> _calendar_versions;
 
 		}
 

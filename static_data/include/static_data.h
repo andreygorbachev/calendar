@@ -64,7 +64,7 @@ namespace gregorian
 		// - calendar names (tz_name below) follow the tz database naming rules (https://data.iana.org/time-zones/theory.html, retrieved 19 December 2026):
 		//   Area/Location, mainstream English spelling, only ASCII letters, '.', '-' and '_' in each component, '_' for a space (America/New_York),
 		//   no component longer than 14 characters or starting with '-', and no two names that differ only in case
-		// - the same rules apply where a calendar is not for a tz location (a state, a country, an institution or a market, e.g. Pacific/New_Zealand, Europe/MPC),
+		// - the same rules apply where a calendar is not for a tz location (a state or a country, e.g. Pacific/New_Zealand, America/USA),
 		//   and a state may be named by its city, as tz does (e.g. Australia/Sydney for New South Wales)
 		// - C++ names for a calendar (namespaces, make_..._calendar_versions functions) and the names of the files they are in use the same spelling,
 		//   with '_' for a space (New_Zealand, New_Zealand.cpp, New_Zealand_test.cpp)
@@ -110,7 +110,7 @@ namespace gregorian
 		//   is just a convenience: a further year on such a list is not a new version, and how far the known years go is a convention;
 		//   if the list does not agree with the rules and the announcements, it is checked against the source, and if the list is wrong it is corrected here, with a comment
 
-		// calendars which are announced year by year and have no rule beyond the announced years (e.g. the MPC dates, see UK.cpp):
+		// calendars which are announced year by year and have no rule beyond the announced years (e.g. the MPC dates, see UK.cpp in fin-calendar):
 		// - such a calendar has only a known part (no generated part, as there is no rule to generate it from),
 		//   so it ends at the end of the furthest year announced (or should it be the last date announced?), and a request beyond that throws std::out_of_range
 		// - there is a version for each announcement, from the day it was published (e.g. the date of the news release),
