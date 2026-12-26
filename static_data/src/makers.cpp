@@ -67,7 +67,6 @@ namespace gregorian
 				{ "America/USA", USA::make_Federal_calendar_versions() },
 				{ "America/New_York", USA::make_New_York_calendar_versions() }, // New York (State) public holidays from General Construction Law section 24 (a state named by its city, as for Australia, consistent with tzdata)
 				{ "America/Washington", USA::make_Washington_DC_Federal_calendar_versions() }, // not a city, but federal holidays // wrong name?
-				{ "America/NFP", USA::make_NFP_calendar_versions() }, // or should it be America/USA/NFP? or should it be in etcetera? Does it need a better name than NFP (also remember that these are release dates)?
 
 				{ "America/Canada", Canada::make_Federal_calendar_versions() }, // federal holidays by law (the Interpretation Act), from 2012 - the counterpart of America/USA
 				{ "America/Toronto", Canada::make_Toronto_calendar_versions() }, // Ontario holidays by law (the Legislation Act, 2006), from 2012 - the province named by its capital (Toronto adds no holidays of its own by law)
@@ -84,7 +83,6 @@ namespace gregorian
 				{ "Pacific/New_Zealand", New_Zealand::make_National_calendar_versions() }, // national public holidays, not a tzdata zone (NZ is a link to Pacific/Auckland in tzdata)
 				{ "Pacific/Wellington", New_Zealand::make_Wellington_calendar_versions() }, // national public holidays and Wellington Anniversary Day, not a tzdata zone
 				{ "Pacific/Auckland", New_Zealand::make_Auckland_calendar_versions() }, // national public holidays and Auckland Anniversary Day
-				{ "Pacific/OCR", New_Zealand::make_OCR_calendar_versions() }, // OCR Compound Index publication days, not a tzdata zone
 				// to be added later: the other regions with their own anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland
 				// and Chatham Islands (Pacific/Chatham in tzdata, the only other New Zealand zone; the others are not tzdata zones)
 			};

@@ -64,7 +64,7 @@ namespace gregorian
 		// - calendar names (tz_name below) follow the tz database naming rules (https://data.iana.org/time-zones/theory.html, retrieved 19 December 2026):
 		//   Area/Location, mainstream English spelling, only ASCII letters, '.', '-' and '_' in each component, '_' for a space (America/New_York),
 		//   no component longer than 14 characters or starting with '-', and no two names that differ only in case
-		// - the same rules apply where a calendar is not for a tz location (a state, a country, an institution or a market, e.g. Pacific/New_Zealand, America/NFP),
+		// - the same rules apply where a calendar is not for a tz location (a state, a country, an institution or a market, e.g. Pacific/New_Zealand, Europe/MPC),
 		//   and a state may be named by its city, as tz does (e.g. Australia/Sydney for New South Wales)
 		// - C++ names for a calendar (namespaces, make_..._calendar_versions functions) and the names of the files they are in use the same spelling,
 		//   with '_' for a space (New_Zealand, New_Zealand.cpp, New_Zealand_test.cpp)
@@ -87,8 +87,8 @@ namespace gregorian
 		// - a version follows an announcement (a law, a decree, a news release); a web page is a source only as the record of an announcement
 		//   (e.g. a release which refers to its website for the dates), so a change on a web page without an announcement is not a version (it might be an error on the page),
 		//   while an announcement which is wrong and corrected later is a version with the wrong dates, until the version with the correction (see SIFMA 2015 in USA.cpp in fin-calendar)
-		// - when we do not know when a year was first published, but it is the same as the generated one, it does not need a separate version (see NFP in USA.cpp)
-		// - a suspension (e.g. of a publication) is a version with no future dates and no generated part (see NFP in USA.cpp)
+		// - when we do not know when a year was first published, but it is the same as the generated one, it does not need a separate version (see NFP in USA.cpp in fin-calendar)
+		// - a suspension (e.g. of a publication) is a version with no future dates and no generated part (see NFP in USA.cpp in fin-calendar)
 
 		// how a new version is made from the previous one (see England in UK.cpp):
 		// - the announcements are numbered in their order (0 is before any of them), and the number of a version, a known schedule and a generated schedule
