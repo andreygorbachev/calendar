@@ -36,13 +36,13 @@ namespace gregorian
 
 	private:
 
-		virtual auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day final;
-		virtual auto _adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days final;
+		virtual constexpr auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day final;
+		virtual constexpr auto _adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days final;
 
 	};
 
 
-	inline const auto NoAdjustment = no_adjustment{};
+	inline constexpr auto NoAdjustment = no_adjustment{};
 
 
 
@@ -51,13 +51,13 @@ namespace gregorian
 
 	private:
 
-		virtual auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day final;
-		virtual auto _adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days final;
+		virtual constexpr auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day final;
+		virtual constexpr auto _adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days final;
 
 	};
 
 
-	inline const auto Following = following{};
+	inline constexpr auto Following = following{};
 
 
 
@@ -66,13 +66,13 @@ namespace gregorian
 
 	private:
 
-		virtual auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day final;
-		virtual auto _adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days final;
+		virtual constexpr auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day final;
+		virtual constexpr auto _adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days final;
 
 	};
 
 
-	inline const auto Preceding = preceding{};
+	inline constexpr auto Preceding = preceding{};
 
 
 
@@ -81,13 +81,13 @@ namespace gregorian
 
 	private:
 
-		virtual auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day final;
-		virtual auto _adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days final;
+		virtual constexpr auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day final;
+		virtual constexpr auto _adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days final;
 
 	};
 
 
-	inline const auto Nearest = nearest{};
+	inline constexpr auto Nearest = nearest{};
 
 
 
@@ -99,17 +99,17 @@ namespace gregorian
 
 	private:
 
-		virtual auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day final;
-		virtual auto _adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days final;
+		virtual constexpr auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day final;
+		virtual constexpr auto _adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days final;
 
 	};
 
 
-	inline const auto SundayFollowing = sunday_following{};
+	inline constexpr auto SundayFollowing = sunday_following{};
 
 
 
-	inline auto make_first_business_day(
+	inline constexpr auto make_first_business_day(
 		const std::chrono::year_month& ym,
 		const calendar& cal
 	) -> std::chrono::year_month_day
@@ -119,7 +119,7 @@ namespace gregorian
 	}
 
 
-	inline auto make_last_business_day(
+	inline constexpr auto make_last_business_day(
 		const std::chrono::year_month& ym,
 		const calendar& cal
 	) -> std::chrono::year_month_day
@@ -130,19 +130,19 @@ namespace gregorian
 
 
 
-	inline auto no_adjustment::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
+	inline constexpr auto no_adjustment::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
 	{
 		return ymd;
 	}
 
-	inline auto no_adjustment::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
+	inline constexpr auto no_adjustment::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
 	{
 		return sd;
 	}
 
 
 
-	inline auto following::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
+	inline constexpr auto following::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
 	{
 		auto result = ymd;
 		while (!cal.is_business_day(result))
@@ -151,7 +151,7 @@ namespace gregorian
 		return result;
 	}
 
-	inline auto following::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
+	inline constexpr auto following::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
 	{
 		auto result = sd;
 		while (!cal.is_business_day(result))
@@ -162,7 +162,7 @@ namespace gregorian
 
 
 
-	inline auto preceding::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
+	inline constexpr auto preceding::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
 	{
 		auto result = ymd;
 		while (!cal.is_business_day(result))
@@ -171,7 +171,7 @@ namespace gregorian
 		return result;
 	}
 
-	inline auto preceding::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
+	inline constexpr auto preceding::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
 	{
 		auto result = sd;
 		while (!cal.is_business_day(result))
@@ -182,7 +182,7 @@ namespace gregorian
 
 
 
-	inline auto nearest::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
+	inline constexpr auto nearest::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
 	{
 		const auto f = Following.adjust(ymd, cal);
 		const auto p = Preceding.adjust(ymd, cal);
@@ -192,7 +192,7 @@ namespace gregorian
 			return p;
 	}
 
-	inline auto nearest::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
+	inline constexpr auto nearest::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
 	{
 		const auto f = Following.adjust(sd, cal);
 		const auto p = Preceding.adjust(sd, cal);
@@ -204,12 +204,12 @@ namespace gregorian
 
 
 
-	inline auto sunday_following::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
+	inline constexpr auto sunday_following::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
 	{
 		return std::chrono::weekday{ std::chrono::sys_days{ ymd } } == std::chrono::Sunday ? Following.adjust(ymd, cal) : ymd;
 	}
 
-	inline auto sunday_following::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
+	inline constexpr auto sunday_following::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
 	{
 		return std::chrono::weekday{ sd } == std::chrono::Sunday ? Following.adjust(sd, cal) : sd;
 	}
