@@ -36,7 +36,7 @@ namespace gregorian
 	{
 
 		template <typename Key>
-		[[nodiscard]] auto intersect_flat_sets(const std::flat_set<Key>& a, const std::flat_set<Key>& b) -> std::flat_set<Key> // make it more generic?
+		[[nodiscard]] constexpr auto intersect_flat_sets(const std::flat_set<Key>& a, const std::flat_set<Key>& b) -> std::flat_set<Key> // make it more generic?
 		{
 			auto result = std::vector<Key>{};
 			// The intersection size will never exceed the size of the smaller set

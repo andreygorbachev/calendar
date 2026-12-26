@@ -97,6 +97,32 @@ namespace gregorian
 			EXPECT_EQ(3.4269, ts[sd]);
 		}
 
+		// a time_series can not be a constexpr variable (its std::vector can not outlive the evaluation), but it can be used inside one
+		TEST(time_series, constexpr1)
+		{
+			constexpr auto f = []()
+			{
+				auto ts = time_series<double>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+				ts[2023y / January / 3d] = 3.4269;
+				return ts[2023y / January / 3d];
+			};
+
+			static_assert(3.4269 == f());
+		}
+
+		TEST(time_series_bool, constexpr1)
+		{
+			constexpr auto f = []()
+			{
+				auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+				ts[2023y / January / 3d] = true;
+				ts[2023y / June / 5d] = true;
+				return ts.count(ts.get_period());
+			};
+
+			static_assert(2uz == f());
+		}
+
 		TEST(time_series_bool, constructor1)
 		{
 			const auto f = 2023y / January / 1d;

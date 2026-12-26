@@ -44,11 +44,11 @@ namespace gregorian
 
 		public:
 
-			explicit time_series(const util::days_period& period) noexcept;
+			explicit constexpr time_series(const util::days_period& period) noexcept;
 
 		private:
 
-			explicit time_series(const util::period<std::chrono::sys_days> period) noexcept;
+			explicit constexpr time_series(const util::period<std::chrono::sys_days> period) noexcept;
 			// at the moment we have year/month/day interface,
 			// but maybe we should have both year/month/day and sys_days interfaces
 			// (what should get_period return in this case?)
@@ -56,24 +56,24 @@ namespace gregorian
 
 		public:
 
-			[[nodiscard]] friend auto operator==(const time_series& ts1, const time_series& ts2) noexcept -> bool = default;
-			[[nodiscard]] friend auto operator<=>(const time_series& ts1, const time_series& ts2) noexcept -> std::strong_ordering = delete;
+			[[nodiscard]] friend constexpr auto operator==(const time_series& ts1, const time_series& ts2) noexcept -> bool = default;
+			[[nodiscard]] friend constexpr auto operator<=>(const time_series& ts1, const time_series& ts2) noexcept -> std::strong_ordering = delete;
 
 		public:
 
-			[[nodiscard]] auto operator[](const std::chrono::year_month_day& ymd) -> T&;
-			[[nodiscard]] auto operator[](const std::chrono::year_month_day& ymd) const -> const T&;
+			[[nodiscard]] constexpr auto operator[](const std::chrono::year_month_day& ymd) -> T&;
+			[[nodiscard]] constexpr auto operator[](const std::chrono::year_month_day& ymd) const -> const T&;
 
-			[[nodiscard]] auto operator[](const std::chrono::sys_days& sd) -> T&;
-			[[nodiscard]] auto operator[](const std::chrono::sys_days& sd) const -> const T&;
+			[[nodiscard]] constexpr auto operator[](const std::chrono::sys_days& sd) -> T&;
+			[[nodiscard]] constexpr auto operator[](const std::chrono::sys_days& sd) const -> const T&;
 
 		public:
 
-			[[nodiscard]] auto get_period() const noexcept -> util::days_period;
+			[[nodiscard]] constexpr auto get_period() const noexcept -> util::days_period;
 
 		private:
 
-			auto _index(const std::chrono::sys_days& sd) const -> std::size_t;
+			constexpr auto _index(const std::chrono::sys_days& sd) const -> std::size_t;
 
 		private:
 
@@ -91,7 +91,7 @@ namespace gregorian
 
 		private:
 
-			static const auto _chunk_size = std::size_t{ 64u }; // maybe consider 128/256/512 to align with SSE/AVX
+			static constexpr auto _chunk_size = std::size_t{ 64u }; // maybe consider 128/256/512 to align with SSE/AVX
 			// we store bools in bitset chunks of this size (such that we can popcount them efficiently)
 
 		public:
@@ -102,43 +102,43 @@ namespace gregorian
 
 		public:
 
-			explicit time_series(const util::days_period& period) noexcept;
+			explicit constexpr time_series(const util::days_period& period) noexcept;
 
 		private:
 
-			explicit time_series(const util::period<std::chrono::sys_days> period) noexcept;
+			explicit constexpr time_series(const util::period<std::chrono::sys_days> period) noexcept;
 
 		public:
 
-			[[nodiscard]] friend auto operator==(const time_series& ts1, const time_series& ts2) noexcept -> bool = default;
-			[[nodiscard]] friend auto operator<=>(const time_series& ts1, const time_series& ts2) noexcept -> std::strong_ordering = delete;
+			[[nodiscard]] friend constexpr auto operator==(const time_series& ts1, const time_series& ts2) noexcept -> bool = default;
+			[[nodiscard]] friend constexpr auto operator<=>(const time_series& ts1, const time_series& ts2) noexcept -> std::strong_ordering = delete;
 
 		public:
 
-			[[nodiscard]] auto operator[](const std::chrono::year_month_day& ymd) -> reference;
-			[[nodiscard]] auto operator[](const std::chrono::year_month_day& ymd) const -> bool;
+			[[nodiscard]] constexpr auto operator[](const std::chrono::year_month_day& ymd) -> reference;
+			[[nodiscard]] constexpr auto operator[](const std::chrono::year_month_day& ymd) const -> bool;
 
-			[[nodiscard]] auto operator[](const std::chrono::sys_days& sd) -> reference;
-			[[nodiscard]] auto operator[](const std::chrono::sys_days& sd) const -> bool;
-
-		public:
-
-			[[nodiscard]] auto get_period() const noexcept -> util::days_period;
+			[[nodiscard]] constexpr auto operator[](const std::chrono::sys_days& sd) -> reference;
+			[[nodiscard]] constexpr auto operator[](const std::chrono::sys_days& sd) const -> bool;
 
 		public:
 
-			[[nodiscard]] auto count(const util::days_period& p) const -> std::size_t;
-			[[nodiscard]] auto count(const util::period<std::chrono::sys_days>& p) const -> std::size_t;
+			[[nodiscard]] constexpr auto get_period() const noexcept -> util::days_period;
+
+		public:
+
+			[[nodiscard]] constexpr auto count(const util::days_period& p) const -> std::size_t;
+			[[nodiscard]] constexpr auto count(const util::period<std::chrono::sys_days>& p) const -> std::size_t;
 
 		public:
 
 			// to help with testing
-			[[nodiscard]] static auto get_chunk_size() noexcept -> std::size_t;
+			[[nodiscard]] static constexpr auto get_chunk_size() noexcept -> std::size_t;
 
 		private:
 
-			auto _index_outer(const std::chrono::sys_days& sd) const -> std::size_t;
-			auto _index_inner(const std::chrono::sys_days& sd) const -> std::size_t;
+			constexpr auto _index_outer(const std::chrono::sys_days& sd) const -> std::size_t;
+			constexpr auto _index_inner(const std::chrono::sys_days& sd) const -> std::size_t;
 
 		private:
 
@@ -153,13 +153,13 @@ namespace gregorian
 
 
 		template<typename T>
-		time_series<T>::time_series(const util::days_period& period) noexcept :
+		constexpr time_series<T>::time_series(const util::days_period& period) noexcept :
 			time_series{ util::period<std::chrono::sys_days>{ period.get_from(), period.get_until() } }
 		{
 		}
 
 		template<typename T>
-		time_series<T>::time_series(const util::period<std::chrono::sys_days> period) noexcept :
+		constexpr time_series<T>::time_series(const util::period<std::chrono::sys_days> period) noexcept :
 			_period{ std::move(period) },
 			_observations(_index(_period.get_until()) + std::size_t{ 1u })
 		{
@@ -167,39 +167,39 @@ namespace gregorian
 
 
 		template<typename T>
-		auto time_series<T>::operator[](const std::chrono::year_month_day& ymd) -> T&
+		constexpr auto time_series<T>::operator[](const std::chrono::year_month_day& ymd) -> T&
 		{
 			return _observations[_index(ymd)];
 		}
 
 		template<typename T>
-		auto time_series<T>::operator[](const std::chrono::year_month_day& ymd) const -> const T&
+		constexpr auto time_series<T>::operator[](const std::chrono::year_month_day& ymd) const -> const T&
 		{
 			return _observations[_index(ymd)];
 		}
 
 		template<typename T>
-		auto time_series<T>::operator[](const std::chrono::sys_days& sd) -> T&
+		constexpr auto time_series<T>::operator[](const std::chrono::sys_days& sd) -> T&
 		{
 			return _observations[_index(sd)];
 		}
 
 		template<typename T>
-		auto time_series<T>::operator[](const std::chrono::sys_days& sd) const -> const T&
+		constexpr auto time_series<T>::operator[](const std::chrono::sys_days& sd) const -> const T&
 		{
 			return _observations[_index(sd)];
 		}
 
 
 		template<typename T>
-		auto time_series<T>::get_period() const noexcept -> util::days_period
+		constexpr auto time_series<T>::get_period() const noexcept -> util::days_period
 		{
 			return util::days_period{ _period.get_from(), _period.get_until() };
 		}
 
 
 		template<typename T>
-		auto time_series<T>::_index(const std::chrono::sys_days& sd) const -> std::size_t
+		constexpr auto time_series<T>::_index(const std::chrono::sys_days& sd) const -> std::size_t
 		{
 			if (sd < _period.get_from() || sd > _period.get_until())
 				throw std::out_of_range{ "Request is not consistent with from/until" };
@@ -210,52 +210,52 @@ namespace gregorian
 
 
 
-		inline time_series<bool>::time_series(const util::days_period& period) noexcept :
+		constexpr time_series<bool>::time_series(const util::days_period& period) noexcept :
 			time_series{ util::period<std::chrono::sys_days>{ period.get_from(), period.get_until() } }
 		{
 		}
 
-		inline time_series<bool>::time_series(const util::period<std::chrono::sys_days> period) noexcept :
+		constexpr time_series<bool>::time_series(const util::period<std::chrono::sys_days> period) noexcept :
 			_period{ std::move(period) },
 			_observations(_index_outer(_period.get_until()) + std::size_t{ 1u })
 		{
 		}
 
 
-		inline auto time_series<bool>::operator[](const std::chrono::year_month_day& ymd) -> reference
+		constexpr auto time_series<bool>::operator[](const std::chrono::year_month_day& ymd) -> reference
 		{
 			return _observations[_index_outer(ymd)][_index_inner(ymd)];
 		}
 
-		inline auto time_series<bool>::operator[](const std::chrono::year_month_day& ymd) const -> bool
+		constexpr auto time_series<bool>::operator[](const std::chrono::year_month_day& ymd) const -> bool
 		{
 			return _observations[_index_outer(ymd)][_index_inner(ymd)];
 		}
 
-		inline auto time_series<bool>::operator[](const std::chrono::sys_days& sd) -> reference
+		constexpr auto time_series<bool>::operator[](const std::chrono::sys_days& sd) -> reference
 		{
 			return _observations[_index_outer(sd)][_index_inner(sd)];
 		}
 
-		inline auto time_series<bool>::operator[](const std::chrono::sys_days& sd) const -> bool
+		constexpr auto time_series<bool>::operator[](const std::chrono::sys_days& sd) const -> bool
 		{
 			return _observations[_index_outer(sd)][_index_inner(sd)];
 		}
 
 
-		inline auto time_series<bool>::get_period() const noexcept -> util::days_period
+		constexpr auto time_series<bool>::get_period() const noexcept -> util::days_period
 		{
 			return util::days_period{ _period.get_from(), _period.get_until() };
 		}
 
 
-		inline auto time_series<bool>::get_chunk_size() noexcept -> std::size_t
+		constexpr auto time_series<bool>::get_chunk_size() noexcept -> std::size_t
 		{
 			return _chunk_size;
 		}
 
 
-		inline auto time_series<bool>::_index_outer(const std::chrono::sys_days& sd) const -> std::size_t
+		constexpr auto time_series<bool>::_index_outer(const std::chrono::sys_days& sd) const -> std::size_t
 		{
 			if (sd < _period.get_from() || sd > _period.get_until())
 				throw std::out_of_range{ "Request is not consistent with from/until" };
@@ -264,7 +264,7 @@ namespace gregorian
 			return days.count() / _chunk_size;
 		}
 
-		inline auto time_series<bool>::_index_inner(const std::chrono::sys_days& sd) const -> std::size_t
+		constexpr auto time_series<bool>::_index_inner(const std::chrono::sys_days& sd) const -> std::size_t
 		{
 			if (sd < _period.get_from() || sd > _period.get_until())
 				throw std::out_of_range{ "Request is not consistent with from/until" };
@@ -273,7 +273,7 @@ namespace gregorian
 			return days.count() % _chunk_size;
 		}
 
-		inline auto time_series<bool>::count(const util::days_period& p) const -> std::size_t
+		constexpr auto time_series<bool>::count(const util::days_period& p) const -> std::size_t
 		{
 			return count(util::period<std::chrono::sys_days>{ p.get_from(), p.get_until() });
 		}
@@ -288,7 +288,7 @@ namespace gregorian
 		// for rule based calendars with adjustments for holidays that fall on weekends
 		// we also know the number of additional holidays per year (which is just the number of rules)
 		// which can further optimise the calculation
-		inline auto time_series<bool>::count(const util::period<std::chrono::sys_days>& p) const -> std::size_t
+		constexpr auto time_series<bool>::count(const util::period<std::chrono::sys_days>& p) const -> std::size_t
 		{
 			using namespace std::chrono;
 
