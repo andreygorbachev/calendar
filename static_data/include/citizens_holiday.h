@@ -46,7 +46,7 @@ namespace gregorian
 		//   (since then this has only happened in September, between Respect for the Aged Day and Autumnal Equinox Day, and around the enthronement day in 2019)
 
 
-		[[nodiscard]] inline auto make_citizens_holidays_1985(const schedule& national, const schedule& substitutes) -> schedule
+		[[nodiscard]] inline constexpr auto make_citizens_holidays_1985(const schedule& national, const schedule& substitutes) -> schedule
 		{
 			assert(national.get_period() == substitutes.get_period()); // otherwise the substitute holidays would not be excluded in the years missing from substitutes
 
@@ -64,7 +64,7 @@ namespace gregorian
 		}
 
 
-		[[nodiscard]] inline auto make_citizens_holidays_2007(const schedule& national) -> schedule
+		[[nodiscard]] inline constexpr auto make_citizens_holidays_2007(const schedule& national) -> schedule
 		{
 			auto citizens = schedule::dates{};
 			for (const auto& d : national.get_dates())

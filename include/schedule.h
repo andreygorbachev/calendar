@@ -57,45 +57,45 @@ namespace gregorian
 
 	public:
 
-		explicit schedule(
+		explicit constexpr schedule(
 			util::days_period p,
 			dates ds
 		);
 
-		explicit schedule(
+		explicit constexpr schedule(
 			dates ds
 		);
 
 	public:
 
-		friend auto operator+(schedule s1, schedule s2) -> schedule; // is it still the right interface? (also for | and &)
+		friend constexpr auto operator+(schedule s1, schedule s2) -> schedule; // is it still the right interface? (also for | and &)
 			
-		auto operator+=(schedule s) -> schedule&;
+		constexpr auto operator+=(schedule s) -> schedule&;
 
-		auto operator+=(const std::chrono::year_month_day& ymd) -> schedule&;
-		auto operator-=(const std::chrono::year_month_day& ymd) noexcept -> schedule&;
+		constexpr auto operator+=(const std::chrono::year_month_day& ymd) -> schedule&;
+		constexpr auto operator-=(const std::chrono::year_month_day& ymd) noexcept -> schedule&;
 
-		[[nodiscard]] friend auto operator==(const schedule& s1, const schedule& s2) noexcept -> bool = default;
-		[[nodiscard]] friend auto operator<=>(const schedule& s1, const schedule& s2) noexcept -> std::strong_ordering = delete;
+		[[nodiscard]] friend constexpr auto operator==(const schedule& s1, const schedule& s2) noexcept -> bool = default;
+		[[nodiscard]] friend constexpr auto operator<=>(const schedule& s1, const schedule& s2) noexcept -> std::strong_ordering = delete;
 
-		friend auto operator|(schedule s1, schedule s2) -> schedule;
-		friend auto operator&(schedule s1, schedule s2) -> schedule;
-
-	public:
-
-		[[nodiscard]] auto contains(const std::chrono::year_month_day& ymd) const noexcept -> bool;
-
-		[[nodiscard]] auto contains(const std::chrono::sys_days& sd) const noexcept -> bool;
+		friend constexpr auto operator|(schedule s1, schedule s2) -> schedule;
+		friend constexpr auto operator&(schedule s1, schedule s2) -> schedule;
 
 	public:
 
-		[[nodiscard]] auto get_period() const noexcept -> const util::days_period&;
+		[[nodiscard]] constexpr auto contains(const std::chrono::year_month_day& ymd) const noexcept -> bool;
 
-		[[nodiscard]] auto get_dates() const noexcept -> const dates&;
+		[[nodiscard]] constexpr auto contains(const std::chrono::sys_days& sd) const noexcept -> bool;
+
+	public:
+
+		[[nodiscard]] constexpr auto get_period() const noexcept -> const util::days_period&;
+
+		[[nodiscard]] constexpr auto get_dates() const noexcept -> const dates&;
 
 	private:
 
-		void _trim();
+		constexpr void _trim();
 
 	private:
 
@@ -107,7 +107,7 @@ namespace gregorian
 
 
 
-	[[nodiscard]] inline auto operator|(schedule s1, schedule s2) -> schedule
+	[[nodiscard]] inline constexpr auto operator|(schedule s1, schedule s2) -> schedule
 	{
 		auto& ds = s1._dates;
 		ds.insert_range(s2._dates); // there might be a faster way to do this
@@ -118,7 +118,7 @@ namespace gregorian
 		};
 	}
 
-	[[nodiscard]] inline auto operator&(schedule s1, schedule s2) -> schedule
+	[[nodiscard]] inline constexpr auto operator&(schedule s1, schedule s2) -> schedule
 	{
 		auto ds = util::intersect_flat_sets(s1._dates, s2._dates);
 
@@ -128,7 +128,7 @@ namespace gregorian
 		};
 	}
 
-	[[nodiscard]] inline auto operator~(const schedule& s) -> schedule
+	[[nodiscard]] inline constexpr auto operator~(const schedule& s) -> schedule
 	{
 		auto p = s.get_period();
 		auto ds = schedule::dates{};
@@ -148,7 +148,7 @@ namespace gregorian
 	}
 
 
-	[[nodiscard]] inline auto operator+(schedule s1, schedule s2) -> schedule
+	[[nodiscard]] inline constexpr auto operator+(schedule s1, schedule s2) -> schedule
 	{
 		auto& ds = s1._dates;
 		ds.insert_range(s2._dates); // there might be a faster way to do this
@@ -160,7 +160,7 @@ namespace gregorian
 	}
 
 
-	inline auto _make_from(const schedule::dates& dates) noexcept -> std::chrono::year_month_day
+	inline constexpr auto _make_from(const schedule::dates& dates) noexcept -> std::chrono::year_month_day
 	{
 		const auto d = *dates.cbegin();
 
@@ -171,7 +171,7 @@ namespace gregorian
 #endif
 	}
 
-	inline auto _make_until(const schedule::dates& dates) noexcept -> std::chrono::year_month_day
+	inline constexpr auto _make_until(const schedule::dates& dates) noexcept -> std::chrono::year_month_day
 	{
 		const auto d = *dates.crbegin();
 
@@ -182,7 +182,7 @@ namespace gregorian
 #endif
 	}
 
-	inline auto _make_period(const schedule::dates& ds) noexcept -> util::days_period
+	inline constexpr auto _make_period(const schedule::dates& ds) noexcept -> util::days_period
 	{
 		if (!ds.empty())
 		{
@@ -197,7 +197,7 @@ namespace gregorian
 	}
 
 
-	inline schedule::schedule(
+	inline constexpr schedule::schedule(
 		util::days_period p,
 		dates ds
 	) : _period{ std::move(p) },
@@ -206,7 +206,7 @@ namespace gregorian
 		_trim();
 	}
 
-	inline schedule::schedule(
+	inline constexpr schedule::schedule(
 		dates ds
 	) : _period{ _make_period(ds) },
 		_dates{ std::move(ds) }
@@ -215,7 +215,7 @@ namespace gregorian
 	}
 
 
-	inline void schedule::_trim()
+	inline constexpr void schedule::_trim()
 	{
 		// get rid of the dates which are outside [from, until]
 		_dates.erase(_dates.begin(), std::lower_bound(_dates.cbegin(), _dates.cend(), _period.get_from()));
@@ -223,14 +223,14 @@ namespace gregorian
 	}
 
 
-	inline auto schedule::operator+=(schedule s) -> schedule&
+	inline constexpr auto schedule::operator+=(schedule s) -> schedule&
 	{
 		*this = *this + std::move(s);
 
 		return *this;
 	}
 
-	inline auto schedule::operator+=(const std::chrono::year_month_day& ymd) -> schedule&
+	inline constexpr auto schedule::operator+=(const std::chrono::year_month_day& ymd) -> schedule&
 	{
 		if(_period.contains(ymd))
 			_dates.insert(ymd);
@@ -238,7 +238,7 @@ namespace gregorian
 		return *this;
 	}
 
-	inline auto schedule::operator-=(const std::chrono::year_month_day& ymd) noexcept -> schedule&
+	inline constexpr auto schedule::operator-=(const std::chrono::year_month_day& ymd) noexcept -> schedule&
 	{
 		_dates.erase(ymd);
 
@@ -246,22 +246,22 @@ namespace gregorian
 	}
 
 
-	inline auto schedule::contains(const std::chrono::year_month_day& ymd) const noexcept -> bool
+	inline constexpr auto schedule::contains(const std::chrono::year_month_day& ymd) const noexcept -> bool
 	{
 		return _dates.contains(ymd);
 	}
 
-	inline auto schedule::contains(const std::chrono::sys_days& sd) const noexcept -> bool
+	inline constexpr auto schedule::contains(const std::chrono::sys_days& sd) const noexcept -> bool
 	{
 		return contains(std::chrono::year_month_day{ sd });
 	}
 
-	inline auto schedule::get_period() const noexcept -> const util::days_period&
+	inline constexpr auto schedule::get_period() const noexcept -> const util::days_period&
 	{
 		return _period;
 	}
 
-	inline auto schedule::get_dates() const noexcept -> const dates&
+	inline constexpr auto schedule::get_dates() const noexcept -> const dates&
 	{
 		return _dates;
 	}

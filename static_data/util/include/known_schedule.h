@@ -38,7 +38,7 @@ namespace gregorian
 
 		// a known schedule from a list of dates per year (like a wall calendar for each year),
 		// for the period from the beginning of the first year to the end of the last one
-		[[nodiscard]] inline auto _make_known_schedule(
+		[[nodiscard]] inline constexpr auto _make_known_schedule(
 			std::initializer_list<schedule::dates> years
 		) -> schedule
 		{

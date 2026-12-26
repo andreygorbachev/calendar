@@ -74,7 +74,7 @@ namespace gregorian
 	// (e.g. the day before New Year's Day over 2022 to 2023 gives December 31, 2022 only) - it is not filled in here,
 	// as the year next to p might have known dates rather than these rules (e.g. a generated schedule after a known one),
 	// so it is for whoever joins the schedules to handle (no calendar has such a rule at the moment)
-	inline auto make_holiday_schedule(
+	inline constexpr auto make_holiday_schedule(
 		const util::years_period& p,
 		const annual_holiday_storage& rules
 	) noexcept -> schedule
@@ -98,7 +98,7 @@ namespace gregorian
 		};
 	}
 
-	inline auto make_holiday_schedule(
+	inline constexpr auto make_holiday_schedule(
 		const std::chrono::year& y,
 		const annual_holiday_storage& rules
 	) noexcept -> schedule

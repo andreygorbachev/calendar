@@ -31,7 +31,7 @@
 namespace gregorian
 {
 
-	[[nodiscard]] inline auto shift_business_days(
+	[[nodiscard]] inline constexpr auto shift_business_days(
 		const std::chrono::sys_days& sd, // I guess we can shift any day (does not have to be a business day to start with)
 		const std::chrono::days& n, // is this a desirable type here? should there be a separate type business_days?
 		const calendar& cal
@@ -50,7 +50,7 @@ namespace gregorian
 		return result;
 	}
 
-	[[nodiscard]] inline auto shift_business_days(
+	[[nodiscard]] inline constexpr auto shift_business_days(
 		const std::chrono::year_month_day& ymd,
 		const std::chrono::days& n, // is this a desirable type here?
 		const calendar& cal

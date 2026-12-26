@@ -46,7 +46,7 @@ namespace gregorian // should the namespace be called civil?
 
 	public:
 
-		explicit calendar(weekend we, schedule hols);
+		explicit constexpr calendar(weekend we, schedule hols);
 
 	public:
 
@@ -54,36 +54,36 @@ namespace gregorian // should the namespace be called civil?
 		// including get_weekend() and get_schedule()), as for std::strong_ordering::equal
 		// (friend declarations have no attributes, as the standard allows them only on a friend declaration which is a definition;
 		// [[nodiscard]] is on the definitions below the class instead; operator<=> is deleted, as calendars have no natural order)
-		friend auto operator==(const calendar& cal1, const calendar& cal2) noexcept -> bool;
-		friend auto operator<=>(const calendar& cal1, const calendar& cal2) noexcept -> std::strong_ordering = delete;
+		friend constexpr auto operator==(const calendar& cal1, const calendar& cal2) noexcept -> bool;
+		friend constexpr auto operator<=>(const calendar& cal1, const calendar& cal2) noexcept -> std::strong_ordering = delete;
 
 		// equivalence - calendars are equivalent if they have the same business days (and non-business days) over the same period,
 		// even if their weekends or schedules are different (e.g. a holiday on a weekend), as for std::weak_ordering::equivalent;
 		// equal calendars are always equivalent, but not the other way around
-		friend auto equivalent(const calendar& cal1, const calendar& cal2) noexcept -> bool;
+		friend constexpr auto equivalent(const calendar& cal1, const calendar& cal2) noexcept -> bool;
 
 	public:
 
-		[[nodiscard]] auto is_non_business_day(const std::chrono::year_month_day& ymd) const -> bool;
+		[[nodiscard]] constexpr auto is_non_business_day(const std::chrono::year_month_day& ymd) const -> bool;
 
-		[[nodiscard]] auto is_non_business_day(const std::chrono::sys_days& sd) const -> bool;
+		[[nodiscard]] constexpr auto is_non_business_day(const std::chrono::sys_days& sd) const -> bool;
 
 	public:
 
-		[[nodiscard]] auto is_business_day(const std::chrono::year_month_day& ymd) const -> bool;
+		[[nodiscard]] constexpr auto is_business_day(const std::chrono::year_month_day& ymd) const -> bool;
 
-		[[nodiscard]] auto is_business_day(const std::chrono::sys_days& sd) const -> bool;
+		[[nodiscard]] constexpr auto is_business_day(const std::chrono::sys_days& sd) const -> bool;
 
-		[[nodiscard]] auto count_business_days(const util::days_period& p) const -> std::size_t;
+		[[nodiscard]] constexpr auto count_business_days(const util::days_period& p) const -> std::size_t;
 
-		[[nodiscard]] auto count_business_days(const util::period<std::chrono::sys_days>& p) const -> std::size_t;
+		[[nodiscard]] constexpr auto count_business_days(const util::period<std::chrono::sys_days>& p) const -> std::size_t;
 
 		// should below be standalone functions instead of member functions?
 
 		// is returning schedule the right thing to do?
-		[[nodiscard]] auto make_business_days_schedule(util::days_period p) const -> schedule;
+		[[nodiscard]] constexpr auto make_business_days_schedule(util::days_period p) const -> schedule;
 
-		[[nodiscard]] auto make_business_days_schedule(const util::period<std::chrono::sys_days>& p) const -> schedule;
+		[[nodiscard]] constexpr auto make_business_days_schedule(const util::period<std::chrono::sys_days>& p) const -> schedule;
 
 		// or should we have a class business_day (which would take a calendar in a constructor)
 		// .ok() would check if that is or not a good business day
@@ -100,17 +100,17 @@ namespace gregorian // should the namespace be called civil?
 		// (in both, each holiday on a non business day gets its substitute day from the adjuster, in date order, so a substitute day already taken is skipped)
 		// ToDo: decide before version 1 whether to keep both or merge them into one: it depends on whether we care about holidays on weekend days
 		// (only the schedules differ, e.g. whether a Sunday holiday is listed - which matters for showing holidays, not for business days)
-		void substitute(const business_day_adjuster& a);
-		void add_substitutes(const business_day_adjuster& a);
+		constexpr void substitute(const business_day_adjuster& a);
+		constexpr void add_substitutes(const business_day_adjuster& a);
 
 	public:
 
-		[[nodiscard]] auto get_weekend() const noexcept -> const weekend&;
-		[[nodiscard]] auto get_schedule() const noexcept -> const schedule&;
+		[[nodiscard]] constexpr auto get_weekend() const noexcept -> const weekend&;
+		[[nodiscard]] constexpr auto get_schedule() const noexcept -> const schedule&;
 
 	private:
 
-		auto _is_non_business_day(const std::chrono::year_month_day& ymd) const noexcept -> bool;
+		constexpr auto _is_non_business_day(const std::chrono::year_month_day& ymd) const noexcept -> bool;
 
 	private:
 
@@ -121,9 +121,9 @@ namespace gregorian // should the namespace be called civil?
 
 		struct _cache
 		{
-			explicit _cache(const calendar& cal);
+			explicit constexpr _cache(const calendar& cal);
 
-			void substitute(
+			constexpr void substitute(
 				const std::chrono::year_month_day& out,
 				const std::chrono::year_month_day& in,
 				const weekend& we
@@ -140,19 +140,19 @@ namespace gregorian // should the namespace be called civil?
 
 
 
-	[[nodiscard]] inline auto operator==(const calendar& cal1, const calendar& cal2) noexcept -> bool
+	[[nodiscard]] inline constexpr auto operator==(const calendar& cal1, const calendar& cal2) noexcept -> bool
 	{
 		return cal1._we == cal2._we && cal1._hols == cal2._hols;
 		// _cch is derived from _we and _hols (and substitute keeps them consistent), so it does not need to be compared
 	}
 
-	[[nodiscard]] inline auto equivalent(const calendar& cal1, const calendar& cal2) noexcept -> bool
+	[[nodiscard]] inline constexpr auto equivalent(const calendar& cal1, const calendar& cal2) noexcept -> bool
 	{
 		return cal1._cch.non_business_days == cal2._cch.non_business_days;
 	}
 
 
-	[[nodiscard]] inline auto operator|(const calendar& cal1, const calendar& cal2) -> calendar
+	[[nodiscard]] inline constexpr auto operator|(const calendar& cal1, const calendar& cal2) -> calendar
 	{
 		const auto p = cal1.get_schedule().get_period() & cal2.get_schedule().get_period();
 		const auto s = cal1.get_schedule() | cal2.get_schedule();
@@ -163,7 +163,7 @@ namespace gregorian // should the namespace be called civil?
 		};
 	}
 
-	[[nodiscard]] inline auto operator&(const calendar& cal1, const calendar& cal2) -> calendar
+	[[nodiscard]] inline constexpr auto operator&(const calendar& cal1, const calendar& cal2) -> calendar
 	{
 		return calendar{
 			cal1.get_weekend() & cal2.get_weekend(),
@@ -172,7 +172,7 @@ namespace gregorian // should the namespace be called civil?
 	}
 
 
-	inline calendar::calendar(
+	inline constexpr calendar::calendar(
 		weekend we,
 		schedule hols
 	) :	_we{ std::move(we) },
@@ -182,7 +182,7 @@ namespace gregorian // should the namespace be called civil?
 	}
 
 
-	inline auto calendar::_is_non_business_day(const std::chrono::year_month_day& ymd) const noexcept -> bool
+	inline constexpr auto calendar::_is_non_business_day(const std::chrono::year_month_day& ymd) const noexcept -> bool
 	{
 		return _we.is_weekend(ymd) || _hols.contains(ymd);
 	}
@@ -197,7 +197,7 @@ namespace gregorian // should the namespace be called civil?
 		"calendar::substitute needs schedule::dates in ascending date order"
 	);
 
-	inline void calendar::substitute(const business_day_adjuster& a)
+	inline constexpr void calendar::substitute(const business_day_adjuster& a)
 	{
 		auto sub_cal = *this;
 
@@ -219,7 +219,7 @@ namespace gregorian // should the namespace be called civil?
 		*this = std::move(sub_cal);
 	}
 
-	inline void calendar::add_substitutes(const business_day_adjuster& a)
+	inline constexpr void calendar::add_substitutes(const business_day_adjuster& a)
 	{
 		const auto original = _hols;
 
@@ -229,22 +229,22 @@ namespace gregorian // should the namespace be called civil?
 	}
 
 
-	inline auto calendar::is_non_business_day(const std::chrono::year_month_day& ymd) const -> bool
+	inline constexpr auto calendar::is_non_business_day(const std::chrono::year_month_day& ymd) const -> bool
 	{
 		return _cch.non_business_days[ymd];
 	}
 
-	inline auto calendar::is_non_business_day(const std::chrono::sys_days& sd) const -> bool
+	inline constexpr auto calendar::is_non_business_day(const std::chrono::sys_days& sd) const -> bool
 	{
 		return _cch.non_business_days[sd];
 	}
 
-	inline auto calendar::is_business_day(const std::chrono::year_month_day& ymd) const -> bool
+	inline constexpr auto calendar::is_business_day(const std::chrono::year_month_day& ymd) const -> bool
 	{
 		return !is_non_business_day(ymd);
 	}
 
-	inline auto calendar::is_business_day(const std::chrono::sys_days& sd) const -> bool
+	inline constexpr auto calendar::is_business_day(const std::chrono::sys_days& sd) const -> bool
 	{
 		return !is_non_business_day(sd);
 	}
@@ -254,7 +254,7 @@ namespace gregorian // should the namespace be called civil?
 	// https://www.clarusft.com/implementing-bus252-daycount-convention/
 	// or to cache the substituted holidays in an ordered vector, so we know how many holidays are between
 	// from and until, which we'll need to further adjust by the number of weekends between the same 2 dates
-	inline auto calendar::count_business_days(const util::days_period& period) const -> std::size_t
+	inline constexpr auto calendar::count_business_days(const util::days_period& period) const -> std::size_t
 	{
 		const auto non_business_days = _cch.non_business_days.count(period);
 		const auto calendar_days =
@@ -264,7 +264,7 @@ namespace gregorian // should the namespace be called civil?
 		return calendar_days.count() - non_business_days + 1uz;
 	}
 
-	inline auto calendar::count_business_days(const util::period<std::chrono::sys_days>& p) const -> std::size_t
+	inline constexpr auto calendar::count_business_days(const util::period<std::chrono::sys_days>& p) const -> std::size_t
 	{
 		const auto non_business_days = _cch.non_business_days.count(p);
 		const auto calendar_days = p.get_until() - p.get_from();
@@ -273,7 +273,7 @@ namespace gregorian // should the namespace be called civil?
 		return calendar_days.count() - non_business_days + 1uz;
 	}
 
-	inline auto calendar::make_business_days_schedule(util::days_period p) const -> schedule
+	inline constexpr auto calendar::make_business_days_schedule(util::days_period p) const -> schedule
 	{
 		const auto is_bd = [this](const std::chrono::year_month_day& ymd)
 		{
@@ -288,7 +288,7 @@ namespace gregorian // should the namespace be called civil?
 		return schedule{ std::move(p), std::move(s)	};
 	}
 
-	inline auto calendar::make_business_days_schedule(const util::period<std::chrono::sys_days>& p) const -> schedule
+	inline constexpr auto calendar::make_business_days_schedule(const util::period<std::chrono::sys_days>& p) const -> schedule
 	{
 		// or implement directly?
 		return make_business_days_schedule(
@@ -297,18 +297,18 @@ namespace gregorian // should the namespace be called civil?
 	}
 
 
-	inline auto calendar::get_weekend() const noexcept -> const weekend&
+	inline constexpr auto calendar::get_weekend() const noexcept -> const weekend&
 	{
 		return _we;
 	}
 
-	inline auto calendar::get_schedule() const noexcept -> const schedule&
+	inline constexpr auto calendar::get_schedule() const noexcept -> const schedule&
 	{
 		return _hols;
 	}
 
 
-	inline calendar::_cache::_cache(const calendar& cal)
+	inline constexpr calendar::_cache::_cache(const calendar& cal)
 		: non_business_days{ cal.get_schedule().get_period() }
 	{
 		const auto [f, u] = cal.get_schedule().get_period().from_until();
@@ -321,7 +321,7 @@ namespace gregorian // should the namespace be called civil?
 	}
 
 
-	inline void calendar::_cache::substitute(
+	inline constexpr void calendar::_cache::substitute(
 		const std::chrono::year_month_day& out,
 		const std::chrono::year_month_day& in,
 		const weekend& we

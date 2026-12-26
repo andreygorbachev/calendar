@@ -1076,4 +1076,27 @@ namespace gregorian
 		EXPECT_EQ(expected, c1 | c2);
 	}
 
+#ifdef __cpp_lib_constexpr_flat_set // C++26 (P3372) - in C++23 std::flat_set is not constexpr, so schedule and calendar are only used at run time
+
+	// a calendar can not be a constexpr variable (its containers can not outlive the evaluation), but it can be used inside one
+	TEST(calendar, constexpr1)
+	{
+		constexpr auto f = []()
+		{
+			auto cal = calendar{
+				SaturdaySundayWeekend,
+				make_holiday_schedule(2026y, annual_holiday_storage{ &NewYearsDay, &GoodFriday, &EasterMonday, &ChristmasDay, &BoxingDay })
+			};
+			cal.substitute(Following); // Boxing Day is a Saturday in 2026, so it moves to December 28
+			return cal;
+		};
+
+		static_assert(f().is_business_day(2026y / December / 24d));
+		static_assert(!f().is_business_day(2026y / December / 25d));
+		static_assert(!f().is_business_day(2026y / December / 28d));
+		static_assert(21uz == f().count_business_days(days_period{ 2026y / December / 1d, 2026y / December / 31d }));
+	}
+
+#endif
+
 }
