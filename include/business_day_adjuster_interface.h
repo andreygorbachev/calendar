@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include "schedule.h"
+
 #include <chrono>
 
 
@@ -78,6 +80,26 @@ namespace gregorian
 	inline auto business_day_adjuster::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
 	{
 		return std::chrono::sys_days{ _adjust(std::chrono::year_month_day{ sd }, cal) };
+	}
+
+
+
+	// moves each of the dates which is not a business day in the calendar with the adjuster, the other dates stay
+	// (unlike calendar::substitute, the dates are not the holidays of the calendar, e.g. the Employment Situation release dates and the federal holidays;
+	// dates which are moved to the same day, or to another date in dates, become one)
+	[[nodiscard]] inline /*constexpr*/ auto adjust(
+		const schedule::dates& dates, // or take a copy and adjust in place?
+		const business_day_adjuster& adjuster,
+		const calendar& calendar
+	) -> schedule::dates
+	{
+		auto result = schedule::dates{};
+		for (const auto& d : dates)
+			result.insert(
+				result.end(), // this implicitly assumes that adjusted dates are in increasing order, not sure if that is the right design choice
+				adjuster.adjust(d, calendar)
+			); // use ranges?
+		return result;
 	}
 
 }

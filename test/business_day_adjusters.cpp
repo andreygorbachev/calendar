@@ -282,4 +282,51 @@ namespace gregorian
 		EXPECT_EQ(2022y / December / 30d, make_last_business_day(2022y / December, c));
 	}
 
+	// Friday 3 July 2026 is a holiday
+	static auto _make_test_calendar() -> calendar
+	{
+		return calendar{
+			SaturdaySundayWeekend,
+			schedule{
+				util::days_period{ 2026y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
+				schedule::dates{ 2026y / July / 3d }
+			}
+		};
+	}
+
+	TEST(adjust, business_days)
+	{
+		// business days are not moved
+		const auto dates = schedule::dates{ 2026y / June / 5d, 2026y / July / 2d };
+
+		EXPECT_EQ(dates, adjust(dates, Preceding, _make_test_calendar()));
+		EXPECT_EQ(dates, adjust(dates, Following, _make_test_calendar()));
+	}
+
+	TEST(adjust, non_business_days)
+	{
+		// a business day, a holiday and a Saturday
+		const auto dates = schedule::dates{ 2026y / June / 5d, 2026y / July / 3d, 2026y / August / 8d };
+
+		const auto preceding = schedule::dates{ 2026y / June / 5d, 2026y / July / 2d, 2026y / August / 7d };
+		EXPECT_EQ(preceding, adjust(dates, Preceding, _make_test_calendar()));
+
+		const auto following = schedule::dates{ 2026y / June / 5d, 2026y / July / 6d, 2026y / August / 10d };
+		EXPECT_EQ(following, adjust(dates, Following, _make_test_calendar()));
+	}
+
+	TEST(adjust, same_day)
+	{
+		// Thursday, the holiday on Friday and Saturday all become Thursday
+		const auto dates = schedule::dates{ 2026y / July / 2d, 2026y / July / 3d, 2026y / July / 4d };
+
+		const auto expected = schedule::dates{ 2026y / July / 2d };
+		EXPECT_EQ(expected, adjust(dates, Preceding, _make_test_calendar()));
+	}
+
+	TEST(adjust, empty)
+	{
+		EXPECT_TRUE(adjust(schedule::dates{}, Preceding, _make_test_calendar()).empty());
+	}
+
 }
