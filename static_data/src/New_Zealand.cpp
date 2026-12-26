@@ -680,7 +680,7 @@ namespace gregorian
 			}
 
 
-			auto make_National_calendar_versions() -> _calendar_versions
+			auto make_New_Zealand_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

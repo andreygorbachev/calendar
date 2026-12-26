@@ -49,10 +49,10 @@ namespace gregorian
 			//
 			// the financial calendars are in the fin-calendar project (e.g. EUTA for TARGET, NYFD for the New York Fed, US/SOFR)
 			auto registry = _calendar_registry{
-				{ "Europe/London", UK::make_England_calendar_versions() }, // from UK, only London is in tzdata
-				{ "Europe/Cardiff", UK::make_Wales_calendar_versions() },
-                { "Europe/Edinburgh", UK::make_Scotland_calendar_versions() },
-				{ "Europe/Belfast", UK::make_Northern_Ireland_calendar_versions() },
+				{ "Europe/London", UK::make_London_calendar_versions() }, // bank holidays in England (from UK, only London is in tzdata)
+				{ "Europe/Cardiff", UK::make_Cardiff_calendar_versions() }, // bank holidays in Wales (the same as in England)
+                { "Europe/Edinburgh", UK::make_Edinburgh_calendar_versions() }, // bank holidays in Scotland
+				{ "Europe/Belfast", UK::make_Belfast_calendar_versions() }, // bank holidays in Northern Ireland
 
 				{ "Europe/Zurich", Switzerland::make_Zurich_calendar_versions() }, // public holidays of the canton of Zurich by law (Ruhetags- und Ladenöffnungsgesetz), from 2012 - the canton named by its capital
 
@@ -62,11 +62,11 @@ namespace gregorian
 
 				{ "Europe/Oslo", Norway::make_Oslo_calendar_versions() }, // Norwegian public holidays by law (helligdagsfredloven and the Act on 1 and 17 May), from 2012 - the country named by its capital
 
-				{ "America/USA", USA::make_Federal_calendar_versions() },
+				{ "America/USA", USA::make_USA_calendar_versions() }, // federal holidays by law (5 U.S.C. 6103)
 				{ "America/New_York", USA::make_New_York_calendar_versions() }, // New York (State) public holidays from General Construction Law section 24 (a state named by its city, as for Australia, consistent with tzdata)
-				{ "America/Washington", USA::make_Washington_DC_Federal_calendar_versions() }, // not a city, but federal holidays // wrong name?
+				{ "America/Washington", USA::make_Washington_calendar_versions() }, // not a city, but federal holidays // wrong name?
 
-				{ "America/Canada", Canada::make_Federal_calendar_versions() }, // federal holidays by law (the Interpretation Act), from 2012 - the counterpart of America/USA
+				{ "America/Canada", Canada::make_Canada_calendar_versions() }, // federal holidays by law (the Interpretation Act), from 2012 - the counterpart of America/USA
 				{ "America/Toronto", Canada::make_Toronto_calendar_versions() }, // Ontario holidays by law (the Legislation Act, 2006), from 2012 - the province named by its capital (Toronto adds no holidays of its own by law)
 				{ "America/Montreal", Canada::make_Montreal_calendar_versions() }, // Quebec holidays by law (the Interpretation Act, CQLR c. I-16), from 2012 - the province named by its largest city (America/Montreal is a link to America/Toronto in tzdata)
 
@@ -78,7 +78,7 @@ namespace gregorian
 				{ "Australia/Melbourne", Australia::make_Melbourne_calendar_versions() }, // Australia/Victoria is a link to Australia/Melbourne in tzdata
 				// to be added later: Australia/Brisbane, Australia/Adelaide, Australia/Perth, Australia/Hobart, Australia/Darwin and Canberra (Australia/Canberra is a link to Australia/Sydney in tzdata, but ACT has its own holidays)
 
-				{ "Pacific/New_Zealand", New_Zealand::make_National_calendar_versions() }, // national public holidays, not a tzdata zone (NZ is a link to Pacific/Auckland in tzdata)
+				{ "Pacific/New_Zealand", New_Zealand::make_New_Zealand_calendar_versions() }, // national public holidays, not a tzdata zone (NZ is a link to Pacific/Auckland in tzdata)
 				{ "Pacific/Wellington", New_Zealand::make_Wellington_calendar_versions() }, // national public holidays and Wellington Anniversary Day, not a tzdata zone
 				{ "Pacific/Auckland", New_Zealand::make_Auckland_calendar_versions() }, // national public holidays and Auckland Anniversary Day
 				// to be added later: the other regions with their own anniversary days: Nelson, Taranaki, Otago, Southland, South Canterbury, Hawke's Bay, Canterbury, Marlborough, Westland

@@ -41,10 +41,10 @@ namespace gregorian
 		namespace UK
 		{
 
-			[[nodiscard]] auto make_England_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Wales_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Scotland_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Northern_Ireland_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_London_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Cardiff_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Edinburgh_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Belfast_calendar_versions() -> _calendar_versions;
 
 		}
 
@@ -79,8 +79,8 @@ namespace gregorian
 		namespace USA
 		{
 
-			[[nodiscard]] auto make_Federal_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Washington_DC_Federal_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_USA_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Washington_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_New_York_calendar_versions() -> _calendar_versions;
 
 		}
@@ -88,7 +88,7 @@ namespace gregorian
 		namespace Canada
 		{
 
-			[[nodiscard]] auto make_Federal_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Canada_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_Toronto_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_Montreal_calendar_versions() -> _calendar_versions;
 
@@ -119,7 +119,7 @@ namespace gregorian
 		namespace New_Zealand
 		{
 
-			[[nodiscard]] auto make_National_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_New_Zealand_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_Wellington_calendar_versions() -> _calendar_versions;
 			[[nodiscard]] auto make_Auckland_calendar_versions() -> _calendar_versions;
 

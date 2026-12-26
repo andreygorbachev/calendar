@@ -39,7 +39,7 @@ namespace gregorian
 		// (the data is tested by the RFR examples in the reset project):
 		// this test checks the England data at each announcement date (Millennium Eve, the jubilees, VE Day, the State Funeral, the coronation),
 		// as a worked example of how the history of a calendar propagates - a holiday is only seen from the version announcing it onwards
-		TEST(static, England)
+		TEST(static, London)
 		{
 			const auto& cal0 = locate_calendar("Europe/London", 1997y / January / 1d);
 			EXPECT_FALSE(cal0.is_non_business_day(1999y / December / 31d)); // Millennium Eve

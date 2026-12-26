@@ -51,7 +51,12 @@ namespace gregorian
 		namespace UK
 		{
 		
-			namespace England
+			// the calendars are named by the capitals (as the time zones are), but the bank holidays are of the whole countries:
+			// London - England, Cardiff - Wales, Edinburgh - Scotland, Belfast - Northern Ireland
+
+
+			// Europe/London: the bank holidays in England
+			namespace London
 			{
 
 				// each announcement makes a new version of the calendar, numbered in the order of the announcements (0 is before any of them, see static_data.h):
@@ -618,60 +623,60 @@ namespace gregorian
 			}
 
 
-			auto make_England_calendar_versions() -> _calendar_versions
+			auto make_London_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					England::_make_known_schedule_0() +
-					England::_make_generated_schedule_0(years_period{ 1999y, Epoch.get_until().year() })
+					London::_make_known_schedule_0() +
+					London::_make_generated_schedule_0(years_period{ 1999y, Epoch.get_until().year() })
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					England::_make_known_schedule_1() +
-					England::_make_generated_schedule_0(years_period{ 2001y, Epoch.get_until().year() })
+					London::_make_known_schedule_1() +
+					London::_make_generated_schedule_0(years_period{ 2001y, Epoch.get_until().year() })
 				};
 
 				auto cal2 = calendar{
 					SaturdaySundayWeekend,
-					England::_make_known_schedule_2() +
-					England::_make_generated_schedule_0(years_period{ 2011y, Epoch.get_until().year() })
+					London::_make_known_schedule_2() +
+					London::_make_generated_schedule_0(years_period{ 2011y, Epoch.get_until().year() })
 				};
 
 				auto cal3 = calendar{
 					SaturdaySundayWeekend,
-					England::_make_known_schedule_3() +
-					England::_make_generated_schedule_0(years_period{ 2013y, Epoch.get_until().year() })
+					London::_make_known_schedule_3() +
+					London::_make_generated_schedule_0(years_period{ 2013y, Epoch.get_until().year() })
 				};
 
 				auto cal4 = calendar{
 					SaturdaySundayWeekend,
-					England::_make_known_schedule_4() +
-					England::_make_generated_schedule_0(years_period{ 2020y, Epoch.get_until().year() })
+					London::_make_known_schedule_4() +
+					London::_make_generated_schedule_0(years_period{ 2020y, Epoch.get_until().year() })
 				};
 
 				auto cal5 = calendar{
 					SaturdaySundayWeekend,
-					England::_make_known_schedule_5() +
-					England::_make_generated_schedule_0(years_period{ 2021y, Epoch.get_until().year() })
+					London::_make_known_schedule_5() +
+					London::_make_generated_schedule_0(years_period{ 2021y, Epoch.get_until().year() })
 				};
 
 				auto cal6 = calendar{
 					SaturdaySundayWeekend,
-					England::_make_known_schedule_6() +
-					England::_make_generated_schedule_0(years_period{ 2023y, Epoch.get_until().year() })
+					London::_make_known_schedule_6() +
+					London::_make_generated_schedule_0(years_period{ 2023y, Epoch.get_until().year() })
 				};
 
 				auto cal7 = calendar{
 					SaturdaySundayWeekend,
-					England::_make_known_schedule_7() +
-					England::_make_generated_schedule_0(years_period{ 2023y, Epoch.get_until().year() })
+					London::_make_known_schedule_7() +
+					London::_make_generated_schedule_0(years_period{ 2023y, Epoch.get_until().year() })
 				};
 
 				auto cal8 = calendar{
 					SaturdaySundayWeekend,
-					England::_make_known_schedule_8() +
-					England::_make_generated_schedule_0(years_period{ 2030y, Epoch.get_until().year() })
+					London::_make_known_schedule_8() +
+					London::_make_generated_schedule_0(years_period{ 2030y, Epoch.get_until().year() })
 				};
 
 				return {
@@ -689,14 +694,16 @@ namespace gregorian
 
 
 
-			auto make_Wales_calendar_versions() -> _calendar_versions
+			// Europe/Cardiff: the bank holidays in Wales, which are the same as in England
+			auto make_Cardiff_calendar_versions() -> _calendar_versions
 			{
-				return make_England_calendar_versions();
+				return make_London_calendar_versions();
 			}
 
 
 
-			namespace Scotland
+			// Europe/Edinburgh: the bank holidays in Scotland
+			namespace Edinburgh
 			{
 
 				// the announcements (numbered in their order, as for England above, which has the sources unless given here; Queen's Diamond Jubilee in 2012 is already in 0):
@@ -1103,42 +1110,42 @@ namespace gregorian
 			}
 
 
-			auto make_Scotland_calendar_versions() -> _calendar_versions
+			auto make_Edinburgh_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					Scotland::_make_known_schedule_0() +
-					Scotland::_make_generated_schedule_0()
+					Edinburgh::_make_known_schedule_0() +
+					Edinburgh::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					Scotland::_make_known_schedule_1() +
-					Scotland::_make_generated_schedule_0()
+					Edinburgh::_make_known_schedule_1() +
+					Edinburgh::_make_generated_schedule_0()
 				};
 
 				auto cal2 = calendar{
 					SaturdaySundayWeekend,
-					Scotland::_make_known_schedule_2() +
-					Scotland::_make_generated_schedule_0()
+					Edinburgh::_make_known_schedule_2() +
+					Edinburgh::_make_generated_schedule_0()
 				};
 
 				auto cal3 = calendar{
 					SaturdaySundayWeekend,
-					Scotland::_make_known_schedule_3() +
-					Scotland::_make_generated_schedule_0()
+					Edinburgh::_make_known_schedule_3() +
+					Edinburgh::_make_generated_schedule_0()
 				};
 
 				auto cal4 = calendar{
 					SaturdaySundayWeekend,
-					Scotland::_make_known_schedule_4() +
-					Scotland::_make_generated_schedule_0()
+					Edinburgh::_make_known_schedule_4() +
+					Edinburgh::_make_generated_schedule_0()
 				};
 
 				auto cal5 = calendar{
 					SaturdaySundayWeekend,
-					Scotland::_make_known_schedule_5() +
-					Scotland::_make_generated_schedule_0()
+					Edinburgh::_make_known_schedule_5() +
+					Edinburgh::_make_generated_schedule_0()
 				};
 
 				return {
@@ -1153,7 +1160,8 @@ namespace gregorian
 
 
 
-			namespace Northern_Ireland
+			// Europe/Belfast: the bank holidays in Northern Ireland
+			namespace Belfast
 			{
 
 				// the announcements (numbered in their order, as for England above, which has the sources; Queen's Diamond Jubilee in 2012 is already in 0):
@@ -1559,36 +1567,36 @@ namespace gregorian
 			}
 
 
-			auto make_Northern_Ireland_calendar_versions() -> _calendar_versions
+			auto make_Belfast_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					Northern_Ireland::_make_known_schedule_0() +
-					Northern_Ireland::_make_generated_schedule_0()
+					Belfast::_make_known_schedule_0() +
+					Belfast::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					Northern_Ireland::_make_known_schedule_1() +
-					Northern_Ireland::_make_generated_schedule_0()
+					Belfast::_make_known_schedule_1() +
+					Belfast::_make_generated_schedule_0()
 				};
 
 				auto cal2 = calendar{
 					SaturdaySundayWeekend,
-					Northern_Ireland::_make_known_schedule_2() +
-					Northern_Ireland::_make_generated_schedule_0()
+					Belfast::_make_known_schedule_2() +
+					Belfast::_make_generated_schedule_0()
 				};
 
 				auto cal3 = calendar{
 					SaturdaySundayWeekend,
-					Northern_Ireland::_make_known_schedule_3() +
-					Northern_Ireland::_make_generated_schedule_0()
+					Belfast::_make_known_schedule_3() +
+					Belfast::_make_generated_schedule_0()
 				};
 
 				auto cal4 = calendar{
 					SaturdaySundayWeekend,
-					Northern_Ireland::_make_known_schedule_4() +
-					Northern_Ireland::_make_generated_schedule_0()
+					Belfast::_make_known_schedule_4() +
+					Belfast::_make_generated_schedule_0()
 				};
 
 				return {

@@ -468,7 +468,7 @@ namespace gregorian
 			}
 
 
-			namespace Washington_DC_Federal
+			namespace Washington
 			{
 
 				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
@@ -1314,7 +1314,7 @@ namespace gregorian
 			// if needed, such closures could be a separate calendar (with this one as a base) - no need for it has been established yet
 			//
 			// from https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
-			auto make_Federal_calendar_versions() -> _calendar_versions
+			auto make_USA_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -1335,18 +1335,18 @@ namespace gregorian
 			}
 
 
-			auto make_Washington_DC_Federal_calendar_versions() -> _calendar_versions
+			auto make_Washington_calendar_versions() -> _calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
-					Washington_DC_Federal::_make_known_schedule_0() +
-					Washington_DC_Federal::_make_generated_schedule_0()
+					Washington::_make_known_schedule_0() +
+					Washington::_make_generated_schedule_0()
 				};
 
 				auto cal1 = calendar{
 					SaturdaySundayWeekend,
-					Washington_DC_Federal::_make_known_schedule_1() +
-					Washington_DC_Federal::_make_generated_schedule_1()
+					Washington::_make_known_schedule_1() +
+					Washington::_make_generated_schedule_1()
 				};
 
 				return {

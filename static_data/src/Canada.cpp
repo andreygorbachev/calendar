@@ -111,7 +111,7 @@ namespace gregorian
 				// as Federal, but with Boxing Day and without Easter Monday, and the holidays of the federal public service (collective agreements), the closest counterpart of America/USA
 
 				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
-				// 1 - National Day for Truth and Reconciliation, a new rule from 2021 - the law was passed on June 3, 2021 (see make_Federal_calendar_versions)
+				// 1 - National Day for Truth and Reconciliation, a new rule from 2021 - the law was passed on June 3, 2021 (see make_Canada_calendar_versions)
 
 				static auto _make_generated_schedule(util::years_period period, bool with_NDTR) -> schedule
 				{
@@ -302,7 +302,7 @@ namespace gregorian
 			}
 
 
-			auto make_Federal_calendar_versions() -> _calendar_versions // should it be called National? (like in https://www.bankofcanada.ca/press/upcoming-events/bank-of-canada-holiday-schedule/)
+			auto make_Canada_calendar_versions() -> _calendar_versions // should it be called National? (like in https://www.bankofcanada.ca/press/upcoming-events/bank-of-canada-holiday-schedule/)
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
