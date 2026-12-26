@@ -558,7 +558,7 @@ namespace gregorian
 					cal1.add_substitutes(Following);
 
 					// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
-					const auto AustraliaDay = named_holiday{ January / 26d }; // https://en.wikipedia.org/wiki/Australia_Day - official national day of Australia, marks the 1788 landing of the First Fleet at Sydney Cove
+					constexpr auto AustraliaDay = named_holiday{ January / 26d }; // https://en.wikipedia.org/wiki/Australia_Day - official national day of Australia, marks the 1788 landing of the First Fleet at Sydney Cove
 
 					const auto rules_moved = annual_holiday_storage{
 						&AustraliaDay, // (b) 26 January - if it falls on a Saturday or Sunday, it is not a public holiday and the following Monday is a public holiday instead
@@ -574,13 +574,13 @@ namespace gregorian
 					cal2.substitute(Following);
 
 					// holidays which are never on a weekend or are not moved from a weekend
-					const auto AnzacDay = named_holiday{ April / 25d }; // https://en.wikipedia.org/wiki/Anzac_Day - national day of remembrance, marks the anniversary of the 1915 landing at Gallipoli
-					const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[2] }; // https://en.wikipedia.org/wiki/King's_Official_Birthday - most Australian states and territories (but not Western Australia and Queensland) observe it on the second Monday in June // was Queen's Birthday until the accession of King Charles III in September 2022
+					constexpr auto AnzacDay = named_holiday{ April / 25d }; // https://en.wikipedia.org/wiki/Anzac_Day - national day of remembrance, marks the anniversary of the 1915 landing at Gallipoli
+					constexpr auto KingsBirthday = weekday_indexed_holiday{ June / Monday[2] }; // https://en.wikipedia.org/wiki/King's_Official_Birthday - most Australian states and territories (but not Western Australia and Queensland) observe it on the second Monday in June // was Queen's Birthday until the accession of King Charles III in September 2022
 					// the same rule is used in all calendar versions, including the ones from before September 2022 (when it was Queen's Birthday):
 					// the date did not change, only the name - section 4(h) of Public Holidays Act 2010 was "Queen's Birthday" (second Monday in June)
 					// in the versions before 13 January 2023 (https://legislation.nsw.gov.au/view/whole/pdf/inforce/2011-01-01/act-2010-115) and "King's Birthday" (second Monday in June) after,
 					// so the generated dates are the same either way and no separate rule (or calendar version) is needed
-					const auto LabourDay = weekday_indexed_holiday{ October / Monday[1] }; // https://en.wikipedia.org/wiki/Labour_Day#Australia - date varies between states and territories, it is the first Monday in October in New South Wales (as well as in Australian Capital Territory and South Australia) // the original celebration of the eight-hour day in NSW was on 1 October 1855 (https://en.wikipedia.org/wiki/Eight-hour_day_movement)
+					constexpr auto LabourDay = weekday_indexed_holiday{ October / Monday[1] }; // https://en.wikipedia.org/wiki/Labour_Day#Australia - date varies between states and territories, it is the first Monday in October in New South Wales (as well as in Australian Capital Territory and South Australia) // the original celebration of the eight-hour day in NSW was on 1 October 1855 (https://en.wikipedia.org/wiki/Eight-hour_day_movement)
 
 					const auto rules_not_moved = annual_holiday_storage{
 						&GoodFriday, // (c) the Friday publicly observed as Good Friday
@@ -1341,7 +1341,7 @@ namespace gregorian
 					cal2.add_substitutes(Following); // New Year's Day remains a public holiday
 
 					// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
-					const auto AustraliaDay = named_holiday{ January / 26d };
+					constexpr auto AustraliaDay = named_holiday{ January / 26d };
 
 					const auto rules_moved = annual_holiday_storage{
 						&AustraliaDay, // (c) 26 January (Australia Day) or the Monday after Australia Day when Australia Day is a Saturday or Sunday
@@ -1357,10 +1357,10 @@ namespace gregorian
 					cal3.substitute(Following);
 
 					// holidays which are never on a weekend or are not moved from a weekend
-					const auto LabourDay = weekday_indexed_holiday{ March / Monday[2] };
-					const auto AnzacDay = named_holiday{ April / 25d };
-					const auto QueensBirthday = weekday_indexed_holiday{ June / Monday[2] }; // the same rule as KingsBirthday in _make_generated_schedule_7 below
-					const auto MelbourneCup = weekday_indexed_holiday{ November / Tuesday[1] };
+					constexpr auto LabourDay = weekday_indexed_holiday{ March / Monday[2] };
+					constexpr auto AnzacDay = named_holiday{ April / 25d };
+					constexpr auto QueensBirthday = weekday_indexed_holiday{ June / Monday[2] }; // the same rule as KingsBirthday in _make_generated_schedule_7 below
+					constexpr auto MelbourneCup = weekday_indexed_holiday{ November / Tuesday[1] };
 
 					const auto rules_not_moved = annual_holiday_storage{
 						&LabourDay, // (d) the second Monday in March (Labour Day)
@@ -1428,7 +1428,7 @@ namespace gregorian
 					cal2.add_substitutes(Following); // New Year's Day remains a public holiday
 
 					// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
-					const auto AustraliaDay = named_holiday{ January / 26d };
+					constexpr auto AustraliaDay = named_holiday{ January / 26d };
 
 					const auto rules_moved = annual_holiday_storage{
 						&AustraliaDay, // (c) 26 January (Australia Day) or the Monday after Australia Day when Australia Day is a Saturday or Sunday
@@ -1444,11 +1444,11 @@ namespace gregorian
 					cal3.substitute(Following);
 
 					// holidays which are never on a weekend or are not moved from a weekend
-					const auto LabourDay = weekday_indexed_holiday{ March / Monday[2] };
-					const auto GrandFinalFriday = weekday_last_holiday{ September / Friday[last] }; // an approximation - see _make_generated_schedule_7 below
-					const auto AnzacDay = named_holiday{ April / 25d };
-					const auto QueensBirthday = weekday_indexed_holiday{ June / Monday[2] }; // the same rule as KingsBirthday in _make_generated_schedule_7 below
-					const auto MelbourneCup = weekday_indexed_holiday{ November / Tuesday[1] };
+					constexpr auto LabourDay = weekday_indexed_holiday{ March / Monday[2] };
+					constexpr auto GrandFinalFriday = weekday_last_holiday{ September / Friday[last] }; // an approximation - see _make_generated_schedule_7 below
+					constexpr auto AnzacDay = named_holiday{ April / 25d };
+					constexpr auto QueensBirthday = weekday_indexed_holiday{ June / Monday[2] }; // the same rule as KingsBirthday in _make_generated_schedule_7 below
+					constexpr auto MelbourneCup = weekday_indexed_holiday{ November / Tuesday[1] };
 
 					const auto rules_not_moved = annual_holiday_storage{
 						&LabourDay, // (d) the second Monday in March (Labour Day)
@@ -1502,7 +1502,7 @@ namespace gregorian
 					cal1.add_substitutes(Following);
 
 					// holidays which are moved to the following Monday if they fall on a Saturday or Sunday
-					const auto AustraliaDay = named_holiday{ January / 26d }; // https://en.wikipedia.org/wiki/Australia_Day - official national day of Australia, marks the 1788 landing of the First Fleet at Sydney Cove
+					constexpr auto AustraliaDay = named_holiday{ January / 26d }; // https://en.wikipedia.org/wiki/Australia_Day - official national day of Australia, marks the 1788 landing of the First Fleet at Sydney Cove
 
 					const auto rules_moved = annual_holiday_storage{
 						&AustraliaDay, // (c) 26 January (Australia Day) or the Monday after Australia Day when Australia Day is a Saturday or Sunday
@@ -1518,19 +1518,19 @@ namespace gregorian
 					cal2.substitute(Following);
 
 					// holidays which are never on a weekend or are not moved from a weekend
-					const auto LabourDay = weekday_indexed_holiday{ March / Monday[2] }; // https://en.wikipedia.org/wiki/Labour_Day#Australia - date varies between states and territories, it is the second Monday in March in Victoria (as well as in Tasmania, where it is called Eight Hours Day) // Melbourne stonemasons won the eight-hour day in 1856 (https://en.wikipedia.org/wiki/Eight-hour_day_movement)
-					const auto AnzacDay = named_holiday{ April / 25d }; // https://en.wikipedia.org/wiki/Anzac_Day - national day of remembrance, marks the anniversary of the 1915 landing at Gallipoli
-					const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[2] }; // https://en.wikipedia.org/wiki/King's_Official_Birthday - most Australian states and territories (but not Western Australia and Queensland) observe it on the second Monday in June // was Queen's Birthday until the accession of King Charles III in September 2022
+					constexpr auto LabourDay = weekday_indexed_holiday{ March / Monday[2] }; // https://en.wikipedia.org/wiki/Labour_Day#Australia - date varies between states and territories, it is the second Monday in March in Victoria (as well as in Tasmania, where it is called Eight Hours Day) // Melbourne stonemasons won the eight-hour day in 1856 (https://en.wikipedia.org/wiki/Eight-hour_day_movement)
+					constexpr auto AnzacDay = named_holiday{ April / 25d }; // https://en.wikipedia.org/wiki/Anzac_Day - national day of remembrance, marks the anniversary of the 1915 landing at Gallipoli
+					constexpr auto KingsBirthday = weekday_indexed_holiday{ June / Monday[2] }; // https://en.wikipedia.org/wiki/King's_Official_Birthday - most Australian states and territories (but not Western Australia and Queensland) observe it on the second Monday in June // was Queen's Birthday until the accession of King Charles III in September 2022
 					// the same rule is used in all calendar versions, including the ones from before September 2022 (when it was Queen's Birthday):
 					// section 6(i) of Public Holidays Act 1993 does not name the Sovereign ("the second Monday in June (the day on which the anniversary of the birthday of the Sovereign is observed)"),
 					// so neither the date nor the Act changed - the generated dates are the same either way and no separate rule (or calendar version) is needed
-					const auto GrandFinalFriday = weekday_last_holiday{ September / Friday[last] }; // https://en.wikipedia.org/wiki/AFL_Grand_Final - the Grand Final is traditionally played on the last Saturday in September at the MCG
+					constexpr auto GrandFinalFriday = weekday_last_holiday{ September / Friday[last] }; // https://en.wikipedia.org/wiki/AFL_Grand_Final - the Grand Final is traditionally played on the last Saturday in September at the MCG
 					// the Act has no rule for the date (it follows the AFL schedule, which is published one season at a time, and the date cannot be accurately predicted -
 					// https://en.wikipedia.org/wiki/Public_holidays_in_Australia), so the last Friday in September is used as an approximation:
 					// "Friday before AFL Grand Final typically falls on the last Friday in September" (https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2028,
 					// the same note is on the Business Victoria pages for 2018, 2019, 2024, 2025, 2026 and 2027);
 					// the actual date replaces the approximation in the known part when announced
-					const auto MelbourneCup = weekday_indexed_holiday{ November / Tuesday[1] }; // https://en.wikipedia.org/wiki/Melbourne_Cup - "the race that stops the nation", run at Flemington Racecourse // a non-metropolitan council can arrange a local holiday instead, but this calendar is for Melbourne
+					constexpr auto MelbourneCup = weekday_indexed_holiday{ November / Tuesday[1] }; // https://en.wikipedia.org/wiki/Melbourne_Cup - "the race that stops the nation", run at Flemington Racecourse // a non-metropolitan council can arrange a local holiday instead, but this calendar is for Melbourne
 
 					const auto rules_not_moved = annual_holiday_storage{
 						&LabourDay, // (d) the second Monday in March - always a Monday, so never on a weekend

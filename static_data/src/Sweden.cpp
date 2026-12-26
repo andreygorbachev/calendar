@@ -75,13 +75,13 @@ namespace gregorian
 				//   Christmas Eve or New Year's Eve moves to the next weekday) - so not days of this calendar, but likely of the financial calendar
 				//   (SFS 2026:1659 amends section 2 again, from a day the Government decides - to be checked)
 
-				const auto _Epiphany = named_holiday{ January / 6d }; // trettondedag jul
-				const auto _FirstOfMay = named_holiday{ May / 1d }; // första maj
-				const auto _NationalDay = named_holiday{ June / 6d }; // nationaldagen
-				const auto _June20 = named_holiday{ June / 20d };
-				const auto _MidsummerDay = weekday_on_or_after_holiday{ &_June20, Saturday }; // midsommardagen, the Saturday from June 20 to June 26
-				const auto _October31 = named_holiday{ October / 31d };
-				const auto _AllSaintsDay = weekday_on_or_after_holiday{ &_October31, Saturday }; // alla helgons dag, the Saturday from October 31 to November 6
+				constexpr auto _Epiphany = named_holiday{ January / 6d }; // trettondedag jul
+				constexpr auto _FirstOfMay = named_holiday{ May / 1d }; // första maj
+				constexpr auto _NationalDay = named_holiday{ June / 6d }; // nationaldagen
+				constexpr auto _June20 = named_holiday{ June / 20d };
+				constexpr auto _MidsummerDay = weekday_on_or_after_holiday{ &_June20, Saturday }; // midsommardagen, the Saturday from June 20 to June 26
+				constexpr auto _October31 = named_holiday{ October / 31d };
+				constexpr auto _AllSaintsDay = weekday_on_or_after_holiday{ &_October31, Saturday }; // alla helgons dag, the Saturday from October 31 to November 6
 
 				static auto _make_generated_schedule(util::years_period period) -> schedule
 				{

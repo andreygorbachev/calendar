@@ -44,7 +44,7 @@ namespace gregorian
 
 		public:
 
-			explicit cyclical_holiday(
+			explicit constexpr cyclical_holiday(
 				T holiday,
 				std::chrono::year start,
 				std::chrono::years period
@@ -52,7 +52,7 @@ namespace gregorian
 
 		private:
 
-			auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+			constexpr auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
 
 		private:
 
@@ -64,7 +64,7 @@ namespace gregorian
 
 
 		template<typename T>
-		cyclical_holiday<T>::cyclical_holiday(
+		constexpr cyclical_holiday<T>::cyclical_holiday(
 			T holiday,
 			std::chrono::year start,
 			std::chrono::years period
@@ -76,7 +76,7 @@ namespace gregorian
 		}
 
 		template<typename T>
-		auto cyclical_holiday<T>::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+		constexpr auto cyclical_holiday<T>::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 		{
 			auto d = _holiday.make_holiday(y);
 

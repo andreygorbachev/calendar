@@ -39,13 +39,13 @@ namespace gregorian
 		{
 
 			// reduced to the interval 0-360 degrees
-			inline auto reduce_degrees(const double degrees) noexcept -> double
+			inline constexpr auto reduce_degrees(const double degrees) noexcept -> double
 			{
 				const auto d = std::fmod(degrees, 360.0);
 				return d < 0.0 ? d + 360.0 : d;
 			}
 
-			inline auto radians(const double degrees) noexcept -> double
+			inline constexpr auto radians(const double degrees) noexcept -> double
 			{
 				return degrees * std::numbers::pi / 180.0;
 			}

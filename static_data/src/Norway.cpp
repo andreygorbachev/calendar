@@ -74,8 +74,8 @@ namespace gregorian
 				// - Easter Day and Whit Sunday are included, although they are always on a Sunday, as the Act names them (as for Poland and Sweden)
 				// - the Act has no way to add other days (e.g. by proclamation), and section 2 has had no other change since 2012, so a single version covers the Epoch
 
-				const auto _FirstOfMay = named_holiday{ May / 1d }; // 1. mai (offentlig høgtidsdag)
-				const auto _ConstitutionDay = named_holiday{ May / 17d }; // 17. mai (offentlig høgtidsdag, grunnlovsdagen)
+				constexpr auto _FirstOfMay = named_holiday{ May / 1d }; // 1. mai (offentlig høgtidsdag)
+				constexpr auto _ConstitutionDay = named_holiday{ May / 17d }; // 17. mai (offentlig høgtidsdag, grunnlovsdagen)
 
 				static auto _make_generated_schedule(util::years_period period) -> schedule
 				{

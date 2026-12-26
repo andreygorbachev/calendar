@@ -97,9 +97,9 @@ namespace gregorian
 		TEST(matariki_holiday, make_holiday)
 		{
 			// known from Schedule 1
-			EXPECT_EQ(2022y / June / 24d, Matariki.make_holiday(2022y));
-			EXPECT_EQ(2041y / July / 19d, Matariki.make_holiday(2041y));
-			EXPECT_EQ(2052y / June / 21d, Matariki.make_holiday(2052y));
+			static_assert(2022y / June / 24d == Matariki.make_holiday(2022y));
+			static_assert(2041y / July / 19d == Matariki.make_holiday(2041y));
+			static_assert(2052y / June / 21d == Matariki.make_holiday(2052y));
 
 			// calculated before and after Schedule 1
 			EXPECT_EQ(_matariki(2021y), Matariki.make_holiday(2021y));

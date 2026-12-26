@@ -50,12 +50,12 @@ namespace gregorian
 		namespace Poland
 		{
 
-			const auto _ThreeKingsDay = named_holiday{ January / 6d };
-			const auto _LabourDay = named_holiday{ May / 1d };
-			const auto _ConstitutionDay = named_holiday{ May / 3d };
-			const auto _AssumptionDay = named_holiday{ August / 15d };
-			const auto _AllSaintsDay = named_holiday{ November / 1d };
-			const auto _IndependenceDay = named_holiday{ November / 11d };
+			constexpr auto _ThreeKingsDay = named_holiday{ January / 6d };
+			constexpr auto _LabourDay = named_holiday{ May / 1d };
+			constexpr auto _ConstitutionDay = named_holiday{ May / 3d };
+			constexpr auto _AssumptionDay = named_holiday{ August / 15d };
+			constexpr auto _AllSaintsDay = named_holiday{ November / 1d };
+			constexpr auto _IndependenceDay = named_holiday{ November / 11d };
 
 			// Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy, art. 1 pkt 1 (consolidated text Dz. U. 2020 poz. 1920)
 			// https://eli.gov.pl/eli/DU/2020/1920/ogl

@@ -605,7 +605,7 @@ namespace gregorian
 
 				static auto _make_generated_schedule(util::years_period period, bool with_45A, bool with_Matariki) -> schedule
 				{
-					const auto DayAfterNewYearsDay = named_holiday{ January / 2d };
+					constexpr auto DayAfterNewYearsDay = named_holiday{ January / 2d };
 
 					const auto rules_45 = annual_holiday_storage{
 						&NewYearsDay, // section 44(1)(c), moved under section 45 (from 6 August 2028: section 52(1)(a), section 59)
@@ -623,8 +623,8 @@ namespace gregorian
 					};
 					cal1.substitute(Following);
 
-					const auto WaitangiDay = named_holiday{ February / 6d }; // Waitangi Day Act 1976
-					const auto AnzacDay = named_holiday{ April / 25d }; // ANZAC Day Act 1966
+					constexpr auto WaitangiDay = named_holiday{ February / 6d }; // Waitangi Day Act 1976
+					constexpr auto AnzacDay = named_holiday{ April / 25d }; // ANZAC Day Act 1966
 
 					const auto rules_45A = annual_holiday_storage{
 						&WaitangiDay, // section 44(1)(e), moved under section 45A (section 52(1)(c), section 60)
@@ -641,8 +641,8 @@ namespace gregorian
 					if (with_45A)
 						cal2.substitute(Following);
 
-					const auto KingsBirthday = weekday_indexed_holiday{ June / Monday[1] }; // "observed on the first Monday in June"
-					const auto LabourDay = weekday_indexed_holiday{ October / Monday[4] }; // "the fourth Monday in October"
+					constexpr auto KingsBirthday = weekday_indexed_holiday{ June / Monday[1] }; // "observed on the first Monday in June"
+					constexpr auto LabourDay = weekday_indexed_holiday{ October / Monday[4] }; // "the fourth Monday in October"
 
 					auto rules_not_moved = annual_holiday_storage{
 						&GoodFriday, // section 44(1)(f) (from 6 August 2028: section 52(1)(d))
@@ -720,13 +720,13 @@ namespace gregorian
 			// (some provinces have exceptions - not covered here);
 			// the nearest Monday is never more than 3 days away (and there is never a tie), so it is the first Monday on or after 3 days before the actual day
 
-			const auto _WellingtonActualDay = named_holiday{ January / 22d };
-			const auto _WellingtonFrom = offset_holiday{ &_WellingtonActualDay, days{ -3 } };
-			const auto _WellingtonAnniversaryDay = weekday_on_or_after_holiday{ &_WellingtonFrom, Monday }; // "observed on the Monday nearest to the actual day"
+			constexpr auto _WellingtonActualDay = named_holiday{ January / 22d };
+			constexpr auto _WellingtonFrom = offset_holiday{ &_WellingtonActualDay, days{ -3 } };
+			constexpr auto _WellingtonAnniversaryDay = weekday_on_or_after_holiday{ &_WellingtonFrom, Monday }; // "observed on the Monday nearest to the actual day"
 
-			const auto _AucklandActualDay = named_holiday{ January / 29d };
-			const auto _AucklandFrom = offset_holiday{ &_AucklandActualDay, days{ -3 } };
-			const auto _AucklandAnniversaryDay = weekday_on_or_after_holiday{ &_AucklandFrom, Monday }; // "observed on the Monday nearest to the actual day"
+			constexpr auto _AucklandActualDay = named_holiday{ January / 29d };
+			constexpr auto _AucklandFrom = offset_holiday{ &_AucklandActualDay, days{ -3 } };
+			constexpr auto _AucklandAnniversaryDay = weekday_on_or_after_holiday{ &_AucklandFrom, Monday }; // "observed on the Monday nearest to the actual day"
 
 
 			// Wellington - national public holidays (as Pacific/New_Zealand above) and Wellington Anniversary Day

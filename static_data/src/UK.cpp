@@ -591,9 +591,9 @@ namespace gregorian
 				// (a new rule would make a new generated schedule, with the number of its announcement)
 				static auto _make_generated_schedule_0(const years_period& period) -> schedule
 				{
-					const auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
-					const auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
-					const auto SummerBankHoliday = weekday_last_holiday{ August / Monday[last] };
+					constexpr auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
+					constexpr auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
+					constexpr auto SummerBankHoliday = weekday_last_holiday{ August / Monday[last] };
 
 					const auto rules = annual_holiday_storage{
 						&NewYearsDay,
@@ -1075,11 +1075,11 @@ namespace gregorian
 				// (a new rule would make a new generated schedule, with the number of its announcement)
 				static auto _make_generated_schedule_0() -> schedule
 				{
-					const auto SecondJanuary = offset_holiday{ &NewYearsDay, days{ 1 } };
-					const auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
-					const auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
-					const auto SummerBankHoliday = weekday_indexed_holiday{ August / Monday[1] };
-					const auto StAndrewsDay = named_holiday{ November / 30d };
+					constexpr auto SecondJanuary = offset_holiday{ &NewYearsDay, days{ 1 } };
+					constexpr auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
+					constexpr auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
+					constexpr auto SummerBankHoliday = weekday_indexed_holiday{ August / Monday[1] };
+					constexpr auto StAndrewsDay = named_holiday{ November / 30d };
 
 					const auto rules = annual_holiday_storage{
 						&NewYearsDay,
@@ -1531,11 +1531,11 @@ namespace gregorian
 				// (a new rule would make a new generated schedule, with the number of its announcement)
 				static auto _make_generated_schedule_0() -> schedule
 				{
-					const auto StPatricsDay = named_holiday{ March / 17d };
-					const auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
-					const auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
-					const auto OrangemensDay = named_holiday{ July / 12d };
-					const auto SummerBankHoliday = weekday_last_holiday{ August / Monday[last] };
+					constexpr auto StPatricsDay = named_holiday{ March / 17d };
+					constexpr auto EarlyMayBankHoliday = weekday_indexed_holiday{ May / Monday[1] };
+					constexpr auto SpringBankHoliday = weekday_last_holiday{ May / Monday[last] };
+					constexpr auto OrangemensDay = named_holiday{ July / 12d };
+					constexpr auto SummerBankHoliday = weekday_last_holiday{ August / Monday[last] };
 
 					const auto rules = annual_holiday_storage{
 						&NewYearsDay,

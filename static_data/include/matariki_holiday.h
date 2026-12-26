@@ -49,7 +49,7 @@ namespace gregorian
 		// (Tangaroa is always in June or July, when New Zealand is on NZST, UTC+12 - so no time zone database is needed;
 		// the last quarter is in TD rather than UT, but delta T (1 to 3 minutes) does not change any June or July date from 2001 to 2100,
 		// as no last quarter in those months is that close to midnight in New Zealand)
-		inline auto _tangaroa_start(const std::chrono::sys_seconds& last_quarter) noexcept -> std::chrono::sys_days
+		inline constexpr auto _tangaroa_start(const std::chrono::sys_seconds& last_quarter) noexcept -> std::chrono::sys_days
 		{
 			return std::chrono::floor<std::chrono::days>(last_quarter + std::chrono::hours{ 12 });
 		}
@@ -58,7 +58,7 @@ namespace gregorian
 		// the Friday closest to a Tangaroa lunar period of 4 days starting on the given day
 		// (if the period is from Sunday to Wednesday, the Fridays before and after are equally close - the earlier one is taken,
 		// as it is in 4 of the 6 such years in Schedule 1)
-		inline auto _closest_friday(const std::chrono::sys_days& tangaroa_start) noexcept -> std::chrono::sys_days
+		inline constexpr auto _closest_friday(const std::chrono::sys_days& tangaroa_start) noexcept -> std::chrono::sys_days
 		{
 			const auto days_to_friday = (std::chrono::Friday - std::chrono::weekday{ tangaroa_start }).count(); // 0 to 6
 			return days_to_friday <= 4 ?
@@ -68,7 +68,7 @@ namespace gregorian
 
 
 		// our best guess at the Committee's method (it does not reproduce all the dates in Schedule 1 yet)
-		inline auto _matariki(const std::chrono::year& y) noexcept -> std::chrono::year_month_day
+		inline constexpr auto _matariki(const std::chrono::year& y) noexcept -> std::chrono::year_month_day
 		{
 			// Pipiri: the first last quarter whose date in New Zealand is on or after 19 June
 			// (the earliest start of a Tangaroa lunar period in Schedule 1, in 2025 and 2044)
@@ -87,12 +87,12 @@ namespace gregorian
 
 		private:
 
-			/*constexpr*/ auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+			constexpr auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
 
 		};
 
 
-		inline /*constexpr*/ auto matariki_holiday::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+		inline constexpr auto matariki_holiday::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 		{
 			using namespace std::chrono;
 

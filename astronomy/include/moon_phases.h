@@ -55,45 +55,45 @@ namespace gregorian
 
 			// (49.2) approximate k for a year with decimals - an integer k gives a new moon,
 			// an integer + 0.25 a first quarter, an integer + 0.5 a full moon and an integer + 0.75 a last quarter
-			inline auto k_approximate(const double year) noexcept -> double
+			inline constexpr auto k_approximate(const double year) noexcept -> double
 			{
 				return (year - 2'000.0) * 12.3685;
 			}
 
 			// the nearest new moon to an approximate k (an integer)
-			inline auto k_new_moon(const double k_approximate) noexcept -> double
+			inline constexpr auto k_new_moon(const double k_approximate) noexcept -> double
 			{
 				return std::round(k_approximate);
 			}
 
 			// the nearest first quarter to an approximate k (an integer + 0.25)
-			inline auto k_first_quarter(const double k_approximate) noexcept -> double
+			inline constexpr auto k_first_quarter(const double k_approximate) noexcept -> double
 			{
 				return std::round(k_approximate - 0.25) + 0.25;
 			}
 
 			// the nearest full moon to an approximate k (an integer + 0.5)
-			inline auto k_full_moon(const double k_approximate) noexcept -> double
+			inline constexpr auto k_full_moon(const double k_approximate) noexcept -> double
 			{
 				return std::round(k_approximate - 0.5) + 0.5;
 			}
 
 			// the nearest last quarter to an approximate k (an integer + 0.75, as "any other value for k will give meaningless results")
-			inline auto k_last_quarter(const double k_approximate) noexcept -> double
+			inline constexpr auto k_last_quarter(const double k_approximate) noexcept -> double
 			{
 				return std::round(k_approximate - 0.75) + 0.75;
 			}
 
 
 			// (49.3) time in Julian centuries since the epoch 2000.0
-			inline auto T(const double k) noexcept -> double
+			inline constexpr auto T(const double k) noexcept -> double
 			{
 				return k / 1'236.85;
 			}
 
 
 			// (49.1) the mean phase
-			inline auto JDE0(const double k, const double T) noexcept -> double
+			inline constexpr auto JDE0(const double k, const double T) noexcept -> double
 			{
 				return
 					2'451'550.09766 +
@@ -105,14 +105,14 @@ namespace gregorian
 
 
 			// (47.6) for the eccentricity of the Earth's orbit around the Sun
-			inline auto E(const double T) noexcept -> double
+			inline constexpr auto E(const double T) noexcept -> double
 			{
 				return 1.0 - 0.002516 * T - 0.0000074 * T * T;
 			}
 
 
 			// (49.4) Sun's mean anomaly, in degrees
-			inline auto M(const double k, const double T) noexcept -> double
+			inline constexpr auto M(const double k, const double T) noexcept -> double
 			{
 				return _angles::reduce_degrees(
 					2.5534 +
@@ -123,7 +123,7 @@ namespace gregorian
 			}
 
 			// (49.5) Moon's mean anomaly, in degrees
-			inline auto M_prime(const double k, const double T) noexcept -> double
+			inline constexpr auto M_prime(const double k, const double T) noexcept -> double
 			{
 				return _angles::reduce_degrees(
 					201.5643 +
@@ -135,7 +135,7 @@ namespace gregorian
 			}
 
 			// (49.6) Moon's argument of latitude, in degrees
-			inline auto F(const double k, const double T) noexcept -> double
+			inline constexpr auto F(const double k, const double T) noexcept -> double
 			{
 				return _angles::reduce_degrees(
 					160.7108 +
@@ -147,7 +147,7 @@ namespace gregorian
 			}
 
 			// (49.7) longitude of the ascending node of the lunar orbit, in degrees
-			inline auto Omega(const double k, const double T) noexcept -> double
+			inline constexpr auto Omega(const double k, const double T) noexcept -> double
 			{
 				return _angles::reduce_degrees(
 					124.7746 -
@@ -160,7 +160,7 @@ namespace gregorian
 
 			// the periodic terms for the new moon
 			// (each term is coefficient * E^power * sin(a * M' + b * M + c * F + d * Omega))
-			inline auto new_moon_periodic_terms(const double E, const double M, const double M_prime, const double F, const double Omega) noexcept -> double
+			inline constexpr auto new_moon_periodic_terms(const double E, const double M, const double M_prime, const double F, const double Omega) noexcept -> double
 			{
 				struct term final
 				{
@@ -213,7 +213,7 @@ namespace gregorian
 
 			// the periodic terms for the full moon (the same as for the new moon apart from the first 7 coefficients)
 			// (each term is coefficient * E^power * sin(a * M' + b * M + c * F + d * Omega))
-			inline auto full_moon_periodic_terms(const double E, const double M, const double M_prime, const double F, const double Omega) noexcept -> double
+			inline constexpr auto full_moon_periodic_terms(const double E, const double M, const double M_prime, const double F, const double Omega) noexcept -> double
 			{
 				struct term final
 				{
@@ -266,7 +266,7 @@ namespace gregorian
 
 			// the periodic terms for the first and last quarters
 			// (each term is coefficient * E^power * sin(a * M' + b * M + c * F + d * Omega))
-			inline auto quarter_periodic_terms(const double E, const double M, const double M_prime, const double F, const double Omega) noexcept -> double
+			inline constexpr auto quarter_periodic_terms(const double E, const double M, const double M_prime, const double F, const double Omega) noexcept -> double
 			{
 				struct term final
 				{
@@ -318,7 +318,7 @@ namespace gregorian
 
 
 			// the additional correction for the quarters (+W for the first quarter, -W for the last quarter)
-			inline auto W(const double E, const double M, const double M_prime, const double F) noexcept -> double
+			inline constexpr auto W(const double E, const double M, const double M_prime, const double F) noexcept -> double
 			{
 				return
 					0.00306 -
@@ -331,7 +331,7 @@ namespace gregorian
 
 
 			// the additional corrections for all phases (from the planetary arguments A1 to A14)
-			inline auto additional_corrections(const double k, const double T) noexcept -> double
+			inline constexpr auto additional_corrections(const double k, const double T) noexcept -> double
 			{
 				const auto A = {
 					299.77 + 0.107408 * k - 0.009173 * T * T, // A1
@@ -376,7 +376,7 @@ namespace gregorian
 
 
 			// the JDE (in TD) of the new moon for k (an integer)
-			inline auto new_moon_JDE(const double k) noexcept -> double
+			inline constexpr auto new_moon_JDE(const double k) noexcept -> double
 			{
 				const auto T = _moon_phases::T(k);
 				const auto E = _moon_phases::E(T);
@@ -393,7 +393,7 @@ namespace gregorian
 
 
 			// the JDE (in TD) of the first quarter for k (an integer + 0.25)
-			inline auto first_quarter_JDE(const double k) noexcept -> double
+			inline constexpr auto first_quarter_JDE(const double k) noexcept -> double
 			{
 				const auto T = _moon_phases::T(k);
 				const auto E = _moon_phases::E(T);
@@ -411,7 +411,7 @@ namespace gregorian
 
 
 			// the JDE (in TD) of the full moon for k (an integer + 0.5)
-			inline auto full_moon_JDE(const double k) noexcept -> double
+			inline constexpr auto full_moon_JDE(const double k) noexcept -> double
 			{
 				const auto T = _moon_phases::T(k);
 				const auto E = _moon_phases::E(T);
@@ -428,7 +428,7 @@ namespace gregorian
 
 
 			// the JDE (in TD) of the last quarter for k (an integer + 0.75)
-			inline auto last_quarter_JDE(const double k) noexcept -> double
+			inline constexpr auto last_quarter_JDE(const double k) noexcept -> double
 			{
 				const auto T = _moon_phases::T(k);
 				const auto E = _moon_phases::E(T);
@@ -446,7 +446,7 @@ namespace gregorian
 
 
 			// (49.2) needs the year with decimals, so take it from the day
-			inline auto year_with_decimals(const std::chrono::sys_days& d) noexcept -> double
+			inline constexpr auto year_with_decimals(const std::chrono::sys_days& d) noexcept -> double
 			{
 				const auto ymd = std::chrono::year_month_day{ d };
 				const auto year_start = std::chrono::sys_days{ ymd.year() / std::chrono::January / 1 };
@@ -461,7 +461,7 @@ namespace gregorian
 
 
 		// the instant (in TD) of the new moon nearest to the given day
-		inline auto new_moon(const std::chrono::sys_days& d) noexcept -> std::chrono::sys_seconds
+		inline constexpr auto new_moon(const std::chrono::sys_days& d) noexcept -> std::chrono::sys_seconds
 		{
 			const auto k = _moon_phases::k_new_moon(_moon_phases::k_approximate(_moon_phases::year_with_decimals(d)));
 
@@ -469,7 +469,7 @@ namespace gregorian
 		}
 
 		// the instant (in TD) of the first quarter moon nearest to the given day
-		inline auto first_quarter_moon(const std::chrono::sys_days& d) noexcept -> std::chrono::sys_seconds
+		inline constexpr auto first_quarter_moon(const std::chrono::sys_days& d) noexcept -> std::chrono::sys_seconds
 		{
 			const auto k = _moon_phases::k_first_quarter(_moon_phases::k_approximate(_moon_phases::year_with_decimals(d)));
 
@@ -477,7 +477,7 @@ namespace gregorian
 		}
 
 		// the instant (in TD) of the full moon nearest to the given day
-		inline auto full_moon(const std::chrono::sys_days& d) noexcept -> std::chrono::sys_seconds
+		inline constexpr auto full_moon(const std::chrono::sys_days& d) noexcept -> std::chrono::sys_seconds
 		{
 			const auto k = _moon_phases::k_full_moon(_moon_phases::k_approximate(_moon_phases::year_with_decimals(d)));
 
@@ -485,7 +485,7 @@ namespace gregorian
 		}
 
 		// the instant (in TD) of the last quarter moon nearest to the given day
-		inline auto last_quarter_moon(const std::chrono::sys_days& d) noexcept -> std::chrono::sys_seconds
+		inline constexpr auto last_quarter_moon(const std::chrono::sys_days& d) noexcept -> std::chrono::sys_seconds
 		{
 			const auto k = _moon_phases::k_last_quarter(_moon_phases::k_approximate(_moon_phases::year_with_decimals(d)));
 

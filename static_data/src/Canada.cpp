@@ -63,15 +63,15 @@ namespace gregorian
 			// Victoria Day - the Holidays Act, section 4 (https://laws-lois.justice.gc.ca/eng/acts/H-5/FullText.html): "The first Monday immediately preceding May 25",
 			// so when May 25 is a Monday the holiday is May 18 (e.g. 2020 and 2026 - also the CORRA publication days and the Bank of Canada holiday schedule),
 			// not May 25 (as GitHub Copilot's first version of the earlier _victoria_day_holiday class had it); so the last Monday on or before May 24
-			const auto _May24 = named_holiday{ May / 24d };
-			const auto _VictoriaDay = weekday_on_or_before_holiday{ &_May24, Monday };
+			constexpr auto _May24 = named_holiday{ May / 24d };
+			constexpr auto _VictoriaDay = weekday_on_or_before_holiday{ &_May24, Monday };
 
 			// from Wikipedia
-			const auto _CanadaDay = named_holiday{ July / 1d }; // celebrates the anniversary of Canadian Confederation which occurred on July 1, 1867
-			const auto _LabourDay = weekday_indexed_holiday{ September / Monday[1] }; // occurs on the first Monday in September
-			const auto _NDTR = named_holiday{ September / 30d }; // National Day for Truth and Reconciliation // day of memorial to recognize the atrocities and multi-generational effects of the Canadian Indian residential school system
-			const auto _ThanksgivingDay = weekday_indexed_holiday{ October / Monday[2] }; // held on the second Monday in October
-			const auto _RemembranceDay = named_holiday{ November / 11d }; // is observed on 11 November to recall the end of First World War hostilities
+			constexpr auto _CanadaDay = named_holiday{ July / 1d }; // celebrates the anniversary of Canadian Confederation which occurred on July 1, 1867
+			constexpr auto _LabourDay = weekday_indexed_holiday{ September / Monday[1] }; // occurs on the first Monday in September
+			constexpr auto _NDTR = named_holiday{ September / 30d }; // National Day for Truth and Reconciliation // day of memorial to recognize the atrocities and multi-generational effects of the Canadian Indian residential school system
+			constexpr auto _ThanksgivingDay = weekday_indexed_holiday{ October / Monday[2] }; // held on the second Monday in October
+			constexpr auto _RemembranceDay = named_holiday{ November / 11d }; // is observed on 11 November to recall the end of First World War hostilities
 
 
 
@@ -194,7 +194,7 @@ namespace gregorian
 				// to be added later (as separate calendars): the public holidays of the Employment Standards Act, 2000 (no Easter Monday, no Remembrance Day),
 				// and the holidays of the Retail Business Holidays Act (shops)
 
-				const auto _FamilyDay = weekday_indexed_holiday{ February / Monday[3] };
+				constexpr auto _FamilyDay = weekday_indexed_holiday{ February / Monday[3] };
 
 				static auto _make_generated_schedule(util::years_period period) -> schedule
 				{
@@ -271,7 +271,7 @@ namespace gregorian
 				// to be added later (as separate calendars): the statutory holidays of the Act respecting labour standards and the National Holiday Act (employees),
 				// e.g. National Patriots' Day (the Monday preceding May 25, the same day as Victoria Day), 25 June when 24 June is a Sunday, and Good Friday or Easter Monday at the employer's option
 
-				const auto _NationalHoliday = named_holiday{ June / 24d }; // la fête nationale (St. John the Baptist Day)
+				constexpr auto _NationalHoliday = named_holiday{ June / 24d }; // la fête nationale (St. John the Baptist Day)
 
 				static auto _make_generated_schedule(util::years_period period) -> schedule
 				{

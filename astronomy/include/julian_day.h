@@ -41,7 +41,7 @@ namespace gregorian
 
 			// a JDE as a point in time (the Julian Day of 1970-01-01 00:00, the epoch of sys_days, is 2440587.5)
 			// (in the proleptic Gregorian calendar, as std::chrono - not in the Julian calendar before 15 October 1582, as the date in Meeus's chapter 7 is)
-			inline auto to_sys_seconds(const double JDE) noexcept -> std::chrono::sys_seconds
+			inline constexpr auto to_sys_seconds(const double JDE) noexcept -> std::chrono::sys_seconds
 			{
 				const auto s = std::llround((JDE - 2'440'587.5) * 86'400.0);
 				return std::chrono::sys_seconds{ std::chrono::seconds{ s } };

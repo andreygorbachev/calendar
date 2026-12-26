@@ -54,20 +54,20 @@ namespace gregorian
 		namespace Japan
 		{
 
-			const auto _ComingOfAgeDay = weekday_indexed_holiday{ January / Monday[2] };
-			const auto _NationalFoundationDay = named_holiday{ February / 11d };
-			const auto _EmperorNaruhitoBirthday = named_holiday{ February / 23d };
-			const auto _ShowaDay = named_holiday{ April / 29d }; // established in 2007
-			const auto _ConstitutionDay = named_holiday{ May / 3d };
-			const auto _GreeneryDay = named_holiday{ May / 4d }; // In 2007, Greenery Day was moved to May 4, and April 29 took the name "Shōwa Day"
-			const auto _ChildrensDay = named_holiday{ May / 5d };
-			const auto _MarineDay = weekday_indexed_holiday{ July / Monday[3] }; // established in 1995 (first observed in 1996) 
-			const auto _MountainDay = named_holiday{ August / 11d }; // established in 2014 (and first observed in 2016)
-			const auto _RespectForTheAgedDay = weekday_indexed_holiday{ September / Monday[3] };
-			const auto _SportsDay = weekday_indexed_holiday{ October / Monday[2] }; // formerly Health and Sports Day
-			const auto _CultureDay = named_holiday{ November / 3d };
-			const auto _LaborThanksgivingDay = named_holiday{ November / 23d };
-			const auto _EmperorAkihitoBirthday = named_holiday{ December / 23d };
+			constexpr auto _ComingOfAgeDay = weekday_indexed_holiday{ January / Monday[2] };
+			constexpr auto _NationalFoundationDay = named_holiday{ February / 11d };
+			constexpr auto _EmperorNaruhitoBirthday = named_holiday{ February / 23d };
+			constexpr auto _ShowaDay = named_holiday{ April / 29d }; // established in 2007
+			constexpr auto _ConstitutionDay = named_holiday{ May / 3d };
+			constexpr auto _GreeneryDay = named_holiday{ May / 4d }; // In 2007, Greenery Day was moved to May 4, and April 29 took the name "Shōwa Day"
+			constexpr auto _ChildrensDay = named_holiday{ May / 5d };
+			constexpr auto _MarineDay = weekday_indexed_holiday{ July / Monday[3] }; // established in 1995 (first observed in 1996) 
+			constexpr auto _MountainDay = named_holiday{ August / 11d }; // established in 2014 (and first observed in 2016)
+			constexpr auto _RespectForTheAgedDay = weekday_indexed_holiday{ September / Monday[3] };
+			constexpr auto _SportsDay = weekday_indexed_holiday{ October / Monday[2] }; // formerly Health and Sports Day
+			constexpr auto _CultureDay = named_holiday{ November / 3d };
+			constexpr auto _LaborThanksgivingDay = named_holiday{ November / 23d };
+			constexpr auto _EmperorAkihitoBirthday = named_holiday{ December / 23d };
 
 			// Vernal Equinox Day and Autumnal Equinox Day: "the day of the vernal equinox" (春分日) and "the day of the autumnal equinox" (秋分日) in Article 2,
 			// that is the date of the equinox in Japan - Japan Standard Time, UTC+9 (with no daylight saving time since 1952, so no time zone database is needed;
@@ -76,8 +76,8 @@ namespace gregorian
 			// the law gives no dates for them: the National Astronomical Observatory of Japan calculates them and announces them in the Official Gazette
 			// in February of the year before (in its Rekiyoko, https://eco.mtk.nao.ac.jp/koyomi/yoko/), so the generated dates are our best guess
 			// (they match all 146 official dates from 1955 to 2027 in the Cabinet Office list, and the Python holidays package from 2028 to 2099)
-			const auto _VernalEquinoxDay = vernal_equinox{ std::chrono::hours{ 9 } };
-			const auto _AutumnalEquinoxDay = autumnal_equinox{ std::chrono::hours{ 9 } };
+			constexpr auto _VernalEquinoxDay = vernal_equinox{ std::chrono::hours{ 9 } };
+			constexpr auto _AutumnalEquinoxDay = autumnal_equinox{ std::chrono::hours{ 9 } };
 
 
 

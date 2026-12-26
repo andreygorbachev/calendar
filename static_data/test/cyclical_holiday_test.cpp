@@ -39,47 +39,47 @@ namespace gregorian
 
 		TEST(cyclical_holiday, make_holiday1)
 		{
-			const auto _InaugurationDay = cyclical_holiday{
+			constexpr auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ January / 20d },
 				1965y,
 				years{ 4 }
 			};
 
-			EXPECT_EQ(2025y / January / 20d, _InaugurationDay.make_holiday(2025y));
-			EXPECT_FALSE(_InaugurationDay.make_holiday(2026y).ok());
-			EXPECT_FALSE(_InaugurationDay.make_holiday(2027y).ok());
-			EXPECT_FALSE(_InaugurationDay.make_holiday(2028y).ok());
-			EXPECT_EQ(2029y / January / 20d, _InaugurationDay.make_holiday(2029y));
+			static_assert(2025y / January / 20d == _InaugurationDay.make_holiday(2025y));
+			static_assert(!_InaugurationDay.make_holiday(2026y).ok());
+			static_assert(!_InaugurationDay.make_holiday(2027y).ok());
+			static_assert(!_InaugurationDay.make_holiday(2028y).ok());
+			static_assert(2029y / January / 20d == _InaugurationDay.make_holiday(2029y));
 		}
 
 		TEST(cyclical_holiday, make_holiday2)
 		{
-			const auto _InaugurationDay = cyclical_holiday{
+			constexpr auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ January / 20d },
 				1965y,
 				years{ 4 }
 			};
 
-			EXPECT_EQ(2025y / January / 20d, _InaugurationDay.make_holiday(2025y));
-			EXPECT_FALSE(_InaugurationDay.make_holiday(2024y).ok());
-			EXPECT_FALSE(_InaugurationDay.make_holiday(2023y).ok());
-			EXPECT_FALSE(_InaugurationDay.make_holiday(2022y).ok());
-			EXPECT_EQ(2021y / January / 20d, _InaugurationDay.make_holiday(2021y));
+			static_assert(2025y / January / 20d == _InaugurationDay.make_holiday(2025y));
+			static_assert(!_InaugurationDay.make_holiday(2024y).ok());
+			static_assert(!_InaugurationDay.make_holiday(2023y).ok());
+			static_assert(!_InaugurationDay.make_holiday(2022y).ok());
+			static_assert(2021y / January / 20d == _InaugurationDay.make_holiday(2021y));
 		}
 
 		TEST(cyclical_holiday, make_holiday3)
 		{
-			const auto _InaugurationDay = cyclical_holiday{
+			constexpr auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ January / 20d },
 				1965y,
 				years{ 4 }
 			};
 
-			EXPECT_EQ(1961y / January / 20d, _InaugurationDay.make_holiday(1961y)); // year before start does not make sense, but it works
-			EXPECT_FALSE(_InaugurationDay.make_holiday(1962y).ok());
-			EXPECT_FALSE(_InaugurationDay.make_holiday(1963y).ok());
-			EXPECT_FALSE(_InaugurationDay.make_holiday(1964y).ok());
-			EXPECT_EQ(1965y / January / 20d, _InaugurationDay.make_holiday(1965y));
+			static_assert(1961y / January / 20d == _InaugurationDay.make_holiday(1961y)); // year before start does not make sense, but it works
+			static_assert(!_InaugurationDay.make_holiday(1962y).ok());
+			static_assert(!_InaugurationDay.make_holiday(1963y).ok());
+			static_assert(!_InaugurationDay.make_holiday(1964y).ok());
+			static_assert(1965y / January / 20d == _InaugurationDay.make_holiday(1965y));
 		}
 
 	}

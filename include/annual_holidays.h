@@ -182,7 +182,7 @@ namespace gregorian
 
 	private:
 
-		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+		constexpr auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
 
 	private:
 
@@ -201,7 +201,7 @@ namespace gregorian
 
 	private:
 
-		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+		constexpr auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
 
 	private:
 
@@ -220,7 +220,7 @@ namespace gregorian
 
 	private:
 
-		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+		constexpr auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
 
 	private:
 
@@ -239,7 +239,7 @@ namespace gregorian
 
 	private:
 
-		auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
+		constexpr auto _make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day final;
 
 	private:
 
@@ -372,7 +372,7 @@ namespace gregorian
 	{
 	}
 
-	inline auto vernal_equinox::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	inline constexpr auto vernal_equinox::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
 		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::march_equinox(y) + _utc_offset) }; // the date of the instant in TD, at the UTC offset
 	}
@@ -383,7 +383,7 @@ namespace gregorian
 	{
 	}
 
-	inline auto summer_solstice::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	inline constexpr auto summer_solstice::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
 		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::june_solstice(y) + _utc_offset) }; // the date of the instant in TD, at the UTC offset
 	}
@@ -394,7 +394,7 @@ namespace gregorian
 	{
 	}
 
-	inline auto autumnal_equinox::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	inline constexpr auto autumnal_equinox::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
 		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::september_equinox(y) + _utc_offset) }; // the date of the instant in TD, at the UTC offset
 	}
@@ -405,7 +405,7 @@ namespace gregorian
 	{
 	}
 
-	inline auto winter_solstice::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
+	inline constexpr auto winter_solstice::_make_holiday(const std::chrono::year& y) const noexcept -> std::chrono::year_month_day
 	{
 		return std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(astronomy::december_solstice(y) + _utc_offset) }; // the date of the instant in TD, at the UTC offset
 	}
@@ -437,9 +437,9 @@ namespace gregorian
 	inline constexpr auto ChristmasEve = offset_holiday{ &ChristmasDay, std::chrono::days{ -1 } };
 	inline constexpr auto BoxingDay = offset_holiday{ &ChristmasDay, std::chrono::days{ 1 } };
 
-	inline const auto MarchEquinox = vernal_equinox{}; // should be constexpr
-	inline const auto JuneSolstice = summer_solstice{};
-	inline const auto SeptemberEquinox = autumnal_equinox{};
-	inline const auto DecemberSolstice = winter_solstice{};
+	inline constexpr auto MarchEquinox = vernal_equinox{};
+	inline constexpr auto JuneSolstice = summer_solstice{};
+	inline constexpr auto SeptemberEquinox = autumnal_equinox{};
+	inline constexpr auto DecemberSolstice = winter_solstice{};
 
 }

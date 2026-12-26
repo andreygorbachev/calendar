@@ -69,13 +69,13 @@ namespace gregorian
 			// * Good Friday and Easter Sunday are determined by the ecclesiastical moon, falling between late March and late April.
 			// ** In terms of the Public Holidays Act, when a holiday falls on a Sunday, the following Monday is observed.
 
-			const auto _HumanRightsDay = named_holiday{ March / 21d };
-			const auto _FreedomDay = named_holiday{ April / 27d };
-			const auto _WorkersDay = named_holiday{ May / 1d };
-			const auto _YouthDay = named_holiday{ June / 16d };
-			const auto _NationalWomensDay = named_holiday{ August / 9d };
-			const auto _HeritageDay = named_holiday{ September / 24d };
-			const auto _DayOfReconciliation = named_holiday{ December / 16d };
+			constexpr auto _HumanRightsDay = named_holiday{ March / 21d };
+			constexpr auto _FreedomDay = named_holiday{ April / 27d };
+			constexpr auto _WorkersDay = named_holiday{ May / 1d };
+			constexpr auto _YouthDay = named_holiday{ June / 16d };
+			constexpr auto _NationalWomensDay = named_holiday{ August / 9d };
+			constexpr auto _HeritageDay = named_holiday{ September / 24d };
+			constexpr auto _DayOfReconciliation = named_holiday{ December / 16d };
 
 			// the announcements (numbered in their order, 0 is before any of them, see static_data.h),
 			// all are one-off holidays declared by the President under section 2A of the Public Holidays Act:

@@ -64,8 +64,8 @@ namespace gregorian
 				// - paragraph 2 also names the high holidays (hohe Feiertage), with more restrictions: the ones which are not in the list above are always on a Sunday
 				//   (Ostersonntag, Pfingstsonntag and Eidgenössischer Bettag), so they are not here
 
-				const auto _LabourDay = named_holiday{ May / 1d }; // 1. Mai
-				const auto _SwissNationalDay = named_holiday{ August / 1d }; // 1. August
+				constexpr auto _LabourDay = named_holiday{ May / 1d }; // 1. Mai
+				constexpr auto _SwissNationalDay = named_holiday{ August / 1d }; // 1. August
 
 				static auto _make_generated_schedule(util::years_period period) -> schedule
 				{
