@@ -5,7 +5,7 @@ This is a library of ready-made calendars for real places (countries, states and
 All a user of the library needs is [static_data.h](include/static_data.h):
 
 - `locate_calendar` finds a calendar by its name, as it was known on a given date
-- `Epoch` is the period we want every calendar to cover (from 1 January 2012 until 31 December 2112); some start earlier, and 2 do not go back that far yet (see below)
+- `Epoch` is the period which every calendar should cover (from 1 January 2012 until 31 December 2112)
 
 ## Example
 
@@ -77,32 +77,23 @@ after.is_business_day(2022y / September / 19d); // false
 
 If there is no calendar with such a name, or no version as early as the "as of" date, an exception is thrown.
 
+## Epoch
+
+All calendars should cover at least the Epoch (or start later, if they did not exist yet when the Epoch started). They are allowed to go back further in time.
+
+Future versions of the library might move the Epoch to the 21st century (from 1 January 2001 until 31 December 2100), which is more natural.
+
 ## Calendars
 
 The calendars follow the law of the place. The names look like the ones in the [tz database](https://www.iana.org/time-zones), but not all of them are time zones.
 
-| Name | Public holidays of |
+| Name | Bank holidays in |
 | --- | --- |
 | `Europe/London` | England |
 | `Europe/Cardiff` | Wales |
 | `Europe/Edinburgh` | Scotland |
 | `Europe/Belfast` | Northern Ireland |
-| `Europe/Zurich` | canton of Zurich |
-| `Europe/Warsaw` | Poland (from 2021) |
-| `Europe/Stockholm` | Sweden |
-| `Europe/Oslo` | Norway |
-| `America/USA` | USA (federal) |
-| `America/Washington` | USA (federal), with Inauguration Day |
-| `America/New_York` | New York State |
-| `America/Canada` | Canada (federal) |
-| `America/Toronto` | Ontario |
-| `America/Montreal` | Quebec |
-| `Asia/Tokyo` | Japan |
-| `Africa/Johannesburg` | South Africa (from 2022) |
-| `Australia/Sydney` | New South Wales |
-| `Australia/Melbourne` | Victoria |
-| `Pacific/New_Zealand` | New Zealand (national) |
-| `Pacific/Wellington` | New Zealand, with Wellington Anniversary Day |
-| `Pacific/Auckland` | New Zealand, with Auckland Anniversary Day |
+
+Calendars for other places will be added.
 
 The sources of the dates and rules are in the comments of the [.cpp files](src). The conventions (what a calendar includes, naming, versions) are in the comments of [static_data.h](include/static_data.h).
