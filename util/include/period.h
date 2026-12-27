@@ -93,49 +93,12 @@ namespace gregorian
 		// maybe period<std::chrono::sys_days> should not be used directly, but only through days_period?
 
 
-		[[nodiscard]] constexpr auto operator+(const days_period& p1, const days_period& p2) -> days_period
-		{
-			if (std::chrono::sys_days{ p2.get_from() } - std::chrono::sys_days{ p1.get_until() } != std::chrono::days{ 1 })
-				throw std::out_of_range{ "From and until are not consistent" };
+		[[nodiscard]] constexpr auto operator+(const days_period& p1, const days_period& p2) -> days_period;
+		[[nodiscard]] constexpr auto operator+(const months_period& p1, const months_period& p2) -> months_period;
+		[[nodiscard]] constexpr auto operator+(const years_period& p1, const years_period& p2) -> years_period;
 
-			return days_period{ p1.get_from(), p2.get_until() };
-		}
-
-		[[nodiscard]] constexpr auto operator+(const months_period& p1, const months_period& p2) -> months_period
-		{
-			if (p2.get_from() - p1.get_until() != std::chrono::months{ 1 })
-				throw std::out_of_range{ "From and until are not consistent" };
-
-			return months_period{ p1.get_from(), p2.get_until() };
-		}
-
-		[[nodiscard]] constexpr auto operator+(const years_period& p1, const years_period& p2) -> years_period
-		{
-			if (p2.get_from() - p1.get_until() != std::chrono::years{ 1 })
-				throw std::out_of_range{ "From and until are not consistent" };
-
-			return years_period{ p1.get_from(), p2.get_until() };
-		}
-
-
-		[[nodiscard]] constexpr auto operator&(const days_period& p1, const days_period& p2) -> days_period
-		{
-			if (p1.get_from() > p2.get_from())
-				return p2 & p1;
-
-			return days_period{ std::max(p1.get_from(), p2.get_from()), std::min(p1.get_until(), p2.get_until()) };
-		}
-
-		[[nodiscard]] constexpr auto operator|(const days_period& p1, const days_period& p2) -> days_period
-		{
-			if (p1.get_from() > p2.get_from())
-				return p2 | p1;
-
-			if (p1.get_until() < p2.get_from())
-				throw std::out_of_range{ "From and until are not consistent" };
-
-			return days_period{ std::min(p1.get_from(), p2.get_from()), std::max(p1.get_until(), p2.get_until()) };
-		}
+		[[nodiscard]] constexpr auto operator&(const days_period& p1, const days_period& p2) -> days_period;
+		[[nodiscard]] constexpr auto operator|(const days_period& p1, const days_period& p2) -> days_period;
 
 
 		template<period_point T>
@@ -183,6 +146,54 @@ namespace gregorian
 		constexpr auto period<T>::contains(const period& p) const noexcept -> bool
 		{
 			return _from <= p._from && p._until <= _until;
+		}
+
+
+		// the operators are declared straight after the class, but defined only here, after the member functions which they use:
+		// when they were defined before them, Clang could not evaluate them at compile time
+		// (period is a template, and get_from and get_until were not instantiated by then)
+		constexpr auto operator+(const days_period& p1, const days_period& p2) -> days_period
+		{
+			if (std::chrono::sys_days{ p2.get_from() } - std::chrono::sys_days{ p1.get_until() } != std::chrono::days{ 1 })
+				throw std::out_of_range{ "From and until are not consistent" };
+
+			return days_period{ p1.get_from(), p2.get_until() };
+		}
+
+		constexpr auto operator+(const months_period& p1, const months_period& p2) -> months_period
+		{
+			if (p2.get_from() - p1.get_until() != std::chrono::months{ 1 })
+				throw std::out_of_range{ "From and until are not consistent" };
+
+			return months_period{ p1.get_from(), p2.get_until() };
+		}
+
+		constexpr auto operator+(const years_period& p1, const years_period& p2) -> years_period
+		{
+			if (p2.get_from() - p1.get_until() != std::chrono::years{ 1 })
+				throw std::out_of_range{ "From and until are not consistent" };
+
+			return years_period{ p1.get_from(), p2.get_until() };
+		}
+
+
+		constexpr auto operator&(const days_period& p1, const days_period& p2) -> days_period
+		{
+			if (p1.get_from() > p2.get_from())
+				return p2 & p1;
+
+			return days_period{ std::max(p1.get_from(), p2.get_from()), std::min(p1.get_until(), p2.get_until()) };
+		}
+
+		constexpr auto operator|(const days_period& p1, const days_period& p2) -> days_period
+		{
+			if (p1.get_from() > p2.get_from())
+				return p2 | p1;
+
+			if (p1.get_until() < p2.get_from())
+				throw std::out_of_range{ "From and until are not consistent" };
+
+			return days_period{ std::min(p1.get_from(), p2.get_from()), std::max(p1.get_until(), p2.get_until()) };
 		}
 
 	}
