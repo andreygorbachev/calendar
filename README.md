@@ -10,6 +10,8 @@ It is expected that calendars do not change frequently (so the underlying data i
 
 We do not capture the history of new holidays been announced. Hence it is expected that the calendars are correct as of today (but might not be correct as of a day in the past).
 
+Ready-made calendars for real places (e.g. London), with the history of their holidays been announced, are in [static_data](static_data/README.md). It is a separate library, built on top of this one, and the canonical example of how to use it.
+
 We can think about holiday schedule as just a set of dates, or as a set of rules: to me the historical holidays are always better as a set of dates and future holidays are always better as a set of rules. Also the holidays for the current year at least (and maybe for the next year or two, as long as they are known with a high degree of certainty) are probably better as a set of dates (like you would see on your wall calendar).
 
 We assume that for the rule based holidays the rules are unique (as in 01-January has only one rule like NewYear). We do not check for compliance, but multiple rules for the same day might produce unexpected results during calculation of substitution days.
