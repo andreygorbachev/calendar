@@ -57,20 +57,15 @@ namespace gregorian
 			// the public holidays are national, the same in all the provinces, so there is one calendar for the whole country (Africa/Johannesburg in tzdata);
 			// section 2A of the Public Holidays Act also allows a holiday for a part of the country, but no such holiday was found - if there is one, this calendar should follow Gauteng
 
-			// NOTE: not yet compliant with what the schedule of a calendar of a place should contain (see static_data.h) - to be fixed later:
-			// under the Public Holidays Act (Act 36 of 1994) a public holiday falling on a Sunday remains a public holiday and the following Monday
-			// is an additional public holiday, but
-			// - holidays falling on a Sunday are missing everywhere (e.g. 25 December 2022, 9 August 2026) - the known parts list only the Monday,
-			//   and the generated part moves the holiday to the Monday (SundayWeekend and substitute) rather than adding the Monday
-			// - holidays falling on a Saturday are missing in 2022 to 2025 (e.g. 16 December 2023, 9 August 2025), as these years are implied from ZARONIA history
-			//   (which only has business days)
-			// - when 25 December is a Sunday, the generated part also has 27 December (as the Monday is already the Day of Goodwill), but this is not in the Act:
-			//   it was declared each time (2011, 2016 and 2022)
+			// the Public Holidays Act (Act 36 of 1994), section 2(1): "The days mentioned in Schedule 1 shall be public holidays, and whenever any public holiday
+			// falls on a Sunday, the following Monday shall be a public holiday" (https://www.gov.za/sites/default/files/gcis_document/201409/act36of1994.pdf), so:
+			// - a holiday falling on a Sunday remains a public holiday, and the Monday is one as well (https://www.gov.za/about-sa/public-holidays, retrieved on 27 December 2026,
+			//   lists both, e.g. 9 and 10 August 2026)
+			// - if that Monday is already a public holiday no other day is added: when 25 December is a Sunday the Monday is the Day of Goodwill, and 27 December
+			//   is a public holiday only if it is declared (as it was in 2011, 2016 and 2022)
+			// - a holiday falling on a Saturday is not moved, and no other day is added
 
-			// https://www.openhr.co.za/blog/1092-south-africa-s-2026-public-holidays
-
-			// * Good Friday and Easter Sunday are determined by the ecclesiastical moon, falling between late March and late April.
-			// ** In terms of the Public Holidays Act, when a holiday falls on a Sunday, the following Monday is observed.
+			// ToDo: this calendar starts in 2022, it should go back at least to the beginning of Epoch (with the one-off holidays declared in these years)
 
 			constexpr auto _HumanRightsDay = named_holiday{ March / 21d };
 			constexpr auto _FreedomDay = named_holiday{ April / 27d };
@@ -93,30 +88,46 @@ namespace gregorian
 
 			const auto _2022a = schedule::dates
 			{
-				// implied from ZARONIA history, without the holiday announced later
-				// partial, as ZARONIA history starts from 2022-04-28
+				// the holidays on a weekday are implied from ZARONIA history, which starts on 2022-04-28, the earlier holidays and the ones on a weekend are from the Act,
+				// without the holiday announced later
+				2022y / January / 1d, // New Year's Day
+				2022y / March / 21d, // Human Rights Day
+				2022y / April / 15d, // Good Friday
+				2022y / April / 18d, // Family Day
+				2022y / April / 27d, // Freedom Day
+				2022y / May / 1d, // Workers' Day
 				2022y / May / 2d, // Workers' Day (Observed)
 				2022y / June / 16d, // Youth Day
 				2022y / August / 9d, // National Women's Day
+				2022y / September / 24d, // Heritage Day
 				2022y / December / 16d, // Day of Reconciliation
+				2022y / December / 25d, // Christmas Day
 				2022y / December / 26d, // Day of Goodwill
 			};
 
 			const auto _2022b = schedule::dates
 			{
-				// implied from ZARONIA history
-				// partial, as ZARONIA history starts from 2022-04-28
+				// the holidays on a weekday are implied from ZARONIA history, which starts on 2022-04-28, the earlier holidays and the ones on a weekend are from the Act
+				2022y / January / 1d, // New Year's Day
+				2022y / March / 21d, // Human Rights Day
+				2022y / April / 15d, // Good Friday
+				2022y / April / 18d, // Family Day
+				2022y / April / 27d, // Freedom Day
+				2022y / May / 1d, // Workers' Day
 				2022y / May / 2d, // Workers' Day (Observed)
 				2022y / June / 16d, // Youth Day
 				2022y / August / 9d, // National Women's Day
+				2022y / September / 24d, // Heritage Day
 				2022y / December / 16d, // Day of Reconciliation
+				2022y / December / 25d, // Christmas Day
 				2022y / December / 26d, // Day of Goodwill
 				2022y / December / 27d, // Public holiday in lieu of Christmas Day
 			};
 
 			const auto _2023a = schedule::dates
 			{
-				// implied from ZARONIA history, without the holiday announced later
+				// the holidays on a weekday are implied from ZARONIA history, the ones on a weekend are from the Act, without the holiday announced later
+				2023y / January / 1d, // New Year's Day
 				2023y / January / 2d, // New Year's Day (Observed)
 				2023y / March / 21d, // Human Rights Day
 				2023y / April / 7d, // Good Friday
@@ -125,14 +136,17 @@ namespace gregorian
 				2023y / May / 1d, // Workers' Day
 				2023y / June / 16d, // Youth Day
 				2023y / August / 9d, // National Women's Day
+				2023y / September / 24d, // Heritage Day
 				2023y / September / 25d, // Heritage Day (Observed)
+				2023y / December / 16d, // Day of Reconciliation
 				2023y / December / 25d, // Christmas Day
 				2023y / December / 26d, // Day of Goodwill
 			};
 
 			const auto _2023b = schedule::dates
 			{
-				// implied from ZARONIA history
+				// the holidays on a weekday are implied from ZARONIA history, the ones on a weekend are from the Act
+				2023y / January / 1d, // New Year's Day
 				2023y / January / 2d, // New Year's Day (Observed)
 				2023y / March / 21d, // Human Rights Day
 				2023y / April / 7d, // Good Friday
@@ -141,20 +155,24 @@ namespace gregorian
 				2023y / May / 1d, // Workers' Day
 				2023y / June / 16d, // Youth Day
 				2023y / August / 9d, // National Women's Day
+				2023y / September / 24d, // Heritage Day
 				2023y / September / 25d, // Heritage Day (Observed)
 				2023y / December / 15d, // Special Public Holiday (Rugby World Cup Win)
+				2023y / December / 16d, // Day of Reconciliation
 				2023y / December / 25d, // Christmas Day
 				2023y / December / 26d, // Day of Goodwill
 			};
 
 			const auto _2024a = schedule::dates
 			{
-				// implied from ZARONIA history, without the holiday announced later
+				// the holidays on a weekday are implied from ZARONIA history, the ones on a weekend are from the Act, without the holiday announced later
 				2024y / January / 1d, // New Year's Day
 				2024y / March / 21d, // Human Rights Day
 				2024y / March / 29d, // Good Friday
 				2024y / April / 1d, // Family Day
+				2024y / April / 27d, // Freedom Day
 				2024y / May / 1d, // Workers' Day
+				2024y / June / 16d, // Youth Day
 				2024y / June / 17d, // Youth Day (Observed)
 				2024y / August / 9d, // National Women's Day
 				2024y / September / 24d, // Heritage Day
@@ -165,13 +183,15 @@ namespace gregorian
 
 			const auto _2024b = schedule::dates
 			{
-				// implied from ZARONIA history
+				// the holidays on a weekday are implied from ZARONIA history, the ones on a weekend are from the Act
 				2024y / January / 1d, // New Year's Day
 				2024y / March / 21d, // Human Rights Day
 				2024y / March / 29d, // Good Friday
 				2024y / April / 1d, // Family Day
+				2024y / April / 27d, // Freedom Day
 				2024y / May / 1d, // Workers' Day
 				2024y / May / 29d, // National Elections
+				2024y / June / 16d, // Youth Day
 				2024y / June / 17d, // Youth Day (Observed)
 				2024y / August / 9d, // National Women's Day
 				2024y / September / 24d, // Heritage Day
@@ -182,14 +202,16 @@ namespace gregorian
 
 			const auto _2025 = schedule::dates
 			{
-				// implied from ZARONIA history
+				// the holidays on a weekday are implied from ZARONIA history, the ones on a weekend are from the Act
 				2025y / January / 1d, // New Year's Day
 				2025y / March / 21d, // Human Rights Day
 				2025y / April / 18d, // Good Friday
 				2025y / April / 21d, // Family Day
+				2025y / April / 27d, // Freedom Day
 				2025y / April / 28d, // Freedom Day (Observed)
 				2025y / May / 1d, // Workers' Day
 				2025y / June / 16d, // Youth Day
+				2025y / August / 9d, // National Women's Day
 				2025y / September / 24d, // Heritage Day
 				2025y / December / 16d, // Day of Reconciliation
 				2025y / December / 25d, // Christmas Day
@@ -198,6 +220,7 @@ namespace gregorian
 
 			const auto _2026a = schedule::dates
 			{
+				// from https://www.gov.za/about-sa/public-holidays (retrieved on 27 December 2026), without the holiday announced later
 				2026y / January / 1d, // New Year's Day
 				2026y / March / 21d, // Human Rights Day
 				2026y / April / 3d, // Good Friday
@@ -205,7 +228,8 @@ namespace gregorian
 				2026y / April / 27d, // Freedom Day
 				2026y / May / 1d, // Workers' Day
 				2026y / June / 16d, // Youth Day
-				2026y / August / 10d, // Public holiday (Women's Day observed)
+				2026y / August / 9d, // National Women's Day
+				2026y / August / 10d, // National Women's Day (Observed)
 				2026y / September / 24d, // Heritage Day
 				2026y / December / 16d, // Day of Reconciliation
 				2026y / December / 25d, // Christmas Day
@@ -214,6 +238,7 @@ namespace gregorian
 
 			const auto _2026b = schedule::dates
 			{
+				// from https://www.gov.za/about-sa/public-holidays (retrieved on 27 December 2026)
 				2026y / January / 1d, // New Year's Day
 				2026y / March / 21d, // Human Rights Day
 				2026y / April / 3d, // Good Friday
@@ -221,7 +246,8 @@ namespace gregorian
 				2026y / April / 27d, // Freedom Day
 				2026y / May / 1d, // Workers' Day
 				2026y / June / 16d, // Youth Day
-				2026y / August / 10d, // Public holiday (Women's Day observed)
+				2026y / August / 9d, // National Women's Day
+				2026y / August / 10d, // National Women's Day (Observed)
 				2026y / September / 24d, // Heritage Day
 				2026y / November / 4d, // Local Government Elections // https://www.gov.za/documents/notices/public-holidays-act-declaration-fourth-day-november-2026-public-holiday
 				2026y / December / 16d, // Day of Reconciliation
@@ -269,33 +295,37 @@ namespace gregorian
 			// (a new rule would make a new generated schedule, with the number of its announcement)
 			static auto _make_generated_schedule_0() -> schedule
 			{
+				const auto period = util::years_period{ 2027y, Epoch.get_until().year() };
+
+				// a holiday on a Sunday remains a holiday and the Monday is added, so add_substitutes (not substitute)
 				const auto rules = annual_holiday_storage{
 					&NewYearsDay,
 					&_HumanRightsDay,
 					&GoodFriday,
-					&EasterMonday,
+					&EasterMonday, // Family Day
 					&_FreedomDay,
 					&_WorkersDay,
 					&_YouthDay,
 					&_NationalWomensDay,
 					&_HeritageDay,
 					&_DayOfReconciliation,
-					&ChristmasDay,
-					&BoxingDay
+					&ChristmasDay
 				};
 
-				const auto s = make_holiday_schedule(
-					util::years_period{ 2027y, Epoch.get_until().year() },
-					rules
-				);
-
-				auto cal = calendar{
-					SundayWeekend, // to move Sunday holidays to Monday, as per the documentation
-					s
+				auto cal1 = calendar{
+					SaturdaySundayWeekend,
+					make_holiday_schedule(period, rules)
 				};
-				cal.substitute(Following);
+				cal1.add_substitutes(SundayFollowing);
 
-				return cal.get_schedule();
+				// the Day of Goodwill is on its own, so that Christmas Day on a Sunday only adds the Monday (which is the Day of Goodwill anyway), not the Tuesday
+				auto cal2 = calendar{
+					SaturdaySundayWeekend,
+					make_holiday_schedule(period, annual_holiday_storage{ &BoxingDay })
+				};
+				cal2.add_substitutes(SundayFollowing);
+
+				return cal1.get_schedule() | cal2.get_schedule();
 			}
 
 
