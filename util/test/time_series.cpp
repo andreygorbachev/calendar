@@ -47,15 +47,7 @@ namespace gregorian
 
 			static_assert(p == time_series<double>{ p }.get_period());
 		}
-		/*
-		TEST(time_series, constructor2)
-		{
-			const auto ts = time_series<double>{ period{ sys_days{ 2023y / January / 1d }, sys_days{ 2023y / June / 5d } } };
 
-			const auto expected = days_period{ 2023y / January / 1d, 2023y / June / 5d };
-			EXPECT_EQ(expected, ts.get_period());
-		}
-		*/
 		TEST(time_series, operator_subscript_1)
 		{
 			constexpr auto f = [](const year_month_day& ymd)
@@ -168,15 +160,7 @@ namespace gregorian
 			static_assert(bool{} == g(p, f));
 			static_assert(bool{} == g(p, u));
 		}
-		/*
-		TEST(time_series_bool, constructor4)
-		{
-			const auto ts = time_series<bool>{ period{ sys_days{ 2023y / January / 1d }, sys_days{ 2023y / June / 5d } } };
 
-			const auto expected = days_period{ 2023y / January / 1d, 2023y / June / 5d };
-			EXPECT_EQ(expected, ts.get_period());
-		}
-		*/
 		TEST(time_series_bool, operator_subscript_1)
 		{
 			constexpr auto f = [](const year_month_day& ymd)
