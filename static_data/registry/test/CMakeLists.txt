@@ -6,7 +6,7 @@ add_executable(${PROJECT_NAME}
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-  calendar_static-data_util
+  calendar_static-data_registry
   GTest::gtest_main
 )
 

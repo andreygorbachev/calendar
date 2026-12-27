@@ -36,7 +36,7 @@ target_link_libraries(${PROJECT_NAME}
   PUBLIC
     calendar
   PRIVATE
-    calendar_static-data_util
+    calendar_static-data_registry
 )
 
 #export(TARGETS calendar_static-data NAMESPACE Calendar::StaticData:: FILE CalendarStaticDataConfig.cmake)

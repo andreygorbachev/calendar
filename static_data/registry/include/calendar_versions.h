@@ -41,9 +41,8 @@ namespace gregorian
 
 		// the versions of a calendar, a registry of calendars and how a version is found in it
 		//
-		// should this library have its own namespace, like gregorian::util and gregorian::astronomy? (then the names would not need the leading "_")
-		// it can not be static_data::util, as it would hide gregorian::util inside static_data (e.g. util::period in static_data.h would not compile),
-		// but it could be e.g. static_data::registry
+		// should this library have its own namespace, static_data::registry, like gregorian::util and gregorian::astronomy?
+		// (then the names would not need the leading "_")
 
 		using _calendar_versions = std::map<std::chrono::year_month_day, calendar>;
 		// ToDo: optimise for storage - the versions of a calendar mostly overlap (the same known parts for the earlier years and usually the same generated part,

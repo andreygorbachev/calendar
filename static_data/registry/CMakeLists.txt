@@ -1,4 +1,4 @@
-project("${PROJECT_NAME}_util" LANGUAGES CXX)
+project("${PROJECT_NAME}_registry" LANGUAGES CXX)
 
 add_subdirectory(include)
 

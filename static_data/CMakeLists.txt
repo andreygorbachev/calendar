@@ -1,6 +1,6 @@
 project("${PROJECT_NAME}_static-data" LANGUAGES CXX)
 
-add_subdirectory(util)
+add_subdirectory(registry)
 
 add_subdirectory(src)
 
