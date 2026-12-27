@@ -35,10 +35,16 @@ namespace gregorian
 	namespace static_data
 	{
 
-		// the one exception to the rule that static_data tests test the code (rules such as Matariki, anniversary days, substitution) and not the data
-		// (see environment.cpp):
+		// the one exception to testing only the code and not the data (see environment.cpp):
 		// this test checks the bank holidays in England at each announcement date (Millennium Eve, the jubilees, VE Day, the State Funeral, the coronation),
 		// as a worked example of how the history of a calendar propagates - a holiday is only seen from the version announcing it onwards
+		//
+		// ToDo: a future idea, to supersede this test and to generalise it to all the calendars - compare the realised dates with the applicable rules automatically:
+		// - each version differs from the previous one only by what was announced (so a holiday is not there in any version before its announcement, as checked by hand below)
+		// - the known dates of each year are what the rules applicable in that year give, apart from the announced one-offs
+		// for this each calendar should be made only from known dates and rules, with the rules available to the tests for any period of years,
+		// and the helpers should not be a part of the tests here, so that other libraries of calendars can use them as well
+		// (it would only be a test of consistency: it can not find a mistake which is in both the known dates and the rules)
 		TEST(static, London)
 		{
 			const auto& cal0 = locate_calendar("Europe/London", 1997y / January / 1d);

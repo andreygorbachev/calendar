@@ -4,8 +4,6 @@ add_executable(${PROJECT_NAME}
   locate_calendar_test.cpp
   cyclical_holiday_test.cpp
   UK_test.cpp
-  USA_test.cpp
-  New_Zealand_test.cpp
   matariki_holiday_test.cpp
   citizens_holiday_test.cpp
   environment.cpp
