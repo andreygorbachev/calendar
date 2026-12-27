@@ -39,7 +39,6 @@ add_subdirectory(static_data)
 if(${CALENDAR_BUILD_TESTS_AND_EXAMPLES})
 
   add_subdirectory(test)
-  add_subdirectory(performance)
   add_subdirectory(example)
 
 endif()
