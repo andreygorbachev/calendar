@@ -66,6 +66,19 @@ namespace gregorian
 			static_assert(ranges::equal(expected, util::iota(p)));
 		}
 
+		TEST(iota, iota3)
+		{
+			constexpr auto p = days_period{ 2024y / February / 28d, 2024y / March / 1d };
+
+			constexpr auto expected = array<sys_days, 3>{
+				2024y / February / 28d,
+				2024y / February / 29d,
+				2024y / March / 1d
+			};
+
+			static_assert(ranges::equal(expected, util::iota(p)));
+		}
+
 	}
 
 }
