@@ -103,6 +103,38 @@ namespace gregorian
 			static_assert(3.4269 == f());
 		}
 
+		TEST(time_series, operator_equal_to)
+		{
+			constexpr auto p = days_period{ 2023y / January / 1d, 2023y / June / 5d };
+
+			constexpr auto f = [](const days_period& p, const double x)
+			{
+				auto ts = time_series<double>{ p };
+				ts[2023y / January / 3d] = x;
+				return ts;
+			};
+
+			static_assert(f(p, 3.4269) == f(p, 3.4269));
+		}
+
+		TEST(time_series, operator_not_equal_to)
+		{
+			constexpr auto p = days_period{ 2023y / January / 1d, 2023y / June / 5d };
+
+			constexpr auto f = [](const days_period& p, const double x)
+			{
+				auto ts = time_series<double>{ p };
+				ts[2023y / January / 3d] = x;
+				return ts;
+			};
+
+			static_assert(f(p, 3.4269) != f(p, 3.427));
+
+			// same length and same values, but a different period
+			constexpr auto q = days_period{ 2023y / January / 2d, 2023y / June / 6d };
+			static_assert(time_series<double>{ p } != time_series<double>{ q });
+		}
+
 		TEST(time_series_bool, constructor1)
 		{
 			constexpr auto f = 2023y / January / 1d;
@@ -218,6 +250,38 @@ namespace gregorian
 			static_assert(true == f(true));
 		}
 
+		TEST(time_series_bool, operator_equal_to)
+		{
+			constexpr auto p = days_period{ 2023y / January / 1d, 2023y / June / 5d };
+
+			constexpr auto f = [](const days_period& p, const bool x)
+			{
+				auto ts = time_series<bool>{ p };
+				ts[2023y / January / 3d] = x;
+				return ts;
+			};
+
+			static_assert(f(p, true) == f(p, true));
+		}
+
+		TEST(time_series_bool, operator_not_equal_to)
+		{
+			constexpr auto p = days_period{ 2023y / January / 1d, 2023y / June / 5d };
+
+			constexpr auto f = [](const days_period& p, const bool x)
+			{
+				auto ts = time_series<bool>{ p };
+				ts[2023y / January / 3d] = x;
+				return ts;
+			};
+
+			static_assert(f(p, true) != f(p, false));
+
+			// same length and same values, but a different period
+			constexpr auto q = days_period{ 2023y / January / 2d, 2023y / June / 6d };
+			static_assert(time_series<bool>{ p } != time_series<bool>{ q });
+		}
+
 		TEST(time_series_bool, count_1)
 		{
 			constexpr auto f = []()
@@ -265,6 +329,42 @@ namespace gregorian
 			};
 
 			static_assert(2uz == f());
+		}
+
+		TEST(time_series_bool, count_4) // part of one chunk
+		{
+			constexpr auto f = []()
+			{
+				auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+
+				ts[2023y / January / 3d] = true; // before the period
+				ts[2023y / January / 4d] = true;
+				ts[2023y / January / 10d] = true;
+				ts[2023y / January / 20d] = true;
+				ts[2023y / January / 21d] = true; // after the period
+
+				return ts.count(days_period{ 2023y / January / 4d, 2023y / January / 20d });
+			};
+
+			static_assert(3uz == f());
+		}
+
+		TEST(time_series_bool, count_5) // several chunks, from the middle of the first one to the middle of the last one
+		{
+			constexpr auto f = []()
+			{
+				auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+
+				ts[2023y / January / 3d] = true; // before the period
+				ts[2023y / January / 4d] = true;
+				ts[2023y / April / 1d] = true;
+				ts[2023y / May / 20d] = true;
+				ts[2023y / May / 21d] = true; // after the period
+
+				return ts.count(days_period{ 2023y / January / 4d, 2023y / May / 20d });
+			};
+
+			static_assert(3uz == f());
 		}
 
 		TEST(time_series_bool, get_chunk_size_1)
