@@ -40,12 +40,12 @@ namespace gregorian
 	namespace util
 	{
 
+		// a time_series can not be a constexpr variable (its std::vector can not outlive the evaluation), but it can be used inside one
 		TEST(time_series, constructor1)
 		{
-			const auto ts = time_series<double>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+			constexpr auto p = days_period{ 2023y / January / 1d, 2023y / June / 5d };
 
-			const auto expected = days_period{ 2023y / January / 1d, 2023y / June / 5d };
-			EXPECT_EQ(expected, ts.get_period());
+			static_assert(p == time_series<double>{ p }.get_period());
 		}
 		/*
 		TEST(time_series, constructor2)
@@ -58,47 +58,20 @@ namespace gregorian
 		*/
 		TEST(time_series, operator_subscript_1)
 		{
-			const auto ts = time_series<double>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+			constexpr auto f = [](const year_month_day& ymd)
+			{
+				const auto ts = time_series<double>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+				return ts[ymd];
+			};
 
-			const auto expected = double{};
-			EXPECT_EQ(expected, ts[2023y / January / 1d]);
-			EXPECT_EQ(expected, ts[2023y / June / 5d]);
+			constexpr auto expected = double{};
+			static_assert(expected == f(2023y / January / 1d));
+			static_assert(expected == f(2023y / June / 5d));
 
-			EXPECT_THROW(static_cast<void>(ts[2023y / June / 6d]), out_of_range);
+			EXPECT_THROW(static_cast<void>(f(2023y / June / 6d)), out_of_range);
 		}
 
 		TEST(time_series, operator_subscript_2)
-		{
-			auto ts = time_series<double>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
-			ts[2023y / January / 3d] = 3.4269;
-
-			EXPECT_EQ(3.4269, ts[2023y / January / 3d]);
-		}
-
-		TEST(time_series, operator_subscript_3)
-		{
-			const auto ts = time_series<double>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
-
-			const auto expected = double{};
-			EXPECT_EQ(expected, ts[sys_days{ 2023y / January / 1d }]);
-			EXPECT_EQ(expected, ts[sys_days{ 2023y / June / 5d }]);
-
-			EXPECT_THROW(static_cast<void>(ts[sys_days{ 2023y / June / 6d }]), out_of_range);
-		}
-
-		TEST(time_series, operator_subscript_4)
-		{
-			auto ts = time_series<double>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
-
-			const auto sd = sys_days{ 2023y / January / 3d };
-
-			ts[sd] = 3.4269;
-
-			EXPECT_EQ(3.4269, ts[sd]);
-		}
-
-		// a time_series can not be a constexpr variable (its std::vector can not outlive the evaluation), but it can be used inside one
-		TEST(time_series, constexpr1)
 		{
 			constexpr auto f = []()
 			{
@@ -110,60 +83,90 @@ namespace gregorian
 			static_assert(3.4269 == f());
 		}
 
-		TEST(time_series_bool, constexpr1)
+		TEST(time_series, operator_subscript_3)
+		{
+			constexpr auto f = [](const sys_days& sd)
+			{
+				const auto ts = time_series<double>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+				return ts[sd];
+			};
+
+			constexpr auto expected = double{};
+			static_assert(expected == f(sys_days{ 2023y / January / 1d }));
+			static_assert(expected == f(sys_days{ 2023y / June / 5d }));
+
+			EXPECT_THROW(static_cast<void>(f(sys_days{ 2023y / June / 6d })), out_of_range);
+		}
+
+		TEST(time_series, operator_subscript_4)
 		{
 			constexpr auto f = []()
 			{
-				auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
-				ts[2023y / January / 3d] = true;
-				ts[2023y / June / 5d] = true;
-				return ts.count(ts.get_period());
+				auto ts = time_series<double>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+				const auto sd = sys_days{ 2023y / January / 3d };
+				ts[sd] = 3.4269;
+				return ts[sd];
 			};
 
-			static_assert(2uz == f());
+			static_assert(3.4269 == f());
 		}
 
 		TEST(time_series_bool, constructor1)
 		{
-			const auto f = 2023y / January / 1d;
-			const auto u = f;
-			const auto ts = time_series<bool>{ days_period{ f, u } };
+			constexpr auto f = 2023y / January / 1d;
+			constexpr auto u = f;
+			constexpr auto p = days_period{ f, u };
 
-			const auto expected = days_period{ f, u };
-			EXPECT_EQ(expected, ts.get_period());
+			static_assert(p == time_series<bool>{ p }.get_period());
 
-			EXPECT_EQ(bool{}, ts[f]);
-			EXPECT_EQ(bool{}, ts[u]);
+			constexpr auto g = [](const days_period& p, const auto& d)
+			{
+				const auto ts = time_series<bool>{ p };
+				return ts[d];
+			};
+
+			static_assert(bool{} == g(p, f));
+			static_assert(bool{} == g(p, u));
 		}
 
 		TEST(time_series_bool, constructor2)
 		{
-			const auto cs = time_series<bool>::get_chunk_size();
+			constexpr auto cs = time_series<bool>::get_chunk_size();
 
-			const auto f = 2023y / January / 1d;
-			const auto u = sys_days{ f } + days{ cs } - days{ 1 };
-			const auto ts = time_series<bool>{ days_period{ f, u } };
+			constexpr auto f = 2023y / January / 1d;
+			constexpr auto u = sys_days{ f } + days{ cs } - days{ 1 };
+			constexpr auto p = days_period{ f, u };
 
-			const auto expected = days_period{ f, u };
-			EXPECT_EQ(expected, ts.get_period());
+			static_assert(p == time_series<bool>{ p }.get_period());
 
-			EXPECT_EQ(bool{}, ts[f]);
-			EXPECT_EQ(bool{}, ts[u]);
+			constexpr auto g = [](const days_period& p, const auto& d)
+			{
+				const auto ts = time_series<bool>{ p };
+				return ts[d];
+			};
+
+			static_assert(bool{} == g(p, f));
+			static_assert(bool{} == g(p, u));
 		}
 
 		TEST(time_series_bool, constructor3)
 		{
-			const auto cs = time_series<bool>::get_chunk_size();
+			constexpr auto cs = time_series<bool>::get_chunk_size();
 
-			const auto f = 2023y / January / 1d;
-			const auto u = sys_days{ f } + days{ cs } - days{ 1 } + days{ 1 };
-			const auto ts = time_series<bool>{ days_period{ f, u } };
+			constexpr auto f = 2023y / January / 1d;
+			constexpr auto u = sys_days{ f } + days{ cs } - days{ 1 } + days{ 1 };
+			constexpr auto p = days_period{ f, u };
 
-			const auto expected = days_period{ f, u };
-			EXPECT_EQ(expected, ts.get_period());
+			static_assert(p == time_series<bool>{ p }.get_period());
 
-			EXPECT_EQ(bool{}, ts[f]);
-			EXPECT_EQ(bool{}, ts[u]);
+			constexpr auto g = [](const days_period& p, const auto& d)
+			{
+				const auto ts = time_series<bool>{ p };
+				return ts[d];
+			};
+
+			static_assert(bool{} == g(p, f));
+			static_assert(bool{} == g(p, u));
 		}
 		/*
 		TEST(time_series_bool, constructor4)
@@ -176,83 +179,113 @@ namespace gregorian
 		*/
 		TEST(time_series_bool, operator_subscript_1)
 		{
-			const auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+			constexpr auto f = [](const year_month_day& ymd)
+			{
+				const auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+				return ts[ymd];
+			};
 
-			const auto expected = bool{};
-			EXPECT_EQ(expected, ts[2023y / January / 1d]);
-			EXPECT_EQ(expected, ts[2023y / June / 5d]);
+			constexpr auto expected = bool{};
+			static_assert(expected == f(2023y / January / 1d));
+			static_assert(expected == f(2023y / June / 5d));
 
-			EXPECT_THROW(static_cast<void>(ts[2023y / June / 6d]), out_of_range);
+			EXPECT_THROW(static_cast<void>(f(2023y / June / 6d)), out_of_range);
 		}
 
 		TEST(time_series_bool, operator_subscript_2)
 		{
-			auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+			constexpr auto f = [](const bool b) -> bool // operator[] returns a reference into ts
+			{
+				auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+				ts[2023y / January / 3d] = b;
+				return ts[2023y / January / 3d];
+			};
 
-			ts[2023y / January / 3d] = false;
-			EXPECT_EQ(false, ts[2023y / January / 3d]);
-
-			ts[2023y / January / 3d] = true;
-			EXPECT_EQ(true, ts[2023y / January / 3d]);
+			static_assert(false == f(false));
+			static_assert(true == f(true));
 		}
 
 		TEST(time_series_bool, operator_subscript_3)
 		{
-			const auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+			constexpr auto f = [](const sys_days& sd)
+			{
+				const auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+				return ts[sd];
+			};
 
-			const auto expected = bool{};
-			EXPECT_EQ(expected, ts[sys_days{ 2023y / January / 1d }]);
-			EXPECT_EQ(expected, ts[sys_days{ 2023y / June / 5d }]);
+			constexpr auto expected = bool{};
+			static_assert(expected == f(sys_days{ 2023y / January / 1d }));
+			static_assert(expected == f(sys_days{ 2023y / June / 5d }));
 
-			EXPECT_THROW(static_cast<void>(ts[sys_days{ 2023y / June / 6d }]), out_of_range);
+			EXPECT_THROW(static_cast<void>(f(sys_days{ 2023y / June / 6d })), out_of_range);
 		}
 
 		TEST(time_series_bool, operator_subscript_4)
 		{
-			auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+			constexpr auto f = [](const bool b) -> bool // operator[] returns a reference into ts
+			{
+				auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+				const auto sd = sys_days{ 2023y / January / 3d };
+				ts[sd] = b;
+				return ts[sd];
+			};
 
-			const auto sd = sys_days{ 2023y / January / 3d };
-
-			ts[sd] = false;
-			EXPECT_EQ(false, ts[sd]);
-
-			ts[sd] = true;
-			EXPECT_EQ(true, ts[sd]);
+			static_assert(false == f(false));
+			static_assert(true == f(true));
 		}
 
 		TEST(time_series_bool, count_1)
 		{
-			auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+			constexpr auto f = []()
+			{
+				auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
 
-			ts[2023y / January / 1d] = false;
-			ts[2023y / January / 2d] = false;
-			ts[2023y / January / 3d] = true;
-			ts[2023y / January / 4d] = true;
-			ts[2023y / January / 5d] = false;
+				ts[2023y / January / 1d] = false;
+				ts[2023y / January / 2d] = false;
+				ts[2023y / January / 3d] = true;
+				ts[2023y / January / 4d] = true;
+				ts[2023y / January / 5d] = false;
 
-			const auto p = days_period{ 2023y / January / 1d, 2023y / January / 5d };
+				return ts.count(days_period{ 2023y / January / 1d, 2023y / January / 5d });
+			};
 
-			EXPECT_EQ(2, ts.count(p));
+			static_assert(2uz == f());
 		}
 
 		TEST(time_series_bool, count_2)
 		{
-			auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+			constexpr auto f = []()
+			{
+				auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
 
-			ts[2023y / January / 1d] = false;
-			ts[2023y / January / 2d] = false;
-			ts[2023y / January / 3d] = true;
-			ts[2023y / January / 4d] = true;
-			ts[2023y / January / 5d] = false;
+				ts[2023y / January / 1d] = false;
+				ts[2023y / January / 2d] = false;
+				ts[2023y / January / 3d] = true;
+				ts[2023y / January / 4d] = true;
+				ts[2023y / January / 5d] = false;
 
-			const auto p = period{ sys_days{ 2023y / January / 1d }, sys_days{ 2023y / January / 5d } };
+				return ts.count(period{ sys_days{ 2023y / January / 1d }, sys_days{ 2023y / January / 5d } });
+			};
 
-			EXPECT_EQ(2, ts.count(p));
+			static_assert(2uz == f());
+		}
+
+		TEST(time_series_bool, count_3)
+		{
+			constexpr auto f = []()
+			{
+				auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+				ts[2023y / January / 3d] = true;
+				ts[2023y / June / 5d] = true;
+				return ts.count(ts.get_period());
+			};
+
+			static_assert(2uz == f());
 		}
 
 		TEST(time_series_bool, get_chunk_size_1)
 		{
-			EXPECT_EQ(64, time_series<bool>::get_chunk_size());
+			static_assert(64uz == time_series<bool>::get_chunk_size());
 		}
 
 	}
