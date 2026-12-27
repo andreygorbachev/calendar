@@ -25,9 +25,9 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
+#include <array>
 #include <chrono>
-#include <ranges>
-#include <vector>
 
 using namespace std;
 using namespace std::chrono;
@@ -41,13 +41,9 @@ namespace gregorian
 
 		TEST(iota, iota1)
 		{
-			const auto p = days_period{ 2025y / May / 25d, 2025y / May / 30d };
+			constexpr auto p = days_period{ 2025y / May / 25d, 2025y / May / 30d };
 
-			const auto s =
-				util::iota(p) |
-				std::ranges::to<vector>();
-
-			const auto expected = vector<sys_days>{
+			constexpr auto expected = array<sys_days, 6>{
 				2025y / May / 25d,
 				2025y / May / 26d,
 				2025y / May / 27d,
@@ -56,22 +52,18 @@ namespace gregorian
 				2025y / May / 30d
 			};
 
-			EXPECT_EQ(expected, s);
+			static_assert(ranges::equal(expected, util::iota(p)));
 		}
 
 		TEST(iota, iota2)
 		{
-			const auto p = days_period{ 2025y / May / 25d, 2025y / May / 25d };
+			constexpr auto p = days_period{ 2025y / May / 25d, 2025y / May / 25d };
 
-			const auto s =
-				util::iota(p) |
-				std::ranges::to<vector>();
-
-			const auto expected = vector<sys_days>{
+			constexpr auto expected = array<sys_days, 1>{
 				2025y / May / 25d
 			};
 
-			EXPECT_EQ(expected, s);
+			static_assert(ranges::equal(expected, util::iota(p)));
 		}
 
 	}
