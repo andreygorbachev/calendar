@@ -47,6 +47,9 @@ namespace gregorian
 	namespace static_data
 	{
 
+		using _registry::make_known_schedule;
+
+
 		namespace Poland
 		{
 
@@ -193,14 +196,14 @@ namespace gregorian
 
 			static auto _make_known_schedule_0() -> schedule // before Christmas Eve
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2021, _2022, _2023, _2024, _2025a,
 				}); // 2026 is not here, as its list is by the new rule
 			}
 
 			static auto _make_known_schedule_1() -> schedule // after Christmas Eve
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2021, _2022, _2023, _2024, _2025b, _2026,
 				});
 			}
@@ -256,7 +259,7 @@ namespace gregorian
 			}
 
 
-			auto make_Warsaw_calendar_versions() -> _calendar_versions
+			auto make_Warsaw_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

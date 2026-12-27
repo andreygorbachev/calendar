@@ -50,6 +50,9 @@ namespace gregorian
 	namespace static_data
 	{
 
+		using _registry::make_known_schedule;
+
+
 		namespace New_Zealand
 		{
 
@@ -552,7 +555,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_0() -> schedule // before section 45A
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011, _2012, _2013,
@@ -561,7 +564,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_1() -> schedule // after section 45A
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
@@ -571,7 +574,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_2() -> schedule // after Matariki
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
@@ -581,7 +584,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_3() -> schedule // after Queen Elizabeth II Memorial Day
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
@@ -679,7 +682,7 @@ namespace gregorian
 			}
 
 
-			auto make_New_Zealand_calendar_versions() -> _calendar_versions
+			auto make_New_Zealand_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -796,7 +799,7 @@ namespace gregorian
 			}
 
 
-			auto make_Wellington_calendar_versions() -> _calendar_versions
+			auto make_Wellington_calendar_versions() -> calendar_versions
 			{
 				// the same versions as Pacific/New_Zealand
 				auto cal0 = calendar{
@@ -899,7 +902,7 @@ namespace gregorian
 			}
 
 
-			auto make_Auckland_calendar_versions() -> _calendar_versions
+			auto make_Auckland_calendar_versions() -> calendar_versions
 			{
 				// the same versions as Pacific/New_Zealand
 				auto cal0 = calendar{

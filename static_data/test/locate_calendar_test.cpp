@@ -82,7 +82,7 @@ namespace gregorian
 
 		TEST(locate_calendar, duplicate_versions)
 		{
-			// that the registry uses _remove_duplicate_versions (which has its own test in registry):
+			// that the registry uses remove_duplicate_versions (which has its own test in registry):
 			// the 2023 AFL Grand Final date (announced on or before 17 May 2023) confirmed the assumed date,
 			// so the calendar is the same as the version from 11 September 2022 (National Day of Mourning) and is shared
 			const auto& cal1 = locate_calendar("Australia/Melbourne", 2023y / May / 16d);

@@ -48,6 +48,9 @@ namespace gregorian
 	namespace static_data
 	{
 
+		using _registry::make_known_schedule;
+
+
 		namespace Australia
 		{
 
@@ -496,7 +499,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_0() -> schedule // before additional public holiday for 25 December 2011
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011a, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022a, _2023, _2024, _2025, _2026a, _2027a,
 					});
@@ -504,7 +507,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_1() -> schedule // after additional public holiday for 25 December 2011
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011b, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022a, _2023, _2024, _2025, _2026a, _2027a,
 					});
@@ -512,7 +515,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_2() -> schedule // after National Day of Mourning for Queen Elizabeth II
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011b, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022b, _2023, _2024, _2025, _2026a, _2027a,
 					});
@@ -520,7 +523,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_3() -> schedule // after additional days for Anzac Day in 2026 and 2027
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011b, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022b, _2023, _2024, _2025, _2026b, _2027b,
 					});
@@ -606,7 +609,7 @@ namespace gregorian
 			}
 
 
-			auto make_Sydney_calendar_versions() -> _calendar_versions
+			auto make_Sydney_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -1154,63 +1157,63 @@ namespace gregorian
 
 				static auto _make_known_schedule_0() -> schedule // before Easter Sunday 2015
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011,
 					});
 				}
 
 				static auto _make_known_schedule_1() -> schedule // after Easter Sunday 2015
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015a,
 					});
 				}
 
 				static auto _make_known_schedule_2() -> schedule // after the Friday before the AFL Grand Final and Easter Sunday every year
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b,
 					});
 				}
 
 				static auto _make_known_schedule_3() -> schedule // after the AFL Grand Final date for 2016
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016,
 					});
 				}
 
 				static auto _make_known_schedule_4() -> schedule // after the AFL Grand Final date for 2017
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017,
 					});
 				}
 
 				static auto _make_known_schedule_5() -> schedule // after the AFL Grand Final date for 2018
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018,
 					});
 				}
 
 				static auto _make_known_schedule_6() -> schedule // after the AFL Grand Final date for 2019
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 					});
 				}
 
 				static auto _make_known_schedule_7() -> schedule // after Public Holidays Amendment Act 2019
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 					});
 				}
 
 				static auto _make_known_schedule_8() -> schedule // after the AFL Grand Final date for 2020
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 						_2020a,
 					});
@@ -1218,7 +1221,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_9() -> schedule // after the new AFL Grand Final date for 2020
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 						_2020b,
 					});
@@ -1226,7 +1229,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_10() -> schedule // after the AFL Grand Final date for 2021
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 						_2020b, _2021,
 					});
@@ -1234,7 +1237,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_11() -> schedule // after the AFL Grand Final date for 2022
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022a,
 					});
@@ -1242,7 +1245,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_12() -> schedule // after National Day of Mourning for Queen Elizabeth II
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022b,
 					});
@@ -1250,7 +1253,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_13() -> schedule // after the AFL Grand Final date for 2023
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022b, _2023,
 					});
@@ -1258,7 +1261,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_14() -> schedule // after the AFL Grand Final date for 2024
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022b, _2023, _2024,
 					});
@@ -1266,7 +1269,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_15() -> schedule // after the AFL Grand Final date for 2025
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022b, _2023, _2024, _2025,
 					});
@@ -1274,7 +1277,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_16() -> schedule // after the AFL Grand Final date for 2026
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022b, _2023, _2024, _2025, _2026,
 					});
@@ -1282,7 +1285,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_17() -> schedule // after the AFL Grand Final date for 2027
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015b, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022b, _2023, _2024, _2025, _2026, _2027,
 					});
@@ -1556,7 +1559,7 @@ namespace gregorian
 			}
 
 
-			auto make_Melbourne_calendar_versions() -> _calendar_versions
+			auto make_Melbourne_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

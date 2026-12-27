@@ -101,7 +101,7 @@ namespace gregorian
 
 
 			// Norway's public holidays by law (the Act on Public Holidays and Holiday Peace and the Act on 1 and 17 May, see Oslo above), from 2012
-			auto make_Oslo_calendar_versions() -> _calendar_versions
+			auto make_Oslo_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

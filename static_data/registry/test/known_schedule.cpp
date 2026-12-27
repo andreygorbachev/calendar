@@ -39,70 +39,75 @@ namespace gregorian
 	namespace static_data
 	{
 
-		const auto _2024 = schedule::dates{ 2024y / January / 1d, 2024y / December / 25d };
-		const auto _2025a = schedule::dates{ 2025y / April / 18d };
-		const auto _2025b = schedule::dates{ 2025y / April / 18d, 2025y / May / 8d };
-		const auto _2026 = schedule::dates{ 2026y / April / 3d, 2026y / December / 28d };
-
-		TEST(_make_known_schedule, one_year)
+		namespace _registry
 		{
-			// the period is the whole year, although there is only one date
-			const auto expected = schedule{
-				util::days_period{ 2025y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
-				schedule::dates{ 2025y / April / 18d }
-			};
 
-			EXPECT_EQ(expected, _make_known_schedule({ _2025a }));
-		}
+			const auto _2024 = schedule::dates{ 2024y / January / 1d, 2024y / December / 25d };
+			const auto _2025a = schedule::dates{ 2025y / April / 18d };
+			const auto _2025b = schedule::dates{ 2025y / April / 18d, 2025y / May / 8d };
+			const auto _2026 = schedule::dates{ 2026y / April / 3d, 2026y / December / 28d };
 
-		TEST(_make_known_schedule, years)
-		{
-			const auto expected = schedule{
-				util::days_period{ 2024y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
-				schedule::dates{
-					2024y / January / 1d,
-					2024y / December / 25d,
-					2025y / April / 18d,
-					2026y / April / 3d,
-					2026y / December / 28d
-				}
-			};
+			TEST(make_known_schedule, one_year)
+			{
+				// the period is the whole year, although there is only one date
+				const auto expected = schedule{
+					util::days_period{ 2025y / FirstDayOfJanuary, 2025y / LastDayOfDecember },
+					schedule::dates{ 2025y / April / 18d }
+				};
 
-			EXPECT_EQ(expected, _make_known_schedule({ _2024, _2025a, _2026 }));
-		}
+				EXPECT_EQ(expected, make_known_schedule({ _2025a }));
+			}
 
-		TEST(_make_known_schedule, one_off)
-		{
-			// before and after an announcement of a one-off holiday
-			const auto before = _make_known_schedule({ _2024, _2025a, _2026 });
-			const auto after = _make_known_schedule({ _2024, _2025b, _2026 });
+			TEST(make_known_schedule, years)
+			{
+				const auto expected = schedule{
+					util::days_period{ 2024y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
+					schedule::dates{
+						2024y / January / 1d,
+						2024y / December / 25d,
+						2025y / April / 18d,
+						2026y / April / 3d,
+						2026y / December / 28d
+					}
+				};
 
-			EXPECT_FALSE(before.contains(2025y / May / 8d));
-			EXPECT_TRUE(after.contains(2025y / May / 8d));
+				EXPECT_EQ(expected, make_known_schedule({ _2024, _2025a, _2026 }));
+			}
 
-			EXPECT_EQ(before.get_period(), after.get_period());
+			TEST(make_known_schedule, one_off)
+			{
+				// before and after an announcement of a one-off holiday
+				const auto before = make_known_schedule({ _2024, _2025a, _2026 });
+				const auto after = make_known_schedule({ _2024, _2025b, _2026 });
 
-			auto s = before;
-			s += 2025y / May / 8d;
-			EXPECT_EQ(after, s); // nothing else is different
-		}
+				EXPECT_FALSE(before.contains(2025y / May / 8d));
+				EXPECT_TRUE(after.contains(2025y / May / 8d));
 
-		TEST(_make_known_schedule, followed_by_generated)
-		{
-			const auto generated = schedule{
-				util::days_period{ 2026y / FirstDayOfJanuary, 2030y / LastDayOfDecember },
-				schedule::dates{ 2026y / April / 3d }
-			};
+				EXPECT_EQ(before.get_period(), after.get_period());
 
-			const auto s = _make_known_schedule({ _2024, _2025a }) + generated;
-			const auto expected = util::days_period{ 2024y / FirstDayOfJanuary, 2030y / LastDayOfDecember };
-			EXPECT_EQ(expected, s.get_period());
+				auto s = before;
+				s += 2025y / May / 8d;
+				EXPECT_EQ(after, s); // nothing else is different
+			}
 
-			// a known year is added, but the generated part still starts from the same year
-			EXPECT_THROW((void)(_make_known_schedule({ _2024, _2025a, _2026 }) + generated), std::out_of_range);
+			TEST(make_known_schedule, followed_by_generated)
+			{
+				const auto generated = schedule{
+					util::days_period{ 2026y / FirstDayOfJanuary, 2030y / LastDayOfDecember },
+					schedule::dates{ 2026y / April / 3d }
+				};
 
-			// the last known year is missing
-			EXPECT_THROW((void)(_make_known_schedule({ _2024 }) + generated), std::out_of_range);
+				const auto s = make_known_schedule({ _2024, _2025a }) + generated;
+				const auto expected = util::days_period{ 2024y / FirstDayOfJanuary, 2030y / LastDayOfDecember };
+				EXPECT_EQ(expected, s.get_period());
+
+				// a known year is added, but the generated part still starts from the same year
+				EXPECT_THROW((void)(make_known_schedule({ _2024, _2025a, _2026 }) + generated), std::out_of_range);
+
+				// the last known year is missing
+				EXPECT_THROW((void)(make_known_schedule({ _2024 }) + generated), std::out_of_range);
+			}
+
 		}
 
 	}

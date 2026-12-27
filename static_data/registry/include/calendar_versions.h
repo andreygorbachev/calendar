@@ -39,76 +39,80 @@ namespace gregorian
 	namespace static_data
 	{
 
-		// the versions of a calendar, a registry of calendars and how a version is found in it
-		//
-		// should this library have its own namespace, static_data::registry, like gregorian::util and gregorian::astronomy?
-		// (then the names would not need the leading "_")
-
-		using _calendar_versions = std::map<std::chrono::year_month_day, calendar>;
-		// ToDo: optimise for storage - the versions of a calendar mostly overlap (the same known parts for the earlier years and usually the same generated part,
-		// e.g. 2028 to 2112 for all the recent versions of Australia/Melbourne), but each version stores a full copy of its schedule and its cache
-		// (a flag for every day of the period); the common parts could be shared between the versions instead
-		// (this would not change the make_..._calendar_versions functions or locate_calendar - see also _remove_duplicate_versions below,
-		// which only removes the versions equal to the previous version)
-
-		using _calendar_registry = std::map<std::string_view, _calendar_versions>;
-		// should it be string rather than string_view?
-		// is map a correct data structure for this?
-
-
-		// removes the calendar versions which are equal to the previous version (e.g. an announcement which confirms what was already there),
-		// as locate_calendar gives the same answer for any as of date without them
-		// (the make_..._calendar_versions functions still have all the versions explicitly, so it is clear from the code when what was known;
-		// later we might keep all the versions and share the storage of the equal calendars instead)
-		inline void _remove_duplicate_versions(_calendar_versions& versions)
+		namespace _registry
 		{
-			assert(!versions.empty());
 
-			for (auto it = versions.begin(); it != versions.end();)
+			// the versions of a calendar, a registry of calendars and how a version is found in it
+			//
+			// (internal, only for the libraries which make calendars from static data - the users of the calendars only need static_data.h)
+
+			using calendar_versions = std::map<std::chrono::year_month_day, calendar>;
+			// ToDo: optimise for storage - the versions of a calendar mostly overlap (the same known parts for the earlier years and usually the same generated part,
+			// e.g. 2028 to 2112 for all the recent versions of Australia/Melbourne), but each version stores a full copy of its schedule and its cache
+			// (a flag for every day of the period); the common parts could be shared between the versions instead
+			// (this would not change the make_..._calendar_versions functions or locate_calendar - see also remove_duplicate_versions below,
+			// which only removes the versions equal to the previous version)
+
+			using calendar_registry = std::map<std::string_view, calendar_versions>;
+			// should it be string rather than string_view?
+			// is map a correct data structure for this?
+
+
+			// removes the calendar versions which are equal to the previous version (e.g. an announcement which confirms what was already there),
+			// as locate_calendar gives the same answer for any as of date without them
+			// (the make_..._calendar_versions functions still have all the versions explicitly, so it is clear from the code when what was known;
+			// later we might keep all the versions and share the storage of the equal calendars instead)
+			inline void remove_duplicate_versions(calendar_versions& versions)
 			{
-				assert(it->first.ok()); // e.g. not 30 February
+				assert(!versions.empty());
 
-				if (it != versions.begin() && std::prev(it)->second == it->second)
-					it = versions.erase(it);
-				else
-					++it;
+				for (auto it = versions.begin(); it != versions.end();)
+				{
+					assert(it->first.ok()); // e.g. not 30 February
+
+					if (it != versions.begin() && std::prev(it)->second == it->second)
+						it = versions.erase(it);
+					else
+						++it;
+				}
 			}
-		}
 
 
-		// all the versions of the calendar
-		[[nodiscard]] inline auto _locate_calendar_versions(
-			const _calendar_registry& registry,
-			std::string_view name
-		) -> const _calendar_versions&
-		{
-			const auto it = registry.find(name);
-			if (it == registry.cend())
-				throw std::runtime_error{ "calendar " + std::string{ name } + " could not be located" };
+			// all the versions of the calendar
+			[[nodiscard]] inline auto locate_calendar_versions(
+				const calendar_registry& registry,
+				std::string_view name
+			) -> const calendar_versions&
+			{
+				const auto it = registry.find(name);
+				if (it == registry.cend())
+					throw std::runtime_error{ "calendar " + std::string{ name } + " could not be located" };
 
-			const auto& versions = it->second;
-			assert(!versions.empty());
+				const auto& versions = it->second;
+				assert(!versions.empty());
 
-			return versions;
-		}
+				return versions;
+			}
 
 
-		// the latest version of the calendar whose date is on or before as_of_date
-		[[nodiscard]] inline auto _locate_calendar(
-			const _calendar_registry& registry,
-			std::string_view name,
-			std::chrono::year_month_day as_of_date
-		) -> const calendar&
-		{
-			assert(as_of_date.ok());
+			// the latest version of the calendar whose date is on or before as_of_date
+			[[nodiscard]] inline auto locate_calendar(
+				const calendar_registry& registry,
+				std::string_view name,
+				std::chrono::year_month_day as_of_date
+			) -> const calendar&
+			{
+				assert(as_of_date.ok());
 
-			const auto& versions = _locate_calendar_versions(registry, name);
+				const auto& versions = locate_calendar_versions(registry, name);
 
-			const auto next = versions.upper_bound(as_of_date);
-			if (next == versions.cbegin())
-				throw std::runtime_error{ "calendar's version as of date " + std::string{ name } + " could not be located" };
+				const auto next = versions.upper_bound(as_of_date);
+				if (next == versions.cbegin())
+					throw std::runtime_error{ "calendar's version as of date " + std::string{ name } + " could not be located" };
 
-			return std::prev(next)->second;
+				return std::prev(next)->second;
+			}
+
 		}
 
 	}

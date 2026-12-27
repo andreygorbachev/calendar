@@ -36,23 +36,28 @@ namespace gregorian
 	namespace static_data
 	{
 
-		// a known schedule from a list of dates per year (like a wall calendar for each year),
-		// for the period from the beginning of the first year to the end of the last one
-		[[nodiscard]] inline constexpr auto _make_known_schedule(
-			std::initializer_list<schedule::dates> years
-		) -> schedule
+		namespace _registry
 		{
-			auto holidays = schedule::dates{};
-			for (const auto& y : years)
-			{
-				assert(!y.empty());
-				assert(_make_from(y).year() == _make_until(y).year()); // all the dates are in the same year
-				assert(holidays.empty() || _make_from(y).year() == _make_until(holidays).year() + std::chrono::years{ 1 }); // the years follow each other
 
-				holidays.insert(y.cbegin(), y.cend());
+			// a known schedule from a list of dates per year (like a wall calendar for each year),
+			// for the period from the beginning of the first year to the end of the last one
+			[[nodiscard]] inline constexpr auto make_known_schedule(
+				std::initializer_list<schedule::dates> years
+			) -> schedule
+			{
+				auto holidays = schedule::dates{};
+				for (const auto& y : years)
+				{
+					assert(!y.empty());
+					assert(_make_from(y).year() == _make_until(y).year()); // all the dates are in the same year
+					assert(holidays.empty() || _make_from(y).year() == _make_until(holidays).year() + std::chrono::years{ 1 }); // the years follow each other
+
+					holidays.insert(y.cbegin(), y.cend());
+				}
+
+				return schedule{ std::move(holidays) }; // the period is made from the dates
 			}
 
-			return schedule{ std::move(holidays) }; // the period is made from the dates
 		}
 
 	}

@@ -302,7 +302,7 @@ namespace gregorian
 			}
 
 
-			auto make_Canada_calendar_versions() -> _calendar_versions // should it be called National? (like in https://www.bankofcanada.ca/press/upcoming-events/bank-of-canada-holiday-schedule/)
+			auto make_Canada_calendar_versions() -> calendar_versions // should it be called National? (like in https://www.bankofcanada.ca/press/upcoming-events/bank-of-canada-holiday-schedule/)
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -322,7 +322,7 @@ namespace gregorian
 
 
 			// Ontario law (see Toronto above), from 2012
-			auto make_Toronto_calendar_versions() -> _calendar_versions
+			auto make_Toronto_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -336,7 +336,7 @@ namespace gregorian
 
 
 			// Quebec law (see Montreal above), from 2012
-			auto make_Montreal_calendar_versions() -> _calendar_versions
+			auto make_Montreal_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

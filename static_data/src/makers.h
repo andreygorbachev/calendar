@@ -38,90 +38,93 @@ namespace gregorian
 
 		// the functions which make the calendars in the registry (makers.cpp); the sources of the data are in the .cpp file of each country
 
+		using _registry::calendar_versions;
+
+
 		namespace UK
 		{
 
-			[[nodiscard]] auto make_London_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Cardiff_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Edinburgh_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Belfast_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_London_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Cardiff_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Edinburgh_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Belfast_calendar_versions() -> calendar_versions;
 
 		}
 
 		namespace Switzerland
 		{
 
-			[[nodiscard]] auto make_Zurich_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Zurich_calendar_versions() -> calendar_versions;
 
 		}
 
 		namespace Poland
 		{
 
-			[[nodiscard]] auto make_Warsaw_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Warsaw_calendar_versions() -> calendar_versions;
 
 		}
 
 		namespace Sweden
 		{
 
-			[[nodiscard]] auto make_Stockholm_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Stockholm_calendar_versions() -> calendar_versions;
 
 		}
 
 		namespace Norway
 		{
 
-			[[nodiscard]] auto make_Oslo_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Oslo_calendar_versions() -> calendar_versions;
 
 		}
 
 		namespace USA
 		{
 
-			[[nodiscard]] auto make_USA_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Washington_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_New_York_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_USA_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Washington_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_New_York_calendar_versions() -> calendar_versions;
 
 		}
 
 		namespace Canada
 		{
 
-			[[nodiscard]] auto make_Canada_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Toronto_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Montreal_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Canada_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Toronto_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Montreal_calendar_versions() -> calendar_versions;
 
 		}
 
 		namespace Japan
 		{
 
-			[[nodiscard]] auto make_Tokyo_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Tokyo_calendar_versions() -> calendar_versions;
 
 		}
 
 		namespace South_Africa
 		{
 
-			[[nodiscard]] auto make_Johannesburg_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Johannesburg_calendar_versions() -> calendar_versions;
 
 		}
 
 		namespace Australia
 		{
 
-			[[nodiscard]] auto make_Sydney_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Melbourne_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_Sydney_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Melbourne_calendar_versions() -> calendar_versions;
 
 		}
 
 		namespace New_Zealand
 		{
 
-			[[nodiscard]] auto make_New_Zealand_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Wellington_calendar_versions() -> _calendar_versions;
-			[[nodiscard]] auto make_Auckland_calendar_versions() -> _calendar_versions;
+			[[nodiscard]] auto make_New_Zealand_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Wellington_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Auckland_calendar_versions() -> calendar_versions;
 
 		}
 

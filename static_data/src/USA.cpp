@@ -50,6 +50,9 @@ namespace gregorian
 	namespace static_data
 	{
 
+		using _registry::make_known_schedule;
+
+
 		namespace USA // or should it be Americal? or America/USA? (to be consistent with tzdata)
 		{
 
@@ -376,7 +379,7 @@ namespace gregorian
 					
 				static auto _make_known_schedule_0() -> schedule // before Juneteenth
 				{
-					return _2010 + _make_known_schedule({
+					return _2010 + make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020,
 					}); // the later years are not here, as their lists are by the new rule (with Juneteenth)
@@ -384,7 +387,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_1() -> schedule // after Juneteenth
 				{
-					return _2010 + _make_known_schedule({
+					return _2010 + make_known_schedule({
 						_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022, _2023, _2024, _2025, _2026, _2027, _2028, _2029,
 						_2030,
@@ -1237,7 +1240,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_0() -> schedule // before Juneteenth
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020,
@@ -1246,7 +1249,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_1() -> schedule // after Juneteenth
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020, _2021, _2022, _2023, _2024, _2025, _2026, _2027, _2028, _2029,
@@ -1314,7 +1317,7 @@ namespace gregorian
 			// if needed, such closures could be a separate calendar (with this one as a base) - no need for it has been established yet
 			//
 			// from https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
-			auto make_USA_calendar_versions() -> _calendar_versions
+			auto make_USA_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -1335,7 +1338,7 @@ namespace gregorian
 			}
 
 
-			auto make_Washington_calendar_versions() -> _calendar_versions
+			auto make_Washington_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -1356,7 +1359,7 @@ namespace gregorian
 			}
 
 
-			auto make_New_York_calendar_versions() -> _calendar_versions
+			auto make_New_York_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

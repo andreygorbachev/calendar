@@ -73,6 +73,7 @@ namespace gregorian
 		//   are in an internal namespace (astronomy::_equinoxes_solstices, astronomy::_moon_phases, and the shared ones in _julian_day and _angles), so they can be named after the symbols in the book
 		//   without a '_' of their own (T, E, M, JDE0 - also, names starting with '_' and an upper-case letter are reserved in C++),
 		//   and the interface (e.g. astronomy::march_equinox, astronomy::new_moon) is in astronomy itself
+		//   (static_data::_registry is internal as a whole, so the names in it do not have a '_' of their own either)
 
 		// versions:
 		// - each version has what was publicly known on its date: the known parts as known then, and after them the generated part, if there is one

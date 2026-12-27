@@ -48,6 +48,9 @@ namespace gregorian
 	namespace static_data
 	{
 
+		using _registry::make_known_schedule;
+
+
 		namespace UK
 		{
 		
@@ -507,14 +510,14 @@ namespace gregorian
 
 				static auto _make_known_schedule_0() -> schedule // before Millennium Eve
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1997, _1998,
 					});
 				}
 
 				static auto _make_known_schedule_1() -> schedule // after Millennium Eve
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1997, _1998, _1999,
 						_2000,
 					});
@@ -522,7 +525,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_2() -> schedule // after Queen's Golden Jubilee
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1997, _1998, _1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010,
@@ -531,7 +534,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_3() -> schedule // after Queen's Diamond Jubilee
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1997, _1998, _1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011a, _2012,
@@ -540,7 +543,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_4() -> schedule // after Royal wedding
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1997, _1998, _1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011b, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
@@ -549,7 +552,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_5() -> schedule // after 75th anniversary of VE Day
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1997, _1998, _1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011b, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
@@ -559,7 +562,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_6() -> schedule // after Queen’s Platinum Jubilee
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1997, _1998, _1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011b, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
@@ -569,7 +572,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_7() -> schedule // after State Funeral of Queen Elizabeth II
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1997, _1998, _1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011b, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
@@ -579,7 +582,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_8() -> schedule // after coronation of King Charles III
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_1997, _1998, _1999,
 						_2000, _2001, _2002, _2003, _2004, _2005, _2006, _2007, _2008, _2009,
 						_2010, _2011b, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
@@ -623,7 +626,7 @@ namespace gregorian
 			}
 
 
-			auto make_London_calendar_versions() -> _calendar_versions
+			auto make_London_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -695,7 +698,7 @@ namespace gregorian
 
 
 			// Europe/Cardiff: the bank holidays in Wales, which are the same as in England
-			auto make_Cardiff_calendar_versions() -> _calendar_versions
+			auto make_Cardiff_calendar_versions() -> calendar_versions
 			{
 				return make_London_calendar_versions();
 			}
@@ -1025,7 +1028,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_0() -> schedule // before 75th anniversary of VE Day
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020a, _2021, _2022a, _2023a, _2024, _2025, _2026a, _2027, _2028, _2029,
 					});
@@ -1033,7 +1036,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_1() -> schedule // after 75th anniversary of VE Day
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022a, _2023a, _2024, _2025, _2026a, _2027, _2028, _2029,
 					});
@@ -1041,7 +1044,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_2() -> schedule // after Queen’s Platinum Jubilee
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022b, _2023a, _2024, _2025, _2026a, _2027, _2028, _2029,
 					});
@@ -1049,7 +1052,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_3() -> schedule // after State Funeral of Queen Elizabeth II
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022c, _2023a, _2024, _2025, _2026a, _2027, _2028, _2029,
 					});
@@ -1057,7 +1060,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_4() -> schedule // after coronation of King Charles III
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022c, _2023b, _2024, _2025, _2026a, _2027, _2028, _2029,
 					});
@@ -1065,7 +1068,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_5() -> schedule // after World Cup bank holiday
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022c, _2023b, _2024, _2025, _2026b, _2027, _2028, _2029,
 					});
@@ -1110,7 +1113,7 @@ namespace gregorian
 			}
 
 
-			auto make_Edinburgh_calendar_versions() -> _calendar_versions
+			auto make_Edinburgh_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
@@ -1489,7 +1492,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_0() -> schedule // before 75th anniversary of VE Day
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020a, _2021, _2022a, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
 					});
@@ -1497,7 +1500,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_1() -> schedule // after 75th anniversary of VE Day
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022a, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
 					});
@@ -1505,7 +1508,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_2() -> schedule // after Queen’s Platinum Jubilee
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022b, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
 					});
@@ -1513,7 +1516,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_3() -> schedule // after State Funeral of Queen Elizabeth II
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022c, _2023a, _2024, _2025, _2026, _2027, _2028, _2029,
 					});
@@ -1521,7 +1524,7 @@ namespace gregorian
 
 				static auto _make_known_schedule_4() -> schedule // after coronation of King Charles III
 				{
-					return _make_known_schedule({
+					return make_known_schedule({
 						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
 						_2020b, _2021, _2022c, _2023b, _2024, _2025, _2026, _2027, _2028, _2029,
 					});
@@ -1567,7 +1570,7 @@ namespace gregorian
 			}
 
 
-			auto make_Belfast_calendar_versions() -> _calendar_versions
+			auto make_Belfast_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

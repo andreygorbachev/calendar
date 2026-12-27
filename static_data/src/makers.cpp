@@ -42,13 +42,17 @@ namespace gregorian
 	namespace static_data
 	{
 
-		static auto _make_calendar_registry() -> _calendar_registry
+		using _registry::calendar_registry;
+		using _registry::remove_duplicate_versions;
+
+
+		static auto _make_calendar_registry() -> calendar_registry
 		{
 			// at the moment we create all calendars (needed or not), which might or might not be what we want
 			// this could be changed to lazy creation if needed, but we'll have to deal with synchronization then
 			//
 			// only the calendars of places by law are here (countries, states, cities), not the financial ones (e.g. of a central bank, a market or a benchmark)
-			auto registry = _calendar_registry{
+			auto registry = calendar_registry{
 				{ "Europe/London", UK::make_London_calendar_versions() }, // bank holidays in England (from UK, only London is in tzdata)
 				{ "Europe/Cardiff", UK::make_Cardiff_calendar_versions() }, // bank holidays in Wales (the same as in England)
                 { "Europe/Edinburgh", UK::make_Edinburgh_calendar_versions() }, // bank holidays in Scotland
@@ -86,12 +90,12 @@ namespace gregorian
 			};
 
 			for (auto& [tz_name, versions] : registry)
-				_remove_duplicate_versions(versions);
+				remove_duplicate_versions(versions);
 
 			return registry;
 		}
 
-		static auto _get_calendar_registry() -> const _calendar_registry&
+		static auto _get_calendar_registry() -> const calendar_registry&
 		{
 			static const auto r = _make_calendar_registry(); // ideally all this will be generated at compile time
 			return r;
@@ -100,12 +104,12 @@ namespace gregorian
 
 		auto locate_calendar(string_view tz_name, year_month_day as_of_date) -> const calendar& // should it be in static_data.cpp?
 		{
-			return _locate_calendar(_get_calendar_registry(), tz_name, as_of_date);
+			return _registry::locate_calendar(_get_calendar_registry(), tz_name, as_of_date);
 		}
 
 		auto _locate_calendar_versions(string_view tz_name) -> const std::map<year_month_day, calendar>&
 		{
-			return _locate_calendar_versions(_get_calendar_registry(), tz_name);
+			return _registry::locate_calendar_versions(_get_calendar_registry(), tz_name);
 		}
 
 		// not 100% sure about following tz-data, but it seems to be ok for now

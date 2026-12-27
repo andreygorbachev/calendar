@@ -89,7 +89,7 @@ namespace gregorian
 
 
 			// the public holidays of the canton of Zurich by law (see Zurich above), from 2012
-			auto make_Zurich_calendar_versions() -> _calendar_versions
+			auto make_Zurich_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

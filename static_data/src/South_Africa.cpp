@@ -48,6 +48,9 @@ namespace gregorian
 	namespace static_data
 	{
 
+		using _registry::make_known_schedule;
+
+
 		namespace South_Africa
 		{
 
@@ -229,35 +232,35 @@ namespace gregorian
 
 			static auto _make_known_schedule_0() -> schedule // before the announcements
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2022a, _2023a, _2024a, _2025, _2026a,
 				});
 			}
 
 			static auto _make_known_schedule_1() -> schedule // after 27 December 2022
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2022b, _2023a, _2024a, _2025, _2026a,
 				});
 			}
 
 			static auto _make_known_schedule_2() -> schedule // after Rugby World Cup Win
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2022b, _2023b, _2024a, _2025, _2026a,
 				});
 			}
 
 			static auto _make_known_schedule_3() -> schedule // after National Elections
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2022b, _2023b, _2024b, _2025, _2026a,
 				});
 			}
 
 			static auto _make_known_schedule_4() -> schedule // after Local Government Elections
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2022b, _2023b, _2024b, _2025, _2026b,
 				});
 			}
@@ -300,7 +303,7 @@ namespace gregorian
 			// and the days declared by the President under its section 2A (added by Act 48 of 1995 - https://www.gov.za/documents/public-holidays-amendment-act),
 			// see above for each of them
 			// (the dates are also listed, for convenience, on https://www.gov.za/about-sa/public-holidays)
-			auto make_Johannesburg_calendar_versions() -> _calendar_versions
+			auto make_Johannesburg_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,

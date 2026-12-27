@@ -51,6 +51,9 @@ namespace gregorian
 	namespace static_data
 	{
 
+		using _registry::make_known_schedule;
+
+
 		namespace Japan
 		{
 
@@ -555,84 +558,84 @@ namespace gregorian
 
 			static auto _make_known_schedule_0() -> schedule // before the Rekiyoko for 2012
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011,
 				});
 			}
 
 			static auto _make_known_schedule_1() -> schedule // after the Rekiyoko for 2012
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012,
 				});
 			}
 
 			static auto _make_known_schedule_2() -> schedule // after the Rekiyoko for 2013
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013,
 				});
 			}
 
 			static auto _make_known_schedule_3() -> schedule // after the Rekiyoko for 2014
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014,
 				});
 			}
 
 			static auto _make_known_schedule_4() -> schedule // after the Rekiyoko for 2015
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015,
 				});
 			}
 
 			static auto _make_known_schedule_6() -> schedule // after the Rekiyoko for 2016
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016,
 				});
 			}
 
 			static auto _make_known_schedule_7() -> schedule // after the Rekiyoko for 2017
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017,
 				});
 			}
 
 			static auto _make_known_schedule_8() -> schedule // after the Rekiyoko for 2018
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018,
 				});
 			}
 
 			static auto _make_known_schedule_10() -> schedule // after the Rekiyoko for 2019
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019a,
 				});
 			}
 
 			static auto _make_known_schedule_11() -> schedule // after the 2020 Olympic moves
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019a, _2020,
 				});
 			}
 
 			static auto _make_known_schedule_12() -> schedule // after the enthronement holidays
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
 				});
 			}
 
 			static auto _make_known_schedule_14() -> schedule // after the Rekiyoko for 2021
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
 					_2021a,
 				});
@@ -640,7 +643,7 @@ namespace gregorian
 
 			static auto _make_known_schedule_15() -> schedule // after the 2021 Olympic moves
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
 					_2021b,
 				});
@@ -648,7 +651,7 @@ namespace gregorian
 
 			static auto _make_known_schedule_16() -> schedule // after the Rekiyoko for 2022
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
 					_2021b, _2022,
 				});
@@ -656,7 +659,7 @@ namespace gregorian
 
 			static auto _make_known_schedule_17() -> schedule // after the Rekiyoko for 2023
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
 					_2021b, _2022, _2023,
 				});
@@ -664,7 +667,7 @@ namespace gregorian
 
 			static auto _make_known_schedule_18() -> schedule // after the Rekiyoko for 2024
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
 					_2021b, _2022, _2023, _2024,
 				});
@@ -672,7 +675,7 @@ namespace gregorian
 
 			static auto _make_known_schedule_19() -> schedule // after the Rekiyoko for 2025
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
 					_2021b, _2022, _2023, _2024, _2025,
 				});
@@ -680,7 +683,7 @@ namespace gregorian
 
 			static auto _make_known_schedule_20() -> schedule // after the Rekiyoko for 2026
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
 					_2021b, _2022, _2023, _2024, _2025, _2026,
 				});
@@ -688,7 +691,7 @@ namespace gregorian
 
 			static auto _make_known_schedule_21() -> schedule // after the Rekiyoko for 2027
 			{
-				return _make_known_schedule({
+				return make_known_schedule({
 					_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019b, _2020,
 					_2021b, _2022, _2023, _2024, _2025, _2026, _2027,
 				});
@@ -816,7 +819,7 @@ namespace gregorian
 			}
 
 
-			auto make_Tokyo_calendar_versions() -> _calendar_versions
+			auto make_Tokyo_calendar_versions() -> calendar_versions
 			{
 				auto cal0 = calendar{
 					SaturdaySundayWeekend,
