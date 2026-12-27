@@ -96,6 +96,10 @@ namespace gregorian
 			// - https://www.churchofengland.org/sites/default/files/2026-10/9-table-moveable-feasts.pdf (from https://www.churchofengland.org/liturgy/book-of-common-prayer/tables)
 			// the days which depend on Easter are also given for each possible date of Easter, in "A Table of the Moveable Feasts according to the several Days that Easter can possibly fall upon"
 			// - https://www.legislation.gov.uk/apgb/Geo2/24/23/images/apgb_17500023_en_sld_015
+			//
+			// ToDo: one date below is not as published - Ascension Day in 2067 is May 1 in the table, which looks like a misprint of May 12
+			// (with Easter Day on April 3 the second table has May 12, and Whitsunday, 10 days later, is May 22 in both)
+			// reported to the Church of England on 27 December 2026, not confirmed by them yet - to update this comment when they reply
 			const auto feasts = std::vector<_moveable_feasts_row>{
 				{ 1999y, April / 4d, May / 13d, May / 23d },
 				{ 2000y, April / 23d, June / 1d, June / 11d },
@@ -165,7 +169,7 @@ namespace gregorian
 				{ 2064y, April / 6d, May / 15d, May / 25d },
 				{ 2065y, March / 29d, May / 7d, May / 17d },
 				{ 2066y, April / 11d, May / 20d, May / 30d },
-				{ 2067y, April / 3d, May / 12d, May / 22d }, // May 1 in the table is a misprint: with Easter on April 3 the other table (see above) has Ascension Day on May 12
+				{ 2067y, April / 3d, May / 12d, May / 22d }, // Ascension Day is corrected here, the table has May 1 (see the ToDo above)
 				{ 2068y, April / 22d, May / 31d, June / 10d },
 				{ 2069y, April / 14d, May / 23d, June / 2d },
 				{ 2070y, March / 30d, May / 8d, May / 18d },
