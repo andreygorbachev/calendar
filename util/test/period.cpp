@@ -215,7 +215,7 @@ namespace gregorian
 		}
 
 
-		TEST(period, contains1)
+		TEST(period, contains_1)
 		{
 			constexpr auto p = period{ 2023y / May / 1d, 2023y / May / 31d };
 
@@ -227,7 +227,7 @@ namespace gregorian
 			static_assert(!p.contains(2023y / June / 1d));
 		}
 
-		TEST(period, contains2)
+		TEST(period, contains_2)
 		{
 			constexpr auto p = period{ sys_days{ 2023y / May / 1d }, sys_days{ 2023y / May / 31d } };
 
@@ -244,7 +244,7 @@ namespace gregorian
 			static_assert(!p.contains(sys_days{ 2023y / June / 1d }));
 		}
 
-		TEST(period, contains3)
+		TEST(period, contains_3)
 		{
 			constexpr auto p = period{ 2023y / May / 1d, 2023y / May / 31d };
 

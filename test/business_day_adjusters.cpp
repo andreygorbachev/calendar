@@ -39,7 +39,7 @@ using namespace std::chrono;
 namespace gregorian
 {
 
-	TEST(no_adjustment, adjust1)
+	TEST(no_adjustment, adjust_1)
 	{
 		const auto& c = make_calendar_england();
 
@@ -48,7 +48,7 @@ namespace gregorian
 		EXPECT_EQ(d, NoAdjustment.adjust(d, c));
 	}
 
-	TEST(no_adjustment, adjust2)
+	TEST(no_adjustment, adjust_2)
 	{
 		const auto& c = make_calendar_england();
 
@@ -57,7 +57,7 @@ namespace gregorian
 		EXPECT_EQ(d, NoAdjustment.adjust(d, c));
 	}
 
-	TEST(following, adjust1)
+	TEST(following, adjust_1)
 	{
 		const auto& c = make_calendar_england();
 
@@ -69,7 +69,7 @@ namespace gregorian
 		EXPECT_EQ(r2, Following.adjust(d2, c));
 	}
 
-	TEST(following, adjust2)
+	TEST(following, adjust_2)
 	{
 		const auto& c = make_calendar_england();
 
@@ -81,7 +81,7 @@ namespace gregorian
 		EXPECT_EQ(r2, Following.adjust(d2, c));
 	}
 
-	TEST(following, adjust3)
+	TEST(following, adjust_3)
 	{
 		// what if we adjust past the end of the calendar?
 
@@ -90,7 +90,7 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(Following.adjust(c.get_schedule().get_period().get_until(), c)), out_of_range);
 	}
 
-	TEST(following, adjust4)
+	TEST(following, adjust_4)
 	{
 		// what if we have a calendar without any business days?
 
@@ -99,7 +99,7 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(Following.adjust(c.get_schedule().get_period().get_until(), c)), out_of_range);
 	}
 
-	TEST(preceding, adjust1)
+	TEST(preceding, adjust_1)
 	{
 		const auto& c = make_calendar_england();
 
@@ -111,7 +111,7 @@ namespace gregorian
 		EXPECT_EQ(r2, Preceding.adjust(d2, c));
 	}
 
-	TEST(preceding, adjust2)
+	TEST(preceding, adjust_2)
 	{
 		const auto& c = make_calendar_england();
 
@@ -123,7 +123,7 @@ namespace gregorian
 		EXPECT_EQ(r2, Preceding.adjust(d2, c));
 	}
 
-	TEST(preceding, adjust3)
+	TEST(preceding, adjust_3)
 	{
 		// what if we adjust past the end of the calendar?
 
@@ -132,7 +132,7 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(Preceding.adjust(c.get_schedule().get_period().get_from(), c)), out_of_range);
 	}
 
-	TEST(preceding, adjust4)
+	TEST(preceding, adjust_4)
 	{
 		// what if we have a calendar without any business days?
 
@@ -141,7 +141,7 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(Preceding.adjust(c.get_schedule().get_period().get_from(), c)), out_of_range);
 	}
 
-	TEST(nearest, adjust1)
+	TEST(nearest, adjust_1)
 	{
 		const auto& c = make_calendar_england();
 
@@ -166,7 +166,7 @@ namespace gregorian
 		EXPECT_EQ(r4, Nearest.adjust(d4, c));
 	}
 
-	TEST(nearest, adjust2)
+	TEST(nearest, adjust_2)
 	{
 		const auto& c = make_calendar_england();
 
@@ -191,7 +191,7 @@ namespace gregorian
 		EXPECT_EQ(r4, Nearest.adjust(d4, c));
 	}
 
-	TEST(nearest, adjust3)
+	TEST(nearest, adjust_3)
 	{
 		// what if we adjust past the end of the calendar?
 
@@ -201,7 +201,7 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(Nearest.adjust(c.get_schedule().get_period().get_until(), c)), out_of_range);
 	}
 
-	TEST(sunday_following, adjust1)
+	TEST(sunday_following, adjust_1)
 	{
 		const auto& c = make_calendar_england();
 
@@ -231,7 +231,7 @@ namespace gregorian
 		EXPECT_EQ(r5, SundayFollowing.adjust(d5, c));
 	}
 
-	TEST(sunday_following, adjust2)
+	TEST(sunday_following, adjust_2)
 	{
 		const auto& c = make_calendar_england();
 
@@ -251,7 +251,7 @@ namespace gregorian
 		EXPECT_EQ(r3, SundayFollowing.adjust(d3, c));
 	}
 
-	TEST(sunday_following, adjust3)
+	TEST(sunday_following, adjust_3)
 	{
 		// what if we adjust past the end of the calendar?
 

@@ -39,7 +39,7 @@ namespace gregorian
 	namespace static_data
 	{
 
-		TEST(locate_calendar, locate_calendar1)
+		TEST(locate_calendar, locate_calendar_1)
 		{
 			// none existing name
 			EXPECT_THROW(static_cast<void>(locate_calendar("foo", 2025y / LastDayOfDecember)), runtime_error);
@@ -51,7 +51,7 @@ namespace gregorian
 			// (do we need to do anything special for after the epoch?)
 		}
 
-		TEST(locate_calendar, locate_calendar2)
+		TEST(locate_calendar, locate_calendar_2)
 		{
 			// test 2 different versions of the same calendar (London)
 			// State Funeral of Queen Elizabeth II
@@ -67,7 +67,7 @@ namespace gregorian
 		}
 
 
-		TEST(_locate_calendar_versions, _locate_calendar_versions1)
+		TEST(_locate_calendar_versions, _locate_calendar_versions_1)
 		{
 			// none existing name
 			EXPECT_THROW(static_cast<void>(_locate_calendar_versions("foo")), runtime_error);

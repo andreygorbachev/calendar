@@ -35,7 +35,7 @@ namespace gregorian
 	namespace util
 	{
 
-		TEST(intersect_flat_sets, intersect_flat_sets1)
+		TEST(intersect_flat_sets, intersect_flat_sets_1)
 		{
 			const auto set1 = flat_set{ 1, 2 };
 			const auto set2 = flat_set{ 2, 3 };

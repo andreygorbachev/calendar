@@ -81,7 +81,7 @@ namespace gregorian
 			}
 
 
-			TEST(locate_calendar_versions, locate_calendar_versions1)
+			TEST(locate_calendar_versions, locate_calendar_versions_1)
 			{
 				const auto registry = _make_test_registry();
 

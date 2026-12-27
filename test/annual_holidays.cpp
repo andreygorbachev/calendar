@@ -115,7 +115,7 @@ namespace gregorian
 	}
 
 
-	TEST(weekday_on_or_after_holiday, make_holiday1)
+	TEST(weekday_on_or_after_holiday, make_holiday_1)
 	{
 		static constexpr auto June20 = named_holiday{ June / 20d };
 		constexpr auto h = weekday_on_or_after_holiday{ &June20, Saturday }; // Midsummer Day in Sweden
@@ -125,7 +125,7 @@ namespace gregorian
 		static_assert(2027y / June / 26d == h.make_holiday(2027y)); // June 20 is a Sunday, so the latest day
 	}
 
-	TEST(weekday_on_or_after_holiday, make_holiday2)
+	TEST(weekday_on_or_after_holiday, make_holiday_2)
 	{
 		static constexpr auto October31 = named_holiday{ October / 31d };
 		constexpr auto h = weekday_on_or_after_holiday{ &October31, Saturday }; // All Saints' Day in Sweden
@@ -135,7 +135,7 @@ namespace gregorian
 		static_assert(2027y / November / 6d == h.make_holiday(2027y));
 	}
 
-	TEST(weekday_on_or_after_holiday, make_holiday3)
+	TEST(weekday_on_or_after_holiday, make_holiday_3)
 	{
 		static constexpr auto December29 = named_holiday{ December / 29d };
 		constexpr auto h = weekday_on_or_after_holiday{ &December29, Saturday };
@@ -174,7 +174,7 @@ namespace gregorian
 	}
 
 
-	TEST(weekday_on_or_before_holiday, make_holiday1)
+	TEST(weekday_on_or_before_holiday, make_holiday_1)
 	{
 		// Victoria Day in Canada (the Holidays Act, section 4: "The first Monday immediately preceding May 25")
 		static constexpr auto May24 = named_holiday{ May / 24d };
@@ -188,7 +188,7 @@ namespace gregorian
 		static_assert(2027y / May / 24d == h.make_holiday(2027y)); // May 25 is a Tuesday, so May 24 itself (Bank of Canada holiday schedule)
 	}
 
-	TEST(weekday_on_or_before_holiday, make_holiday2)
+	TEST(weekday_on_or_before_holiday, make_holiday_2)
 	{
 		static constexpr auto June2 = named_holiday{ June / 2d };
 		constexpr auto h = weekday_on_or_before_holiday{ &June2, Friday };
@@ -196,7 +196,7 @@ namespace gregorian
 		static_assert(2026y / May / 29d == h.make_holiday(2026y)); // into the previous month
 	}
 
-	TEST(weekday_on_or_before_holiday, make_holiday3)
+	TEST(weekday_on_or_before_holiday, make_holiday_3)
 	{
 		static constexpr auto January2 = named_holiday{ January / 2d };
 		constexpr auto h = weekday_on_or_before_holiday{ &January2, Saturday };
@@ -241,7 +241,7 @@ namespace gregorian
 		EXPECT_EQ(2013y / September / 23d, autumnal_equinox{ 9h }.make_holiday(2013y));
 	}
 
-	TEST(annual_holiday, make_holiday_schedule1)
+	TEST(annual_holiday, make_holiday_schedule_1)
 	{
 		const auto p = years_period{ 2023y, 2023y };
 
@@ -257,7 +257,7 @@ namespace gregorian
 		EXPECT_EQ(no_holidays, s);
 	}
 
-	TEST(annual_holiday, make_holiday_schedule2)
+	TEST(annual_holiday, make_holiday_schedule_2)
 	{
 		const auto p = years_period{ 2023y, 2023y };
 
@@ -273,7 +273,7 @@ namespace gregorian
 		EXPECT_EQ(expected, s);
 	}
 
-	TEST(annual_holiday, make_holiday_schedule3)
+	TEST(annual_holiday, make_holiday_schedule_3)
 	{
 		const auto p = years_period{ 2023y, 2023y };
 

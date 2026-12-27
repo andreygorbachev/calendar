@@ -156,7 +156,7 @@ namespace gregorian
 		};
 
 
-		TEST(march_equinox, date1)
+		TEST(march_equinox, date_1)
 		{
 			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 27 "Equinoxes and Solstices"
 			// (the instants for 1996 to 2005 calculated with VSOP87 - table number to be confirmed)
@@ -192,13 +192,13 @@ namespace gregorian
 				EXPECT_EQ( y / March / d, year_month_day{ floor<days>(march_equinox(y)) });
 		}
 
-		TEST(march_equinox, date2)
+		TEST(march_equinox, date_2)
 		{
 			for (const auto& r : _equinoxes_solstices_2001_2100)
 				EXPECT_EQ(r.y / r.march, year_month_day{ floor<days>(march_equinox(r.y)) });
 		}
 
-		TEST(june_solstice, date1)
+		TEST(june_solstice, date_1)
 		{
 			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 27 "Equinoxes and Solstices"
 			// (the instants for 1996 to 2005 calculated with VSOP87 - table number to be confirmed)
@@ -234,19 +234,19 @@ namespace gregorian
 				EXPECT_EQ(y / June / d, year_month_day{ floor<days>(june_solstice(y)) });
 		}
 
-		TEST(june_solstice, date2)
+		TEST(june_solstice, date_2)
 		{
 			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 27 "Equinoxes and Solstices", Example 27.a (p. 180)
 			EXPECT_EQ(1962y / June / 21d, year_month_day{ floor<days>(june_solstice(1962y)) });
 		}
 
-		TEST(june_solstice, date3)
+		TEST(june_solstice, date_3)
 		{
 			for (const auto& r : _equinoxes_solstices_2001_2100)
 				EXPECT_EQ(r.y / r.june, year_month_day{ floor<days>(june_solstice(r.y)) });
 		}
 
-		TEST(september_equinox, date1)
+		TEST(september_equinox, date_1)
 		{
 			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 27 "Equinoxes and Solstices"
 			// (the instants for 1996 to 2005 calculated with VSOP87 - table number to be confirmed)
@@ -282,13 +282,13 @@ namespace gregorian
 				EXPECT_EQ(y / September / d, year_month_day{ floor<days>(september_equinox(y)) });
 		}
 
-		TEST(september_equinox, date2)
+		TEST(september_equinox, date_2)
 		{
 			for (const auto& r : _equinoxes_solstices_2001_2100)
 				EXPECT_EQ(r.y / r.september, year_month_day{ floor<days>(september_equinox(r.y)) });
 		}
 
-		TEST(december_solstice, date1)
+		TEST(december_solstice, date_1)
 		{
 			// from "Astronomical Algorithms" second edition 1998 by J.Meeus, chapter 27 "Equinoxes and Solstices"
 			// (the instants for 1996 to 2005 calculated with VSOP87 - table number to be confirmed)
@@ -324,7 +324,7 @@ namespace gregorian
 				EXPECT_EQ(y / December / d, year_month_day{ floor<days>(december_solstice(y)) });
 		}
 
-		TEST(december_solstice, date2)
+		TEST(december_solstice, date_2)
 		{
 			for (const auto& r : _equinoxes_solstices_2001_2100)
 				EXPECT_EQ(r.y / r.december, year_month_day{ floor<days>(december_solstice(r.y)) });

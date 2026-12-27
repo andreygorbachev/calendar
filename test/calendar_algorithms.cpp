@@ -34,7 +34,7 @@ using namespace std::chrono;
 namespace gregorian
 {
 
-	TEST(calendar_algorithms, shift_business_days1) // should we test shifting outside the calendar range?
+	TEST(calendar_algorithms, shift_business_days_1) // should we test shifting outside the calendar range?
 	{
 		const auto& c = make_calendar_england();
 
@@ -51,7 +51,7 @@ namespace gregorian
 		EXPECT_EQ(shift_business_days(2023y / May / 2d, days{ 0 }, c), 2023y / May / 2d);
 	}
 
-	TEST(calendar_algorithms, shift_business_days2) // should this be just sys_days?
+	TEST(calendar_algorithms, shift_business_days_2) // should this be just sys_days?
 	{
 		const auto& c = make_calendar_england();
 

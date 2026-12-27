@@ -41,7 +41,7 @@ namespace gregorian
 	{
 
 		// a time_series can not be a constexpr variable (its std::vector can not outlive the evaluation), but it can be used inside one
-		TEST(time_series, constructor1)
+		TEST(time_series, constructor_1)
 		{
 			constexpr auto p = days_period{ 2023y / January / 1d, 2023y / June / 5d };
 
@@ -135,7 +135,7 @@ namespace gregorian
 			static_assert(time_series<double>{ p } != time_series<double>{ q });
 		}
 
-		TEST(time_series_bool, constructor1)
+		TEST(time_series_bool, constructor_1)
 		{
 			constexpr auto f = 2023y / January / 1d;
 			constexpr auto u = f;
@@ -153,7 +153,7 @@ namespace gregorian
 			static_assert(bool{} == g(p, u));
 		}
 
-		TEST(time_series_bool, constructor2)
+		TEST(time_series_bool, constructor_2)
 		{
 			constexpr auto cs = time_series<bool>::get_chunk_size();
 
@@ -173,7 +173,7 @@ namespace gregorian
 			static_assert(bool{} == g(p, u));
 		}
 
-		TEST(time_series_bool, constructor3)
+		TEST(time_series_bool, constructor_3)
 		{
 			constexpr auto cs = time_series<bool>::get_chunk_size();
 

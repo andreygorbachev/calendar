@@ -32,7 +32,7 @@ using namespace std::chrono;
 namespace gregorian
 {
 
-	TEST(weekend, is_weekend1)
+	TEST(weekend, is_weekend_1)
 	{
 		// Friday
 		static_assert(!SaturdaySundayWeekend.is_weekend(2023y / March / 24d));
@@ -59,7 +59,7 @@ namespace gregorian
 		static_assert(!NoWeekend.is_weekend(2023y / March / 27d));
 	}
 
-	TEST(weekend, is_weekend2)
+	TEST(weekend, is_weekend_2)
 	{
 		// Friday
 		static_assert(!SaturdaySundayWeekend.is_weekend(sys_days{ 2023y / March / 24d }));

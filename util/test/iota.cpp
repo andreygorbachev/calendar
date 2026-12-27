@@ -39,7 +39,7 @@ namespace gregorian
 	namespace util
 	{
 
-		TEST(iota, iota1)
+		TEST(iota, iota_1)
 		{
 			constexpr auto p = days_period{ 2025y / May / 25d, 2025y / May / 30d };
 
@@ -55,7 +55,7 @@ namespace gregorian
 			static_assert(ranges::equal(expected, util::iota(p)));
 		}
 
-		TEST(iota, iota2)
+		TEST(iota, iota_2)
 		{
 			constexpr auto p = days_period{ 2025y / May / 25d, 2025y / May / 25d };
 
@@ -66,7 +66,7 @@ namespace gregorian
 			static_assert(ranges::equal(expected, util::iota(p)));
 		}
 
-		TEST(iota, iota3)
+		TEST(iota, iota_3)
 		{
 			constexpr auto p = days_period{ 2024y / February / 28d, 2024y / March / 1d };
 

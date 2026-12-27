@@ -221,7 +221,7 @@ namespace gregorian
 		EXPECT_EQ(s1, s2);
 	}
 
-	TEST(schedule, contains1)
+	TEST(schedule, contains_1)
 	{
 		const auto s1 = make_holiday_schedule_england_may_2023();
 		const auto s3 = make_holiday_schedule_united_states_may_2023() | s1;
@@ -234,7 +234,7 @@ namespace gregorian
 		EXPECT_TRUE(s3.contains(2023y / May / 1d));
 	}
 
-	TEST(schedule, contains2)
+	TEST(schedule, contains_2)
 	{
 		const auto s1 = make_holiday_schedule_england_may_2023();
 		const auto s3 = make_holiday_schedule_united_states_may_2023() | s1;

@@ -24,11 +24,7 @@ if(${CALENDAR_BUILD_TESTS_AND_EXAMPLES})
 
   enable_testing()
 
-  # to be reviewed later - naming of the tests (in test, util/test and static_data/test):
-  # numbered tests use 2 styles, name1 (e.g. constructor1, about 68 tests) and name_1 (e.g. constructor_1, about 35 tests),
-  # sometimes in the same suite (calendar, period, schedule, time_series, time_series_bool);
-  # if one style is chosen, name1 is the smaller change (5 files) and googletest advises against underscores in test names
-  # (https://google.github.io/googletest/faq.html), although many names already have them
+  # numbered tests are called name_1, name_2 etc (e.g. constructor_1): the number is a separate word, as in the rest of the code
 
 endif()
 

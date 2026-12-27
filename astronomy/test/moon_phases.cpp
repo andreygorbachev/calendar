@@ -43,7 +43,7 @@ namespace gregorian
 		};
 
 
-		TEST(new_moon, new_moon1)
+		TEST(new_moon, new_moon_1)
 		{
 			// Meeus, Example 49.a - the New Moon of February 1977
 			const auto k = _moon_phases::k_new_moon(_moon_phases::k_approximate(1977.13));
@@ -58,7 +58,7 @@ namespace gregorian
 			EXPECT_LE(difference, seconds{ 1 });
 		}
 
-		TEST(new_moon, new_moon2)
+		TEST(new_moon, new_moon_2)
 		{
 			// all new moons from 2001 to 2100 from the same NASA page as in last_quarter_moon3
 			// (Fred Espenak, NASA GSFC, "Phases of the Moon: 2001 to 2100" - https://eclipse.gsfc.nasa.gov/phase/phases2001.html,
@@ -1515,7 +1515,7 @@ namespace gregorian
 			}
 		}
 
-		TEST(first_quarter_moon, first_quarter_moon1)
+		TEST(first_quarter_moon, first_quarter_moon_1)
 		{
 			// all first quarter moons from 2001 to 2100 from the same NASA page as in last_quarter_moon3
 			// (Fred Espenak, NASA GSFC, "Phases of the Moon: 2001 to 2100" - https://eclipse.gsfc.nasa.gov/phase/phases2001.html,
@@ -2972,7 +2972,7 @@ namespace gregorian
 			}
 		}
 
-		TEST(full_moon, full_moon1)
+		TEST(full_moon, full_moon_1)
 		{
 			// all full moons from 2001 to 2100 from the same NASA page as in last_quarter_moon3
 			// (Fred Espenak, NASA GSFC, "Phases of the Moon: 2001 to 2100" - https://eclipse.gsfc.nasa.gov/phase/phases2001.html,
@@ -4429,7 +4429,7 @@ namespace gregorian
 			}
 		}
 
-		TEST(last_quarter_moon, last_quarter_moon1)
+		TEST(last_quarter_moon, last_quarter_moon_1)
 		{
 			// Meeus, Example 49.a - the New Moon of February 1977 (used here for the parts shared by all phases)
 			const auto k = std::round(_moon_phases::k_approximate(1977.13)); // a new moon, so an integer
@@ -4449,7 +4449,7 @@ namespace gregorian
 			EXPECT_NEAR(-0.00068, _moon_phases::additional_corrections(k, T), 0.000005);
 		}
 
-		TEST(last_quarter_moon, last_quarter_moon2)
+		TEST(last_quarter_moon, last_quarter_moon_2)
 		{
 			// Meeus, Example 49.b - the first Last Quarter of A.D. 2044
 			EXPECT_NEAR(544.21, _moon_phases::k_approximate(2044.0), 0.005);
@@ -4480,7 +4480,7 @@ namespace gregorian
 			EXPECT_LE(difference, seconds{ 1 });
 		}
 
-		TEST(last_quarter_moon, last_quarter_moon3)
+		TEST(last_quarter_moon, last_quarter_moon_3)
 		{
 			// all last quarter moons from 2001 to 2100 from
 			// Fred Espenak, NASA GSFC, "Phases of the Moon: 2001 to 2100" - https://eclipse.gsfc.nasa.gov/phase/phases2001.html

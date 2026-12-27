@@ -37,7 +37,7 @@ namespace gregorian
 	namespace static_data
 	{
 
-		TEST(cyclical_holiday, make_holiday1)
+		TEST(cyclical_holiday, make_holiday_1)
 		{
 			constexpr auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ January / 20d },
@@ -52,7 +52,7 @@ namespace gregorian
 			static_assert(2029y / January / 20d == _InaugurationDay.make_holiday(2029y));
 		}
 
-		TEST(cyclical_holiday, make_holiday2)
+		TEST(cyclical_holiday, make_holiday_2)
 		{
 			constexpr auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ January / 20d },
@@ -67,7 +67,7 @@ namespace gregorian
 			static_assert(2021y / January / 20d == _InaugurationDay.make_holiday(2021y));
 		}
 
-		TEST(cyclical_holiday, make_holiday3)
+		TEST(cyclical_holiday, make_holiday_3)
 		{
 			constexpr auto _InaugurationDay = cyclical_holiday{
 				named_holiday{ January / 20d },

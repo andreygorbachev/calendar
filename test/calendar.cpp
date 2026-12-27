@@ -43,7 +43,7 @@ using namespace gregorian::util;
 namespace gregorian
 {
 
-	TEST(calendar, constructor1)
+	TEST(calendar, constructor_1)
 	{
 		const auto s = schedule{
 			period{ 2023y / January / 1d, 2023y / January / 31d },
@@ -61,7 +61,7 @@ namespace gregorian
 		EXPECT_EQ(s, c.get_schedule());
 	}
 
-	TEST(calendar, constructor2)
+	TEST(calendar, constructor_2)
 	{
 		// all good business days
 
@@ -79,7 +79,7 @@ namespace gregorian
 		EXPECT_EQ(s, c.get_schedule());
 	}
 
-	TEST(calendar, constructor3)
+	TEST(calendar, constructor_3)
 	{
 		// duplicate holidays are ok
 
@@ -111,7 +111,7 @@ namespace gregorian
 		EXPECT_EQ(c_expected, c);
 	}
 
-	TEST(calendar, substitute1)
+	TEST(calendar, substitute_1)
 	{
 		const auto expected = calendar{
 			SaturdaySundayWeekend,
@@ -137,7 +137,7 @@ namespace gregorian
 		EXPECT_EQ(expected, c);
 	}
 
-	TEST(calendar, add_substitutes1)
+	TEST(calendar, add_substitutes_1)
 	{
 		// Japan, Golden Week 2026: Constitution Memorial Day on a Sunday adds the nearest following day which is not a national holiday
 		// (Monday and Tuesday are Greenery Day and Children's Day, so it is Wednesday 6 May), and Sunday 3 May remains a holiday
@@ -170,7 +170,7 @@ namespace gregorian
 		EXPECT_EQ(expected, c);
 	}
 
-	TEST(calendar, add_substitutes2)
+	TEST(calendar, add_substitutes_2)
 	{
 		// Christmas Day on Saturday and Boxing Day on Sunday, each with an additional day (as in New South Wales) - the weekend days remain holidays
 		const auto expected = calendar{
@@ -201,7 +201,7 @@ namespace gregorian
 		EXPECT_EQ(expected, c);
 	}
 
-	TEST(calendar, add_substitutes3)
+	TEST(calendar, add_substitutes_3)
 	{
 		// substitute and add_substitutes give the same business days (equivalent calendars), but different schedules (not ==)
 		const auto s = schedule{
@@ -222,7 +222,7 @@ namespace gregorian
 		EXPECT_NE(moved, added);
 	}
 
-	TEST(calendar, substitute2)
+	TEST(calendar, substitute_2)
 	{
 		auto c = calendar{
 			SaturdaySundayWeekend,
@@ -236,7 +236,7 @@ namespace gregorian
 		EXPECT_THROW(c.substitute(Nearest), out_of_range); // stepping outside of the schedule period
 	}
 
-	TEST(calendar, substitute3)
+	TEST(calendar, substitute_3)
 	{
 		// Christmas Day on Saturday and Boxing Day on Sunday - both need to be substituted (and to different days)
 		const auto expected = calendar{
@@ -301,7 +301,7 @@ namespace gregorian
 		EXPECT_EQ(s, c.get_schedule());
 	}
 
-	TEST(calendar, is_non_business_day1)
+	TEST(calendar, is_non_business_day_1)
 	{
 		const auto& c = make_calendar_england();
 
@@ -312,7 +312,7 @@ namespace gregorian
 		EXPECT_FALSE(c.is_non_business_day(2023y / February / 30d)); // not .ok()
 	}
 
-	TEST(calendar, is_non_business_day2)
+	TEST(calendar, is_non_business_day_2)
 	{
 		const auto& c = make_calendar_england();
 
@@ -323,7 +323,7 @@ namespace gregorian
 		EXPECT_FALSE(c.is_non_business_day(sys_days{ 2023y / February / 30d })); // not .ok()
 	}
 
-	TEST(calendar, is_business_day1)
+	TEST(calendar, is_business_day_1)
 	{
 		const auto& c = make_calendar_england();
 
@@ -334,7 +334,7 @@ namespace gregorian
 		EXPECT_TRUE(c.is_business_day(2023y / February / 30d)); // not .ok()
 	}
 
-	TEST(calendar, is_business_day2)
+	TEST(calendar, is_business_day_2)
 	{
 		const auto& c = make_calendar_england();
 
@@ -345,7 +345,7 @@ namespace gregorian
 		EXPECT_TRUE(c.is_business_day(sys_days{ 2023y / February / 30d })); // not .ok()
 	}
 
-	TEST(calendar, count_business_days1)
+	TEST(calendar, count_business_days_1)
 	{
 		const auto& c = make_calendar_england();
 
@@ -372,7 +372,7 @@ namespace gregorian
 		EXPECT_EQ(18uz, bd6);
 	}
 
-	TEST(calendar, count_business_days2)
+	TEST(calendar, count_business_days_2)
 	{
 		const auto& c = make_calendar_england();
 
@@ -400,7 +400,7 @@ namespace gregorian
 	}
 
 	// should this be a _time_series_bool test?
-	TEST(calendar, count_business_days3)
+	TEST(calendar, count_business_days_3)
 	{
 		const auto cs = time_series<bool>::get_chunk_size();
 
@@ -454,7 +454,7 @@ namespace gregorian
 	}
 
 	// should this be a _time_series_bool test?
-	TEST(calendar, count_business_days4)
+	TEST(calendar, count_business_days_4)
 	{
 		const auto cs = time_series<bool>::get_chunk_size();
 
@@ -507,7 +507,7 @@ namespace gregorian
 		// we assume 64 days in a chunk
 	}
 
-	TEST(calendar, make_business_days_schedule1)
+	TEST(calendar, make_business_days_schedule_1)
 	{
 		const auto& c = make_calendar_england();
 
@@ -643,7 +643,7 @@ namespace gregorian
 		EXPECT_EQ(expected_s6, s6);
 	}
 
-	TEST(calendar, make_business_days_schedule2)
+	TEST(calendar, make_business_days_schedule_2)
 	{
 		const auto& c = make_calendar_england();
 
@@ -1079,7 +1079,7 @@ namespace gregorian
 #ifdef __cpp_lib_constexpr_flat_set // C++26 (P3372) - in C++23 std::flat_set is not constexpr, so schedule and calendar are only used at run time
 
 	// a calendar can not be a constexpr variable (its containers can not outlive the evaluation), but it can be used inside one
-	TEST(calendar, constexpr1)
+	TEST(calendar, constexpr_1)
 	{
 		constexpr auto f = []()
 		{
