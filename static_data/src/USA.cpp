@@ -477,6 +477,18 @@ namespace gregorian
 				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
 				// 1 - Juneteenth (as for Federal above)
 
+				// the sources of the dates of Inauguration Day (OPM, retrieved 27 December 2026):
+				// 2013 - CPM 2013-01 of January 3, 2013 (January 20 is a Sunday, so the holiday is on January 21, as is the Birthday of Martin Luther King, Jr.):
+				//        https://www.opm.gov/chcoc/transmittals/2013/monday-january-21-2013-%E2%80%93-birthday-martin-luther-king-jr-and-inauguration-day-holidays_508_0.pdf
+				// 2017 - CPM 2016-18 of December 2, 2016:
+				//        https://www.opm.gov/chcoc/transmittals/2016/federal-holidays-HR-flexibilities-employees-located-dc-area-during-week-inauguration_508_0.pdf
+				// 2021 - CPM 2020-17 of December 17, 2020:
+				//        https://www.opm.gov/chcoc/transmittals/2020/federal-holidays-and-human-resources-flexibilities-employees-located-washington-dc-area-508.pdf
+				// 2025 - CPM 2025-03 of January 10, 2025 (also the Birthday of Martin Luther King, Jr.):
+				//        https://www.opm.gov/chcoc/transmittals/2025/CPM%202025-03%20HR%20Flexibilities%20During%20Inauguration%20Week.pdf
+				// 2029 - the note for 2029 (January 20 is a Saturday, and no other day is a holiday in its place):
+				//        https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/#url=2029
+
 				static auto _make_known_schedule_0() -> schedule // before Juneteenth
 				{
 					const auto inauguration_days = schedule::dates{ // observed
@@ -494,7 +506,7 @@ namespace gregorian
 						2017y / January / 20d,
 						2021y / January / 20d,
 						2025y / January / 20d,
-						2029y / January / 19d,
+						2029y / January / 20d, // a Saturday
 					};
 
 					return Federal::_make_known_schedule_1() | schedule{ inauguration_days };
@@ -506,68 +518,34 @@ namespace gregorian
 				// which is the law that specifies holidays for Federal employees.
 				// Federal employees in the Washington, DC, area are entitled to a holiday on the day a President is inaugurated
 				// on January 20th for each fourth year after 1965.
+				//
+				// when January 20 is a Sunday, the holiday is on the next day, but when it is a Saturday, no other day is a holiday in its place:
+				// the rule which moves the other holidays to a Friday does not apply to it
+				// (OPM on 2029, see the sources above, and on 2001, CPM 2000-16 of November 27, 2000, which refers to 51 Comp. Gen. 586 (1972):
+				// https://www.opm.gov/chcoc/transmittals/2000/christmas-day-2000-new-year%E2%80%99s-day-2001-and-inauguration-day_508.pdf, retrieved 27 December 2026)
 
-
-				// I think we might need a Sunday-to-Monday rule for InaugurationDay
-				static auto _make_generated_schedule_0() -> schedule // before Juneteenth
+				static auto _add_inauguration_days(const schedule& s) -> schedule
 				{
-					const auto rules = annual_holiday_storage{
-						&NewYearsDay,
-						&_MartinLutherKing,
-						&_InaugurationDay,
-						&_Washington,
-						&_MemorialDay,
-						&_IndependenceDay,
-						&_LaborDay,
-						&_ColumbusDay,
-						&_VeteransDay,
-						&_ThanksgivingDay,
-						&ChristmasDay
-					}; // we can make it from USA_Federal
+					const auto rules = annual_holiday_storage{ &_InaugurationDay };
 
-					const auto s = make_holiday_schedule(
-						util::years_period{ 2021y, Epoch.get_until().year() },
-						rules
-					);
-
+					const auto& p = s.get_period();
 					auto cal = calendar{
 						SaturdaySundayWeekend,
-						s
+						make_holiday_schedule(util::years_period{ p.get_from().year(), p.get_until().year() }, rules)
 					};
-					cal.substitute(Nearest);
+					cal.substitute(SundayFollowing);
 
-					return cal.get_schedule();
+					return s | cal.get_schedule();
+				}
+
+				static auto _make_generated_schedule_0() -> schedule // before Juneteenth
+				{
+					return _add_inauguration_days(Federal::_make_generated_schedule_0());
 				}
 
 				static auto _make_generated_schedule_1() -> schedule // after Juneteenth
 				{
-					const auto rules = annual_holiday_storage{
-						&NewYearsDay,
-						&_MartinLutherKing,
-						&_InaugurationDay,
-						&_Washington,
-						&_MemorialDay,
-						&_Juneteenth,
-						&_IndependenceDay,
-						&_LaborDay,
-						&_ColumbusDay,
-						&_VeteransDay,
-						&_ThanksgivingDay,
-						&ChristmasDay
-					}; // we can make it from 0
-
-					const auto s = make_holiday_schedule(
-						util::years_period{ 2031y, Epoch.get_until().year() },
-						rules
-					);
-
-					auto cal = calendar{
-						SaturdaySundayWeekend,
-						s
-					};
-					cal.substitute(Nearest);
-
-					return cal.get_schedule();
+					return _add_inauguration_days(Federal::_make_generated_schedule_1());
 				}
 
 			}
