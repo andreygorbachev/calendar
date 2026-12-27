@@ -211,7 +211,7 @@ static auto make_published_schedule() -> schedule
 		2030y / December / 25d // Christmas Day
 	};
 
-	return schedule{ days_period{ 2021y / January / 1d, 2030y / December / 31d }, move(holidays) };
+	return schedule{ days_period{ 2021y / January / 1d, 2030y / December / 31d }, std::move(holidays) };
 }
 
 
