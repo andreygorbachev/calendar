@@ -244,7 +244,20 @@ namespace gregorian
 			static_assert(!p.contains(sys_days{ 2023y / June / 1d }));
 		}
 
-		// add a test for contains(period)
+		TEST(period, contains3)
+		{
+			constexpr auto p = period{ 2023y / May / 1d, 2023y / May / 31d };
+
+			static_assert(p.contains(p));
+			static_assert(p.contains(period{ 2023y / May / 1d, 2023y / May / 2d }));
+			static_assert(p.contains(period{ 2023y / May / 30d, 2023y / May / 31d }));
+			static_assert(p.contains(period{ 2023y / May / 10d, 2023y / May / 10d }));
+
+			static_assert(!p.contains(period{ 2023y / April / 30d, 2023y / May / 31d }));
+			static_assert(!p.contains(period{ 2023y / May / 1d, 2023y / June / 1d }));
+			static_assert(!p.contains(period{ 2023y / April / 30d, 2023y / June / 1d }));
+			static_assert(!p.contains(period{ 2023y / June / 1d, 2023y / June / 30d }));
+		}
 
 	}
 
