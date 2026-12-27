@@ -68,7 +68,7 @@ namespace gregorian
 
 				{ "America/USA", USA::make_USA_calendar_versions() }, // federal holidays by law (5 U.S.C. 6103)
 				{ "America/New_York", USA::make_New_York_calendar_versions() }, // New York (State) public holidays from General Construction Law section 24 (a state named by its city, as for Australia, consistent with tzdata)
-				{ "America/Washington", USA::make_Washington_calendar_versions() }, // not a city, but federal holidays // wrong name?
+				{ "America/Washington", USA::make_Washington_calendar_versions() }, // District of Columbia public holidays by law (D.C. Code section 28-2701), including Emancipation Day and Inauguration Day
 
 				{ "America/Canada", Canada::make_Canada_calendar_versions() }, // federal holidays by law (the Interpretation Act), from 2012 - the counterpart of America/USA
 				{ "America/Toronto", Canada::make_Toronto_calendar_versions() }, // Ontario holidays by law (the Legislation Act, 2006), from 2012 - the province named by its capital (Toronto adds no holidays of its own by law)

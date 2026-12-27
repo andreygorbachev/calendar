@@ -65,6 +65,13 @@ namespace gregorian
 			EXPECT_FALSE(cal2.is_business_day(2041y / January / 21d)); // January 20 is a Sunday (and January 21 is also a MartinLutherKing)
 			EXPECT_TRUE(cal2.is_business_day(2041y / January / 22d));
 
+			// Emancipation Day is a holiday in the District, but not a federal one
+			EXPECT_FALSE(cal2.is_business_day(2026y / April / 16d));
+			EXPECT_TRUE(cal1.is_business_day(2026y / April / 16d));
+			EXPECT_FALSE(cal2.is_business_day(2022y / April / 15d)); // April 16 is a Saturday
+			EXPECT_FALSE(cal2.is_business_day(2023y / April / 17d)); // April 16 is a Sunday
+			EXPECT_FALSE(cal2.is_business_day(2033y / April / 15d)); // April 16 is a Saturday
+
 			// when we have both MartinLutherKing and InaugurationDay, we do not double-counting holidays, do we?
 		}
 

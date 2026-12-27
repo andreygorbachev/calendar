@@ -471,81 +471,457 @@ namespace gregorian
 			}
 
 
+			// District of Columbia public holidays - named by the city (Washington), as for New York (State) below
+			// from D.C. Code section 28-2701 (https://code.dccouncil.gov/us/dc/council/code/sections/28-2701, retrieved 27 December 2026), which lists the days that
+			// "are holidays in the District for all purposes": New Year's Day (January 1), Dr. Martin Luther King, Jr.'s Birthday (third Monday of January),
+			// Washington's Birthday (third Monday of February), District of Columbia Emancipation Day (April 16), Memorial Day (last Monday of May),
+			// Juneteenth National Independence Day (June 19), Independence Day (July 4), Labor Day (first Monday of September),
+			// Indigenous Peoples' Day (second Monday of October), Veterans Day (November 11), Thanksgiving Day (fourth Thursday of November), Christmas Day (December 25),
+			// the day of the inauguration of the President (every fourth year), every Saturday after noon (here a weekend day),
+			// and any day appointed by the President "as a day of public feasting or thanksgiving"
+			// - when a holiday falls on a Saturday, the day before is a holiday (but not for the inauguration), and when it falls on a Sunday, the next day is a holiday;
+			//   the law does not say that the original day is no longer a holiday, so both are included (as for New York)
+			// - Juneteenth was designated by the Mayor on June 17, 2021, the day it became a federal holiday (DCHR issuance I-2021-19, see 2021 below),
+			//   and is in the law since D.C. Law 24-147 (https://code.dccouncil.gov/us/dc/council/laws/24-147, second reading on March 1, 2022, effective July 12, 2022)
+			// - Indigenous Peoples' Day was Columbus Day until 2019 (D.C. Act 23-128 of October 11, 2019), the date is the same
+			// - Emancipation Day has been a public holiday since before 2011, where this calendar starts
+			// - the dates below are made from the law; the District's Department of Human Resources (DCHR) publishes a list for the District government employees every year
+			//   (D.C. Code section 1-612.02, https://code.dccouncil.gov/us/dc/council/code/sections/1-612.02) with the day on which each holiday is observed:
+			//   the working days in 2011 to 2027 were compared with these lists and are the same (the source is next to each year, all retrieved 27 December 2026);
+			//   the holidays on a weekend are from the law, the notes in the lists also say that they are the legal public holidays (e.g. Sunday, January 1, 2012)
+			// - to be checked: other days designated by the Mayor, and the national days of mourning (December 5, 2018 and January 9, 2025), which are not included
+			// - the holidays of the federal employees who work in the Washington, DC, area are different: the federal ones and Inauguration Day (5 U.S.C. 6103(c))
 			namespace Washington
 			{
 
 				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
-				// 1 - Juneteenth (as for Federal above)
+				// 1 - Juneteenth, a new rule from 2021 - designated by the Mayor on June 17, 2021 (see above)
 
-				// the sources of the dates of Inauguration Day (OPM, retrieved 27 December 2026):
-				// 2013 - CPM 2013-01 of January 3, 2013 (January 20 is a Sunday, so the holiday is on January 21, as is the Birthday of Martin Luther King, Jr.):
-				//        https://www.opm.gov/chcoc/transmittals/2013/monday-january-21-2013-%E2%80%93-birthday-martin-luther-king-jr-and-inauguration-day-holidays_508_0.pdf
-				// 2017 - CPM 2016-18 of December 2, 2016:
-				//        https://www.opm.gov/chcoc/transmittals/2016/federal-holidays-HR-flexibilities-employees-located-dc-area-during-week-inauguration_508_0.pdf
-				// 2021 - CPM 2020-17 of December 17, 2020:
-				//        https://www.opm.gov/chcoc/transmittals/2020/federal-holidays-and-human-resources-flexibilities-employees-located-washington-dc-area-508.pdf
-				// 2025 - CPM 2025-03 of January 10, 2025 (also the Birthday of Martin Luther King, Jr.):
-				//        https://www.opm.gov/chcoc/transmittals/2025/CPM%202025-03%20HR%20Flexibilities%20During%20Inauguration%20Week.pdf
-				// 2029 - the note for 2029 (January 20 is a Saturday, and no other day is a holiday in its place):
-				//        https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/#url=2029
+				constexpr auto _EmancipationDay = named_holiday{ April / 16d };
+
+
+				// the same as the DCHR list: https://dchr.dc.gov/page/holiday-schedules-2010-and-2011 (read in search engine extracts, as the page can not be opened any more)
+				const auto _2011 = schedule::dates
+				{
+					2011y / January / 1d, // New Year's Day (Saturday)
+					2011y / January / 17d, // Dr. Martin Luther King, Jr.'s Birthday
+					2011y / February / 21d, // Washington's Birthday
+					2011y / April / 15d, // District of Columbia Emancipation Day (the day before, as April 16 is a Saturday)
+					2011y / April / 16d, // District of Columbia Emancipation Day (Saturday)
+					2011y / May / 30d, // Memorial Day
+					2011y / July / 4d, // Independence Day
+					2011y / September / 5d, // Labor Day
+					2011y / October / 10d, // Columbus Day
+					2011y / November / 11d, // Veterans Day
+					2011y / November / 24d, // Thanksgiving Day
+					2011y / December / 25d, // Christmas Day (Sunday)
+					2011y / December / 26d // Christmas Day (the next day, as December 25 is a Sunday)
+				};
+
+				// the same as the DCHR list: https://dchr.dc.gov/page/holiday-schedules-2012-and-2013 (read in search engine extracts, as the page can not be opened any more)
+				const auto _2012 = schedule::dates
+				{
+					2012y / January / 1d, // New Year's Day (Sunday)
+					2012y / January / 2d, // New Year's Day (the next day, as January 1 is a Sunday)
+					2012y / January / 16d, // Dr. Martin Luther King, Jr.'s Birthday
+					2012y / February / 20d, // Washington's Birthday
+					2012y / April / 16d, // District of Columbia Emancipation Day
+					2012y / May / 28d, // Memorial Day
+					2012y / July / 4d, // Independence Day
+					2012y / September / 3d, // Labor Day
+					2012y / October / 8d, // Columbus Day
+					2012y / November / 11d, // Veterans Day (Sunday)
+					2012y / November / 12d, // Veterans Day (the next day, as November 11 is a Sunday)
+					2012y / November / 22d, // Thanksgiving Day
+					2012y / December / 25d // Christmas Day
+				};
+
+				// the same as the DCHR list: https://dchr.dc.gov/page/holiday-schedules-2012-and-2013 (read in search engine extracts, as the page can not be opened any more)
+				const auto _2013 = schedule::dates
+				{
+					2013y / January / 1d, // New Year's Day
+					2013y / January / 20d, // Inauguration Day (Sunday)
+					2013y / January / 21d, // Dr. Martin Luther King, Jr.'s Birthday, Inauguration Day (the next day, as January 20 is a Sunday)
+					2013y / February / 18d, // Washington's Birthday
+					2013y / April / 16d, // District of Columbia Emancipation Day
+					2013y / May / 27d, // Memorial Day
+					2013y / July / 4d, // Independence Day
+					2013y / September / 2d, // Labor Day
+					2013y / October / 14d, // Columbus Day
+					2013y / November / 11d, // Veterans Day
+					2013y / November / 28d, // Thanksgiving Day
+					2013y / December / 25d // Christmas Day
+				};
+
+				// the same as the DCHR list: https://dchr.dc.gov/page/holiday-schedules-2014-and-2015 (read in search engine extracts, as the page can not be opened any more)
+				const auto _2014 = schedule::dates
+				{
+					2014y / January / 1d, // New Year's Day
+					2014y / January / 20d, // Dr. Martin Luther King, Jr.'s Birthday
+					2014y / February / 17d, // Washington's Birthday
+					2014y / April / 16d, // District of Columbia Emancipation Day
+					2014y / May / 26d, // Memorial Day
+					2014y / July / 4d, // Independence Day
+					2014y / September / 1d, // Labor Day
+					2014y / October / 13d, // Columbus Day
+					2014y / November / 11d, // Veterans Day
+					2014y / November / 27d, // Thanksgiving Day
+					2014y / December / 25d // Christmas Day
+				};
+
+				// the same as the DCHR list: https://dchr.dc.gov/page/holiday-schedules-2014-and-2015 (read in search engine extracts, as the page can not be opened any more)
+				const auto _2015 = schedule::dates
+				{
+					2015y / January / 1d, // New Year's Day
+					2015y / January / 19d, // Dr. Martin Luther King, Jr.'s Birthday
+					2015y / February / 16d, // Washington's Birthday
+					2015y / April / 16d, // District of Columbia Emancipation Day
+					2015y / May / 25d, // Memorial Day
+					2015y / July / 3d, // Independence Day (the day before, as July 4 is a Saturday)
+					2015y / July / 4d, // Independence Day (Saturday)
+					2015y / September / 7d, // Labor Day
+					2015y / October / 12d, // Columbus Day
+					2015y / November / 11d, // Veterans Day
+					2015y / November / 26d, // Thanksgiving Day
+					2015y / December / 25d // Christmas Day
+				};
+
+				// the same as the DCHR list: Bulletin No. 12-312 of November 3, 2015, https://dchr.dc.gov/sites/default/files/dc/sites/dchr/publication/attachments/dpm_12_312_legal_public_holidays_2016_and_2017_0.pdf
+				const auto _2016 = schedule::dates
+				{
+					2016y / January / 1d, // New Year's Day
+					2016y / January / 18d, // Dr. Martin Luther King, Jr.'s Birthday
+					2016y / February / 15d, // Washington's Birthday
+					2016y / April / 15d, // District of Columbia Emancipation Day (the day before, as April 16 is a Saturday)
+					2016y / April / 16d, // District of Columbia Emancipation Day (Saturday)
+					2016y / May / 30d, // Memorial Day
+					2016y / July / 4d, // Independence Day
+					2016y / September / 5d, // Labor Day
+					2016y / October / 10d, // Columbus Day
+					2016y / November / 11d, // Veterans Day
+					2016y / November / 24d, // Thanksgiving Day
+					2016y / December / 25d, // Christmas Day (Sunday)
+					2016y / December / 26d // Christmas Day (the next day, as December 25 is a Sunday)
+				};
+
+				// the same as the DCHR list: Bulletin No. 12-312 of November 3, 2015, https://dchr.dc.gov/sites/default/files/dc/sites/dchr/publication/attachments/dpm_12_312_legal_public_holidays_2016_and_2017_0.pdf
+				const auto _2017 = schedule::dates
+				{
+					2017y / January / 1d, // New Year's Day (Sunday)
+					2017y / January / 2d, // New Year's Day (the next day, as January 1 is a Sunday)
+					2017y / January / 16d, // Dr. Martin Luther King, Jr.'s Birthday
+					2017y / January / 20d, // Inauguration Day
+					2017y / February / 20d, // Washington's Birthday
+					2017y / April / 16d, // District of Columbia Emancipation Day (Sunday)
+					2017y / April / 17d, // District of Columbia Emancipation Day (the next day, as April 16 is a Sunday)
+					2017y / May / 29d, // Memorial Day
+					2017y / July / 4d, // Independence Day
+					2017y / September / 4d, // Labor Day
+					2017y / October / 9d, // Columbus Day
+					2017y / November / 10d, // Veterans Day (the day before, as November 11 is a Saturday)
+					2017y / November / 11d, // Veterans Day (Saturday)
+					2017y / November / 23d, // Thanksgiving Day
+					2017y / December / 25d // Christmas Day
+				};
+
+				// the same as the DCHR list: https://dchr.sp.dc.gov/policy/PCA/EDPM/Issuances/Legal%20Public%20Holidays%202018.pdf
+				const auto _2018 = schedule::dates
+				{
+					2018y / January / 1d, // New Year's Day
+					2018y / January / 15d, // Dr. Martin Luther King, Jr.'s Birthday
+					2018y / February / 19d, // Washington's Birthday
+					2018y / April / 16d, // District of Columbia Emancipation Day
+					2018y / May / 28d, // Memorial Day
+					2018y / July / 4d, // Independence Day
+					2018y / September / 3d, // Labor Day
+					2018y / October / 8d, // Columbus Day
+					2018y / November / 11d, // Veterans Day (Sunday)
+					2018y / November / 12d, // Veterans Day (the next day, as November 11 is a Sunday)
+					2018y / November / 22d, // Thanksgiving Day
+					2018y / December / 25d // Christmas Day
+				};
+
+				// the same as the DCHR list: I-2018-21 of December 20, 2018, https://edpm.dc.gov/issuances/legal-public-holidays-2019/
+				const auto _2019 = schedule::dates
+				{
+					2019y / January / 1d, // New Year's Day
+					2019y / January / 21d, // Dr. Martin Luther King, Jr.'s Birthday
+					2019y / February / 18d, // Washington's Birthday
+					2019y / April / 16d, // District of Columbia Emancipation Day
+					2019y / May / 27d, // Memorial Day
+					2019y / July / 4d, // Independence Day
+					2019y / September / 2d, // Labor Day
+					2019y / October / 14d, // Indigenous Peoples' Day
+					2019y / November / 11d, // Veterans Day
+					2019y / November / 28d, // Thanksgiving Day
+					2019y / December / 25d // Christmas Day
+				};
+
+				// the same as the DCHR list: I-2019-18 of December 10, 2019, https://edpm.dc.gov/issuances/legal-public-holidays-2020/
+				const auto _2020 = schedule::dates
+				{
+					2020y / January / 1d, // New Year's Day
+					2020y / January / 20d, // Dr. Martin Luther King, Jr.'s Birthday
+					2020y / February / 17d, // Washington's Birthday
+					2020y / April / 16d, // District of Columbia Emancipation Day
+					2020y / May / 25d, // Memorial Day
+					2020y / July / 3d, // Independence Day (the day before, as July 4 is a Saturday)
+					2020y / July / 4d, // Independence Day (Saturday)
+					2020y / September / 7d, // Labor Day
+					2020y / October / 12d, // Indigenous Peoples' Day
+					2020y / November / 11d, // Veterans Day
+					2020y / November / 26d, // Thanksgiving Day
+					2020y / December / 25d // Christmas Day
+				};
+
+				// the same as the DCHR list: I-2021-19 of June 17, 2021, https://edpm.dc.gov/issuances/legal-public-holidays-2021/
+				const auto _2021 = schedule::dates
+				{
+					2021y / January / 1d, // New Year's Day
+					2021y / January / 18d, // Dr. Martin Luther King, Jr.'s Birthday
+					2021y / January / 20d, // Inauguration Day
+					2021y / February / 15d, // Washington's Birthday
+					2021y / April / 16d, // District of Columbia Emancipation Day
+					2021y / May / 31d, // Memorial Day
+					2021y / June / 18d, // Juneteenth National Independence Day (the day before, as June 19 is a Saturday)
+					2021y / June / 19d, // Juneteenth National Independence Day (Saturday)
+					2021y / July / 4d, // Independence Day (Sunday)
+					2021y / July / 5d, // Independence Day (the next day, as July 4 is a Sunday)
+					2021y / September / 6d, // Labor Day
+					2021y / October / 11d, // Indigenous Peoples' Day
+					2021y / November / 11d, // Veterans Day
+					2021y / November / 25d, // Thanksgiving Day
+					2021y / December / 24d, // Christmas Day (the day before, as December 25 is a Saturday)
+					2021y / December / 25d, // Christmas Day (Saturday)
+					2021y / December / 31d // New Year's Day (the day before, as January 1, 2022 is a Saturday)
+				};
+
+				// the same as the DCHR list: I-2021-39 of November 19, 2021, https://edpm.dc.gov/issuances/legal-public-holidays-2022/
+				const auto _2022 = schedule::dates
+				{
+					2022y / January / 1d, // New Year's Day (Saturday)
+					2022y / January / 17d, // Dr. Martin Luther King, Jr.'s Birthday
+					2022y / February / 21d, // Washington's Birthday
+					2022y / April / 15d, // District of Columbia Emancipation Day (the day before, as April 16 is a Saturday)
+					2022y / April / 16d, // District of Columbia Emancipation Day (Saturday)
+					2022y / May / 30d, // Memorial Day
+					2022y / June / 19d, // Juneteenth National Independence Day (Sunday)
+					2022y / June / 20d, // Juneteenth National Independence Day (the next day, as June 19 is a Sunday)
+					2022y / July / 4d, // Independence Day
+					2022y / September / 5d, // Labor Day
+					2022y / October / 10d, // Indigenous Peoples' Day
+					2022y / November / 11d, // Veterans Day
+					2022y / November / 24d, // Thanksgiving Day
+					2022y / December / 25d, // Christmas Day (Sunday)
+					2022y / December / 26d // Christmas Day (the next day, as December 25 is a Sunday)
+				};
+
+				// the same as the DCHR list: I-2022-14 of September 29, 2022, https://edpm.dc.gov/issuances/legal-public-holidays-2023/
+				const auto _2023 = schedule::dates
+				{
+					2023y / January / 1d, // New Year's Day (Sunday)
+					2023y / January / 2d, // New Year's Day (the next day, as January 1 is a Sunday)
+					2023y / January / 16d, // Dr. Martin Luther King, Jr.'s Birthday
+					2023y / February / 20d, // Washington's Birthday
+					2023y / April / 16d, // District of Columbia Emancipation Day (Sunday)
+					2023y / April / 17d, // District of Columbia Emancipation Day (the next day, as April 16 is a Sunday)
+					2023y / May / 29d, // Memorial Day
+					2023y / June / 19d, // Juneteenth National Independence Day
+					2023y / July / 4d, // Independence Day
+					2023y / September / 4d, // Labor Day
+					2023y / October / 9d, // Indigenous Peoples' Day
+					2023y / November / 10d, // Veterans Day (the day before, as November 11 is a Saturday)
+					2023y / November / 11d, // Veterans Day (Saturday)
+					2023y / November / 23d, // Thanksgiving Day
+					2023y / December / 25d // Christmas Day
+				};
+
+				// the same as the DCHR list: I-2024-2 of January 9, 2024, https://edpm.dc.gov/issuances/legal-public-holidays-2024/
+				const auto _2024 = schedule::dates
+				{
+					2024y / January / 1d, // New Year's Day
+					2024y / January / 15d, // Dr. Martin Luther King, Jr.'s Birthday
+					2024y / February / 19d, // Washington's Birthday
+					2024y / April / 16d, // District of Columbia Emancipation Day
+					2024y / May / 27d, // Memorial Day
+					2024y / June / 19d, // Juneteenth National Independence Day
+					2024y / July / 4d, // Independence Day
+					2024y / September / 2d, // Labor Day
+					2024y / October / 14d, // Indigenous Peoples' Day
+					2024y / November / 11d, // Veterans Day
+					2024y / November / 28d, // Thanksgiving Day
+					2024y / December / 25d // Christmas Day
+				};
+
+				// the same as the DCHR list: I-2025-1 of January 6, 2025, https://edpm.dc.gov/issuances/legal-public-holidays-2025/
+				const auto _2025 = schedule::dates
+				{
+					2025y / January / 1d, // New Year's Day
+					2025y / January / 20d, // Dr. Martin Luther King, Jr.'s Birthday, Inauguration Day
+					2025y / February / 17d, // Washington's Birthday
+					2025y / April / 16d, // District of Columbia Emancipation Day
+					2025y / May / 26d, // Memorial Day
+					2025y / June / 19d, // Juneteenth National Independence Day
+					2025y / July / 4d, // Independence Day
+					2025y / September / 1d, // Labor Day
+					2025y / October / 13d, // Indigenous Peoples' Day
+					2025y / November / 11d, // Veterans Day
+					2025y / November / 27d, // Thanksgiving Day
+					2025y / December / 25d // Christmas Day
+				};
+
+				// the same as the days the Department of Motor Vehicles is closed: https://dmv.dc.gov/page/2026-holiday-closing-schedule (the DCHR list, I-2026-1 of January 5, 2026, was not opened)
+				const auto _2026 = schedule::dates
+				{
+					2026y / January / 1d, // New Year's Day
+					2026y / January / 19d, // Dr. Martin Luther King, Jr.'s Birthday
+					2026y / February / 16d, // Washington's Birthday
+					2026y / April / 16d, // District of Columbia Emancipation Day
+					2026y / May / 25d, // Memorial Day
+					2026y / June / 19d, // Juneteenth National Independence Day
+					2026y / July / 3d, // Independence Day (the day before, as July 4 is a Saturday)
+					2026y / July / 4d, // Independence Day (Saturday)
+					2026y / September / 7d, // Labor Day
+					2026y / October / 12d, // Indigenous Peoples' Day
+					2026y / November / 11d, // Veterans Day
+					2026y / November / 26d, // Thanksgiving Day
+					2026y / December / 25d // Christmas Day
+				};
+
+				// the same as the DCHR list: I-2026-17 of December 8, 2026, https://edpm.dc.gov/issuances/legal-public-holidays/
+				const auto _2027 = schedule::dates
+				{
+					2027y / January / 1d, // New Year's Day
+					2027y / January / 18d, // Dr. Martin Luther King, Jr.'s Birthday
+					2027y / February / 15d, // Washington's Birthday
+					2027y / April / 16d, // District of Columbia Emancipation Day
+					2027y / May / 31d, // Memorial Day
+					2027y / June / 18d, // Juneteenth National Independence Day (the day before, as June 19 is a Saturday)
+					2027y / June / 19d, // Juneteenth National Independence Day (Saturday)
+					2027y / July / 4d, // Independence Day (Sunday)
+					2027y / July / 5d, // Independence Day (the next day, as July 4 is a Sunday)
+					2027y / September / 6d, // Labor Day
+					2027y / October / 11d, // Indigenous Peoples' Day
+					2027y / November / 11d, // Veterans Day
+					2027y / November / 25d, // Thanksgiving Day
+					2027y / December / 24d, // Christmas Day (the day before, as December 25 is a Saturday)
+					2027y / December / 25d, // Christmas Day (Saturday)
+					2027y / December / 31d // New Year's Day (the day before, as January 1, 2028 is a Saturday)
+				};
+
+				// from the law only, as the DCHR list for this year is not published yet
+				const auto _2028 = schedule::dates
+				{
+					2028y / January / 1d, // New Year's Day (Saturday)
+					2028y / January / 17d, // Dr. Martin Luther King, Jr.'s Birthday
+					2028y / February / 21d, // Washington's Birthday
+					2028y / April / 16d, // District of Columbia Emancipation Day (Sunday)
+					2028y / April / 17d, // District of Columbia Emancipation Day (the next day, as April 16 is a Sunday)
+					2028y / May / 29d, // Memorial Day
+					2028y / June / 19d, // Juneteenth National Independence Day
+					2028y / July / 4d, // Independence Day
+					2028y / September / 4d, // Labor Day
+					2028y / October / 9d, // Indigenous Peoples' Day
+					2028y / November / 10d, // Veterans Day (the day before, as November 11 is a Saturday)
+					2028y / November / 11d, // Veterans Day (Saturday)
+					2028y / November / 23d, // Thanksgiving Day
+					2028y / December / 25d // Christmas Day
+				};
+
+				// from the law only, as the DCHR list for this year is not published yet
+				const auto _2029 = schedule::dates
+				{
+					2029y / January / 1d, // New Year's Day
+					2029y / January / 15d, // Dr. Martin Luther King, Jr.'s Birthday
+					2029y / January / 20d, // Inauguration Day (Saturday)
+					2029y / February / 19d, // Washington's Birthday
+					2029y / April / 16d, // District of Columbia Emancipation Day
+					2029y / May / 28d, // Memorial Day
+					2029y / June / 19d, // Juneteenth National Independence Day
+					2029y / July / 4d, // Independence Day
+					2029y / September / 3d, // Labor Day
+					2029y / October / 8d, // Indigenous Peoples' Day
+					2029y / November / 11d, // Veterans Day (Sunday)
+					2029y / November / 12d, // Veterans Day (the next day, as November 11 is a Sunday)
+					2029y / November / 22d, // Thanksgiving Day
+					2029y / December / 25d // Christmas Day
+				};
+
+				// from the law only, as the DCHR list for this year is not published yet
+				const auto _2030 = schedule::dates
+				{
+					2030y / January / 1d, // New Year's Day
+					2030y / January / 21d, // Dr. Martin Luther King, Jr.'s Birthday
+					2030y / February / 18d, // Washington's Birthday
+					2030y / April / 16d, // District of Columbia Emancipation Day
+					2030y / May / 27d, // Memorial Day
+					2030y / June / 19d, // Juneteenth National Independence Day
+					2030y / July / 4d, // Independence Day
+					2030y / September / 2d, // Labor Day
+					2030y / October / 14d, // Indigenous Peoples' Day
+					2030y / November / 11d, // Veterans Day
+					2030y / November / 28d, // Thanksgiving Day
+					2030y / December / 25d // Christmas Day
+				};
 
 				static auto _make_known_schedule_0() -> schedule // before Juneteenth
 				{
-					const auto inauguration_days = schedule::dates{ // observed
-						2013y / January / 21d,
-						2017y / January / 20d,
-					};
-
-					return Federal::_make_known_schedule_0() | schedule{ inauguration_days };
+					return make_known_schedule({
+						_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019, _2020,
+					}); // the later years are not here, as their lists are by the new rule (with Juneteenth)
 				}
 
 				static auto _make_known_schedule_1() -> schedule // after Juneteenth
 				{
-					const auto inauguration_days = schedule::dates{ // observed
-						2013y / January / 21d,
-						2017y / January / 20d,
-						2021y / January / 20d,
-						2025y / January / 20d,
-						2029y / January / 20d, // a Saturday
-					};
-
-					return Federal::_make_known_schedule_1() | schedule{ inauguration_days };
+					return make_known_schedule({
+						_2011, _2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019, _2020,
+						_2021, _2022, _2023, _2024, _2025, _2026, _2027, _2028, _2029, _2030,
+					});
 				}
 
-				// from the same documentation:
-				//
-				// *This holiday is designated as "Inauguration Day" in section 6103(c) of title 5 of the United States Code,
-				// which is the law that specifies holidays for Federal employees.
-				// Federal employees in the Washington, DC, area are entitled to a holiday on the day a President is inaugurated
-				// on January 20th for each fourth year after 1965.
-				//
-				// when January 20 is a Sunday, the holiday is on the next day, but when it is a Saturday, no other day is a holiday in its place:
-				// the rule which moves the other holidays to a Friday does not apply to it
-				// (OPM on 2029, see the sources above, and on 2001, CPM 2000-16 of November 27, 2000, which refers to 51 Comp. Gen. 586 (1972):
-				// https://www.opm.gov/chcoc/transmittals/2000/christmas-day-2000-new-year%E2%80%99s-day-2001-and-inauguration-day_508.pdf, retrieved 27 December 2026)
-
-				static auto _add_inauguration_days(const schedule& s) -> schedule
+				static auto _make_generated_schedule(util::years_period period, bool with_Juneteenth) -> schedule
 				{
-					const auto rules = annual_holiday_storage{ &_InaugurationDay };
-
-					const auto& p = s.get_period();
-					auto cal = calendar{
-						SaturdaySundayWeekend,
-						make_holiday_schedule(util::years_period{ p.get_from().year(), p.get_until().year() }, rules)
+					auto rules = annual_holiday_storage{
+						&NewYearsDay,
+						&_MartinLutherKing,
+						&_Washington,
+						&_EmancipationDay,
+						&_MemorialDay,
+						&_IndependenceDay,
+						&_LaborDay,
+						&_ColumbusDay, // Indigenous Peoples' Day
+						&_VeteransDay,
+						&_ThanksgivingDay,
+						&ChristmasDay
 					};
-					cal.substitute(SundayFollowing);
+					if (with_Juneteenth)
+						rules.push_back(&_Juneteenth);
 
-					return s | cal.get_schedule();
+					// a weekend holiday remains a holiday and another day is added, so add_substitutes (not substitute)
+					auto cal1 = calendar{
+						SaturdaySundayWeekend,
+						make_holiday_schedule(period, rules)
+					};
+					cal1.add_substitutes(Nearest); // the day before a Saturday, the day after a Sunday
+
+					// on its own, as no day is added when it is a Saturday, and when it is a Sunday the next day is also the Birthday of Martin Luther King, Jr.
+					auto cal2 = calendar{
+						SaturdaySundayWeekend,
+						make_holiday_schedule(period, annual_holiday_storage{ &_InaugurationDay })
+					};
+					cal2.add_substitutes(SundayFollowing);
+
+					return cal1.get_schedule() | cal2.get_schedule();
 				}
 
 				static auto _make_generated_schedule_0() -> schedule // before Juneteenth
 				{
-					return _add_inauguration_days(Federal::_make_generated_schedule_0());
+					return _make_generated_schedule(util::years_period{ 2021y, Epoch.get_until().year() }, false);
 				}
 
 				static auto _make_generated_schedule_1() -> schedule // after Juneteenth
 				{
-					return _add_inauguration_days(Federal::_make_generated_schedule_1());
+					return _make_generated_schedule(util::years_period{ 2031y, Epoch.get_until().year() }, true);
 				}
 
 			}
@@ -1332,7 +1708,7 @@ namespace gregorian
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
-					{ 2021y / June / 17d, std::move(cal1) }, // President Joe Biden signed the bill (Pub. L. 117–17) on June 17, 2021, making Juneteenth the eleventh American federal holiday
+					{ 2021y / June / 17d, std::move(cal1) }, // the Mayor designated Juneteenth as a public holiday (see above)
 				};
 			}
 
