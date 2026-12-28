@@ -278,4 +278,33 @@ namespace gregorian
 		EXPECT_EQ(p.get_from(), p.get_until());
 	}
 
+	// dates which are not .ok(): this is what happens now, not what should happen (ToDo: decide, probably throw)
+	TEST(schedule, not_ok_1) // from and until
+	{
+		const auto s = schedule{
+			days_period{ 2023y / February / 1d, 2023y / February / 30d },
+			{ 2023y / February / 28d, 2023y / March / 1d }
+		};
+
+		EXPECT_FALSE(s.get_period().get_until().ok());
+		EXPECT_TRUE(s.contains(2023y / February / 28d));
+		EXPECT_FALSE(s.contains(2023y / March / 1d)); // outside, although February 30 converts to March 2
+	}
+
+	TEST(schedule, not_ok_2) // dates
+	{
+		auto s = schedule{
+			days_period{ 2023y / January / 1d, 2023y / December / 31d },
+			{ 2023y / February / 30d }
+		};
+		s += 2023y / April / 31d;
+
+		// kept as they are, not converted
+		EXPECT_EQ(2uz, s.get_dates().size());
+		EXPECT_TRUE(s.contains(2023y / February / 30d));
+		EXPECT_FALSE(s.contains(2023y / March / 2d));
+		EXPECT_TRUE(s.contains(2023y / April / 31d));
+		EXPECT_FALSE(s.contains(2023y / May / 1d));
+	}
+
 }

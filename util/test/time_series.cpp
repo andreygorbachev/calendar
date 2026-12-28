@@ -372,6 +372,15 @@ namespace gregorian
 			static_assert(64uz == time_series<bool>::get_chunk_size());
 		}
 
+		// dates which are not .ok(): this is what happens now, not what should happen (ToDo: decide, probably throw)
+		TEST(time_series, not_ok_1)
+		{
+			auto ts = time_series<int>{ days_period{ 2023y / January / 1d, 2023y / December / 31d } };
+			ts[2023y / February / 30d] = 1;
+
+			EXPECT_EQ(1, ts[2023y / March / 2d]); // converted
+		}
+
 	}
 
 }

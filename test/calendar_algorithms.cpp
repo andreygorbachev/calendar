@@ -62,4 +62,15 @@ namespace gregorian
 		EXPECT_EQ(shift_business_days(sys_days{ 2023y / May / 1d }, days{ -1 }, c), sys_days{ 2023y / April / 28d });
 	}
 
+	// dates which are not .ok(): this is what happens now, not what should happen (ToDo: decide, probably throw)
+	TEST(calendar_algorithms, not_ok_1)
+	{
+		const auto& c = make_calendar_england();
+
+		// converts to March 2
+		EXPECT_EQ(shift_business_days(2023y / February / 30d, days{ 0 }, c), 2023y / March / 2d);
+		EXPECT_EQ(shift_business_days(2023y / February / 30d, days{ 1 }, c), 2023y / March / 3d);
+		EXPECT_EQ(shift_business_days(2023y / February / 30d, days{ -1 }, c), 2023y / March / 1d);
+	}
+
 }

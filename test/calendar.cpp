@@ -1099,4 +1099,58 @@ namespace gregorian
 
 #endif
 
+	// dates which are not .ok(): this is what happens now, not what should happen (ToDo: decide, probably throw)
+	// (February 30, 2019 converts to March 2, 2019, which is a Saturday, and February 30, 2023 to March 2, 2023, which is a Thursday)
+	TEST(calendar, not_ok_1) // until
+	{
+		const auto c = calendar{
+			SaturdaySundayWeekend,
+			schedule{ days_period{ 2019y / January / 1d, 2019y / February / 30d }, {} }
+		};
+
+		EXPECT_TRUE(c.is_business_day(2019y / March / 2d)); // wrong, a Saturday
+		EXPECT_THROW(static_cast<void>(c.is_business_day(2019y / March / 3d)), out_of_range);
+	}
+
+	TEST(calendar, not_ok_2) // from
+	{
+		const auto c = calendar{
+			SaturdaySundayWeekend,
+			schedule{ days_period{ 2023y / February / 30d, 2023y / December / 31d }, { 2023y / March / 2d } }
+		};
+
+		EXPECT_TRUE(c.get_schedule().contains(2023y / March / 2d));
+		EXPECT_TRUE(c.is_business_day(2023y / March / 2d)); // wrong, a holiday
+	}
+
+	TEST(calendar, not_ok_3) // a holiday
+	{
+		auto c = calendar{
+			SaturdaySundayWeekend,
+			schedule{ days_period{ 2019y / January / 1d, 2019y / December / 31d }, { 2019y / February / 30d } }
+		};
+
+		// no effect on the business days
+		EXPECT_TRUE(c.is_business_day(2019y / March / 1d));
+		EXPECT_TRUE(c.is_business_day(2019y / March / 4d));
+
+		// but it is substituted, as a Saturday
+		c.substitute(Following);
+		EXPECT_FALSE(c.is_business_day(2019y / March / 4d));
+	}
+
+	TEST(calendar, not_ok_4) // a period
+	{
+		const auto& c = make_calendar_england();
+
+		const auto p = days_period{ 2023y / February / 1d, 2023y / February / 30d };
+
+		// these are not consistent
+		EXPECT_EQ(22uz, c.count_business_days(p)); // until March 2
+		EXPECT_EQ(20uz, c.make_business_days_schedule(p).get_dates().size()); // until February 28
+
+		const auto p2 = days_period{ 2023y / February / 30d, 2023y / March / 1d };
+		EXPECT_THROW(static_cast<void>(c.count_business_days(p2)), out_of_range); // March 2 to March 1
+	}
+
 }

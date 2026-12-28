@@ -259,6 +259,19 @@ namespace gregorian
 			static_assert(!p.contains(period{ 2023y / June / 1d, 2023y / June / 30d }));
 		}
 
+		// dates which are not .ok(): this is what happens now, not what should happen (ToDo: decide, probably throw)
+		TEST(period, not_ok_1)
+		{
+			// accepted, the dates are compared field by field
+			constexpr auto p = period{ 2023y / February / 1d, 2023y / February / 30d };
+			static_assert(!p.get_until().ok());
+			static_assert(p.contains(2023y / February / 28d));
+			static_assert(!p.contains(2023y / March / 1d)); // although February 30 converts to March 2
+
+			EXPECT_THROW((period{ 2023y / February / 30d, 2023y / February / 28d }), out_of_range);
+			EXPECT_THROW((period{ sys_days{ 2023y / February / 30d }, sys_days{ 2023y / March / 1d } }), out_of_range); // March 2 to March 1
+		}
+
 	}
 
 }
