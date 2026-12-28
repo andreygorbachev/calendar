@@ -190,6 +190,31 @@ namespace gregorian
 		}
 	}
 
+	template<typename T1, typename T2>
+	concept _can_add = requires(T1 x, T2 y) { x + y; };
+
+	template<typename T1, typename T2>
+	concept _can_subtract = requires(T1 x, T2 y) { x - y; };
+
+	TEST(business_day, operator_addition_subtraction_3) // only business_days
+	{
+		static_assert(_can_add<business_day, business_days>);
+		static_assert(_can_add<business_days, business_day>);
+		static_assert(_can_subtract<business_day, business_days>);
+
+		static_assert(!_can_add<business_day, days>);
+		static_assert(!_can_add<days, business_day>);
+		static_assert(!_can_subtract<business_day, days>);
+
+		static_assert(!_can_add<business_day, months>);
+		static_assert(!_can_add<months, business_day>);
+		static_assert(!_can_subtract<business_day, months>);
+
+		static_assert(!_can_add<business_day, years>);
+		static_assert(!_can_add<years, business_day>);
+		static_assert(!_can_subtract<business_day, years>);
+	}
+
 	TEST(business_day, operator_year_month_day) // implicit
 	{
 		static_assert(is_convertible_v<business_day, year_month_day>);

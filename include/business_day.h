@@ -78,6 +78,19 @@ namespace gregorian
 
 	public:
 
+		// a business day is moved only by business days: a month (or a year) later might not be a business day, or not even .ok();
+		// without these the operators of year_month_day would be used, through the implicit conversion, in some standard libraries
+		// (libc++, but not libstdc++), and the result would be a year_month_day - convert to it explicitly if that is what is needed
+		// (std::chrono::days do not need this, as year_month_day has no such operators)
+		friend constexpr auto operator+(const business_day& bd, const std::chrono::months& d) -> business_day = delete;
+		friend constexpr auto operator+(const std::chrono::months& d, const business_day& bd) -> business_day = delete;
+		friend constexpr auto operator-(const business_day& bd, const std::chrono::months& d) -> business_day = delete;
+		friend constexpr auto operator+(const business_day& bd, const std::chrono::years& d) -> business_day = delete;
+		friend constexpr auto operator+(const std::chrono::years& d, const business_day& bd) -> business_day = delete;
+		friend constexpr auto operator-(const business_day& bd, const std::chrono::years& d) -> business_day = delete;
+
+	public:
+
 		// only one of the conversions is implicit, otherwise a call to a function with overloads for both types would be ambiguous
 		// (e.g. calendar::is_business_day)
 		[[nodiscard]] constexpr operator std::chrono::year_month_day() const noexcept;
