@@ -4,7 +4,6 @@ add_executable(${PROJECT_NAME}
   weekend.cpp
   schedule.cpp
   calendar.cpp
-  calendar_algorithms.cpp
   annual_holidays.cpp
   business_day_adjusters.cpp
   business_day.cpp

@@ -4,7 +4,6 @@ add_library(${PROJECT_NAME} INTERFACE
   weekend.h
   schedule.h
   calendar.h
-  calendar_algorithms.h
   annual_holiday_interface.h
   annual_holidays.h
   business_day_adjuster_interface.h
