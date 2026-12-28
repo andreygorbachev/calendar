@@ -25,6 +25,7 @@
 #include "schedule.h"
 
 #include <chrono>
+#include <stdexcept>
 
 
 namespace gregorian
@@ -49,6 +50,8 @@ namespace gregorian
 
 	public:
 
+		// throws std::domain_error if ymd is not .ok() (see calendar.h), the same for all the adjusters,
+		// as some of them do not ask the calendar about every day (e.g. NoAdjustment)
 		[[nodiscard]] constexpr auto adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day;
 		[[nodiscard]] constexpr auto adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days;
 
@@ -68,6 +71,9 @@ namespace gregorian
 
 	inline constexpr auto business_day_adjuster::adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
 	{
+		if (!ymd.ok())
+			throw std::domain_error{ "Not a valid date" };
+
 		return _adjust(ymd, cal);
 	}
 

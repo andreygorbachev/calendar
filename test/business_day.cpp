@@ -266,16 +266,11 @@ namespace gregorian
 		EXPECT_TRUE((later == business_day{ 2023y / May / 2d, &c }));
 	}
 
-	// dates which are not .ok(): this is what happens now, not what should happen (ToDo: the calendar should refuse them)
 	TEST(business_day, not_ok_1)
 	{
 		const auto& c = make_calendar_england();
 
-		// converts to March 2, which is a business day, so it is accepted
-		const auto bd = business_day{ 2023y / February / 30d, &c };
-		EXPECT_FALSE(year_month_day(bd).ok()); // wrong
-
-		// converts to May 1, which is a holiday
+		EXPECT_THROW((business_day{ 2023y / February / 30d, &c }), domain_error); // although March 2 is a business day
 		EXPECT_THROW((business_day{ 2023y / April / 31d, &c }), domain_error);
 	}
 

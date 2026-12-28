@@ -309,7 +309,7 @@ namespace gregorian
 		EXPECT_FALSE(c.is_non_business_day(2023y / May / 2d));
 		EXPECT_THROW(static_cast<void>(c.is_non_business_day(1y / May / 1d)), out_of_range);
 		EXPECT_THROW(static_cast<void>(c.is_non_business_day(9999y / May / 1d)), out_of_range);
-		EXPECT_FALSE(c.is_non_business_day(2023y / February / 30d)); // not .ok()
+		EXPECT_THROW(static_cast<void>(c.is_non_business_day(2023y / February / 30d)), domain_error); // not .ok()
 	}
 
 	TEST(calendar, is_non_business_day_2)
@@ -320,7 +320,7 @@ namespace gregorian
 		EXPECT_FALSE(c.is_non_business_day(sys_days{ 2023y / May / 2d }));
 		EXPECT_THROW(static_cast<void>(c.is_non_business_day(sys_days{ 1y / May / 1d })), out_of_range);
 		EXPECT_THROW(static_cast<void>(c.is_non_business_day(sys_days{ 9999y / May / 1d })), out_of_range);
-		EXPECT_FALSE(c.is_non_business_day(sys_days{ 2023y / February / 30d })); // not .ok()
+		EXPECT_FALSE(c.is_non_business_day(sys_days{ 2023y / February / 30d })); // March 2, converted by the caller
 	}
 
 	TEST(calendar, is_business_day_1)
@@ -331,7 +331,7 @@ namespace gregorian
 		EXPECT_TRUE(c.is_business_day(2023y / May / 2d));
 		EXPECT_THROW(static_cast<void>(c.is_business_day(1y / May / 1d)), out_of_range);
 		EXPECT_THROW(static_cast<void>(c.is_business_day(9999y / May / 1d)), out_of_range);
-		EXPECT_TRUE(c.is_business_day(2023y / February / 30d)); // not .ok()
+		EXPECT_THROW(static_cast<void>(c.is_business_day(2023y / February / 30d)), domain_error); // not .ok()
 	}
 
 	TEST(calendar, is_business_day_2)
@@ -342,7 +342,7 @@ namespace gregorian
 		EXPECT_TRUE(c.is_business_day(sys_days{ 2023y / May / 2d }));
 		EXPECT_THROW(static_cast<void>(c.is_business_day(sys_days{ 1y / May / 1d })), out_of_range);
 		EXPECT_THROW(static_cast<void>(c.is_business_day(sys_days{ 9999y / May / 1d })), out_of_range);
-		EXPECT_TRUE(c.is_business_day(sys_days{ 2023y / February / 30d })); // not .ok()
+		EXPECT_TRUE(c.is_business_day(sys_days{ 2023y / February / 30d })); // March 2, converted by the caller
 	}
 
 	TEST(calendar, count_business_days_1)
@@ -1134,9 +1134,9 @@ namespace gregorian
 		EXPECT_TRUE(c.is_business_day(2019y / March / 1d));
 		EXPECT_TRUE(c.is_business_day(2019y / March / 4d));
 
-		// but it is substituted, as a Saturday
-		c.substitute(Following);
-		EXPECT_FALSE(c.is_business_day(2019y / March / 4d));
+		// it can not be substituted, and the calendar stays as it was
+		EXPECT_THROW(c.substitute(Following), domain_error);
+		EXPECT_TRUE(c.is_business_day(2019y / March / 4d));
 	}
 
 	TEST(calendar, not_ok_4) // a period

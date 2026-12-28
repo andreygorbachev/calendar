@@ -329,24 +329,17 @@ namespace gregorian
 		EXPECT_TRUE(adjust(schedule::dates{}, Preceding, _make_test_calendar()).empty());
 	}
 
-	// dates which are not .ok(): this is what happens now, not what should happen (ToDo: decide, probably throw)
 	TEST(business_day_adjuster, not_ok_1)
 	{
 		const auto& c = make_calendar_england();
 
-		// converts to March 2, which is a business day, so it is not adjusted (and is still not .ok())
-		const auto d1 = 2023y / February / 30d;
-		EXPECT_EQ(d1, NoAdjustment.adjust(d1, c));
-		EXPECT_EQ(d1, Following.adjust(d1, c));
-		EXPECT_EQ(d1, Preceding.adjust(d1, c));
-		EXPECT_EQ(d1, Nearest.adjust(d1, c));
+		const auto d = 2023y / February / 30d; // converts to March 2, which is a Thursday and a business day
 
-		// converts to May 1, which is a holiday, so it is adjusted
-		const auto d2 = 2023y / April / 31d;
-		EXPECT_EQ(d2, NoAdjustment.adjust(d2, c));
-		EXPECT_EQ(2023y / May / 2d, Following.adjust(d2, c));
-		EXPECT_EQ(2023y / April / 28d, Preceding.adjust(d2, c));
-		EXPECT_EQ(2023y / May / 2d, Nearest.adjust(d2, c));
+		EXPECT_THROW(static_cast<void>(NoAdjustment.adjust(d, c)), domain_error);
+		EXPECT_THROW(static_cast<void>(Following.adjust(d, c)), domain_error);
+		EXPECT_THROW(static_cast<void>(Preceding.adjust(d, c)), domain_error);
+		EXPECT_THROW(static_cast<void>(Nearest.adjust(d, c)), domain_error);
+		EXPECT_THROW(static_cast<void>(SundayFollowing.adjust(d, c)), domain_error);
 	}
 
 }

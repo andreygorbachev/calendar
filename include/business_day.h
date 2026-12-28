@@ -44,8 +44,8 @@ namespace gregorian
 
 	public:
 
-		// throws std::domain_error if the day is not a business day (so adjust it first, if needed, e.g. Following.adjust(ymd, cal)),
-		// and std::out_of_range if it is outside the calendar (as the calendar does)
+		// throws std::domain_error if the day is not a business day (so adjust it first, if needed, e.g. Following.adjust(ymd, cal));
+		// the calendar throws std::domain_error if ymd is not .ok() and std::out_of_range if the day is outside the calendar
 		//
 		// the calendar is kept (only the pointer, as std::chrono::zoned_time does with its time zone), so it can not be null,
 		// it has to outlive the business_day and it must not change (the ones from locate_calendar are like that)
@@ -122,8 +122,6 @@ namespace gregorian
 	{
 		assert(_cal);
 
-		// ToDo: a date which is not .ok() should be refused by the calendar, but this is yet to be settled there (see the not_ok tests);
-		// for now such a date is accepted if the day it converts to is a business day
 		if (!_cal->is_business_day(_ymd))
 			throw std::domain_error{ "Not a business day" };
 	}

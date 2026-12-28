@@ -35,11 +35,24 @@
 #include <compare>
 #include <ranges>
 #include <flat_set>
+#include <stdexcept>
 #include <type_traits>
 
 
 namespace gregorian // should the namespace be called civil?
 {
+
+	// dates which are not .ok() (e.g. February 30)
+	//
+	// std::chrono lets such a date exist, as adding months can give one, and leaves it to the caller to check it;
+	// we refuse it (std::domain_error), as std::chrono::zoned_time refuses a local time which does not exist:
+	// - whether a day is a business day is looked up, and there is nothing to look up for a day which does not exist
+	// - it would convert to a day in the next month (March 2), which can be a good business day, so a mistake would go unnoticed
+	// - only the caller knows which day is meant: the last day of the month (ymd.year() / ymd.month() / last)
+	//   or the day it converts to (sys_days{ ymd })
+	//
+	// ToDo: util::period and schedule do not refuse them yet (see the not_ok tests)
+
 
 	class calendar // std::chrono::time_zone has a name, should we also have a name in calendar? (if we provide the database I would say yes)
 	{
@@ -63,6 +76,9 @@ namespace gregorian // should the namespace be called civil?
 		friend constexpr auto equivalent(const calendar& cal1, const calendar& cal2) noexcept -> bool;
 
 	public:
+
+		// is_non_business_day and is_business_day throw std::domain_error if ymd is not .ok() (see above),
+		// and std::out_of_range if the day is outside the calendar
 
 		[[nodiscard]] constexpr auto is_non_business_day(const std::chrono::year_month_day& ymd) const -> bool;
 
@@ -225,6 +241,9 @@ namespace gregorian // should the namespace be called civil?
 
 	inline constexpr auto calendar::is_non_business_day(const std::chrono::year_month_day& ymd) const -> bool
 	{
+		if (!ymd.ok())
+			throw std::domain_error{ "Not a valid date" };
+
 		return _cch.non_business_days[ymd];
 	}
 
