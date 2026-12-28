@@ -53,7 +53,10 @@ namespace gregorian
 
 	public:
 
+		// only one of the conversions is implicit, otherwise a call to a function with overloads for both types would be ambiguous
+		// (e.g. calendar::is_business_day)
 		[[nodiscard]] constexpr operator std::chrono::year_month_day() const noexcept;
+		[[nodiscard]] explicit constexpr operator std::chrono::sys_days() const noexcept;
 
 	private:
 
@@ -83,6 +86,11 @@ namespace gregorian
 	inline constexpr business_day::operator std::chrono::year_month_day() const noexcept
 	{
 		return _ymd;
+	}
+
+	inline constexpr business_day::operator std::chrono::sys_days() const noexcept
+	{
+		return std::chrono::sys_days{ _ymd };
 	}
 
 }

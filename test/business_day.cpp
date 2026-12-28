@@ -82,6 +82,33 @@ namespace gregorian
 		static_assert(!is_constructible_v<business_day, year_month_day, calendar>);
 	}
 
+	TEST(business_day, operator_year_month_day) // implicit
+	{
+		static_assert(is_convertible_v<business_day, year_month_day>);
+
+		const auto& c = make_calendar_england();
+		const auto bd = business_day{ 2023y / May / 2d, &c };
+
+		const year_month_day ymd = bd;
+		EXPECT_EQ(2023y / May / 2d, ymd);
+
+		// functions with overloads for both year_month_day and sys_days (do not compile if both conversions are implicit)
+		EXPECT_TRUE(c.is_business_day(bd));
+		EXPECT_EQ(2023y / May / 2d, Following.adjust(bd, c));
+	}
+
+	TEST(business_day, operator_sys_days) // explicit
+	{
+		static_assert(is_constructible_v<sys_days, business_day>);
+		static_assert(!is_convertible_v<business_day, sys_days>);
+
+		const auto& c = make_calendar_england();
+		const auto bd = business_day{ 2023y / May / 2d, &c };
+
+		EXPECT_EQ(sys_days{ 2023y / May / 2d }, sys_days{ bd });
+		EXPECT_EQ(Tuesday, weekday{ sys_days{ bd } });
+	}
+
 	// dates which are not .ok(): this is what happens now, not what should happen (ToDo: the calendar should refuse them)
 	TEST(business_day, not_ok_1)
 	{
