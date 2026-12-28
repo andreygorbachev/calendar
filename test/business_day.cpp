@@ -242,6 +242,30 @@ namespace gregorian
 		EXPECT_EQ(Tuesday, weekday{ sys_days{ bd } });
 	}
 
+	TEST(business_day, get_calendar_1)
+	{
+		const auto& c = make_calendar_england();
+
+		auto bd = business_day{ 2023y / May / 2d, &c };
+		EXPECT_EQ(&c, bd.get_calendar());
+
+		// the same after a move
+		++bd;
+		EXPECT_EQ(&c, bd.get_calendar());
+	}
+
+	TEST(business_day, get_calendar_2) // a month later, in the same calendar
+	{
+		const auto& c = make_calendar_england();
+
+		const auto bd = business_day{ 2023y / March / 29d, &c };
+
+		const auto cal = bd.get_calendar();
+		const auto later = business_day{ Following.adjust(year_month_day{ bd } + months{ 1 }, *cal), cal }; // April 29 is a Saturday, May 1 is a holiday
+
+		EXPECT_TRUE((later == business_day{ 2023y / May / 2d, &c }));
+	}
+
 	// dates which are not .ok(): this is what happens now, not what should happen (ToDo: the calendar should refuse them)
 	TEST(business_day, not_ok_1)
 	{

@@ -85,12 +85,6 @@ namespace gregorian // should the namespace be called civil?
 
 		[[nodiscard]] constexpr auto make_business_days_schedule(const util::period<std::chrono::sys_days>& p) const -> schedule;
 
-		// or should we have a class business_day (which would take a calendar in a constructor)
-		// .ok() would check if that is or not a good business day
-		// operator+=(days) would be a natural way to represent shift_business_days
-		// should be able to naturally convert to year_month_day and sys_days
-		// would it help with itaration over business days (within a period)? (or do iterate over days and drop non business days)
-
 	public:
 
 		// a schedule may have holidays on weekend days (e.g. Christmas Day on a Saturday), and when a law says what happens to such a holiday there are 2 cases:

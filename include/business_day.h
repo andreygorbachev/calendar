@@ -36,6 +36,9 @@ namespace gregorian
 {
 
 	// a day which is always a business day in its calendar
+	//
+	// would it help with iteration over business days (within a period)? (or do we iterate over days and drop non business days,
+	// as calendar::make_business_days_schedule does)
 	class business_day final
 	{
 
@@ -95,6 +98,11 @@ namespace gregorian
 		// (e.g. calendar::is_business_day)
 		[[nodiscard]] constexpr operator std::chrono::year_month_day() const noexcept;
 		[[nodiscard]] explicit constexpr operator std::chrono::sys_days() const noexcept;
+
+	public:
+
+		// a pointer, as in the constructor (and as std::chrono::zoned_time::get_time_zone), never null
+		[[nodiscard]] constexpr auto get_calendar() const noexcept -> const calendar*;
 
 	private:
 
@@ -194,6 +202,12 @@ namespace gregorian
 	inline constexpr business_day::operator std::chrono::sys_days() const noexcept
 	{
 		return std::chrono::sys_days{ _ymd };
+	}
+
+
+	inline constexpr auto business_day::get_calendar() const noexcept -> const calendar*
+	{
+		return _cal;
 	}
 
 }
