@@ -82,6 +82,76 @@ namespace gregorian
 		static_assert(!is_constructible_v<business_day, year_month_day, calendar>);
 	}
 
+	TEST(business_day, operator_increment_decrement)
+	{
+		const auto& c = make_calendar_england();
+
+		auto bd = business_day{ 2023y / April / 28d, &c };
+
+		// over a weekend and a holiday (May 1)
+		EXPECT_EQ(2023y / May / 2d, year_month_day(++bd));
+		EXPECT_EQ(2023y / May / 2d, year_month_day(bd++));
+		EXPECT_EQ(2023y / May / 3d, year_month_day(bd));
+
+		EXPECT_EQ(2023y / May / 2d, year_month_day(--bd));
+		EXPECT_EQ(2023y / May / 2d, year_month_day(bd--));
+		EXPECT_EQ(2023y / April / 28d, year_month_day(bd));
+	}
+
+	TEST(business_day, operator_addition_subtraction_assignment_1)
+	{
+		const auto& c = make_calendar_england();
+
+		auto bd = business_day{ 2023y / April / 28d, &c };
+
+		EXPECT_EQ(2023y / May / 9d, year_month_day(bd += business_days{ 5 })); // May 1 and May 8 are holidays
+		EXPECT_EQ(2023y / April / 28d, year_month_day(bd -= business_days{ 5 }));
+
+		EXPECT_EQ(2023y / April / 28d, year_month_day(bd += business_days{ 0 }));
+
+		EXPECT_EQ(2023y / April / 27d, year_month_day(bd += business_days{ -1 }));
+		EXPECT_EQ(2023y / April / 28d, year_month_day(bd -= business_days{ -1 }));
+	}
+
+	TEST(business_day, operator_addition_subtraction_assignment_2) // outside the calendar
+	{
+		const auto& c = make_calendar_england();
+
+		auto first = business_day{ 2018y / January / 2d, &c };
+		EXPECT_THROW(first -= business_days{ 1 }, out_of_range);
+		EXPECT_EQ(2018y / January / 2d, year_month_day(first)); // not moved
+
+		auto last = business_day{ 2034y / December / 29d, &c };
+		EXPECT_THROW(last += business_days{ 1 }, out_of_range);
+		EXPECT_EQ(2034y / December / 29d, year_month_day(last)); // not moved
+	}
+
+	TEST(business_day, operator_addition_subtraction_1)
+	{
+		const auto& c = make_calendar_england();
+
+		const auto bd = business_day{ 2023y / April / 28d, &c };
+
+		EXPECT_EQ(2023y / May / 9d, year_month_day(bd + business_days{ 5 }));
+		EXPECT_EQ(2023y / May / 9d, year_month_day(business_days{ 5 } + bd));
+		EXPECT_EQ(2023y / April / 27d, year_month_day(bd - business_days{ 1 }));
+	}
+
+	TEST(business_day, operator_addition_subtraction_2) // there and back, and in one or more steps
+	{
+		const auto& c = make_calendar_england();
+
+		const auto bd = business_day{ 2023y / April / 28d, &c };
+
+		for (auto n = -300; n <= 300; ++n)
+		{
+			const auto bds = business_days{ n };
+
+			EXPECT_EQ(year_month_day(bd), year_month_day(bd + bds - bds));
+			EXPECT_EQ(year_month_day(bd + bds + business_days{ 7 }), year_month_day(bd + (bds + business_days{ 7 })));
+		}
+	}
+
 	TEST(business_day, operator_year_month_day) // implicit
 	{
 		static_assert(is_convertible_v<business_day, year_month_day>);

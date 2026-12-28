@@ -23,6 +23,8 @@
 #pragma once
 
 #include "calendar.h"
+#include "calendar_algorithms.h"
+#include "business_days.h"
 
 #include <cassert>
 #include <chrono>
@@ -53,6 +55,18 @@ namespace gregorian
 
 	public:
 
+		// always moves to a business day in the same calendar;
+		// throws std::out_of_range if that is outside the calendar (and the day stays as it was)
+		constexpr auto operator++() -> business_day&;
+		constexpr auto operator++(int) -> business_day;
+		constexpr auto operator--() -> business_day&;
+		constexpr auto operator--(int) -> business_day;
+
+		constexpr auto operator+=(const business_days& bds) -> business_day&;
+		constexpr auto operator-=(const business_days& bds) -> business_day&;
+
+	public:
+
 		// only one of the conversions is implicit, otherwise a call to a function with overloads for both types would be ambiguous
 		// (e.g. calendar::is_business_day)
 		[[nodiscard]] constexpr operator std::chrono::year_month_day() const noexcept;
@@ -80,6 +94,63 @@ namespace gregorian
 		// for now such a date is accepted if the day it converts to is a business day
 		if (!_cal->is_business_day(_ymd))
 			throw std::domain_error{ "Not a business day" };
+	}
+
+
+	inline constexpr auto business_day::operator++() -> business_day&
+	{
+		return *this += business_days{ 1 };
+	}
+
+	inline constexpr auto business_day::operator++(int) -> business_day
+	{
+		const auto result = *this;
+		++*this;
+		return result;
+	}
+
+	inline constexpr auto business_day::operator--() -> business_day&
+	{
+		return *this -= business_days{ 1 };
+	}
+
+	inline constexpr auto business_day::operator--(int) -> business_day
+	{
+		const auto result = *this;
+		--*this;
+		return result;
+	}
+
+
+	inline constexpr auto business_day::operator+=(const business_days& bds) -> business_day&
+	{
+		_ymd = shift_business_days(_ymd, std::chrono::days{ bds.count() }, *_cal); // ToDo: shift_business_days should take business_days
+		return *this;
+	}
+
+	inline constexpr auto business_day::operator-=(const business_days& bds) -> business_day&
+	{
+		return *this += -bds;
+	}
+
+
+	[[nodiscard]] inline constexpr auto operator+(const business_day& bd, const business_days& bds) -> business_day
+	{
+		auto result = bd;
+		result += bds;
+		return result;
+	}
+
+	[[nodiscard]] inline constexpr auto operator+(const business_days& bds, const business_day& bd) -> business_day
+	{
+		return bd + bds;
+	}
+
+	[[nodiscard]] inline constexpr auto operator-(const business_day& bd, const business_days& bds) -> business_day
+	{
+		auto result = bd;
+		result -= bds;
+		return result;
 	}
 
 
