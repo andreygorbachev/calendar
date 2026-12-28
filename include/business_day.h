@@ -28,6 +28,7 @@
 
 #include <cassert>
 #include <chrono>
+#include <compare>
 #include <stdexcept>
 
 
@@ -52,6 +53,16 @@ namespace gregorian
 			const std::chrono::year_month_day& ymd,
 			const calendar* const cal
 		);
+
+	public:
+
+		// equality - the same day in equal calendars (they do not have to be the same object, e.g. one can be a copy of the other);
+		// operator<=> is deleted, as days in different calendars have no natural order (convert to year_month_day to compare just the days)
+		//
+		// ToDo: think about comparing with year_month_day - at the moment it works through the implicit conversion, so only the days are compared
+		// (so 2 business days in different calendars can both be equal to the same year_month_day, but not to each other)
+		friend constexpr auto operator==(const business_day& bd1, const business_day& bd2) noexcept -> bool;
+		friend constexpr auto operator<=>(const business_day& bd1, const business_day& bd2) noexcept -> std::strong_ordering = delete;
 
 	public:
 
@@ -94,6 +105,14 @@ namespace gregorian
 		// for now such a date is accepted if the day it converts to is a business day
 		if (!_cal->is_business_day(_ymd))
 			throw std::domain_error{ "Not a business day" };
+	}
+
+
+	[[nodiscard]] inline constexpr auto operator==(const business_day& bd1, const business_day& bd2) noexcept -> bool
+	{
+		return
+			bd1._ymd == bd2._ymd &&
+			(bd1._cal == bd2._cal || *bd1._cal == *bd2._cal); // the pointers first, as comparing calendars is slower
 	}
 
 

@@ -82,6 +82,44 @@ namespace gregorian
 		static_assert(!is_constructible_v<business_day, year_month_day, calendar>);
 	}
 
+	TEST(business_day, operator_equal_to)
+	{
+		const auto& c = make_calendar_england();
+		const auto copy = c;
+
+		const auto bd = business_day{ 2023y / May / 2d, &c };
+
+		EXPECT_TRUE((bd == business_day{ 2023y / May / 2d, &c }));
+		EXPECT_TRUE((bd == business_day{ 2023y / May / 2d, &copy })); // an equal calendar
+	}
+
+	TEST(business_day, operator_not_equal_to)
+	{
+		const auto& c = make_calendar_england();
+		const auto other = calendar{ SaturdaySundayWeekend, make_holiday_schedule_england_may_2023() };
+
+		const auto bd = business_day{ 2023y / May / 2d, &c };
+
+		EXPECT_TRUE((bd != business_day{ 2023y / May / 3d, &c }));
+		EXPECT_TRUE((bd != business_day{ 2023y / May / 2d, &other })); // a different calendar
+	}
+
+	TEST(business_day, compare_with_year_month_day) // through the implicit conversion
+	{
+		const auto& c = make_calendar_england();
+		const auto other = calendar{ SaturdaySundayWeekend, make_holiday_schedule_england_may_2023() };
+
+		const auto bd = business_day{ 2023y / May / 2d, &c };
+
+		EXPECT_TRUE(bd == 2023y / May / 2d);
+		EXPECT_TRUE(2023y / May / 2d == bd);
+		EXPECT_TRUE(bd != 2023y / May / 3d);
+		EXPECT_TRUE(bd < 2023y / May / 3d);
+
+		// only the days are compared
+		EXPECT_TRUE((business_day{ 2023y / May / 2d, &other } == 2023y / May / 2d));
+	}
+
 	TEST(business_day, operator_increment_decrement)
 	{
 		const auto& c = make_calendar_england();
