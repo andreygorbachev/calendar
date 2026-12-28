@@ -9,6 +9,7 @@ add_library(${PROJECT_NAME} INTERFACE
   annual_holidays.h
   business_day_adjuster_interface.h
   business_day_adjusters.h
+  business_day.h
 )
 
 target_include_directories(${PROJECT_NAME} INTERFACE .)
