@@ -23,8 +23,6 @@
 #pragma once
 
 #include "calendar.h"
-#include "business_day_adjuster_interface.h"
-#include "business_day_adjusters.h"
 
 #include <cassert>
 #include <chrono>
@@ -40,18 +38,17 @@ namespace gregorian
 
 	public:
 
-		// the calendar is kept (only the pointer, as std::chrono::zoned_time does with its time zone), so it can not be null,
-		// it has to outlive the business_day and it must not change (the ones from locate_calendar are like that);
-		// the adjuster is used only once, here, for a day which is not a business day (it is not stored);
-		// throws std::domain_error if ymd is not .ok() or if the day is not a business day after the adjustment,
+		// throws std::domain_error if the day is not a business day (so adjust it first, if needed, e.g. Following.adjust(ymd, cal)),
 		// and std::out_of_range if it is outside the calendar (as the calendar does)
 		//
-		// std::chrono::sys_days and std::chrono::year_month_day_last (e.g. the last business day of a month, with Preceding)
-		// are meant to convert to year_month_day, so there is no overload for sys_days (it would make year_month_day_last ambiguous)
+		// the calendar is kept (only the pointer, as std::chrono::zoned_time does with its time zone), so it can not be null,
+		// it has to outlive the business_day and it must not change (the ones from locate_calendar are like that)
+		//
+		// std::chrono::sys_days and std::chrono::year_month_day_last are meant to convert to year_month_day,
+		// so there is no overload for sys_days (it would make year_month_day_last ambiguous)
 		explicit constexpr business_day(
 			const std::chrono::year_month_day& ymd,
-			const calendar* const cal,
-			const business_day_adjuster& adjuster = NoAdjustment
+			const calendar* const cal
 		);
 
 	public:
@@ -70,19 +67,15 @@ namespace gregorian
 
 	inline constexpr business_day::business_day(
 		const std::chrono::year_month_day& ymd,
-		const calendar* const cal,
-		const business_day_adjuster& adjuster
+		const calendar* const cal
 	) :	_ymd{ ymd },
 		_cal{ cal }
 	{
 		assert(_cal);
 
-		if (!_ymd.ok()) // before the adjustment, as it could move such a day to a good one
-			throw std::domain_error{ "Not a valid date" };
-
-		_ymd = adjuster.adjust(_ymd, *_cal);
-
-		if (!_cal->is_business_day(_ymd)) // not every adjuster gives a business day (e.g. NoAdjustment)
+		// ToDo: a date which is not .ok() should be refused by the calendar, but this is yet to be settled there (see the not_ok tests);
+		// for now such a date is accepted if the day it converts to is a business day
+		if (!_cal->is_business_day(_ymd))
 			throw std::domain_error{ "Not a business day" };
 	}
 
