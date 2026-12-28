@@ -23,7 +23,7 @@
 #pragma once
 
 #include "calendar.h"
-#include "calendar_algorithms.h"
+#include "business_day_adjusters.h"
 #include "business_days.h"
 
 #include <cassert>
@@ -164,7 +164,15 @@ namespace gregorian
 
 	inline constexpr auto business_day::operator+=(const business_days& bds) -> business_day&
 	{
-		_ymd = shift_business_days(_ymd, std::chrono::days{ bds.count() }, *_cal); // ToDo: shift_business_days should take business_days
+		auto sd = std::chrono::sys_days{ _ymd };
+
+		const auto n = bds.count();
+		for (auto i = business_days::rep{ 0 }; i < n; ++i)
+			sd = Following.adjust(sd + std::chrono::days{ 1 }, *_cal);
+		for (auto i = business_days::rep{ 0 }; i > n; --i)
+			sd = Preceding.adjust(sd - std::chrono::days{ 1 }, *_cal);
+
+		_ymd = sd; // only now, so the day stays as it was if there is an exception
 		return *this;
 	}
 
