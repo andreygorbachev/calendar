@@ -50,8 +50,7 @@ namespace gregorian
 
 	public:
 
-		// throws std::domain_error if ymd is not .ok() (see calendar.h), the same for all the adjusters,
-		// as some of them do not ask the calendar about every day (e.g. NoAdjustment)
+		// throws std::domain_error if ymd is not .ok()
 		[[nodiscard]] constexpr auto adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day;
 		[[nodiscard]] constexpr auto adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days;
 

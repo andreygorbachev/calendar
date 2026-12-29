@@ -58,7 +58,7 @@ namespace gregorian
 
 	public:
 
-		// throw std::domain_error if any of the dates is not .ok() (see calendar.h), also if it would be outside the period
+		// throw std::domain_error if any of the dates is not .ok(), also if it would be outside the period
 		explicit constexpr schedule(
 			util::days_period p,
 			dates ds
