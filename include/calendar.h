@@ -166,9 +166,24 @@ namespace gregorian // should the namespace be called civil?
 
 	[[nodiscard]] inline constexpr auto operator&(const calendar& cal1, const calendar& cal2) -> calendar
 	{
+		// a business day in cal1 & cal2 is a business day in either of them, so a day is not one only when it is not one in both:
+		// a weekend day of both, a holiday of both, or a holiday of one on a weekend day of the other
+		// (only the first two are found by & of the weekends and of the schedules, which matters when the weekends differ)
+		auto s = cal1.get_schedule() & cal2.get_schedule();
+
+		const auto p = s.get_period();
+		const auto add_holidays_on_weekend = [&s, &p](const schedule& hols, const weekend& we)
+		{
+			for (const auto& d : hols.get_dates())
+				if (p.contains(d) && we.is_weekend(d))
+					s += d;
+		};
+		add_holidays_on_weekend(cal1.get_schedule(), cal2.get_weekend());
+		add_holidays_on_weekend(cal2.get_schedule(), cal1.get_weekend());
+
 		return calendar{
 			cal1.get_weekend() & cal2.get_weekend(),
-			cal1.get_schedule() & cal2.get_schedule()
+			std::move(s)
 		};
 	}
 

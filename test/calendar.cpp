@@ -1016,7 +1016,7 @@ namespace gregorian
 		EXPECT_FALSE(equivalent(c1, c2));
 	}
 
-	TEST(calendar, operator_bitwise_and)
+	TEST(calendar, operator_bitwise_and_1)
 	{
 		const auto s_expected = schedule{
 			period{ 2023y / January / 1d, 2023y / January / 31d },
@@ -1058,7 +1058,7 @@ namespace gregorian
 		EXPECT_EQ(expected, c1 & c2);
 	}
 
-	TEST(calendar, operator_bitwise_or)
+	TEST(calendar, operator_bitwise_or_1)
 	{
 		const auto s_expected = schedule{
 			period{ 2023y / January / 1d, 2023y / January / 31d },
@@ -1098,6 +1098,49 @@ namespace gregorian
 		};
 
 		EXPECT_EQ(expected, c1 | c2);
+	}
+
+	// with different weekends: c1 & c2 should have a business day when c1 or c2 has one, and c1 | c2 when both have one
+	// (for every day, not only on the days in the schedules); January 1, 2023 is a Sunday, the weekend of c1 and a holiday of c2,
+	// so a business day in neither
+	TEST(calendar, operator_bitwise_and_2)
+	{
+		const auto p = period{ 2023y / January / 1d, 2023y / January / 31d };
+
+		const auto c1 = calendar{
+			SaturdaySundayWeekend,
+			schedule{ p, schedule::dates{} }
+		};
+
+		const auto c2 = calendar{
+			FridaySaturdayWeekend,
+			schedule{ p, schedule::dates{ 2023y / January / 1d } }
+		};
+
+		const auto c = c1 & c2;
+
+		for (auto d = sys_days{ p.get_from() }; d <= sys_days{ p.get_until() }; d += days{ 1 })
+			EXPECT_EQ(c1.is_business_day(d) || c2.is_business_day(d), c.is_business_day(d)) << year_month_day{ d };
+	}
+
+	TEST(calendar, operator_bitwise_or_2)
+	{
+		const auto p = period{ 2023y / January / 1d, 2023y / January / 31d };
+
+		const auto c1 = calendar{
+			SaturdaySundayWeekend,
+			schedule{ p, schedule::dates{} }
+		};
+
+		const auto c2 = calendar{
+			FridaySaturdayWeekend,
+			schedule{ p, schedule::dates{ 2023y / January / 1d } }
+		};
+
+		const auto c = c1 | c2;
+
+		for (auto d = sys_days{ p.get_from() }; d <= sys_days{ p.get_until() }; d += days{ 1 })
+			EXPECT_EQ(c1.is_business_day(d) && c2.is_business_day(d), c.is_business_day(d)) << year_month_day{ d };
 	}
 
 #ifdef __cpp_lib_constexpr_flat_set // C++26 (P3372) - in C++23 std::flat_set is not constexpr, so schedule and calendar are only used at run time
