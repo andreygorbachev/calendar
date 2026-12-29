@@ -5,6 +5,7 @@ add_library(${PROJECT_NAME} INTERFACE
   iota.h
   time_series.h
   intersect_flat_sets.h
+  sys_days_like.h
 )
 
 target_include_directories(${PROJECT_NAME} INTERFACE .)

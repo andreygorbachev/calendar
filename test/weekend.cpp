@@ -86,6 +86,15 @@ namespace gregorian
 		static_assert(!NoWeekend.is_weekend(sys_days{ 2023y / March / 27d }));
 	}
 
+	TEST(weekend, is_weekend_3) // the types which convert to year_month_day or sys_days
+	{
+		static_assert(SaturdaySundayWeekend.is_weekend(2023y / April / last)); // a Sunday
+		static_assert(!SaturdaySundayWeekend.is_weekend(2023y / May / last));
+
+		static_assert(SaturdaySundayWeekend.is_weekend(2023y / May / Saturday[1]));
+		static_assert(!SaturdaySundayWeekend.is_weekend(2023y / May / Monday[last]));
+	}
+
 
 	TEST(weekend, operator_bitwise_or)
 	{

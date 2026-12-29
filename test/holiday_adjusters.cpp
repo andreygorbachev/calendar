@@ -81,6 +81,14 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(Following.adjust(c.get_schedule().get_period().get_until(), c)), out_of_range);
 	}
 
+	TEST(following, adjust_5) // the types which convert to year_month_day or sys_days
+	{
+		const auto& c = make_calendar_england();
+
+		EXPECT_EQ(2023y / May / 2d, Following.adjust(2023y / April / last, c)); // a Sunday
+		EXPECT_EQ(sys_days{ 2023y / May / 2d }, Following.adjust(2023y / May / Monday[1], c)); // a holiday
+	}
+
 	TEST(nearest, adjust_1)
 	{
 		const auto& c = make_calendar_england();

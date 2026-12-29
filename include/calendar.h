@@ -25,6 +25,7 @@
 #include <period.h>
 #include <iota.h>
 #include <time_series.h>
+#include <sys_days_like.h>
 
 #include "weekend.h"
 #include "schedule.h"
@@ -70,13 +71,15 @@ namespace gregorian // should the namespace be called civil?
 
 		[[nodiscard]] constexpr auto is_non_business_day(const std::chrono::year_month_day& ymd) const -> bool;
 
-		[[nodiscard]] constexpr auto is_non_business_day(const std::chrono::sys_days& sd) const -> bool;
+		template<util::sys_days_like T>
+		[[nodiscard]] constexpr auto is_non_business_day(const T& sd) const -> bool;
 
 	public:
 
 		[[nodiscard]] constexpr auto is_business_day(const std::chrono::year_month_day& ymd) const -> bool;
 
-		[[nodiscard]] constexpr auto is_business_day(const std::chrono::sys_days& sd) const -> bool;
+		template<util::sys_days_like T>
+		[[nodiscard]] constexpr auto is_business_day(const T& sd) const -> bool;
 
 		[[nodiscard]] constexpr auto count_business_days(const util::days_period& p) const -> std::size_t;
 
@@ -235,7 +238,8 @@ namespace gregorian // should the namespace be called civil?
 		return _cch.non_business_days[ymd];
 	}
 
-	inline constexpr auto calendar::is_non_business_day(const std::chrono::sys_days& sd) const -> bool
+	template<util::sys_days_like T>
+	constexpr auto calendar::is_non_business_day(const T& sd) const -> bool
 	{
 		return _cch.non_business_days[sd];
 	}
@@ -245,7 +249,8 @@ namespace gregorian // should the namespace be called civil?
 		return !is_non_business_day(ymd);
 	}
 
-	inline constexpr auto calendar::is_business_day(const std::chrono::sys_days& sd) const -> bool
+	template<util::sys_days_like T>
+	constexpr auto calendar::is_business_day(const T& sd) const -> bool
 	{
 		return !is_non_business_day(sd);
 	}

@@ -23,6 +23,7 @@
 #pragma once
 
 #include <period.h>
+#include <sys_days_like.h>
 
 #include <chrono>
 #include <vector>
@@ -64,8 +65,10 @@ namespace gregorian
 			[[nodiscard]] constexpr auto operator[](const std::chrono::year_month_day& ymd) -> T&;
 			[[nodiscard]] constexpr auto operator[](const std::chrono::year_month_day& ymd) const -> const T&;
 
-			[[nodiscard]] constexpr auto operator[](const std::chrono::sys_days& sd) -> T&;
-			[[nodiscard]] constexpr auto operator[](const std::chrono::sys_days& sd) const -> const T&;
+			template<sys_days_like U>
+			[[nodiscard]] constexpr auto operator[](const U& sd) -> T&;
+			template<sys_days_like U>
+			[[nodiscard]] constexpr auto operator[](const U& sd) const -> const T&;
 
 		public:
 
@@ -118,8 +121,10 @@ namespace gregorian
 			[[nodiscard]] constexpr auto operator[](const std::chrono::year_month_day& ymd) -> reference;
 			[[nodiscard]] constexpr auto operator[](const std::chrono::year_month_day& ymd) const -> bool;
 
-			[[nodiscard]] constexpr auto operator[](const std::chrono::sys_days& sd) -> reference;
-			[[nodiscard]] constexpr auto operator[](const std::chrono::sys_days& sd) const -> bool;
+			template<sys_days_like U>
+			[[nodiscard]] constexpr auto operator[](const U& sd) -> reference;
+			template<sys_days_like U>
+			[[nodiscard]] constexpr auto operator[](const U& sd) const -> bool;
 
 		public:
 
@@ -179,13 +184,15 @@ namespace gregorian
 		}
 
 		template<typename T>
-		constexpr auto time_series<T>::operator[](const std::chrono::sys_days& sd) -> T&
+		template<sys_days_like U>
+		constexpr auto time_series<T>::operator[](const U& sd) -> T&
 		{
 			return _observations[_index(sd)];
 		}
 
 		template<typename T>
-		constexpr auto time_series<T>::operator[](const std::chrono::sys_days& sd) const -> const T&
+		template<sys_days_like U>
+		constexpr auto time_series<T>::operator[](const U& sd) const -> const T&
 		{
 			return _observations[_index(sd)];
 		}
@@ -232,12 +239,14 @@ namespace gregorian
 			return _observations[_index_outer(ymd)][_index_inner(ymd)];
 		}
 
-		constexpr auto time_series<bool>::operator[](const std::chrono::sys_days& sd) -> reference
+		template<sys_days_like U>
+		constexpr auto time_series<bool>::operator[](const U& sd) -> reference
 		{
 			return _observations[_index_outer(sd)][_index_inner(sd)];
 		}
 
-		constexpr auto time_series<bool>::operator[](const std::chrono::sys_days& sd) const -> bool
+		template<sys_days_like U>
+		constexpr auto time_series<bool>::operator[](const U& sd) const -> bool
 		{
 			return _observations[_index_outer(sd)][_index_inner(sd)];
 		}

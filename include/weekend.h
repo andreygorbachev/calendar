@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include <sys_days_like.h>
+
 #include <chrono>
 #include <bitset>
 #include <utility>
@@ -56,7 +58,8 @@ namespace gregorian
 
 		[[nodiscard]] constexpr auto is_weekend(const std::chrono::year_month_day& ymd) const noexcept -> bool;
 
-		[[nodiscard]] constexpr auto is_weekend(const std::chrono::sys_days& sd) const noexcept -> bool;
+		template<util::sys_days_like T>
+		[[nodiscard]] constexpr auto is_weekend(const T& sd) const noexcept -> bool;
 
 	public:
 
@@ -91,16 +94,20 @@ namespace gregorian
 	}
 
 
+	// this overload has to be defined before the one for std::chrono::year_month_day, which calls it: the other one is not a template,
+	// so Clang might need to evaluate it at compile time before it instantiates a template defined further down, and then it would not compile
+	// (GCC and MSVC accept any order; it is an open question in the standard, https://cplusplus.github.io/CWG/issues/2497.html)
+	template<util::sys_days_like T>
+	constexpr auto weekend::is_weekend(const T& sd) const noexcept -> bool
+	{
+		const auto wd = std::chrono::weekday{ std::chrono::sys_days{ sd } };
+
+		return _we[wd.c_encoding()];
+	}
+
 	constexpr auto weekend::is_weekend(const std::chrono::year_month_day& ymd) const noexcept -> bool
 	{
 		return is_weekend(std::chrono::sys_days{ ymd });
-	}
-
-	constexpr auto weekend::is_weekend(const std::chrono::sys_days& sd) const noexcept -> bool
-	{
-		const auto wd = std::chrono::weekday{ sd };
-
-		return _we[wd.c_encoding()];
 	}
 
 	constexpr auto weekend::get_we() const noexcept -> const storage&

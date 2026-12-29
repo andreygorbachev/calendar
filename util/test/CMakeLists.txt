@@ -5,6 +5,7 @@ add_executable(${PROJECT_NAME}
   iota.cpp
   time_series.cpp
   intersect_flat_sets.cpp
+  sys_days_like.cpp
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE

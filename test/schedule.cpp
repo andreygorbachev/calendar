@@ -252,6 +252,20 @@ namespace gregorian
 		EXPECT_TRUE(s3.contains(sys_days{ 2023y / May / 1d }));
 	}
 
+	TEST(schedule, contains_3) // the types which convert to year_month_day or sys_days
+	{
+		const auto s = schedule{
+			days_period{ 2023y / May / 1d, 2023y / May / 31d },
+			{ 2023y / May / 1d, 2023y / May / 31d }
+		};
+
+		EXPECT_TRUE(s.contains(2023y / May / last));
+		EXPECT_FALSE(s.contains(2023y / April / last));
+
+		EXPECT_TRUE(s.contains(2023y / May / Monday[1]));
+		EXPECT_FALSE(s.contains(2023y / May / Monday[last]));
+	}
+
 
 	TEST(_make_period, multiple_years)
 	{

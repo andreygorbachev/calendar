@@ -323,6 +323,18 @@ namespace gregorian
 		EXPECT_FALSE(c.is_non_business_day(sys_days{ 2023y / February / 30d })); // March 2, converted by the caller
 	}
 
+	TEST(calendar, is_non_business_day_3) // the types which convert to year_month_day or sys_days
+	{
+		const auto& c = make_calendar_england();
+
+		EXPECT_TRUE(c.is_non_business_day(2023y / April / last)); // a Sunday
+		EXPECT_FALSE(c.is_non_business_day(2023y / May / last));
+
+		EXPECT_TRUE(c.is_non_business_day(2023y / May / Monday[1])); // a holiday
+		EXPECT_FALSE(c.is_non_business_day(2023y / May / Tuesday[1]));
+		EXPECT_TRUE(c.is_non_business_day(2023y / May / Monday[last])); // a holiday
+	}
+
 	TEST(calendar, is_business_day_1)
 	{
 		const auto& c = make_calendar_england();
@@ -343,6 +355,18 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(c.is_business_day(sys_days{ 1y / May / 1d })), out_of_range);
 		EXPECT_THROW(static_cast<void>(c.is_business_day(sys_days{ 9999y / May / 1d })), out_of_range);
 		EXPECT_TRUE(c.is_business_day(sys_days{ 2023y / February / 30d })); // March 2, converted by the caller
+	}
+
+	TEST(calendar, is_business_day_3) // the types which convert to year_month_day or sys_days
+	{
+		const auto& c = make_calendar_england();
+
+		EXPECT_FALSE(c.is_business_day(2023y / April / last)); // a Sunday
+		EXPECT_TRUE(c.is_business_day(2023y / May / last));
+
+		EXPECT_FALSE(c.is_business_day(2023y / May / Monday[1])); // a holiday
+		EXPECT_TRUE(c.is_business_day(2023y / May / Tuesday[1]));
+		EXPECT_FALSE(c.is_business_day(2023y / May / Monday[last])); // a holiday
 	}
 
 	TEST(calendar, count_business_days_1)

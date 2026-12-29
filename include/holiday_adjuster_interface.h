@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include <sys_days_like.h>
+
 #include <chrono>
 #include <stdexcept>
 
@@ -50,7 +52,9 @@ namespace gregorian
 
 		// throws std::domain_error if ymd is not .ok(), and std::out_of_range if the adjustment takes us outside the calendar
 		[[nodiscard]] constexpr auto adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day;
-		[[nodiscard]] constexpr auto adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days;
+
+		template<util::sys_days_like T>
+		[[nodiscard]] constexpr auto adjust(const T& sd, const calendar& cal) const -> std::chrono::sys_days;
 
 	private:
 
@@ -71,7 +75,8 @@ namespace gregorian
 		return _adjust(ymd, cal);
 	}
 
-	inline constexpr auto holiday_adjuster::adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
+	template<util::sys_days_like T>
+	constexpr auto holiday_adjuster::adjust(const T& sd, const calendar& cal) const -> std::chrono::sys_days
 	{
 		return _adjust(sd, cal);
 	}

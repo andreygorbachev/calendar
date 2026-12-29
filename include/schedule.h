@@ -23,6 +23,7 @@
 #pragma once
 
 #include <period.h>
+#include <sys_days_like.h>
 #include <intersect_flat_sets.h>
 
 #include <chrono>
@@ -88,7 +89,8 @@ namespace gregorian
 
 		[[nodiscard]] constexpr auto contains(const std::chrono::year_month_day& ymd) const noexcept -> bool;
 
-		[[nodiscard]] constexpr auto contains(const std::chrono::sys_days& sd) const noexcept -> bool;
+		template<util::sys_days_like T>
+		[[nodiscard]] constexpr auto contains(const T& sd) const noexcept -> bool;
 
 	public:
 
@@ -260,9 +262,10 @@ namespace gregorian
 		return _dates.contains(ymd);
 	}
 
-	inline constexpr auto schedule::contains(const std::chrono::sys_days& sd) const noexcept -> bool
+	template<util::sys_days_like T>
+	constexpr auto schedule::contains(const T& sd) const noexcept -> bool
 	{
-		return contains(std::chrono::year_month_day{ sd });
+		return contains(std::chrono::year_month_day{ std::chrono::sys_days{ sd } });
 	}
 
 	inline constexpr auto schedule::get_period() const noexcept -> const util::days_period&

@@ -103,6 +103,19 @@ namespace gregorian
 			static_assert(3.4269 == f());
 		}
 
+		TEST(time_series, operator_subscript_5) // the types which convert to year_month_day or sys_days
+		{
+			auto ts = time_series<int>{ days_period{ 2023y / January / 1d, 2023y / December / 31d } };
+			ts[2023y / April / last] = 1;
+			ts[2023y / May / Monday[1]] = 2;
+
+			const auto& cts = ts;
+			EXPECT_EQ(1, cts[2023y / April / 30d]);
+			EXPECT_EQ(1, cts[2023y / April / last]);
+			EXPECT_EQ(2, cts[2023y / May / 1d]);
+			EXPECT_EQ(2, cts[2023y / May / Monday[1]]);
+		}
+
 		TEST(time_series, operator_equal_to)
 		{
 			constexpr auto p = days_period{ 2023y / January / 1d, 2023y / June / 5d };
@@ -248,6 +261,19 @@ namespace gregorian
 
 			static_assert(false == f(false));
 			static_assert(true == f(true));
+		}
+
+		TEST(time_series_bool, operator_subscript_5) // the types which convert to year_month_day or sys_days
+		{
+			auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / December / 31d } };
+			ts[2023y / April / last] = true;
+			ts[2023y / May / Monday[1]] = true;
+
+			const auto& cts = ts;
+			EXPECT_EQ(true, cts[2023y / April / 30d]);
+			EXPECT_EQ(true, cts[2023y / April / last]);
+			EXPECT_EQ(true, cts[2023y / May / 1d]);
+			EXPECT_EQ(true, cts[2023y / May / Monday[1]]);
 		}
 
 		TEST(time_series_bool, operator_equal_to)
