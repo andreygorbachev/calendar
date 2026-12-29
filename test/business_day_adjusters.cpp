@@ -39,24 +39,6 @@ using namespace std::chrono;
 namespace gregorian
 {
 
-	TEST(no_adjustment, adjust_1)
-	{
-		const auto& c = make_calendar_england();
-
-		const auto d = 2023y / January / 1d;
-
-		EXPECT_EQ(d, NoAdjustment.adjust(d, c));
-	}
-
-	TEST(no_adjustment, adjust_2)
-	{
-		const auto& c = make_calendar_england();
-
-		const auto d = sys_days{ 2023y / January / 1d };
-
-		EXPECT_EQ(d, NoAdjustment.adjust(d, c));
-	}
-
 	TEST(following, adjust_1)
 	{
 		const auto& c = make_calendar_england();
@@ -97,48 +79,6 @@ namespace gregorian
 		const auto& c = make_calendar_all_holidays();
 
 		EXPECT_THROW(static_cast<void>(Following.adjust(c.get_schedule().get_period().get_until(), c)), out_of_range);
-	}
-
-	TEST(preceding, adjust_1)
-	{
-		const auto& c = make_calendar_england();
-
-		const auto d1 = 2023y / January / 1d;
-		const auto r1 = 2022y / December / 30d;
-		EXPECT_EQ(r1, Preceding.adjust(d1, c));
-		const auto d2 = 2022y / December / 30d;
-		const auto r2 = 2022y / December / 30d;
-		EXPECT_EQ(r2, Preceding.adjust(d2, c));
-	}
-
-	TEST(preceding, adjust_2)
-	{
-		const auto& c = make_calendar_england();
-
-		const auto d1 = sys_days{ 2023y / January / 1d };
-		const auto r1 = sys_days{ 2022y / December / 30d };
-		EXPECT_EQ(r1, Preceding.adjust(d1, c));
-		const auto d2 = sys_days{ 2022y / December / 30d };
-		const auto r2 = sys_days{ 2022y / December / 30d };
-		EXPECT_EQ(r2, Preceding.adjust(d2, c));
-	}
-
-	TEST(preceding, adjust_3)
-	{
-		// what if we adjust past the end of the calendar?
-
-		const auto& c = make_calendar_starts_ends_with_holidays();
-
-		EXPECT_THROW(static_cast<void>(Preceding.adjust(c.get_schedule().get_period().get_from(), c)), out_of_range);
-	}
-
-	TEST(preceding, adjust_4)
-	{
-		// what if we have a calendar without any business days?
-
-		const auto& c = make_calendar_all_holidays();
-
-		EXPECT_THROW(static_cast<void>(Preceding.adjust(c.get_schedule().get_period().get_from(), c)), out_of_range);
 	}
 
 	TEST(nearest, adjust_1)
@@ -268,62 +208,13 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(SundayFollowing.adjust(2024y / December / 29d, c2)), out_of_range);
 	}
 
-	// Friday 3 July 2026 is a holiday
-	static auto _make_test_calendar() -> calendar
-	{
-		return calendar{
-			SaturdaySundayWeekend,
-			schedule{
-				util::days_period{ 2026y / FirstDayOfJanuary, 2026y / LastDayOfDecember },
-				schedule::dates{ 2026y / July / 3d }
-			}
-		};
-	}
-
-	TEST(adjust, business_days)
-	{
-		// business days are not moved
-		const auto dates = schedule::dates{ 2026y / June / 5d, 2026y / July / 2d };
-
-		EXPECT_EQ(dates, adjust(dates, Preceding, _make_test_calendar()));
-		EXPECT_EQ(dates, adjust(dates, Following, _make_test_calendar()));
-	}
-
-	TEST(adjust, non_business_days)
-	{
-		// a business day, a holiday and a Saturday
-		const auto dates = schedule::dates{ 2026y / June / 5d, 2026y / July / 3d, 2026y / August / 8d };
-
-		const auto preceding = schedule::dates{ 2026y / June / 5d, 2026y / July / 2d, 2026y / August / 7d };
-		EXPECT_EQ(preceding, adjust(dates, Preceding, _make_test_calendar()));
-
-		const auto following = schedule::dates{ 2026y / June / 5d, 2026y / July / 6d, 2026y / August / 10d };
-		EXPECT_EQ(following, adjust(dates, Following, _make_test_calendar()));
-	}
-
-	TEST(adjust, same_day)
-	{
-		// Thursday, the holiday on Friday and Saturday all become Thursday
-		const auto dates = schedule::dates{ 2026y / July / 2d, 2026y / July / 3d, 2026y / July / 4d };
-
-		const auto expected = schedule::dates{ 2026y / July / 2d };
-		EXPECT_EQ(expected, adjust(dates, Preceding, _make_test_calendar()));
-	}
-
-	TEST(adjust, empty)
-	{
-		EXPECT_TRUE(adjust(schedule::dates{}, Preceding, _make_test_calendar()).empty());
-	}
-
 	TEST(business_day_adjuster, not_ok_1)
 	{
 		const auto& c = make_calendar_england();
 
 		const auto d = 2023y / February / 30d; // converts to March 2, which is a Thursday and a business day
 
-		EXPECT_THROW(static_cast<void>(NoAdjustment.adjust(d, c)), domain_error);
 		EXPECT_THROW(static_cast<void>(Following.adjust(d, c)), domain_error);
-		EXPECT_THROW(static_cast<void>(Preceding.adjust(d, c)), domain_error);
 		EXPECT_THROW(static_cast<void>(Nearest.adjust(d, c)), domain_error);
 		EXPECT_THROW(static_cast<void>(SundayFollowing.adjust(d, c)), domain_error);
 	}

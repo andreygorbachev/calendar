@@ -52,7 +52,6 @@ namespace gregorian
 		const auto& c = make_calendar_england();
 
 		EXPECT_EQ(2023y / May / 2d, year_month_day(business_day{ Following.adjust(2023y / April / 29d, c), &c }));
-		EXPECT_EQ(2023y / April / 28d, year_month_day(business_day{ Preceding.adjust(2023y / May / 1d, c), &c }));
 
 		// not every adjuster gives a business day
 		EXPECT_THROW((business_day{ SundayFollowing.adjust(2023y / April / 29d, c), &c }), domain_error); // a Saturday
