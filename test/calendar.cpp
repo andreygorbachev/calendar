@@ -1143,6 +1143,21 @@ namespace gregorian
 			EXPECT_EQ(c1.is_business_day(d) && c2.is_business_day(d), c.is_business_day(d)) << year_month_day{ d };
 	}
 
+	TEST(calendar, not_ok_1) // the exception says which date it was
+	{
+		const auto& c = make_calendar_england();
+
+		try
+		{
+			static_cast<void>(c.is_business_day(2023y / February / 30d));
+			FAIL();
+		}
+		catch (const domain_error& e)
+		{
+			EXPECT_STREQ("2023-02-30 is not a valid date", e.what());
+		}
+	}
+
 #ifdef __cpp_lib_constexpr_flat_set // C++26 (P3372) - in C++23 std::flat_set is not constexpr, so schedule and calendar are only used at run time
 
 	// a calendar can not be a constexpr variable (its containers can not outlive the evaluation), but it can be used inside one

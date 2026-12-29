@@ -310,4 +310,19 @@ namespace gregorian
 		EXPECT_FALSE(s.contains(2023y / February / 30d));
 	}
 
+	TEST(schedule, not_ok_2) // the exception says which date it was
+	{
+		const auto p = days_period{ 2023y / January / 1d, 2023y / December / 31d };
+
+		try
+		{
+			static_cast<void>(schedule{ p, { 2023y / February / 28d, 2023y / February / 30d } });
+			FAIL();
+		}
+		catch (const domain_error& e)
+		{
+			EXPECT_STREQ("2023-02-30 is not a valid date", e.what());
+		}
+	}
+
 }

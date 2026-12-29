@@ -25,6 +25,7 @@
 #include <sys_days_like.h>
 
 #include <chrono>
+#include <format>
 #include <stdexcept>
 
 
@@ -70,7 +71,7 @@ namespace gregorian
 	inline constexpr auto holiday_adjuster::adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
 	{
 		if (!ymd.ok())
-			throw std::domain_error{ "Not a valid date" };
+			throw std::domain_error{ std::format("{}", ymd) };
 
 		return _adjust(ymd, cal);
 	}

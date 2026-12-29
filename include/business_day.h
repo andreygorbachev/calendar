@@ -266,7 +266,7 @@ namespace gregorian
 	) -> business_day
 	{
 		if (!ymd.ok())
-			throw std::domain_error{ "Not a valid date" };
+			throw std::domain_error{ std::format("{}", ymd) };
 
 		return business_day_on_or_after(std::chrono::sys_days{ ymd }, cal);
 	}
@@ -292,7 +292,7 @@ namespace gregorian
 	) -> business_day
 	{
 		if (!ymd.ok())
-			throw std::domain_error{ "Not a valid date" };
+			throw std::domain_error{ std::format("{}", ymd) };
 
 		return business_day_on_or_before(std::chrono::sys_days{ ymd }, cal);
 	}

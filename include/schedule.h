@@ -31,6 +31,7 @@
 #include <flat_set>
 #include <algorithm>
 #include <compare>
+#include <format>
 #include <stdexcept>
 
 #define SCHEDULE_YEAR_MONTH_DAY_BASED
@@ -219,8 +220,9 @@ namespace gregorian
 
 	inline constexpr void schedule::_check() const
 	{
-		if (!std::ranges::all_of(_dates, [](const std::chrono::year_month_day& ymd) { return ymd.ok(); }))
-			throw std::domain_error{ "Not a valid date" };
+		for (const auto& ymd : _dates)
+			if (!ymd.ok())
+				throw std::domain_error{ std::format("{}", ymd) };
 	}
 
 	inline constexpr void schedule::_trim()
@@ -241,7 +243,7 @@ namespace gregorian
 	inline constexpr auto schedule::operator+=(const std::chrono::year_month_day& ymd) -> schedule&
 	{
 		if (!ymd.ok())
-			throw std::domain_error{ "Not a valid date" };
+			throw std::domain_error{ std::format("{}", ymd) };
 
 		if(_period.contains(ymd))
 			_dates.insert(ymd);

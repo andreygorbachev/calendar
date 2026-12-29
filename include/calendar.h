@@ -36,6 +36,7 @@
 #include <compare>
 #include <ranges>
 #include <flat_set>
+#include <format>
 #include <stdexcept>
 #include <type_traits>
 
@@ -248,7 +249,7 @@ namespace gregorian // should the namespace be called civil?
 	inline constexpr auto calendar::is_non_business_day(const std::chrono::year_month_day& ymd) const -> bool
 	{
 		if (!ymd.ok())
-			throw std::domain_error{ "Not a valid date" };
+			throw std::domain_error{ std::format("{}", ymd) }; // e.g. "2023-02-30 is not a valid date"
 
 		return _cch.non_business_days[ymd];
 	}
