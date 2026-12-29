@@ -274,4 +274,50 @@ namespace gregorian
 		EXPECT_THROW((business_day{ 2023y / April / 31d, &c }), domain_error);
 	}
 
+	TEST(business_day_on_or_after, business_day_on_or_after_1)
+	{
+		const auto& c = make_calendar_england();
+
+		EXPECT_TRUE((business_day{ 2023y / April / 28d, &c } == business_day_on_or_after(2023y / April / 28d, &c))); // already a business day
+		EXPECT_TRUE((business_day{ 2023y / May / 2d, &c } == business_day_on_or_after(2023y / April / 29d, &c))); // over a weekend and a holiday (May 1)
+	}
+
+	TEST(business_day_on_or_after, business_day_on_or_after_2) // the first business day of a month
+	{
+		const auto& c = make_calendar_england();
+
+		EXPECT_TRUE((business_day{ 2023y / May / 2d, &c } == business_day_on_or_after(2023y / May / 1d, &c)));
+	}
+
+	TEST(business_day_on_or_after, business_day_on_or_after_3)
+	{
+		const auto& c = make_calendar_england();
+
+		EXPECT_THROW(static_cast<void>(business_day_on_or_after(2023y / February / 30d, &c)), domain_error); // not .ok()
+		EXPECT_THROW(static_cast<void>(business_day_on_or_after(2034y / December / 30d, &c)), out_of_range); // no more business days in the calendar
+	}
+
+	TEST(business_day_on_or_before, business_day_on_or_before_1)
+	{
+		const auto& c = make_calendar_england();
+
+		EXPECT_TRUE((business_day{ 2023y / May / 2d, &c } == business_day_on_or_before(2023y / May / 2d, &c))); // already a business day
+		EXPECT_TRUE((business_day{ 2023y / April / 28d, &c } == business_day_on_or_before(2023y / May / 1d, &c))); // over a holiday and a weekend
+	}
+
+	TEST(business_day_on_or_before, business_day_on_or_before_2) // the last business day of a month
+	{
+		const auto& c = make_calendar_england();
+
+		EXPECT_TRUE((business_day{ 2023y / April / 28d, &c } == business_day_on_or_before(2023y / April / last, &c)));
+	}
+
+	TEST(business_day_on_or_before, business_day_on_or_before_3)
+	{
+		const auto& c = make_calendar_england();
+
+		EXPECT_THROW(static_cast<void>(business_day_on_or_before(2023y / February / 30d, &c)), domain_error); // not .ok()
+		EXPECT_THROW(static_cast<void>(business_day_on_or_before(2018y / January / 1d, &c)), out_of_range); // no earlier business days in the calendar
+	}
+
 }

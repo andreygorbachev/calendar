@@ -216,4 +216,29 @@ namespace gregorian
 		return _cal;
 	}
 
+
+
+	// the day itself if it is a business day, otherwise the first one after (or the last one before) it;
+	// throw the same exceptions as the constructor, std::out_of_range also if there is no such business day in the calendar
+
+	[[nodiscard]] inline constexpr auto business_day_on_or_after(
+		const std::chrono::year_month_day& ymd,
+		const calendar* const cal
+	) -> business_day
+	{
+		assert(cal);
+
+		return business_day{ Following.adjust(ymd, *cal), cal };
+	}
+
+	[[nodiscard]] inline constexpr auto business_day_on_or_before(
+		const std::chrono::year_month_day& ymd,
+		const calendar* const cal
+	) -> business_day
+	{
+		assert(cal);
+
+		return business_day{ Preceding.adjust(ymd, *cal), cal };
+	}
+
 }
