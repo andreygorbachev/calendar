@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include <sys_days_like.h>
+
 #include "calendar.h"
 #include "business_days.h"
 
@@ -48,11 +50,14 @@ namespace gregorian
 		//
 		// the calendar is kept (only the pointer, as std::chrono::zoned_time does with its time zone), so it can not be null,
 		// it has to outlive the business_day and it must not change (the ones from locate_calendar are like that)
-		//
-		// std::chrono::sys_days and std::chrono::year_month_day_last are meant to convert to year_month_day,
-		// so there is no overload for sys_days (it would make year_month_day_last ambiguous)
 		explicit constexpr business_day(
 			const std::chrono::year_month_day& ymd,
+			const calendar* const cal
+		);
+
+		template<util::sys_days_like T>
+		explicit constexpr business_day(
+			const T& sd,
 			const calendar* const cal
 		);
 
@@ -105,7 +110,7 @@ namespace gregorian
 
 	private:
 
-		std::chrono::year_month_day _ymd;
+		std::chrono::sys_days _sd; // and not a year_month_day, as it is faster to move and to ask the calendar about
 
 		const calendar* _cal;
 
@@ -116,12 +121,25 @@ namespace gregorian
 	inline constexpr business_day::business_day(
 		const std::chrono::year_month_day& ymd,
 		const calendar* const cal
-	) :	_ymd{ ymd },
+	) :	_sd{ ymd },
 		_cal{ cal }
 	{
 		assert(_cal);
 
-		if (!_cal->is_business_day(_ymd))
+		if (!_cal->is_business_day(ymd)) // not _sd, as the calendar has to check that ymd is .ok()
+			throw std::domain_error{ "Not a business day" };
+	}
+
+	template<util::sys_days_like T>
+	constexpr business_day::business_day(
+		const T& sd,
+		const calendar* const cal
+	) :	_sd{ sd },
+		_cal{ cal }
+	{
+		assert(_cal);
+
+		if (!_cal->is_business_day(_sd))
 			throw std::domain_error{ "Not a business day" };
 	}
 
@@ -129,7 +147,7 @@ namespace gregorian
 	[[nodiscard]] inline constexpr auto operator==(const business_day& bd1, const business_day& bd2) noexcept -> bool
 	{
 		return
-			bd1._ymd == bd2._ymd &&
+			bd1._sd == bd2._sd &&
 			(bd1._cal == bd2._cal || *bd1._cal == *bd2._cal); // the pointers first, as comparing calendars is slower
 	}
 
@@ -161,7 +179,7 @@ namespace gregorian
 
 	inline constexpr auto business_day::operator+=(const business_days& bds) -> business_day&
 	{
-		auto sd = std::chrono::sys_days{ _ymd };
+		auto sd = _sd;
 
 		const auto n = bds.count();
 		for (auto i = business_days::rep{ 0 }; i < n; ++i)
@@ -173,7 +191,7 @@ namespace gregorian
 				sd -= std::chrono::days{ 1 };
 			while (!_cal->is_business_day(sd));
 
-		_ymd = sd; // only now, so the day stays as it was if there is an exception
+		_sd = sd; // only now, so the day stays as it was if there is an exception
 		return *this;
 	}
 
@@ -205,12 +223,12 @@ namespace gregorian
 
 	inline constexpr business_day::operator std::chrono::year_month_day() const noexcept
 	{
-		return _ymd;
+		return std::chrono::year_month_day{ _sd };
 	}
 
 	inline constexpr business_day::operator std::chrono::sys_days() const noexcept
 	{
-		return std::chrono::sys_days{ _ymd };
+		return _sd;
 	}
 
 
@@ -224,16 +242,45 @@ namespace gregorian
 	// the day itself if it is a business day, otherwise the first one after (or the last one before) it;
 	// throw the same exceptions as the constructor, std::out_of_range also if there is no such business day in the calendar
 
-	[[nodiscard]] inline constexpr auto business_day_on_or_after(
-		const std::chrono::year_month_day& ymd,
+	// (the templates are defined first, as the overloads for std::chrono::year_month_day call them, see weekend::is_weekend)
+
+	template<util::sys_days_like T>
+	[[nodiscard]] constexpr auto business_day_on_or_after(
+		const T& sd,
 		const calendar* const cal
 	) -> business_day
 	{
 		assert(cal);
 
-		auto result = ymd;
+		auto result = std::chrono::sys_days{ sd };
 		while (!cal->is_business_day(result))
-			result = std::chrono::sys_days{ result } + std::chrono::days{ 1 };
+			result += std::chrono::days{ 1 };
+
+		return business_day{ result, cal };
+	}
+
+	[[nodiscard]] inline constexpr auto business_day_on_or_after(
+		const std::chrono::year_month_day& ymd,
+		const calendar* const cal
+	) -> business_day
+	{
+		if (!ymd.ok())
+			throw std::domain_error{ "Not a valid date" };
+
+		return business_day_on_or_after(std::chrono::sys_days{ ymd }, cal);
+	}
+
+	template<util::sys_days_like T>
+	[[nodiscard]] constexpr auto business_day_on_or_before(
+		const T& sd,
+		const calendar* const cal
+	) -> business_day
+	{
+		assert(cal);
+
+		auto result = std::chrono::sys_days{ sd };
+		while (!cal->is_business_day(result))
+			result -= std::chrono::days{ 1 };
 
 		return business_day{ result, cal };
 	}
@@ -243,13 +290,10 @@ namespace gregorian
 		const calendar* const cal
 	) -> business_day
 	{
-		assert(cal);
+		if (!ymd.ok())
+			throw std::domain_error{ "Not a valid date" };
 
-		auto result = ymd;
-		while (!cal->is_business_day(result))
-			result = std::chrono::sys_days{ result } - std::chrono::days{ 1 };
-
-		return business_day{ result, cal };
+		return business_day_on_or_before(std::chrono::sys_days{ ymd }, cal);
 	}
 
 }

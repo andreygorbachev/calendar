@@ -64,7 +64,7 @@ namespace gregorian
 		EXPECT_THROW((business_day{ 2017y / December / 29d, &c }), out_of_range);
 	}
 
-	TEST(business_day, constructor_4) // via year_month_day (does not compile if there is an overload for sys_days as well)
+	TEST(business_day, constructor_4) // the types which convert to year_month_day or sys_days
 	{
 		const auto& c = make_calendar_england();
 
@@ -72,6 +72,12 @@ namespace gregorian
 
 		EXPECT_EQ(2023y / May / 31d, year_month_day(business_day{ 2023y / May / last, &c }));
 		EXPECT_THROW((business_day{ 2023y / April / last, &c }), domain_error); // April 30 is a Sunday
+
+		EXPECT_EQ(2023y / May / 2d, year_month_day(business_day{ 2023y / May / Tuesday[1], &c }));
+		EXPECT_THROW((business_day{ 2023y / May / Monday[1], &c }), domain_error); // a holiday
+
+		EXPECT_THROW((business_day{ sys_days{ 2023y / May / 1d }, &c }), domain_error); // a holiday
+		EXPECT_THROW((business_day{ sys_days{ 2017y / December / 29d }, &c }), out_of_range); // outside the calendar
 	}
 
 	TEST(business_day, constructor_5) // from a pointer to a calendar only (so not from a temporary)
@@ -296,6 +302,16 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(business_day_on_or_after(2034y / December / 30d, &c)), out_of_range); // no more business days in the calendar
 	}
 
+	TEST(business_day_on_or_after, business_day_on_or_after_4) // sys_days, and a type which converts to it
+	{
+		const auto& c = make_calendar_england();
+
+		EXPECT_TRUE((business_day{ 2023y / May / 2d, &c } == business_day_on_or_after(sys_days{ 2023y / April / 29d }, &c)));
+		EXPECT_TRUE((business_day{ 2023y / May / 2d, &c } == business_day_on_or_after(2023y / May / Monday[1], &c)));
+
+		EXPECT_THROW(static_cast<void>(business_day_on_or_after(sys_days{ 2034y / December / 30d }, &c)), out_of_range);
+	}
+
 	TEST(business_day_on_or_before, business_day_on_or_before_1)
 	{
 		const auto& c = make_calendar_england();
@@ -317,6 +333,16 @@ namespace gregorian
 
 		EXPECT_THROW(static_cast<void>(business_day_on_or_before(2023y / February / 30d, &c)), domain_error); // not .ok()
 		EXPECT_THROW(static_cast<void>(business_day_on_or_before(2018y / January / 1d, &c)), out_of_range); // no earlier business days in the calendar
+	}
+
+	TEST(business_day_on_or_before, business_day_on_or_before_4) // sys_days, and a type which converts to it
+	{
+		const auto& c = make_calendar_england();
+
+		EXPECT_TRUE((business_day{ 2023y / April / 28d, &c } == business_day_on_or_before(sys_days{ 2023y / May / 1d }, &c)));
+		EXPECT_TRUE((business_day{ 2023y / April / 28d, &c } == business_day_on_or_before(2023y / May / Monday[1], &c)));
+
+		EXPECT_THROW(static_cast<void>(business_day_on_or_before(sys_days{ 2018y / January / 1d }, &c)), out_of_range);
 	}
 
 }
