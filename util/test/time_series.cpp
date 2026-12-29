@@ -116,6 +116,21 @@ namespace gregorian
 			EXPECT_EQ(2, cts[2023y / May / Monday[1]]);
 		}
 
+		TEST(time_series, operator_subscript_6) // the exception says which day it was
+		{
+			const auto ts = time_series<int>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+
+			try
+			{
+				static_cast<void>(ts[2023y / June / 6d]);
+				FAIL();
+			}
+			catch (const out_of_range& e)
+			{
+				EXPECT_STREQ("2023-06-06 is not between 2023-01-01 and 2023-06-05", e.what());
+			}
+		}
+
 		TEST(time_series, operator_equal_to)
 		{
 			constexpr auto p = days_period{ 2023y / January / 1d, 2023y / June / 5d };
@@ -274,6 +289,21 @@ namespace gregorian
 			EXPECT_EQ(true, cts[2023y / April / last]);
 			EXPECT_EQ(true, cts[2023y / May / 1d]);
 			EXPECT_EQ(true, cts[2023y / May / Monday[1]]);
+		}
+
+		TEST(time_series_bool, operator_subscript_6) // the exception says which day it was
+		{
+			const auto ts = time_series<bool>{ days_period{ 2023y / January / 1d, 2023y / June / 5d } };
+
+			try
+			{
+				static_cast<void>(ts[2023y / June / 6d]);
+				FAIL();
+			}
+			catch (const out_of_range& e)
+			{
+				EXPECT_STREQ("2023-06-06 is not between 2023-01-01 and 2023-06-05", e.what());
+			}
 		}
 
 		TEST(time_series_bool, operator_equal_to)

@@ -31,6 +31,7 @@
 #include <stdexcept>
 #include <compare>
 #include <bitset>
+#include <format>
 
 
 namespace gregorian
@@ -209,7 +210,7 @@ namespace gregorian
 		constexpr auto time_series<T>::_index(const std::chrono::sys_days& sd) const -> std::size_t
 		{
 			if (sd < _period.get_from() || sd > _period.get_until())
-				throw std::out_of_range{ "Request is not consistent with from/until" };
+				throw std::out_of_range{ std::format("{} is not between {} and {}", sd, _period.get_from(), _period.get_until()) };
 
 			const auto days = sd - _period.get_from();
 			return days.count();
@@ -267,7 +268,7 @@ namespace gregorian
 		constexpr auto time_series<bool>::_index_outer(const std::chrono::sys_days& sd) const -> std::size_t
 		{
 			if (sd < _period.get_from() || sd > _period.get_until())
-				throw std::out_of_range{ "Request is not consistent with from/until" };
+				throw std::out_of_range{ std::format("{} is not between {} and {}", sd, _period.get_from(), _period.get_until()) };
 
 			const auto days = sd - _period.get_from();
 			return days.count() / _chunk_size;
@@ -276,7 +277,7 @@ namespace gregorian
 		constexpr auto time_series<bool>::_index_inner(const std::chrono::sys_days& sd) const -> std::size_t
 		{
 			if (sd < _period.get_from() || sd > _period.get_until())
-				throw std::out_of_range{ "Request is not consistent with from/until" };
+				throw std::out_of_range{ std::format("{} is not between {} and {}", sd, _period.get_from(), _period.get_until()) };
 
 			const auto days = sd - _period.get_from();
 			return days.count() % _chunk_size;
