@@ -278,8 +278,7 @@ namespace gregorian
 		EXPECT_EQ(p.get_from(), p.get_until());
 	}
 
-	// dates which are not .ok(): this is what happens now, not what should happen (ToDo: decide, probably throw)
-	TEST(schedule, not_ok_1) // from and until
+	TEST(schedule, not_ok_1) // from and until: this is what happens now, not what should happen (ToDo: for period to refuse)
 	{
 		const auto s = schedule{
 			days_period{ 2023y / February / 1d, 2023y / February / 30d },
@@ -293,18 +292,18 @@ namespace gregorian
 
 	TEST(schedule, not_ok_2) // dates
 	{
-		auto s = schedule{
-			days_period{ 2023y / January / 1d, 2023y / December / 31d },
-			{ 2023y / February / 30d }
-		};
-		s += 2023y / April / 31d;
+		const auto p = days_period{ 2023y / January / 1d, 2023y / December / 31d };
 
-		// kept as they are, not converted
-		EXPECT_EQ(2uz, s.get_dates().size());
-		EXPECT_TRUE(s.contains(2023y / February / 30d));
-		EXPECT_FALSE(s.contains(2023y / March / 2d));
-		EXPECT_TRUE(s.contains(2023y / April / 31d));
-		EXPECT_FALSE(s.contains(2023y / May / 1d));
+		EXPECT_THROW((schedule{ p, { 2023y / February / 28d, 2023y / February / 30d } }), domain_error);
+		EXPECT_THROW((schedule{ p, { 2024y / February / 30d } }), domain_error); // also outside the period
+		EXPECT_THROW((schedule{ schedule::dates{ 2023y / February / 30d } }), domain_error);
+
+		auto s = schedule{ p, { 2023y / February / 28d } };
+		EXPECT_THROW(s += 2023y / February / 30d, domain_error);
+		EXPECT_EQ(1uz, s.get_dates().size()); // stays as it was
+
+		// there is no such date in a schedule
+		EXPECT_FALSE(s.contains(2023y / February / 30d));
 	}
 
 }

@@ -30,6 +30,7 @@
 #include <flat_set>
 #include <algorithm>
 #include <compare>
+#include <stdexcept>
 
 #define SCHEDULE_YEAR_MONTH_DAY_BASED
 //#undef SCHEDULE_YEAR_MONTH_DAY_BASED
@@ -57,6 +58,7 @@ namespace gregorian
 
 	public:
 
+		// throw std::domain_error if any of the dates is not .ok() (see calendar.h), also if it would be outside the period
 		explicit constexpr schedule(
 			util::days_period p,
 			dates ds
@@ -72,7 +74,7 @@ namespace gregorian
 			
 		constexpr auto operator+=(schedule s) -> schedule&;
 
-		constexpr auto operator+=(const std::chrono::year_month_day& ymd) -> schedule&;
+		constexpr auto operator+=(const std::chrono::year_month_day& ymd) -> schedule&; // throws std::domain_error if ymd is not .ok()
 		constexpr auto operator-=(const std::chrono::year_month_day& ymd) noexcept -> schedule&;
 
 		[[nodiscard]] friend constexpr auto operator==(const schedule& s1, const schedule& s2) noexcept -> bool = default;
@@ -95,6 +97,7 @@ namespace gregorian
 
 	private:
 
+		constexpr void _check() const;
 		constexpr void _trim();
 
 	private:
@@ -203,6 +206,7 @@ namespace gregorian
 	) : _period{ std::move(p) },
 		_dates{ std::move(ds) }
 	{
+		_check();
 		_trim();
 	}
 
@@ -211,9 +215,16 @@ namespace gregorian
 	) : _period{ _make_period(ds) },
 		_dates{ std::move(ds) }
 	{
+		_check();
 		_trim();
 	}
 
+
+	inline constexpr void schedule::_check() const
+	{
+		if (!std::ranges::all_of(_dates, [](const std::chrono::year_month_day& ymd) { return ymd.ok(); }))
+			throw std::domain_error{ "Not a valid date" };
+	}
 
 	inline constexpr void schedule::_trim()
 	{
@@ -232,6 +243,9 @@ namespace gregorian
 
 	inline constexpr auto schedule::operator+=(const std::chrono::year_month_day& ymd) -> schedule&
 	{
+		if (!ymd.ok())
+			throw std::domain_error{ "Not a valid date" };
+
 		if(_period.contains(ymd))
 			_dates.insert(ymd);
 

@@ -1123,23 +1123,7 @@ namespace gregorian
 		EXPECT_TRUE(c.is_business_day(2023y / March / 2d)); // wrong, a holiday
 	}
 
-	TEST(calendar, not_ok_3) // a holiday
-	{
-		auto c = calendar{
-			SaturdaySundayWeekend,
-			schedule{ days_period{ 2019y / January / 1d, 2019y / December / 31d }, { 2019y / February / 30d } }
-		};
-
-		// no effect on the business days
-		EXPECT_TRUE(c.is_business_day(2019y / March / 1d));
-		EXPECT_TRUE(c.is_business_day(2019y / March / 4d));
-
-		// it can not be substituted, and the calendar stays as it was
-		EXPECT_THROW(c.substitute(Following), domain_error);
-		EXPECT_TRUE(c.is_business_day(2019y / March / 4d));
-	}
-
-	TEST(calendar, not_ok_4) // a period
+	TEST(calendar, not_ok_3) // a period
 	{
 		const auto& c = make_calendar_england();
 

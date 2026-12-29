@@ -51,7 +51,7 @@ namespace gregorian // should the namespace be called civil?
 	// - only the caller knows which day is meant: the last day of the month (ymd.year() / ymd.month() / last)
 	//   or the day it converts to (sys_days{ ymd })
 	//
-	// ToDo: util::period and schedule do not refuse them yet (see the not_ok tests)
+	// ToDo: util::period does not refuse them yet (see the not_ok tests)
 
 
 	class calendar // std::chrono::time_zone has a name, should we also have a name in calendar? (if we provide the database I would say yes)
