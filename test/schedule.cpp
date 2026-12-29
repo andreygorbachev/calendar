@@ -280,19 +280,7 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(_make_period(ds)), domain_error);
 	}
 
-	TEST(schedule, not_ok_1) // from and until: this is what happens now, not what should happen (ToDo: for period to refuse)
-	{
-		const auto s = schedule{
-			days_period{ 2023y / February / 1d, 2023y / February / 30d },
-			{ 2023y / February / 28d, 2023y / March / 1d }
-		};
-
-		EXPECT_FALSE(s.get_period().get_until().ok());
-		EXPECT_TRUE(s.contains(2023y / February / 28d));
-		EXPECT_FALSE(s.contains(2023y / March / 1d)); // outside, although February 30 converts to March 2
-	}
-
-	TEST(schedule, not_ok_2) // dates
+	TEST(schedule, not_ok_1)
 	{
 		const auto p = days_period{ 2023y / January / 1d, 2023y / December / 31d };
 

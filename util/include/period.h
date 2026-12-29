@@ -56,6 +56,7 @@ namespace gregorian
 
 			constexpr period() noexcept = default;
 
+			// throw std::domain_error if from or until is not .ok() (if T has it), and std::out_of_range if from is after until
 			explicit constexpr period(T from, T until);
 			explicit constexpr period(std::pair<T, T> from_until);
 
@@ -106,6 +107,10 @@ namespace gregorian
 			_from{ std::move(from) },
 			_until{ std::move(until) }
 		{
+			if constexpr (requires { _from.ok(); })
+				if (!_from.ok() || !_until.ok())
+					throw std::domain_error{ "Not a valid date" };
+
 			if (_from > _until)
 				throw std::out_of_range{ "From and until are not consistent" };
 		}
