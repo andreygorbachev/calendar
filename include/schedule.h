@@ -64,6 +64,7 @@ namespace gregorian
 			dates ds
 		);
 
+		// also throws std::domain_error if there are no dates, as the period is made from them
 		explicit constexpr schedule(
 			dates ds
 		);
@@ -185,18 +186,12 @@ namespace gregorian
 #endif
 	}
 
-	inline constexpr auto _make_period(const schedule::dates& ds) noexcept -> util::days_period
+	inline constexpr auto _make_period(const schedule::dates& ds) -> util::days_period
 	{
-		if (!ds.empty())
-		{
-			return util::days_period{ _make_from(ds), _make_until(ds) };
-		}
-		else
-		{
-			const auto any_date = std::chrono::year_month_day{};
+		if (ds.empty())
+			throw std::domain_error{ "No dates to make a period from" };
 
-			return util::days_period{ any_date, any_date };
-		}
+		return util::days_period{ _make_from(ds), _make_until(ds) };
 	}
 
 

@@ -73,6 +73,11 @@ namespace gregorian
 		EXPECT_EQ(expected_period, s2.get_period());
 	}
 
+	TEST(schedule, constructor_4) // no dates to make the period from
+	{
+		EXPECT_THROW((schedule{ schedule::dates{} }), domain_error);
+	}
+
 
 	TEST(schedule, operator_bitwise_or)
 	{
@@ -272,10 +277,7 @@ namespace gregorian
 	{
 		const auto ds = schedule::dates{};
 
-		EXPECT_NO_THROW(_make_period(ds)); // ok to create [from, until] from an empty set of holiday dates
-
-		const auto p = _make_period(ds);
-		EXPECT_EQ(p.get_from(), p.get_until());
+		EXPECT_THROW(static_cast<void>(_make_period(ds)), domain_error);
 	}
 
 	TEST(schedule, not_ok_1) // from and until: this is what happens now, not what should happen (ToDo: for period to refuse)
