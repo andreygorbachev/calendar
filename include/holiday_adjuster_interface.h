@@ -48,14 +48,11 @@ namespace gregorian
 
 	public:
 
-		// throws std::domain_error if ymd is not .ok()
+		// throws std::domain_error if ymd is not .ok(), and std::out_of_range if the adjustment takes us outside the calendar
 		[[nodiscard]] constexpr auto adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day;
 		[[nodiscard]] constexpr auto adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days;
 
 	private:
-
-		// current convention is to throw an exception if the adjustment takes us outside the calendar's bounds
-		// (this might not be a good idea as USA uses Nearest convention and has 1st January as a holiday)
 
 		virtual constexpr auto _adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day = 0;
 

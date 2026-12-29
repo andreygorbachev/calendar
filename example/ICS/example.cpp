@@ -24,7 +24,6 @@
 
 #include <weekend.h>
 #include <schedule.h>
-#include <holiday_adjuster_interface.h>
 #include <calendar.h>
 
 #include <chrono>
