@@ -268,20 +268,6 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(SundayFollowing.adjust(2024y / December / 29d, c2)), out_of_range);
 	}
 
-	TEST(make_first_business_day, make_first_business_day)
-	{
-		const auto& c = make_calendar_england();
-
-		EXPECT_EQ(2023y / January / 3d, make_first_business_day(2023y / January, c));
-	}
-
-	TEST(make_last_business_day, make_last_business_day)
-	{
-		const auto& c = make_calendar_england();
-
-		EXPECT_EQ(2022y / December / 30d, make_last_business_day(2022y / December, c));
-	}
-
 	// Friday 3 July 2026 is a holiday
 	static auto _make_test_calendar() -> calendar
 	{

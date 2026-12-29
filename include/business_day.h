@@ -23,7 +23,6 @@
 #pragma once
 
 #include "calendar.h"
-#include "business_day_adjusters.h"
 #include "business_days.h"
 
 #include <cassert>
@@ -44,7 +43,7 @@ namespace gregorian
 
 	public:
 
-		// throws std::domain_error if the day is not a business day (so adjust it first, if needed, e.g. Following.adjust(ymd, cal));
+		// throws std::domain_error if the day is not a business day (see business_day_on_or_after and business_day_on_or_before);
 		// the calendar throws std::domain_error if ymd is not .ok() and std::out_of_range if the day is outside the calendar
 		//
 		// the calendar is kept (only the pointer, as std::chrono::zoned_time does with its time zone), so it can not be null,
@@ -166,9 +165,13 @@ namespace gregorian
 
 		const auto n = bds.count();
 		for (auto i = business_days::rep{ 0 }; i < n; ++i)
-			sd = Following.adjust(sd + std::chrono::days{ 1 }, *_cal);
+			do
+				sd += std::chrono::days{ 1 };
+			while (!_cal->is_business_day(sd));
 		for (auto i = business_days::rep{ 0 }; i > n; --i)
-			sd = Preceding.adjust(sd - std::chrono::days{ 1 }, *_cal);
+			do
+				sd -= std::chrono::days{ 1 };
+			while (!_cal->is_business_day(sd));
 
 		_ymd = sd; // only now, so the day stays as it was if there is an exception
 		return *this;
@@ -228,7 +231,11 @@ namespace gregorian
 	{
 		assert(cal);
 
-		return business_day{ Following.adjust(ymd, *cal), cal };
+		auto result = ymd;
+		while (!cal->is_business_day(result))
+			result = std::chrono::sys_days{ result } + std::chrono::days{ 1 };
+
+		return business_day{ result, cal };
 	}
 
 	[[nodiscard]] inline constexpr auto business_day_on_or_before(
@@ -238,7 +245,11 @@ namespace gregorian
 	{
 		assert(cal);
 
-		return business_day{ Preceding.adjust(ymd, *cal), cal };
+		auto result = ymd;
+		while (!cal->is_business_day(result))
+			result = std::chrono::sys_days{ result } - std::chrono::days{ 1 };
+
+		return business_day{ result, cal };
 	}
 
 }
