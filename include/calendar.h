@@ -28,7 +28,7 @@
 
 #include "weekend.h"
 #include "schedule.h"
-#include "business_day_adjuster_interface.h"
+#include "holiday_adjuster_interface.h"
 
 #include <utility>
 #include <chrono>
@@ -98,8 +98,8 @@ namespace gregorian // should the namespace be called civil?
 		// (in both, each holiday on a non business day gets its substitute day from the adjuster, in date order, so a substitute day already taken is skipped)
 		// ToDo: decide before version 1 whether to keep both or merge them into one: it depends on whether we care about holidays on weekend days
 		// (only the schedules differ, e.g. whether a Sunday holiday is listed - which matters for showing holidays, not for business days)
-		constexpr void substitute(const business_day_adjuster& a);
-		constexpr void add_substitutes(const business_day_adjuster& a);
+		constexpr void substitute(const holiday_adjuster& a);
+		constexpr void add_substitutes(const holiday_adjuster& a);
 
 	public:
 
@@ -195,7 +195,7 @@ namespace gregorian // should the namespace be called civil?
 		"calendar::substitute needs schedule::dates in ascending date order"
 	);
 
-	inline constexpr void calendar::substitute(const business_day_adjuster& a)
+	inline constexpr void calendar::substitute(const holiday_adjuster& a)
 	{
 		auto sub_cal = *this;
 
@@ -217,7 +217,7 @@ namespace gregorian // should the namespace be called civil?
 		*this = std::move(sub_cal);
 	}
 
-	inline constexpr void calendar::add_substitutes(const business_day_adjuster& a)
+	inline constexpr void calendar::add_substitutes(const holiday_adjuster& a)
 	{
 		const auto original = _hols;
 

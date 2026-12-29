@@ -22,7 +22,7 @@
 
 #pragma once
 
-#include "business_day_adjuster_interface.h"
+#include "holiday_adjuster_interface.h"
 #include "calendar.h"
 #include "business_day.h"
 
@@ -32,7 +32,7 @@
 namespace gregorian
 {
 
-	class following final : public business_day_adjuster
+	class following final : public holiday_adjuster
 	{
 
 	private:
@@ -47,7 +47,7 @@ namespace gregorian
 
 
 
-	class nearest final : public business_day_adjuster
+	class nearest final : public holiday_adjuster
 	{
 
 	private:
@@ -65,7 +65,7 @@ namespace gregorian
 	// a Sunday is adjusted to the following business day, any other day is not adjusted
 	// (e.g. for calendars where a holiday on a Sunday moves to the Monday, but a holiday on a Saturday stays where it is,
 	// as for the Federal Reserve Bank of New York, New York (State) and Canada Day)
-	class sunday_following final : public business_day_adjuster
+	class sunday_following final : public holiday_adjuster
 	{
 
 	private:

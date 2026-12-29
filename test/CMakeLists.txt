@@ -5,7 +5,7 @@ add_executable(${PROJECT_NAME}
   schedule.cpp
   calendar.cpp
   annual_holidays.cpp
-  business_day_adjusters.cpp
+  holiday_adjusters.cpp
   business_day.cpp
   business_days.cpp
   setup.h

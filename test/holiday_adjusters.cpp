@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-#include <business_day_adjusters.h>
+#include <holiday_adjusters.h>
 #include <weekend.h>
 #include <schedule.h>
 #include <calendar.h>
@@ -208,7 +208,7 @@ namespace gregorian
 		EXPECT_THROW(static_cast<void>(SundayFollowing.adjust(2024y / December / 29d, c2)), out_of_range);
 	}
 
-	TEST(business_day_adjuster, not_ok_1)
+	TEST(holiday_adjuster, not_ok_1)
 	{
 		const auto& c = make_calendar_england();
 

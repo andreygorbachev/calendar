@@ -32,19 +32,19 @@ namespace gregorian
 	class calendar;
 
 
-	class business_day_adjuster
+	class holiday_adjuster
 	{
 
 	public:
 
-		constexpr business_day_adjuster() noexcept = default;
-		constexpr virtual ~business_day_adjuster() noexcept = default;
+		constexpr holiday_adjuster() noexcept = default;
+		constexpr virtual ~holiday_adjuster() noexcept = default;
 
-		constexpr business_day_adjuster(const business_day_adjuster&) = delete;
-		constexpr business_day_adjuster(business_day_adjuster&&) noexcept = delete;
+		constexpr holiday_adjuster(const holiday_adjuster&) = delete;
+		constexpr holiday_adjuster(holiday_adjuster&&) noexcept = delete;
 
-		constexpr business_day_adjuster& operator=(const business_day_adjuster&) = delete;
-		constexpr business_day_adjuster& operator=(business_day_adjuster&&) noexcept = delete;
+		constexpr holiday_adjuster& operator=(const holiday_adjuster&) = delete;
+		constexpr holiday_adjuster& operator=(holiday_adjuster&&) noexcept = delete;
 
 	public:
 
@@ -66,7 +66,7 @@ namespace gregorian
 
 
 
-	inline constexpr auto business_day_adjuster::adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
+	inline constexpr auto holiday_adjuster::adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
 	{
 		if (!ymd.ok())
 			throw std::domain_error{ "Not a valid date" };
@@ -74,13 +74,13 @@ namespace gregorian
 		return _adjust(ymd, cal);
 	}
 
-	inline constexpr auto business_day_adjuster::adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
+	inline constexpr auto holiday_adjuster::adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
 	{
 		return _adjust(sd, cal);
 	}
 
 
-	inline constexpr auto business_day_adjuster::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
+	inline constexpr auto holiday_adjuster::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
 	{
 		return std::chrono::sys_days{ _adjust(std::chrono::year_month_day{ sd }, cal) };
 	}

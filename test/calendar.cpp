@@ -26,7 +26,7 @@
 #include <weekend.h>
 #include <schedule.h>
 #include <calendar.h>
-#include <business_day_adjusters.h>
+#include <holiday_adjusters.h>
 
 #include <gtest/gtest.h>
 

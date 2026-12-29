@@ -6,8 +6,8 @@ add_library(${PROJECT_NAME} INTERFACE
   calendar.h
   annual_holiday_interface.h
   annual_holidays.h
-  business_day_adjuster_interface.h
-  business_day_adjusters.h
+  holiday_adjuster_interface.h
+  holiday_adjusters.h
   business_day.h
   business_days.h
 )
