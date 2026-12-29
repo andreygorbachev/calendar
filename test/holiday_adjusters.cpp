@@ -137,8 +137,17 @@ namespace gregorian
 
 		const auto& c = make_calendar_starts_ends_with_holidays();
 
-		EXPECT_THROW(static_cast<void>(Nearest.adjust(c.get_schedule().get_period().get_from(), c)), out_of_range);
-		EXPECT_THROW(static_cast<void>(Nearest.adjust(c.get_schedule().get_period().get_until(), c)), out_of_range);
+		EXPECT_EQ(2024y / January / 2d, Nearest.adjust(2024y / January / 1d, c)); // the following day is preferred, whatever is before
+		EXPECT_THROW(static_cast<void>(Nearest.adjust(2024y / December / 31d, c)), out_of_range);
+	}
+
+	TEST(nearest, adjust_4) // New Year's Day on a weekend at the beginning of the calendar
+	{
+		const auto c1 = calendar{ SaturdaySundayWeekend, schedule{ util::days_period{ 2023y / January / 1d, 2023y / December / 31d }, {} } };
+		EXPECT_EQ(2023y / January / 2d, Nearest.adjust(2023y / January / 1d, c1)); // Sunday
+
+		const auto c2 = calendar{ SaturdaySundayWeekend, schedule{ util::days_period{ 2028y / January / 1d, 2028y / December / 31d }, {} } };
+		EXPECT_THROW(static_cast<void>(Nearest.adjust(2028y / January / 1d, c2)), out_of_range); // Saturday, December 31, 2027 is outside
 	}
 
 	TEST(sunday_following, adjust_1)

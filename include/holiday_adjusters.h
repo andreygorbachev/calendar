@@ -24,7 +24,6 @@
 
 #include "holiday_adjuster_interface.h"
 #include "calendar.h"
-#include "business_day.h"
 
 #include <chrono>
 
@@ -102,22 +101,22 @@ namespace gregorian
 
 	inline constexpr auto nearest::_adjust(const std::chrono::year_month_day& ymd, const calendar& cal) const -> std::chrono::year_month_day
 	{
-		const auto f = business_day_on_or_after(ymd, &cal);
-		const auto p = business_day_on_or_before(ymd, &cal);
-		if (std::chrono::sys_days{ f } - std::chrono::sys_days{ ymd } <= std::chrono::sys_days{ ymd } - std::chrono::sys_days{ p })
-			return f;
-		else
-			return p;
+		return _adjust(std::chrono::sys_days{ ymd }, cal);
 	}
 
 	inline constexpr auto nearest::_adjust(const std::chrono::sys_days& sd, const calendar& cal) const -> std::chrono::sys_days
 	{
-		const auto f = std::chrono::sys_days{ business_day_on_or_after(sd, &cal) };
-		const auto p = std::chrono::sys_days{ business_day_on_or_before(sd, &cal) };
-		if (f - sd <= sd - p)
-			return f;
-		else
-			return p;
+		if (cal.is_business_day(sd))
+			return sd;
+
+		// a day at a time in both directions, so we do not look further than we have to (it could be outside the calendar)
+		for (auto n = std::chrono::days{ 1 }; ; ++n)
+		{
+			if (cal.is_business_day(sd + n)) // first, as the following day is preferred if both are as near
+				return sd + n;
+			if (cal.is_business_day(sd - n))
+				return sd - n;
+		}
 	}
 
 
