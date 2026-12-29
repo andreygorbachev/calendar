@@ -30,6 +30,7 @@
 #include <cassert>
 #include <chrono>
 #include <compare>
+#include <format>
 #include <stdexcept>
 
 
@@ -127,7 +128,7 @@ namespace gregorian
 		assert(_cal);
 
 		if (!_cal->is_business_day(ymd)) // not _sd, as the calendar has to check that ymd is .ok()
-			throw std::domain_error{ "Not a business day" };
+			throw std::domain_error{ std::format("{} is not a business day", _sd) };
 	}
 
 	template<util::sys_days_like T>
@@ -140,7 +141,7 @@ namespace gregorian
 		assert(_cal);
 
 		if (!_cal->is_business_day(_sd))
-			throw std::domain_error{ "Not a business day" };
+			throw std::domain_error{ std::format("{} is not a business day", _sd) };
 	}
 
 

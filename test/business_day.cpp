@@ -87,6 +87,31 @@ namespace gregorian
 		static_assert(!is_constructible_v<business_day, year_month_day, calendar>);
 	}
 
+	TEST(business_day, constructor_6) // the exception says which day it was
+	{
+		const auto& c = make_calendar_england();
+
+		try
+		{
+			static_cast<void>(business_day{ 2023y / May / 1d, &c }); // a holiday
+			FAIL();
+		}
+		catch (const domain_error& e)
+		{
+			EXPECT_STREQ("2023-05-01 is not a business day", e.what());
+		}
+
+		try
+		{
+			static_cast<void>(business_day{ sys_days{ 2023y / May / 1d }, &c });
+			FAIL();
+		}
+		catch (const domain_error& e)
+		{
+			EXPECT_STREQ("2023-05-01 is not a business day", e.what());
+		}
+	}
+
 	TEST(business_day, operator_equal_to)
 	{
 		const auto& c = make_calendar_england();
