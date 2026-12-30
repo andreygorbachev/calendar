@@ -103,12 +103,37 @@ namespace gregorian
 				EXPECT_EQ(&second, &locate_calendar(registry, "foo", 2030y / January / 1d)); // the latest version has no end
 			}
 
-			TEST(locate_calendar, not_located)
+			TEST(locate_calendar, not_located_1)
 			{
 				const auto registry = _make_test_registry();
 
 				EXPECT_THROW(static_cast<void>(locate_calendar(registry, "bar", 2024y / June / 3d)), std::runtime_error); // no such calendar
 				EXPECT_THROW(static_cast<void>(locate_calendar(registry, "foo", 2023y / December / 31d)), std::runtime_error); // before the first version
+			}
+
+			TEST(locate_calendar, not_located_2) // the exception says which calendar (and which date) it was
+			{
+				const auto registry = _make_test_registry();
+
+				try
+				{
+					static_cast<void>(locate_calendar(registry, "bar", 2024y / June / 3d));
+					FAIL();
+				}
+				catch (const std::runtime_error& e)
+				{
+					EXPECT_STREQ("unknown calendar: bar", e.what());
+				}
+
+				try
+				{
+					static_cast<void>(locate_calendar(registry, "foo", 2023y / December / 31d));
+					FAIL();
+				}
+				catch (const std::runtime_error& e)
+				{
+					EXPECT_STREQ("no version of the calendar foo as of 2023-12-31", e.what());
+				}
 			}
 
 		}

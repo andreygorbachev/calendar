@@ -26,6 +26,7 @@
 
 #include <cassert>
 #include <chrono>
+#include <format>
 #include <iterator>
 #include <map>
 #include <stdexcept>
@@ -86,7 +87,7 @@ namespace gregorian
 			{
 				const auto it = registry.find(name);
 				if (it == registry.cend())
-					throw std::runtime_error{ "calendar " + std::string{ name } + " could not be located" };
+					throw std::runtime_error{ std::format("unknown calendar: {}", name) };
 
 				const auto& versions = it->second;
 				assert(!versions.empty());
@@ -108,7 +109,7 @@ namespace gregorian
 
 				const auto next = versions.upper_bound(as_of_date);
 				if (next == versions.cbegin())
-					throw std::runtime_error{ "calendar's version as of date " + std::string{ name } + " could not be located" };
+					throw std::runtime_error{ std::format("no version of the calendar {} as of {}", name, as_of_date) };
 
 				return std::prev(next)->second;
 			}
