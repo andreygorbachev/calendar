@@ -56,6 +56,24 @@ namespace gregorian
 		
 			// the calendars are named by the capitals (as the time zones are), but the bank holidays are of the whole countries:
 			// London - England, Cardiff - Wales, Edinburgh - Scotland, Belfast - Northern Ireland
+			//
+			// the law: the Banking and Financial Dealings Act 1971, s. 1 and Schedule 1 (https://www.legislation.gov.uk/ukpga/1971/80/schedule/1, retrieved on December 30, 2026;
+			// no outstanding effects), with a paragraph for each of England and Wales (para. 1), Scotland (para. 2, with St Andrew's Day from the
+			// St Andrew's Day Bank Holiday (Scotland) Act 2007) and Northern Ireland (para. 3); the other days (e.g. New Year's Day and the Early May bank holiday
+			// in England, Wales and Northern Ireland, and 12 July in Northern Ireland), the days in place of those on a weekend, and the one-off days
+			// are appointed by royal proclamations under s. 1(2) and s. 1(3), published in The Gazette (e.g. https://www.thegazette.co.uk/notice/4918073 for 2026);
+			// Good Friday and Christmas Day are holidays by common law in England, Wales and Northern Ireland, and are on the lists of the bank holidays too
+			//
+			// the lists of each year: https://www.gov.uk/bank-holidays, whose data (https://www.gov.uk/bank-holidays.json) has every year from 2012
+			// in one or another of its captures by the UK Government Web Archive (all checked against the lists here on December 30, 2026):
+			// - 2012 to 2020 as published on January 3, 2019 (https://webarchive.nationalarchives.gov.uk/ukgwa/20190103081956/https://www.gov.uk/bank-holidays.json),
+			//   before the 75th anniversary of VE Day was announced
+			// - 2016 to 2022 as published on December 31, 2020 (https://webarchive.nationalarchives.gov.uk/ukgwa/20201231172226/https://www.gov.uk/bank-holidays.json)
+			// - 2017 to 2023 as published on October 31, 2022 (https://webarchive.nationalarchives.gov.uk/ukgwa/20221031171608/https://www.gov.uk/bank-holidays.json),
+			//   before the coronation of King Charles III was announced
+			// - 2019 to 2028 as published on January 5, 2026 (https://webarchive.nationalarchives.gov.uk/ukgwa/20260105201444/https://www.gov.uk/bank-holidays.json),
+			//   before the World Cup bank holiday in Scotland was announced
+			// - 2021 to 2029 as published on December 30, 2026 (https://www.gov.uk/bank-holidays.json, retrieved then)
 
 
 			// Europe/London: the bank holidays in England
@@ -275,7 +293,7 @@ namespace gregorian
 
 				const auto _2012 = schedule::dates
 				{
-					// from https://www.gov.uk/bank-holidays
+					// from https://www.gov.uk/bank-holidays (for this and the later years: see the lists of each year at the top of namespace UK)
 					2012y / January / 2d, // New Year’s Day (substitute day)
 					2012y / April / 6d, // Good Friday
 					2012y / April / 9d, // Easter Monday
@@ -697,7 +715,8 @@ namespace gregorian
 
 
 
-			// Europe/Cardiff: the bank holidays in Wales, which are the same as in England
+			// Europe/Cardiff: the bank holidays in Wales, which are the same as in England: the Act has one paragraph for England and Wales (Schedule 1, para. 1),
+			// the proclamations appoint their days for England and Wales together, and https://www.gov.uk/bank-holidays has one list for England and Wales
 			auto make_Cardiff_calendar_versions() -> calendar_versions
 			{
 				return make_London_calendar_versions();
@@ -718,6 +737,7 @@ namespace gregorian
 
 				const auto _2012 = schedule::dates
 				{
+					// from https://www.gov.uk/bank-holidays (for this and the later years: see the lists of each year at the top of namespace UK)
 					2012y / January / 2d, // 2nd January
 					2012y / January / 3d, // New Year’s Day (substitute day)
 					2012y / April / 6d, // Good Friday
@@ -823,7 +843,7 @@ namespace gregorian
 
 				const auto _2020a = schedule::dates
 				{
-					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					// as published before the announcement (on January 3, 2019, see the lists of each year at the top of namespace UK), the same as the rules give
 					2020y / January / 1d, // New Year’s Day
 					2020y / January / 2d, // 2nd January
 					2020y / April / 10d, // Good Friday
@@ -864,6 +884,8 @@ namespace gregorian
 				const auto _2022a = schedule::dates
 				{
 					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					// (no list for 2022 is known from before it: its last capture before then, on October 30, 2020, went only to 2021:
+					// https://webarchive.nationalarchives.gov.uk/ukgwa/20201030155014/https://www.gov.uk/bank-holidays.json)
 					2022y / January / 3d, // New Year’s Day (substitute day)
 					2022y / January / 4d, // 2nd January (substitute day)
 					2022y / April / 15d, // Good Friday
@@ -906,7 +928,7 @@ namespace gregorian
 
 				const auto _2023a = schedule::dates
 				{
-					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					// as published before the announcement (on October 31, 2022, see the lists of each year at the top of namespace UK), the same as the rules give
 					2023y / January / 2d, // New Year’s Day (substitute day)
 					2023y / January / 3d, // 2nd January (substitute day)
 					2023y / April / 7d, // Good Friday
@@ -960,6 +982,7 @@ namespace gregorian
 
 				const auto _2026a = schedule::dates
 				{
+					// as published before the announcement (on January 5, 2026, see the lists of each year at the top of namespace UK)
 					2026y / January / 1d, // New Year’s Day
 					2026y / January / 2d, // 2nd January
 					2026y / April / 3d, // Good Friday
@@ -1175,6 +1198,7 @@ namespace gregorian
 
 				const auto _2012 = schedule::dates
 				{
+					// from https://www.gov.uk/bank-holidays (for this and the later years: see the lists of each year at the top of namespace UK)
 					2012y / January / 2d, // New Year’s Day (substitute day)
 					2012y / March / 19d, // St Patrick’s Day (substitute day)
 					2012y / April / 6d, // Good Friday
@@ -1288,7 +1312,7 @@ namespace gregorian
 
 				const auto _2020a = schedule::dates
 				{
-					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					// as published before the announcement (on January 3, 2019, see the lists of each year at the top of namespace UK), the same as the rules give
 					2020y / January / 1d, // New Year’s Day
 					2020y / March / 17d, // St Patrick’s Day
 					2020y / April / 10d, // Good Friday
@@ -1332,6 +1356,8 @@ namespace gregorian
 				const auto _2022a = schedule::dates
 				{
 					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					// (no list for 2022 is known from before it: its last capture before then, on October 30, 2020, went only to 2021:
+					// https://webarchive.nationalarchives.gov.uk/ukgwa/20201030155014/https://www.gov.uk/bank-holidays.json)
 					2022y / January / 3d, // New Year’s Day (substitute day)
 					2022y / March / 17d, // St Patrick’s Day
 					2022y / April / 15d, // Good Friday
@@ -1377,7 +1403,7 @@ namespace gregorian
 
 				const auto _2023a = schedule::dates
 				{
-					// from the rules (see _make_generated_schedule_0), as if there was no announcement
+					// as published before the announcement (on October 31, 2022, see the lists of each year at the top of namespace UK), the same as the rules give
 					2023y / January / 2d, // New Year’s Day (substitute day)
 					2023y / March / 17d, // St Patrick’s Day
 					2023y / April / 7d, // Good Friday
