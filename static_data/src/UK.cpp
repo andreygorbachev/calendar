@@ -82,8 +82,8 @@ namespace gregorian
 
 				// each announcement makes a new version of the calendar, numbered in the order of the announcements (0 is before any of them, see static_data.h):
 				// 1 - Millennium Eve (_1999) - announced on 3 June 1998 - https://hansard.parliament.uk/Commons/1998-06-03/debates/a62c58b8-642b-4c7a-8727-93fee4d70e00/MillenniumBankHoliday
-				// 2 - Queen's Golden Jubilee (_2002) - announced on 23 November 2000 - https://en.wikipedia.org/wiki/Golden_Jubilee_of_Elizabeth_II
-				// 3 - Queen's Diamond Jubilee (_2012) - announced on 5 January 2010 - https://en.wikipedia.org/wiki/Diamond_Jubilee_of_Elizabeth_II#:~:text=old%20Katherine%20Dewar.-,Extended%20weekend,honour%20of%20the%20Diamond%20Jubilee.
+				// 2 - Queen's Golden Jubilee (_2002) - announced on 23 November 2000 - https://api.parliament.uk/historic-hansard/written-answers/2000/nov/23/her-majesty-the-queen (HC Deb 23 November 2000 vol 357 cc294-5W)
+				// 3 - Queen's Diamond Jubilee (_2012) - announced on 5 January 2010 - https://hansard.parliament.uk/Commons/2010-01-05/debates/10010528000003/Queen%E2%80%99SDiamondJubilee (a statement to the House of Commons; the same day in the House of Lords)
 				// 4 - Royal wedding (_2011b) - announced on 23 November 2010 - https://www.gov.uk/government/news/pm-welcomes-announcement-of-date-for-royal-wedding
 				// 5 - 75th anniversary of VE Day (_2020) - announced on 7 June 2019 - https://www.gov.uk/government/news/2020-may-bank-holiday-will-be-moved-to-mark-75th-anniversary-of-ve-day
 				// 6 - Queen’s Platinum Jubilee (_2022a) - announced on 12 November 2020 - https://www.gov.uk/government/news/extra-bank-holiday-to-mark-the-queens-platinum-jubilee-in-2022
