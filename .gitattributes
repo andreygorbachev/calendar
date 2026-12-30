@@ -1,1 +1,4 @@
 *.h linguist-language=C++
+
+# text files are stored with LF line endings in the repository (and checked out with the line endings of the platform), whatever the settings of a clone
+* text=auto
