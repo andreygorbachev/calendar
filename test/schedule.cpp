@@ -186,7 +186,7 @@ namespace gregorian
 		EXPECT_THROW(s = s2; s += s1, out_of_range);
 	}
 
-	TEST(schedule, operator_addition_assignment_date)
+	TEST(schedule, operator_addition_assignment_date_1)
 	{
 		auto s = make_holiday_schedule_england_april_2023();
 
@@ -199,7 +199,31 @@ namespace gregorian
 		EXPECT_FALSE(s.contains(2024y / April / 1d));
 	}
 
-	TEST(schedule, operator_subtraction_assignment_date)
+	TEST(schedule, operator_addition_assignment_date_2)
+	{
+		auto s = make_holiday_schedule_england_april_2023();
+
+		EXPECT_FALSE(s.contains(2023y / April / 1d));
+		s += sys_days{ 2023y / April / 1d };
+		EXPECT_TRUE(s.contains(2023y / April / 1d));
+
+		EXPECT_FALSE(s.contains(2024y / April / 1d));
+		s += sys_days{ 2024y / April / 1d }; // 2024 is outside the period, so no-op
+		EXPECT_FALSE(s.contains(2024y / April / 1d));
+	}
+
+	TEST(schedule, operator_addition_assignment_date_3) // the types which convert to year_month_day or sys_days
+	{
+		auto s = make_holiday_schedule_england_april_2023();
+
+		s += 2023y / April / last;
+		EXPECT_TRUE(s.contains(2023y / April / 30d));
+
+		s += 2023y / April / Monday[1];
+		EXPECT_TRUE(s.contains(2023y / April / 3d));
+	}
+
+	TEST(schedule, operator_subtraction_assignment_date_1)
 	{
 		auto s = make_holiday_schedule_england_april_2023();
 
@@ -207,6 +231,30 @@ namespace gregorian
 		EXPECT_NE(make_holiday_schedule_england_april_2023(), s);
 
 		s -= 2023y / April / 1d;
+		EXPECT_EQ(make_holiday_schedule_england_april_2023(), s);
+	}
+
+	TEST(schedule, operator_subtraction_assignment_date_2)
+	{
+		auto s = make_holiday_schedule_england_april_2023();
+
+		s += 2023y / April / 1d;
+		EXPECT_NE(make_holiday_schedule_england_april_2023(), s);
+
+		s -= sys_days{ 2023y / April / 1d };
+		EXPECT_EQ(make_holiday_schedule_england_april_2023(), s);
+	}
+
+	TEST(schedule, operator_subtraction_assignment_date_3) // the types which convert to year_month_day or sys_days
+	{
+		auto s = make_holiday_schedule_england_april_2023();
+
+		s += 2023y / April / 30d;
+		s += 2023y / April / 3d;
+		EXPECT_NE(make_holiday_schedule_england_april_2023(), s);
+
+		s -= 2023y / April / last;
+		s -= 2023y / April / Monday[1];
 		EXPECT_EQ(make_holiday_schedule_england_april_2023(), s);
 	}
 

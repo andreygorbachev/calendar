@@ -78,7 +78,14 @@ namespace gregorian
 		constexpr auto operator+=(schedule s) -> schedule&;
 
 		constexpr auto operator+=(const std::chrono::year_month_day& ymd) -> schedule&; // throws std::domain_error if ymd is not .ok()
+
+		template<util::sys_days_like T>
+		constexpr auto operator+=(const T& sd) -> schedule&;
+
 		constexpr auto operator-=(const std::chrono::year_month_day& ymd) noexcept -> schedule&;
+
+		template<util::sys_days_like T>
+		constexpr auto operator-=(const T& sd) noexcept -> schedule&;
 
 		[[nodiscard]] friend constexpr auto operator==(const schedule& s1, const schedule& s2) noexcept -> bool = default;
 		[[nodiscard]] friend constexpr auto operator<=>(const schedule& s1, const schedule& s2) noexcept -> std::strong_ordering = delete;
@@ -220,9 +227,12 @@ namespace gregorian
 
 	inline constexpr void schedule::_check() const
 	{
+#ifdef SCHEDULE_YEAR_MONTH_DAY_BASED
 		for (const auto& ymd : _dates)
 			if (!ymd.ok())
 				throw std::domain_error{ std::format("{}", ymd) };
+#endif
+		// (a sys_days is always a real day, so there is nothing to check)
 	}
 
 	inline constexpr void schedule::_trim()
@@ -251,9 +261,28 @@ namespace gregorian
 		return *this;
 	}
 
+	template<util::sys_days_like T>
+	constexpr auto schedule::operator+=(const T& sd) -> schedule&
+	{
+		const auto d = std::chrono::sys_days{ sd };
+
+		if (_period.contains(std::chrono::year_month_day{ d }))
+			_dates.insert(d);
+
+		return *this;
+	}
+
 	inline constexpr auto schedule::operator-=(const std::chrono::year_month_day& ymd) noexcept -> schedule&
 	{
 		_dates.erase(ymd);
+
+		return *this;
+	}
+
+	template<util::sys_days_like T>
+	constexpr auto schedule::operator-=(const T& sd) noexcept -> schedule&
+	{
+		_dates.erase(std::chrono::sys_days{ sd });
 
 		return *this;
 	}
@@ -267,7 +296,7 @@ namespace gregorian
 	template<util::sys_days_like T>
 	constexpr auto schedule::contains(const T& sd) const noexcept -> bool
 	{
-		return contains(std::chrono::year_month_day{ std::chrono::sys_days{ sd } });
+		return _dates.contains(std::chrono::sys_days{ sd });
 	}
 
 	inline constexpr auto schedule::get_period() const noexcept -> const util::days_period&
