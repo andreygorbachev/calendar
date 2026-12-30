@@ -1,5 +1,4 @@
 project("${PROJECT_NAME}_example" LANGUAGES NONE)
 
-add_subdirectory(ICS)
 add_subdirectory(CSV)
 add_subdirectory(OPM)
