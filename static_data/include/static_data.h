@@ -69,6 +69,8 @@ namespace gregorian
 		// - C++ names for a calendar (namespaces, make_..._calendar_versions functions) and the names of the files they are in use the same spelling,
 		//   with '_' for a space (New_Zealand, New_Zealand.cpp)
 		// - CMake project and target names use '_' for "belongs to" and '-' to join words (calendar_static-data, calendar_static-data_test)
+		// - folders inside a project are spelled as C++ names, with '_' (static_data, as the namespace gregorian::static_data),
+		//   while a project itself (its repository, and so the folder of a clone) is named as its CMake project, with '-' to join words
 		// - a leading '_' marks something internal (a function, a class or a namespace); in astronomy, the internal functions of each chapter of Meeus
 		//   are in an internal namespace (astronomy::_equinoxes_solstices, astronomy::_moon_phases, and the shared ones in _julian_day and _angles), so they can be named after the symbols in the book
 		//   without a '_' of their own (T, E, M, JDE0 - also, names starting with '_' and an upper-case letter are reserved in C++),
