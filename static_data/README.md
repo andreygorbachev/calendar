@@ -97,3 +97,5 @@ The calendars follow the law of the place. The names look like the ones in the [
 Calendars for other places will be added.
 
 The sources of the dates and rules are in the comments of the [.cpp files](src). The conventions (what a calendar includes, naming, versions) are in the comments of [static_data.h](include/static_data.h).
+
+Static data is not authoritative, and it surely has errors. Corrections are welcome (e.g. as an issue on GitHub, with the source). Users who need authoritative data should consult the laws and the official lists cited in the comments of the .cpp files. The years generated from rules (after the last published list) can change when a government announces something new.
