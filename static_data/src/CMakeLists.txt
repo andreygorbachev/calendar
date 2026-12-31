@@ -9,6 +9,8 @@ add_library(${PROJECT_NAME}
   Poland.cpp
   Sweden.cpp
   Norway.cpp
+  France.cpp
+  Netherlands.cpp
   South_Africa.cpp
   India.cpp
   Australia.cpp

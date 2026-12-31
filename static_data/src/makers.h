@@ -79,6 +79,20 @@ namespace gregorian
 
 		}
 
+		namespace France
+		{
+
+			[[nodiscard]] auto make_Paris_calendar_versions() -> calendar_versions;
+
+		}
+
+		namespace Netherlands
+		{
+
+			[[nodiscard]] auto make_Amsterdam_calendar_versions() -> calendar_versions;
+
+		}
+
 		namespace USA
 		{
 
