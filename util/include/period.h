@@ -23,6 +23,8 @@
 #pragma once
 
 #include <chrono>
+#include <format>
+#include <string>
 #include <utility>
 #include <algorithm>
 #include <stdexcept>
@@ -102,17 +104,38 @@ namespace gregorian
 		[[nodiscard]] constexpr auto operator|(const days_period& p1, const days_period& p2) -> days_period;
 
 
+		// for the messages of the exceptions: a point or a period as text, if T can be formatted (e.g. "2023-05-01", "2023-05-01 to 2023-05-31")
+		template<period_point T>
+		auto _to_string(const T& x) -> std::string
+		{
+			if constexpr (std::formattable<T, char>)
+				return std::format("{}", x); // a date which is not .ok() comes out as e.g. "2023-02-30 is not a valid date"
+			else
+				return "?";
+		}
+
+		template<period_point T>
+		auto _to_string(const period<T>& p) -> std::string
+		{
+			return _to_string(p.get_from()) + " to " + _to_string(p.get_until());
+		}
+
+
 		template<period_point T>
 		constexpr period<T>::period(T from, T until) :
 			_from{ std::move(from) },
 			_until{ std::move(until) }
 		{
 			if constexpr (requires { _from.ok(); })
-				if (!_from.ok() || !_until.ok())
-					throw std::domain_error{ "Not a valid date" };
+			{
+				if (!_from.ok())
+					throw std::domain_error{ _to_string(_from) };
+				if (!_until.ok())
+					throw std::domain_error{ _to_string(_until) };
+			}
 
 			if (_from > _until)
-				throw std::out_of_range{ "From and until are not consistent" };
+				throw std::out_of_range{ _to_string(_from) + " is after " + _to_string(_until) };
 		}
 
 		template<period_point T>
@@ -160,7 +183,7 @@ namespace gregorian
 		constexpr auto operator+(const days_period& p1, const days_period& p2) -> days_period
 		{
 			if (std::chrono::sys_days{ p2.get_from() } - std::chrono::sys_days{ p1.get_until() } != std::chrono::days{ 1 })
-				throw std::out_of_range{ "From and until are not consistent" };
+				throw std::out_of_range{ _to_string(p1) + " is not followed straight away by " + _to_string(p2) };
 
 			return days_period{ p1.get_from(), p2.get_until() };
 		}
@@ -168,7 +191,7 @@ namespace gregorian
 		constexpr auto operator+(const months_period& p1, const months_period& p2) -> months_period
 		{
 			if (p2.get_from() - p1.get_until() != std::chrono::months{ 1 })
-				throw std::out_of_range{ "From and until are not consistent" };
+				throw std::out_of_range{ _to_string(p1) + " is not followed straight away by " + _to_string(p2) };
 
 			return months_period{ p1.get_from(), p2.get_until() };
 		}
@@ -176,7 +199,7 @@ namespace gregorian
 		constexpr auto operator+(const years_period& p1, const years_period& p2) -> years_period
 		{
 			if (p2.get_from() - p1.get_until() != std::chrono::years{ 1 })
-				throw std::out_of_range{ "From and until are not consistent" };
+				throw std::out_of_range{ _to_string(p1) + " is not followed straight away by " + _to_string(p2) };
 
 			return years_period{ p1.get_from(), p2.get_until() };
 		}
@@ -196,7 +219,7 @@ namespace gregorian
 				return p2 | p1;
 
 			if (p1.get_until() < p2.get_from())
-				throw std::out_of_range{ "From and until are not consistent" };
+				throw std::out_of_range{ _to_string(p1) + " and " + _to_string(p2) + " do not overlap" };
 
 			return days_period{ std::min(p1.get_from(), p2.get_from()), std::max(p1.get_until(), p2.get_until()) };
 		}
