@@ -66,7 +66,7 @@ namespace gregorian
 
 				{ "Europe/Oslo", Norway::make_Oslo_calendar_versions() }, // Norwegian public holidays by law (helligdagsfredloven and the Act on 1 and 17 May), from 2012 - the country named by its capital
 
-				{ "Europe/Paris", France::make_Paris_calendar_versions() }, // French public holidays by law (Code du travail, article L3133-1), from 2012 - the country named by its capital
+				{ "Europe/Paris", France::make_Paris_calendar_versions() }, // French public holidays by law (Code du travail, article L3133-1), from 2006 (the known dates) - the country named by its capital
 
 				{ "Europe/Amsterdam", Netherlands::make_Amsterdam_calendar_versions() }, // Dutch public holidays by law (Algemene termijnenwet, article 3), from 2012 - the country named by its capital
 
