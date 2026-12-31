@@ -21,6 +21,7 @@
 // SOFTWARE.
 #include "static_data.h"
 #include "makers.h"
+#include "sunday_to_saturday_holiday.h"
 
 #include <period.h>
 #include <schedule.h>
@@ -74,30 +75,10 @@ namespace gregorian
 				//   announced on January 28, 2013 (https://www.royal-house.nl/latest/news/2013/1/28/kings-day-on-27-april-from-2014), the day of the announcement of the abdication
 				//   (so April 30, 2013, the day of the abdication and the inauguration, was the last Queen's Day)
 
-				// the day, or the day before when it is a Sunday (e.g. King's Day)
-				class _sunday_preceding_holiday final : public annual_holiday
-				{
-
-				public:
-
-					explicit constexpr _sunday_preceding_holiday(month_day md) noexcept : _md{ md } {}
-
-				private:
-
-					constexpr auto _make_holiday(const year& y) const noexcept -> year_month_day final
-					{
-						const auto d = sys_days{ y / _md };
-						return year_month_day{ weekday{ d } == Sunday ? d - days{ 1 } : d };
-					}
-
-				private:
-
-					month_day _md;
-
-				};
-
-				constexpr auto _QueensDay = _sunday_preceding_holiday{ April / 30d }; // Koninginnedag
-				constexpr auto _KingsDay = _sunday_preceding_holiday{ April / 27d }; // Koningsdag
+				constexpr auto _April30 = named_holiday{ April / 30d };
+				constexpr auto _QueensDay = sunday_to_saturday_holiday{ &_April30 }; // Koninginnedag
+				constexpr auto _April27 = named_holiday{ April / 27d };
+				constexpr auto _KingsDay = sunday_to_saturday_holiday{ &_April27 }; // Koningsdag
 				constexpr auto _LiberationDay = named_holiday{ May / 5d }; // de vijfde mei (Bevrijdingsdag)
 
 				static auto _make_generated_schedule(util::years_period period, const annual_holiday* kings_birthday) -> schedule

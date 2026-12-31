@@ -6,6 +6,7 @@ add_executable(${PROJECT_NAME}
   UK_test.cpp
   matariki_holiday_test.cpp
   citizens_holiday_test.cpp
+  sunday_to_saturday_holiday_test.cpp
   environment.cpp
 )
 

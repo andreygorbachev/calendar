@@ -28,6 +28,7 @@ target_sources(${PROJECT_NAME} PRIVATE
   ../include/cyclical_holiday.h
   ../include/matariki_holiday.h
   ../include/citizens_holiday.h
+  ../include/sunday_to_saturday_holiday.h
   makers.h
 )
 
