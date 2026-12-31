@@ -81,13 +81,14 @@ namespace gregorian
 				constexpr auto _KingsDay = sunday_to_saturday_holiday{ &_April27 }; // Koningsdag
 				constexpr auto _LiberationDay = named_holiday{ May / 5d }; // de vijfde mei (Bevrijdingsdag)
 
-				static auto _make_generated_schedule(util::years_period period, const annual_holiday* kings_birthday) -> schedule
+				// 0 - with Queen's Day
+				static auto _make_generated_schedule_0(util::years_period period) -> schedule
 				{
 					const auto rules = annual_holiday_storage{
 						&NewYearsDay, // Nieuwjaarsdag
 						&GoodFriday, // Goede Vrijdag
 						&EasterMonday, // tweede Paasdag
-						kings_birthday,
+						&_QueensDay, // Koninginnedag
 						&_LiberationDay,
 						&AscensionDay, // Hemelvaartsdag
 						&WhitMonday, // tweede Pinksterdag
@@ -98,16 +99,22 @@ namespace gregorian
 					return make_holiday_schedule(period, rules);
 				}
 
-				// 0 - with Queen's Day
-				static auto _make_generated_schedule_0(util::years_period period) -> schedule
-				{
-					return _make_generated_schedule(period, &_QueensDay);
-				}
-
 				// 1 - with King's Day (from 2014)
 				static auto _make_generated_schedule_1(util::years_period period) -> schedule
 				{
-					return _make_generated_schedule(period, &_KingsDay);
+					const auto rules = annual_holiday_storage{
+						&NewYearsDay, // Nieuwjaarsdag
+						&GoodFriday, // Goede Vrijdag
+						&EasterMonday, // tweede Paasdag
+						&_KingsDay, // Koningsdag
+						&_LiberationDay,
+						&AscensionDay, // Hemelvaartsdag
+						&WhitMonday, // tweede Pinksterdag
+						&ChristmasDay, // eerste Kerstdag
+						&BoxingDay // tweede Kerstdag
+					};
+
+					return make_holiday_schedule(period, rules);
 				}
 
 			}
