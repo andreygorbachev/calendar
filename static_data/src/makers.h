@@ -135,6 +135,7 @@ namespace gregorian
 			[[nodiscard]] auto make_Perth_calendar_versions() -> calendar_versions;
 			[[nodiscard]] auto make_Canberra_calendar_versions() -> calendar_versions;
 			[[nodiscard]] auto make_Darwin_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Hobart_calendar_versions() -> calendar_versions;
 
 		}
 
