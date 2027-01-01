@@ -34,9 +34,6 @@
 #include <format>
 #include <stdexcept>
 
-#define SCHEDULE_YEAR_MONTH_DAY_BASED
-//#undef SCHEDULE_YEAR_MONTH_DAY_BASED
-
 
 
 namespace gregorian
@@ -52,11 +49,15 @@ namespace gregorian
 
 	public:
 
-#ifdef SCHEDULE_YEAR_MONTH_DAY_BASED
+		// the dates are kept as they are given and returned: year_month_day, not sys_days
+		// - a date which is not .ok() (e.g. 30 February) is refused here; as a sys_days it would quietly become another day (2 March)
+		// - a schedule is made once, when a calendar is set up; the work afterwards (is_business_day, the adjusters, counting business days)
+		//   is done by the calendar's own cache, which does not use the schedule
+		// - measured (30 Dec 2026, GCC 14, -O3, Europe/London's schedule) with sys_days kept instead: contains 5-6 ns instead of 10-15 ns,
+		//   the calendar's cache 0.65 ms instead of 0.8-1.0 ms, substitute(Following) 0.8 ms instead of 1.25-1.35 ms,
+		//   schedule | schedule 90 us instead of 110-130 us - not enough to keep a second representation
+		//   (there was a compile-time switch for sys_days, removed on 1 Jan 2027)
 		using dates = std::flat_set<std::chrono::year_month_day>;
-#else
-		using dates = std::flat_set<std::chrono::sys_days>;
-#endif
 
 	public:
 
@@ -178,22 +179,14 @@ namespace gregorian
 	{
 		const auto d = *dates.cbegin();
 
-#ifdef SCHEDULE_YEAR_MONTH_DAY_BASED
 		return d.year() / FirstDayOfJanuary;
-#else
-		return std::chrono::year_month_day{ d }.year() / FirstDayOfJanuary;
-#endif
 	}
 
 	inline constexpr auto _make_until(const schedule::dates& dates) noexcept -> std::chrono::year_month_day
 	{
 		const auto d = *dates.crbegin();
 
-#ifdef SCHEDULE_YEAR_MONTH_DAY_BASED
 		return d.year() / LastDayOfDecember;
-#else
-		return std::chrono::year_month_day{ d }.year() / LastDayOfDecember;
-#endif
 	}
 
 	inline constexpr auto _make_period(const schedule::dates& ds) -> util::days_period
@@ -227,12 +220,9 @@ namespace gregorian
 
 	inline constexpr void schedule::_check() const
 	{
-#ifdef SCHEDULE_YEAR_MONTH_DAY_BASED
 		for (const auto& ymd : _dates)
 			if (!ymd.ok())
 				throw std::domain_error{ std::format("{}", ymd) };
-#endif
-		// (a sys_days is always a real day, so there is nothing to check)
 	}
 
 	inline constexpr void schedule::_trim()
@@ -264,12 +254,7 @@ namespace gregorian
 	template<util::sys_days_like T>
 	constexpr auto schedule::operator+=(const T& sd) -> schedule&
 	{
-		const auto d = std::chrono::sys_days{ sd };
-
-		if (_period.contains(std::chrono::year_month_day{ d }))
-			_dates.insert(d);
-
-		return *this;
+		return *this += std::chrono::year_month_day{ std::chrono::sys_days{ sd } };
 	}
 
 	inline constexpr auto schedule::operator-=(const std::chrono::year_month_day& ymd) noexcept -> schedule&
@@ -282,9 +267,7 @@ namespace gregorian
 	template<util::sys_days_like T>
 	constexpr auto schedule::operator-=(const T& sd) noexcept -> schedule&
 	{
-		_dates.erase(std::chrono::sys_days{ sd });
-
-		return *this;
+		return *this -= std::chrono::year_month_day{ std::chrono::sys_days{ sd } };
 	}
 
 
@@ -296,7 +279,7 @@ namespace gregorian
 	template<util::sys_days_like T>
 	constexpr auto schedule::contains(const T& sd) const noexcept -> bool
 	{
-		return _dates.contains(std::chrono::sys_days{ sd });
+		return contains(std::chrono::year_month_day{ std::chrono::sys_days{ sd } });
 	}
 
 	inline constexpr auto schedule::get_period() const noexcept -> const util::days_period&
