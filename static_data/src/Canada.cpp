@@ -65,6 +65,7 @@ namespace gregorian
 			// America/Winnipeg (Winnipeg below) follows Manitoba law: the "holiday" of the Interpretation Act (C.C.S.M. c. I80) (see Winnipeg)
 			// America/Moncton (Moncton below) follows New Brunswick law: the "holiday" of the Interpretation Act (RSNB 1973, c. I-13) (see Moncton)
 			// America/Regina (Regina below) follows Saskatchewan law: the "holiday" of The Interpretation Act, 1995 (SS 1995, c. I-11.2) (see Regina)
+			// America/Halifax (Halifax below) follows Nova Scotia law: the "holiday" of the Interpretation Act (R.S.N.S. 1989, c. 235) (see Halifax)
 			// (a province is named by its city, as Australia/Sydney is for New South Wales and America/New_York for the State of New York, consistent with tzdata;
 			// tzdata names a zone by its most populous location, not its capital - "Use the most populous among locations in a region" (https://data.iana.org/time-zones/theory.html) -
 			// so e.g. Vancouver rather than Victoria; when a province has no tzdata name of its own we can use a name beyond tzdata, as for Australia/Canberra;
@@ -1849,6 +1850,351 @@ namespace gregorian
 			}
 
 
+			namespace Halifax // Nova Scotia (the province, named by its capital and largest city, a tzdata zone)
+			{
+
+				// from the Interpretation Act (R.S.N.S. 1989, c. 235), clause 7(1)(j) - "holiday" in every Nova Scotia enactment
+				// (https://www.nslegislature.ca/sites/default/files/legc/statutes%20HTML/interpretation.htm, as amended to 2025):
+				// "holiday" includes Sunday, New Year's Day, Good Friday, Canada Day, Christmas Day, the birthday or the day appointed for the celebration of the birth of
+				// the reigning Sovereign, Victoria Day, Labour Day, Remembrance Day, the third Monday in February and any day appointed by any statute in force in the Province
+				// or by proclamation of the Governor General or of the Lieutenant Governor as a general holiday or for general fast or thanksgiving, and whenever a holiday
+				// other than Remembrance Day falls on a Sunday the expression holiday includes the following day
+				// (the third Monday in February was added by the February Holiday Act, S.N.S. 2013, c. 35, s. 3 - Royal Assent on December 12, 2013, "in 2015 and in each
+				// subsequent year", named Nova Scotia Heritage Day by N.S. Reg. 9/2015; https://nslegislature.ca/node/95178)
+				//
+				// - Thanksgiving Day is included, as a day appointed by proclamation of the Governor General for general thanksgiving (the proclamation of 1957, see Federal above) -
+				//   a reading of the definition (unlike New Brunswick, where only a day appointed "as a general holiday" counts, see Moncton)
+				// - not included: Easter Monday, Natal Day (the first Monday in August, a civic holiday), Boxing Day (a retail closing day only)
+				//   and National Day for Truth and Reconciliation (a federal holiday only)
+				// - Victoria Day as in the Holidays Act (see Federal above), which is also the day for the celebration of the birth of the Sovereign
+				// - a holiday on a Sunday adds the following day (e.g. Canada Day on a Sunday gives July 2, Christmas Day on a Sunday gives December 26), but not for Remembrance Day;
+				//   a holiday on a Saturday is not moved
+				// - September 19, 2022 (the funeral of Queen Elizabeth II) is not included: the Province made it a holiday for its offices and schools, "not considered a paid general
+				//   holiday under the Nova Scotia Labour Standards Code" (CBC), and we found no proclamation of it as a general holiday (none in the Royal Gazette of September 21, 2022)
+				// - Halifax adds no holidays of its own by law (Natal Day is by municipal decision)
+				//
+				// the known part is from the charts of the paid holidays of the Labour Standards Code, which the Government publishes for one or two years at a time
+				// (https://novascotia.ca/lae/employmentrights/holidaychart.asp, earlier versions - and gov.ns.ca for 2012 - from the Wayback Machine): the paid holidays are
+				// the days of this calendar except Victoria Day, Thanksgiving Day, Remembrance Day ("governed by the Remembrance Day Act") and the days added for a holiday
+				// on a Sunday, so those are added to each year, from the Interpretation Act, with a comment
+				// (the charts give a holiday on a Sunday on the Sunday itself, apart from Canada Day 2012, which is on July 2; the retail closing day charts on the same page,
+				// with Easter Sunday and Boxing Day, are another list)
+				//
+				// to be added later (as separate calendars): the paid holidays of the Labour Standards Code and the retail closing days
+
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - Nova Scotia Heritage Day (from 2015) - the February Holiday Act was assented to on December 12, 2013
+				//
+				// the known part of each version has the years up to the first one which its announcement changed (with the charts as they are now),
+				// and the latest version has all the years published so far; the later years are generated by the rules of the version
+
+				// from https://web.archive.org/web/20121028045616/https://www.gov.ns.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2012 = schedule::dates
+				{
+					2012y / January / 1d, // New Year's Day
+					2012y / January / 2d, // not in the list - New Year's Day is a Sunday, so the following day is a holiday (clause 7(1)(j) of the Interpretation Act)
+					2012y / April / 6d, // Good Friday
+					2012y / May / 21d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2012y / July / 1d, // Canada Day (July 1) - a Sunday, not in the list (the list has the following day), but a holiday of the Interpretation Act
+					2012y / July / 2d, // Canada Day in the list (July 1 is a Sunday, so the following day is a holiday by clause 7(1)(j) of the Interpretation Act)
+					2012y / September / 3d, // Labour Day
+					2012y / October / 8d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2012y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a Sunday - the Interpretation Act does not add the following day for Remembrance Day)
+					2012y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20131224132113/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2013 = schedule::dates
+				{
+					2013y / January / 1d, // New Year's Day
+					2013y / March / 29d, // Good Friday
+					2013y / May / 20d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2013y / July / 1d, // Canada Day
+					2013y / September / 2d, // Labour Day
+					2013y / October / 14d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2013y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2013y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20141201081146/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2014 = schedule::dates
+				{
+					2014y / January / 1d, // New Year's Day
+					2014y / April / 18d, // Good Friday
+					2014y / May / 19d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2014y / July / 1d, // Canada Day
+					2014y / September / 1d, // Labour Day
+					2014y / October / 13d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2014y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2014y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20151215173020/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2015 = schedule::dates
+				{
+					2015y / January / 1d, // New Year's Day
+					2015y / February / 16d, // Nova Scotia Heritage Day
+					2015y / April / 3d, // Good Friday
+					2015y / May / 18d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2015y / July / 1d, // Canada Day
+					2015y / September / 7d, // Labour Day
+					2015y / October / 12d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2015y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2015y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20161104171646/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2016 = schedule::dates
+				{
+					2016y / January / 1d, // New Year's Day
+					2016y / February / 15d, // Nova Scotia Heritage Day
+					2016y / March / 25d, // Good Friday
+					2016y / May / 23d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2016y / July / 1d, // Canada Day
+					2016y / September / 5d, // Labour Day
+					2016y / October / 10d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2016y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2016y / December / 25d, // Christmas Day
+					2016y / December / 26d, // not in the list - Christmas Day is a Sunday, so the following day is a holiday (clause 7(1)(j) of the Interpretation Act)
+				};
+
+				// from https://web.archive.org/web/20171105023620/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2017 = schedule::dates
+				{
+					2017y / January / 1d, // New Year's Day
+					2017y / January / 2d, // not in the list - New Year's Day is a Sunday, so the following day is a holiday (clause 7(1)(j) of the Interpretation Act)
+					2017y / February / 20d, // Nova Scotia Heritage Day
+					2017y / April / 14d, // Good Friday
+					2017y / May / 22d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2017y / July / 1d, // Canada Day
+					2017y / September / 4d, // Labour Day
+					2017y / October / 9d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2017y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2017y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20181208235803/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2018 = schedule::dates
+				{
+					2018y / January / 1d, // New Year's Day
+					2018y / February / 19d, // Nova Scotia Heritage Day
+					2018y / March / 30d, // Good Friday
+					2018y / May / 21d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2018y / July / 1d, // Canada Day
+					2018y / July / 2d, // not in the list - Canada Day is a Sunday, so the following day is a holiday (clause 7(1)(j) of the Interpretation Act)
+					2018y / September / 3d, // Labour Day
+					2018y / October / 8d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2018y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a Sunday - the Interpretation Act does not add the following day for Remembrance Day)
+					2018y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20191206094615/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2019 = schedule::dates
+				{
+					2019y / January / 1d, // New Year's Day
+					2019y / February / 18d, // Nova Scotia Heritage Day
+					2019y / April / 19d, // Good Friday
+					2019y / May / 20d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2019y / July / 1d, // Canada Day
+					2019y / September / 2d, // Labour Day
+					2019y / October / 14d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2019y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2019y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20201204032410/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2020 = schedule::dates
+				{
+					2020y / January / 1d, // New Year's Day
+					2020y / February / 17d, // Nova Scotia Heritage Day
+					2020y / April / 10d, // Good Friday
+					2020y / May / 18d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2020y / July / 1d, // Canada Day
+					2020y / September / 7d, // Labour Day
+					2020y / October / 12d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2020y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2020y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20201204032410/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2021 = schedule::dates
+				{
+					2021y / January / 1d, // New Year's Day
+					2021y / February / 15d, // Nova Scotia Heritage Day
+					2021y / April / 2d, // Good Friday
+					2021y / May / 24d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2021y / July / 1d, // Canada Day
+					2021y / September / 6d, // Labour Day
+					2021y / October / 11d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2021y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2021y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20221005032619/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2022 = schedule::dates
+				{
+					2022y / January / 1d, // New Year's Day
+					2022y / February / 21d, // Nova Scotia Heritage Day
+					2022y / April / 15d, // Good Friday
+					2022y / May / 23d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2022y / July / 1d, // Canada Day
+					2022y / September / 5d, // Labour Day
+					2022y / October / 10d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2022y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2022y / December / 25d, // Christmas Day
+					2022y / December / 26d, // not in the list - Christmas Day is a Sunday, so the following day is a holiday (clause 7(1)(j) of the Interpretation Act)
+				};
+
+				// from https://web.archive.org/web/20221005032619/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2023 = schedule::dates
+				{
+					2023y / January / 1d, // New Year's Day
+					2023y / January / 2d, // not in the list - New Year's Day is a Sunday, so the following day is a holiday (clause 7(1)(j) of the Interpretation Act)
+					2023y / February / 20d, // Nova Scotia Heritage Day
+					2023y / April / 7d, // Good Friday
+					2023y / May / 22d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2023y / July / 1d, // Canada Day
+					2023y / September / 4d, // Labour Day
+					2023y / October / 9d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2023y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2023y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20240619181804/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2024 = schedule::dates
+				{
+					2024y / January / 1d, // New Year's Day
+					2024y / February / 19d, // Nova Scotia Heritage Day
+					2024y / March / 29d, // Good Friday
+					2024y / May / 20d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2024y / July / 1d, // Canada Day
+					2024y / September / 2d, // Labour Day
+					2024y / October / 14d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2024y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2024y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20251211034905/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2025 = schedule::dates
+				{
+					2025y / January / 1d, // New Year's Day
+					2025y / February / 17d, // Nova Scotia Heritage Day
+					2025y / April / 18d, // Good Friday
+					2025y / May / 19d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2025y / July / 1d, // Canada Day
+					2025y / September / 1d, // Labour Day
+					2025y / October / 13d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2025y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2025y / December / 25d, // Christmas Day
+				};
+
+				// from https://web.archive.org/web/20251211034905/https://novascotia.ca/lae/employmentrights/holidaychart.asp (Nova Scotia Labour Standards - paid holidays)
+				const auto _2026 = schedule::dates
+				{
+					2026y / January / 1d, // New Year's Day
+					2026y / February / 16d, // Nova Scotia Heritage Day
+					2026y / April / 3d, // Good Friday
+					2026y / May / 18d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2026y / July / 1d, // Canada Day
+					2026y / September / 7d, // Labour Day
+					2026y / October / 12d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2026y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2026y / December / 25d, // Christmas Day
+				};
+
+				// from https://novascotia.ca/lae/employmentrights/holidaychart.asp (as of January 1, 2027) (Nova Scotia Labour Standards - paid holidays)
+				const auto _2027 = schedule::dates
+				{
+					2027y / January / 1d, // New Year's Day
+					2027y / February / 15d, // Nova Scotia Heritage Day
+					2027y / March / 26d, // Good Friday
+					2027y / May / 24d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2027y / July / 1d, // Canada Day
+					2027y / September / 6d, // Labour Day
+					2027y / October / 11d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2027y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2027y / December / 25d, // Christmas Day
+				};
+
+				// from https://novascotia.ca/lae/employmentrights/holidaychart.asp (as of January 1, 2027) (Nova Scotia Labour Standards - paid holidays)
+				const auto _2028 = schedule::dates
+				{
+					2028y / January / 1d, // New Year's Day
+					2028y / February / 21d, // Nova Scotia Heritage Day
+					2028y / April / 14d, // Good Friday
+					2028y / May / 22d, // Victoria Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (also the day for the celebration of the birth of the Sovereign)
+					2028y / July / 1d, // Canada Day
+					2028y / September / 4d, // Labour Day
+					2028y / October / 9d, // Thanksgiving Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act (a day appointed by proclamation of the Governor General for general thanksgiving)
+					2028y / November / 11d, // Remembrance Day - not in the list (not a paid holiday of the Labour Standards Code), but a holiday of the Interpretation Act
+					2028y / December / 25d, // Christmas Day
+				};
+
+				static auto _make_known_schedule_0() -> schedule
+				{
+					return make_known_schedule({
+						_2012, _2013, _2014,
+					});
+				}
+
+				static auto _make_known_schedule_1() -> schedule // after Nova Scotia Heritage Day
+				{
+					return make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021, _2022, _2023, _2024, _2025, _2026, _2027, _2028,
+					});
+				}
+
+
+				constexpr auto _HeritageDay = weekday_indexed_holiday{ February / Monday[3] }; // Nova Scotia Heritage Day
+				constexpr auto _July1 = named_holiday{ July / 1d }; // Canada Day
+
+				// the days which all the rules have, with the holidays which get the following day when they are on a Sunday
+				static auto _make_schedule(util::years_period period, annual_holiday_storage rules_with_following_day) -> schedule
+				{
+					// a holiday on a Sunday includes the following day (the following one which is not a holiday)
+					auto cal1 = calendar{
+						SaturdaySundayWeekend,
+						make_holiday_schedule(period, rules_with_following_day)
+					};
+					cal1.add_substitutes(SundayFollowing);
+
+					// Remembrance Day is not moved
+					return cal1.get_schedule() | make_holiday_schedule(period, annual_holiday_storage{ &_RemembranceDay });
+				}
+
+				// 0 - before Nova Scotia Heritage Day
+				static auto _make_generated_schedule_0(util::years_period period) -> schedule
+				{
+					return _make_schedule(period, annual_holiday_storage{
+						&NewYearsDay,
+						&GoodFriday,
+						&_VictoriaDay, // also the Sovereign's birthday
+						&_July1,
+						&_LabourDay,
+						&_ThanksgivingDay,
+						&ChristmasDay,
+					});
+				}
+
+				// 1 - with Nova Scotia Heritage Day (from 2015)
+				static auto _make_generated_schedule_1(util::years_period period) -> schedule
+				{
+					return _make_schedule(period, annual_holiday_storage{
+						&NewYearsDay,
+						&_HeritageDay,
+						&GoodFriday,
+						&_VictoriaDay, // also the Sovereign's birthday
+						&_July1,
+						&_LabourDay,
+						&_ThanksgivingDay,
+						&ChristmasDay,
+					});
+				}
+
+			}
+
+
 
 			auto make_Canada_calendar_versions() -> calendar_versions // should it be called National? (like in https://www.bankofcanada.ca/press/upcoming-events/bank-of-canada-holiday-schedule/)
 			{
@@ -2005,6 +2351,32 @@ namespace gregorian
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+				};
+			}
+
+
+			// Nova Scotia law (see Halifax above), from 2012
+			auto make_Halifax_calendar_versions() -> calendar_versions
+			{
+				using util::years_period;
+
+				const auto until = Epoch.get_until().year();
+
+				auto cal0 = calendar{
+					SaturdaySundayWeekend,
+					Halifax::_make_known_schedule_0() +
+					Halifax::_make_generated_schedule_0(years_period{ 2015y, until })
+				};
+
+				auto cal1 = calendar{
+					SaturdaySundayWeekend,
+					Halifax::_make_known_schedule_1() +
+					Halifax::_make_generated_schedule_1(years_period{ 2029y, until })
+				};
+
+				return {
+					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+					{ 2013y / December / 12d, std::move(cal1) }, // the February Holiday Act assented to
 				};
 			}
 

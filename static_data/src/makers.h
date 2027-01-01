@@ -113,6 +113,7 @@ namespace gregorian
 			[[nodiscard]] auto make_Winnipeg_calendar_versions() -> calendar_versions;
 			[[nodiscard]] auto make_Moncton_calendar_versions() -> calendar_versions;
 			[[nodiscard]] auto make_Regina_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Halifax_calendar_versions() -> calendar_versions;
 
 		}
 
