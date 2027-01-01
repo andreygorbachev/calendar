@@ -23,6 +23,8 @@
 #include "static_data.h"
 #include "makers.h"
 
+#include <known_schedule.h>
+
 #include <period.h>
 #include <schedule.h>
 #include <calendar.h>
@@ -46,6 +48,8 @@ namespace gregorian
 	namespace static_data
 	{
 
+		using _registry::make_known_schedule;
+
 		namespace Canada
 		{
 
@@ -56,7 +60,10 @@ namespace gregorian
 			//
 			// America/Toronto (Toronto below) follows Ontario law: the "holiday" of the Legislation Act, 2006 (see Toronto)
 			// America/Montreal (Montreal below) follows Quebec law: the "holiday" of the Interpretation Act (CQLR, c. I-16) (see Montreal)
+			// America/Vancouver (Vancouver below) follows British Columbia law: the "holiday" of the Interpretation Act (RSBC 1996, c. 238) (see Vancouver)
 			// (a province is named by its city, as Australia/Sydney is for New South Wales and America/New_York for the State of New York, consistent with tzdata;
+			// tzdata names a zone by its most populous location, not its capital - "Use the most populous among locations in a region" (https://data.iana.org/time-zones/theory.html) -
+			// so e.g. Vancouver rather than Victoria; when a province has no tzdata name of its own we can use a name beyond tzdata, as for Australia/Canberra;
 			// Toronto and Montreal have no holidays of their own by law - see Toronto and Montreal)
 
 
@@ -302,6 +309,417 @@ namespace gregorian
 			}
 
 
+			namespace Vancouver // British Columbia (the province, named by its largest city, a tzdata zone - Victoria is the capital, not a tzdata name)
+			{
+
+				// from the Interpretation Act (RSBC 1996, c. 238), section 29 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96238_01, current to December 15, 2026) -
+				// "holiday" in every British Columbia enactment (the provincial counterpart of the federal Interpretation Act, see Federal above):
+				// (a) Sunday, Christmas Day, Good Friday and Easter Monday, (b) Canada Day, Victoria Day, British Columbia Day, Labour Day, National Day for Truth and Reconciliation,
+				// Remembrance Day, Family Day and New Year's Day, (c) December 26, and (d) a day set by the Parliament of Canada or by the Legislature, or appointed by proclamation
+				// of the Governor General or the Lieutenant Governor, to be observed as a day of general prayer or mourning, a day of public rejoicing or thanksgiving,
+				// a day for celebrating the birthday of the reigning Sovereign, or as a public holiday
+				// the same as in the consolidation current to May 14, 2001 (https://free.bcpublications.ca/civix/document/id/consol5/consol5/96238_01), apart from
+				// Family Day (added by the Family Day Act, SBC 2012, c. 24, section 4) and National Day for Truth and Reconciliation (added by the National Day for Truth and Reconciliation Act,
+				// SBC 2023, c. 4, section 4)
+				//
+				// - British Columbia Day is the first Monday of August (the British Columbia Day Act, RSBC 1996, c. 34: "The first Monday of August is a legal holiday")
+				// - Family Day is the day in February prescribed by regulation under the Family Day Act (assented to May 31, 2012): the second Monday of February in the Family Day Regulation,
+				//   B.C. Reg. 149/2012 (deposited June 25, 2012), so the first one was on February 11, 2013; the third Monday of February from 2019, announced on February 9, 2018
+				//   (https://news.gov.bc.ca/releases/2018PREM0018-000188), by B.C. Reg. 75/2018 (April 16, 2018, https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/149_2012)
+				// - National Day for Truth and Reconciliation is September 30 ("observed on September 30, is a public holiday", SBC 2023, c. 4, section 1 - passed on February 16, 2023,
+				//   Royal Assent on March 9, 2023, so from 2023)
+				// - Victoria Day, Canada Day and Remembrance Day as in the Holidays Act (see Federal above): the Act does not define them, so Canada Day is July 2 when July 1 is a Sunday
+				// - Thanksgiving Day is a "day of public rejoicing or thanksgiving" appointed by proclamation of the Governor General (paragraph (d)), as proclaimed in 1957 (see Federal above),
+				//   and the Sovereign's birthday is celebrated on Victoria Day (also paragraph (d))
+				// - no other holidays are moved: e.g. Christmas Day, December 26 and New Year's Day on a weekend stay (a day off in lieu is an employment matter)
+				// - September 19, 2022 (the funeral of Queen Elizabeth II) was not a holiday of this definition: see Federal above (and the arbitration award there, which is from British Columbia);
+				//   the Province gave its public service the day off as an employer
+				// - Vancouver adds no holidays of its own by law (the Interpretation Act has no municipal days)
+				//
+				// the known part is from the lists of the statutory holidays of the Employment Standards Act (RSBC 1996, c. 113), which the Government publishes for each year
+				// (https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays, earlier on the pages of the
+				// Employment Standards Branch, from the Wayback Machine): they are the days of this calendar except Easter Monday and December 26 ("Easter Sunday, Easter Monday
+				// and Boxing Day are not statutory holidays"), so those two are added to each year, from the Interpretation Act, with a comment;
+				// where a list was corrected later, the corrected one is used: the list of December 2019 had Monday, February 11 for Family Day 2019 (it is February 18, as in later lists),
+				// and the list for 2023 as of January 1, 2027 has Monday, February 21 for Family Day and Friday, April 14 for Good Friday (they are February 20 and April 7,
+				// as in the list of December 2023, which is used) - apparently mistakes
+				//
+				// to be added later (as a separate calendar): the statutory holidays of the Employment Standards Act themselves (without Easter Monday and December 26)
+
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - Family Day (the second Monday of February, from 2013) - the Family Day Act was assented to on May 31, 2012
+				// 2 - Family Day moved to the third Monday of February from 2019 - announced on February 9, 2018
+				// 3 - National Day for Truth and Reconciliation (from 2023) - the Act was passed on February 16, 2023
+				//
+				// the known part of each version has the years up to the first one which its announcement changed (with the lists as they are now),
+				// and the latest version has all the years published so far; the later years are generated by the rules of the version
+
+				// from https://web.archive.org/web/20121222084800/http://www.labour.gov.bc.ca/esb/facshts/stats.htm (2011 - 2014) (Employment Standards Branch)
+				const auto _2012 = schedule::dates
+				{
+					2012y / January / 1d, // New Year's Day
+					2012y / April / 6d, // Good Friday
+					2012y / April / 9d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2012y / May / 21d, // Victoria Day
+					2012y / July / 2d, // Canada Day (July 1 is a Sunday)
+					2012y / August / 6d, // B.C. Day
+					2012y / September / 3d, // Labour Day
+					2012y / October / 8d, // Thanksgiving Day
+					2012y / November / 11d, // Remembrance Day
+					2012y / December / 25d, // Christmas Day
+					2012y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://web.archive.org/web/20141219231802/http://www.labour.gov.bc.ca/esb/facshts/stats.htm (2013 - 2016) (Employment Standards Branch)
+				const auto _2013 = schedule::dates
+				{
+					2013y / January / 1d, // New Year's Day
+					2013y / February / 11d, // Family Day
+					2013y / March / 29d, // Good Friday
+					2013y / April / 1d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2013y / May / 20d, // Victoria Day
+					2013y / July / 1d, // Canada Day
+					2013y / August / 5d, // B.C. Day
+					2013y / September / 2d, // Labour Day
+					2013y / October / 14d, // Thanksgiving Day
+					2013y / November / 11d, // Remembrance Day
+					2013y / December / 25d, // Christmas Day
+					2013y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://web.archive.org/web/20141219231802/http://www.labour.gov.bc.ca/esb/facshts/stats.htm (2013 - 2016) (Employment Standards Branch)
+				const auto _2014 = schedule::dates
+				{
+					2014y / January / 1d, // New Year's Day
+					2014y / February / 10d, // Family Day
+					2014y / April / 18d, // Good Friday
+					2014y / April / 21d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2014y / May / 19d, // Victoria Day
+					2014y / July / 1d, // Canada Day
+					2014y / August / 4d, // B.C. Day
+					2014y / September / 1d, // Labour Day
+					2014y / October / 13d, // Thanksgiving Day
+					2014y / November / 11d, // Remembrance Day
+					2014y / December / 25d, // Christmas Day
+					2014y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://web.archive.org/web/20160124202800/http://www.labour.gov.bc.ca/esb/facshts/stats.htm (2015 - 2018) (Employment Standards Branch)
+				const auto _2015 = schedule::dates
+				{
+					2015y / January / 1d, // New Year's Day
+					2015y / February / 9d, // Family Day
+					2015y / April / 3d, // Good Friday
+					2015y / April / 6d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2015y / May / 18d, // Victoria Day
+					2015y / July / 1d, // Canada Day
+					2015y / August / 3d, // B.C. Day
+					2015y / September / 7d, // Labour Day
+					2015y / October / 12d, // Thanksgiving Day
+					2015y / November / 11d, // Remembrance Day
+					2015y / December / 25d, // Christmas Day
+					2015y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://web.archive.org/web/20160124202800/http://www.labour.gov.bc.ca/esb/facshts/stats.htm (2015 - 2018) (Employment Standards Branch)
+				const auto _2016 = schedule::dates
+				{
+					2016y / January / 1d, // New Year's Day
+					2016y / February / 8d, // Family Day
+					2016y / March / 25d, // Good Friday
+					2016y / March / 28d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2016y / May / 23d, // Victoria Day
+					2016y / July / 1d, // Canada Day
+					2016y / August / 1d, // B.C. Day
+					2016y / September / 5d, // Labour Day
+					2016y / October / 10d, // Thanksgiving Day
+					2016y / November / 11d, // Remembrance Day
+					2016y / December / 25d, // Christmas Day
+					2016y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://web.archive.org/web/20191210031725/https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (Employment Standards Branch)
+				const auto _2017 = schedule::dates
+				{
+					2017y / January / 1d, // New Year's Day
+					2017y / February / 13d, // Family Day
+					2017y / April / 14d, // Good Friday
+					2017y / April / 17d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2017y / May / 22d, // Victoria Day
+					2017y / July / 1d, // Canada Day
+					2017y / August / 7d, // B.C. Day
+					2017y / September / 4d, // Labour Day
+					2017y / October / 9d, // Thanksgiving Day
+					2017y / November / 11d, // Remembrance Day
+					2017y / December / 25d, // Christmas Day
+					2017y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://web.archive.org/web/20201212221147/https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (Employment Standards Branch)
+				const auto _2018 = schedule::dates
+				{
+					2018y / January / 1d, // New Year's Day
+					2018y / February / 12d, // Family Day
+					2018y / March / 30d, // Good Friday
+					2018y / April / 2d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2018y / May / 21d, // Victoria Day
+					2018y / July / 2d, // Canada Day (July 1 is a Sunday)
+					2018y / August / 6d, // B.C. Day
+					2018y / September / 3d, // Labour Day
+					2018y / October / 8d, // Thanksgiving Day
+					2018y / November / 11d, // Remembrance Day
+					2018y / December / 25d, // Christmas Day
+					2018y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://web.archive.org/web/20211228095530/https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (Employment Standards Branch)
+				const auto _2019 = schedule::dates
+				{
+					2019y / January / 1d, // New Year's Day
+					2019y / February / 18d, // Family Day
+					2019y / April / 19d, // Good Friday
+					2019y / April / 22d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2019y / May / 20d, // Victoria Day
+					2019y / July / 1d, // Canada Day
+					2019y / August / 5d, // B.C. Day
+					2019y / September / 2d, // Labour Day
+					2019y / October / 14d, // Thanksgiving Day
+					2019y / November / 11d, // Remembrance Day
+					2019y / December / 25d, // Christmas Day
+					2019y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://web.archive.org/web/20231223054905/https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (Employment Standards Branch)
+				const auto _2020 = schedule::dates
+				{
+					2020y / January / 1d, // New Year's Day
+					2020y / February / 17d, // Family Day
+					2020y / April / 10d, // Good Friday
+					2020y / April / 13d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2020y / May / 18d, // Victoria Day
+					2020y / July / 1d, // Canada Day
+					2020y / August / 3d, // B.C. Day
+					2020y / September / 7d, // Labour Day
+					2020y / October / 12d, // Thanksgiving Day
+					2020y / November / 11d, // Remembrance Day
+					2020y / December / 25d, // Christmas Day
+					2020y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://web.archive.org/web/20231223054905/https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (Employment Standards Branch)
+				const auto _2021 = schedule::dates
+				{
+					2021y / January / 1d, // New Year's Day
+					2021y / February / 15d, // Family Day
+					2021y / April / 2d, // Good Friday
+					2021y / April / 5d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2021y / May / 24d, // Victoria Day
+					2021y / July / 1d, // Canada Day
+					2021y / August / 2d, // B.C. Day
+					2021y / September / 6d, // Labour Day
+					2021y / October / 11d, // Thanksgiving Day
+					2021y / November / 11d, // Remembrance Day
+					2021y / December / 25d, // Christmas Day
+					2021y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://web.archive.org/web/20231223054905/https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (Employment Standards Branch)
+				const auto _2022 = schedule::dates
+				{
+					2022y / January / 1d, // New Year's Day
+					2022y / February / 21d, // Family Day
+					2022y / April / 15d, // Good Friday
+					2022y / April / 18d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2022y / May / 23d, // Victoria Day
+					2022y / July / 1d, // Canada Day
+					2022y / August / 1d, // B.C. Day
+					2022y / September / 5d, // Labour Day
+					2022y / October / 10d, // Thanksgiving Day
+					2022y / November / 11d, // Remembrance Day
+					2022y / December / 25d, // Christmas Day
+					2022y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://web.archive.org/web/20231223054905/https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (Employment Standards Branch)
+				const auto _2023 = schedule::dates
+				{
+					2023y / January / 1d, // New Year's Day
+					2023y / February / 20d, // Family Day
+					2023y / April / 7d, // Good Friday
+					2023y / April / 10d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2023y / May / 22d, // Victoria Day
+					2023y / July / 1d, // Canada Day
+					2023y / August / 7d, // B.C. Day
+					2023y / September / 4d, // Labour Day
+					2023y / September / 30d, // National Day for Truth and Reconciliation
+					2023y / October / 9d, // Thanksgiving Day
+					2023y / November / 11d, // Remembrance Day
+					2023y / December / 25d, // Christmas Day
+					2023y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (as of January 1, 2027) (Employment Standards Branch)
+				const auto _2024 = schedule::dates
+				{
+					2024y / January / 1d, // New Year's Day
+					2024y / February / 19d, // Family Day
+					2024y / March / 29d, // Good Friday
+					2024y / April / 1d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2024y / May / 20d, // Victoria Day
+					2024y / July / 1d, // Canada Day
+					2024y / August / 5d, // B.C. Day
+					2024y / September / 2d, // Labour Day
+					2024y / September / 30d, // National Day for Truth and Reconciliation
+					2024y / October / 14d, // Thanksgiving Day
+					2024y / November / 11d, // Remembrance Day
+					2024y / December / 25d, // Christmas Day
+					2024y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (as of January 1, 2027) (Employment Standards Branch)
+				const auto _2025 = schedule::dates
+				{
+					2025y / January / 1d, // New Year's Day
+					2025y / February / 17d, // Family Day
+					2025y / April / 18d, // Good Friday
+					2025y / April / 21d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2025y / May / 19d, // Victoria Day
+					2025y / July / 1d, // Canada Day
+					2025y / August / 4d, // B.C. Day
+					2025y / September / 1d, // Labour Day
+					2025y / September / 30d, // National Day for Truth and Reconciliation
+					2025y / October / 13d, // Thanksgiving Day
+					2025y / November / 11d, // Remembrance Day
+					2025y / December / 25d, // Christmas Day
+					2025y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (as of January 1, 2027) (Employment Standards Branch)
+				const auto _2026 = schedule::dates
+				{
+					2026y / January / 1d, // New Year's Day
+					2026y / February / 16d, // Family Day
+					2026y / April / 3d, // Good Friday
+					2026y / April / 6d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2026y / May / 18d, // Victoria Day
+					2026y / July / 1d, // Canada Day
+					2026y / August / 3d, // B.C. Day
+					2026y / September / 7d, // Labour Day
+					2026y / September / 30d, // National Day for Truth and Reconciliation
+					2026y / October / 12d, // Thanksgiving Day
+					2026y / November / 11d, // Remembrance Day
+					2026y / December / 25d, // Christmas Day
+					2026y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				// from https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (as of January 1, 2027) (Employment Standards Branch)
+				const auto _2027 = schedule::dates
+				{
+					2027y / January / 1d, // New Year's Day
+					2027y / February / 15d, // Family Day
+					2027y / March / 26d, // Good Friday
+					2027y / March / 29d, // Easter Monday - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+					2027y / May / 24d, // Victoria Day
+					2027y / July / 1d, // Canada Day
+					2027y / August / 2d, // B.C. Day
+					2027y / September / 6d, // Labour Day
+					2027y / September / 30d, // National Day for Truth and Reconciliation
+					2027y / October / 11d, // Thanksgiving Day
+					2027y / November / 11d, // Remembrance Day
+					2027y / December / 25d, // Christmas Day
+					2027y / December / 26d, // December 26 - not in the list (not a statutory holiday of the Employment Standards Act), but a holiday of the Interpretation Act
+				};
+
+				static auto _make_known_schedule_0() -> schedule
+				{
+					return make_known_schedule({
+						_2012,
+					});
+				}
+
+				static auto _make_known_schedule_1() -> schedule // after Family Day
+				{
+					return make_known_schedule({
+						_2012, _2013,
+					});
+				}
+
+				static auto _make_known_schedule_2() -> schedule // after Family Day moved to the third Monday of February
+				{
+					return make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+					});
+				}
+
+				static auto _make_known_schedule_3() -> schedule // after National Day for Truth and Reconciliation
+				{
+					return make_known_schedule({
+						_2012, _2013, _2014, _2015, _2016, _2017, _2018, _2019,
+						_2020, _2021, _2022, _2023, _2024, _2025, _2026, _2027,
+					});
+				}
+
+				constexpr auto _BritishColumbiaDay = weekday_indexed_holiday{ August / Monday[1] };
+				constexpr auto _FamilyDay2 = weekday_indexed_holiday{ February / Monday[2] }; // 2013 to 2018
+				constexpr auto _FamilyDay3 = weekday_indexed_holiday{ February / Monday[3] }; // from 2019
+				constexpr auto _December26 = named_holiday{ December / 26d };
+
+				// the days which all the rules have
+				static auto _make_common_schedule(util::years_period period) -> schedule
+				{
+					// holidays which are not moved (Sunday is a holiday anyway, Saturday is not a holiday, but the holiday is not moved)
+					const auto rules_not_moved = annual_holiday_storage{
+						&NewYearsDay,
+						&GoodFriday,
+						&EasterMonday,
+						&_VictoriaDay, // also the Sovereign's birthday
+						&_BritishColumbiaDay,
+						&_LabourDay,
+						&_ThanksgivingDay,
+						&_RemembranceDay,
+						&ChristmasDay,
+						&_December26
+					};
+
+					const auto s1 = make_holiday_schedule(period, rules_not_moved);
+
+					// Canada Day moves from a Sunday to July 2, but not from a Saturday
+					auto cal2 = calendar{
+						SaturdaySundayWeekend,
+						make_holiday_schedule(period, annual_holiday_storage{ &_CanadaDay })
+					};
+					cal2.substitute(SundayFollowing);
+
+					return s1 | cal2.get_schedule();
+				}
+
+				// 0 - before Family Day
+				static auto _make_generated_schedule_0(util::years_period period) -> schedule
+				{
+					return _make_common_schedule(period);
+				}
+
+				// 1 - with Family Day on the second Monday of February
+				static auto _make_generated_schedule_1(util::years_period period) -> schedule
+				{
+					return _make_common_schedule(period) | make_holiday_schedule(period, annual_holiday_storage{ &_FamilyDay2 });
+				}
+
+				// 2 - with Family Day on the third Monday of February
+				static auto _make_generated_schedule_2(util::years_period period) -> schedule
+				{
+					return _make_common_schedule(period) | make_holiday_schedule(period, annual_holiday_storage{ &_FamilyDay3 });
+				}
+
+				// 3 - as 2, with National Day for Truth and Reconciliation
+				static auto _make_generated_schedule_3(util::years_period period) -> schedule
+				{
+					return _make_common_schedule(period) | make_holiday_schedule(period, annual_holiday_storage{ &_FamilyDay3, &_NDTR });
+				}
+
+			}
+
+
 			auto make_Canada_calendar_versions() -> calendar_versions // should it be called National? (like in https://www.bankofcanada.ca/press/upcoming-events/bank-of-canada-holiday-schedule/)
 			{
 				auto cal0 = calendar{
@@ -345,6 +763,27 @@ namespace gregorian
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+				};
+			}
+
+
+			// British Columbia law (see Vancouver above), from 2012
+			auto make_Vancouver_calendar_versions() -> calendar_versions
+			{
+				using util::years_period;
+
+				const auto until = Epoch.get_until().year();
+
+				auto cal0 = calendar{ SaturdaySundayWeekend, Vancouver::_make_known_schedule_0() + Vancouver::_make_generated_schedule_0(years_period{ 2013y, until }) };
+				auto cal1 = calendar{ SaturdaySundayWeekend, Vancouver::_make_known_schedule_1() + Vancouver::_make_generated_schedule_1(years_period{ 2014y, until }) };
+				auto cal2 = calendar{ SaturdaySundayWeekend, Vancouver::_make_known_schedule_2() + Vancouver::_make_generated_schedule_2(years_period{ 2020y, until }) };
+				auto cal3 = calendar{ SaturdaySundayWeekend, Vancouver::_make_known_schedule_3() + Vancouver::_make_generated_schedule_3(years_period{ 2028y, until }) };
+
+				return {
+					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+					{ 2012y / May / 31d, std::move(cal1) }, // the Family Day Act assented to
+					{ 2018y / February / 9d, std::move(cal2) }, // Family Day on the third Monday of February from 2019 announced
+					{ 2023y / February / 16d, std::move(cal3) }, // the National Day for Truth and Reconciliation Act passed
 				};
 			}
 

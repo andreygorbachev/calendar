@@ -76,6 +76,7 @@ namespace gregorian
 				{ "America/Canada", &make_once<Canada::make_Canada_calendar_versions> }, // federal holidays by law (the Interpretation Act), from 2012 - the counterpart of America/USA
 				{ "America/Toronto", &make_once<Canada::make_Toronto_calendar_versions> }, // Ontario holidays by law (the Legislation Act, 2006), from 2012 - the province named by its capital (Toronto adds no holidays of its own by law)
 				{ "America/Montreal", &make_once<Canada::make_Montreal_calendar_versions> }, // Quebec holidays by law (the Interpretation Act, CQLR c. I-16), from 2012 - the province named by its largest city (America/Montreal is a link to America/Toronto in tzdata)
+				{ "America/Vancouver", &make_once<Canada::make_Vancouver_calendar_versions> }, // British Columbia holidays by law (the Interpretation Act, RSBC 1996 c. 238), from 2012 - the province named by its largest city (tzdata names zones by the most populous location, Victoria is the capital)
 
 				{ "Asia/Tokyo", &make_once<Japan::make_Tokyo_calendar_versions> },
 
