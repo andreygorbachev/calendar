@@ -79,6 +79,7 @@ namespace gregorian
 				{ "America/Vancouver", &make_once<Canada::make_Vancouver_calendar_versions> }, // British Columbia holidays by law (the Interpretation Act, RSBC 1996 c. 238), from 2012 - the province named by its largest city (tzdata names zones by the most populous location, Victoria is the capital)
 				{ "America/Edmonton", &make_once<Canada::make_Edmonton_calendar_versions> }, // Alberta holidays by law (the Interpretation Act, RSA 2000 c. I-8), from 2012 - the province named by its capital (Calgary, the largest city, has no tzdata name)
 				{ "America/Winnipeg", &make_once<Canada::make_Winnipeg_calendar_versions> }, // Manitoba holidays by law (the Interpretation Act, C.C.S.M. c. I80), from 2012 - the province named by its capital and largest city
+				{ "America/Moncton", &make_once<Canada::make_Moncton_calendar_versions> }, // New Brunswick holidays by law (the Interpretation Act, RSNB 1973 c. I-13), from 2012 - the province named by its largest city (Fredericton is the capital)
 
 				{ "Asia/Tokyo", &make_once<Japan::make_Tokyo_calendar_versions> },
 

@@ -63,6 +63,7 @@ namespace gregorian
 			// America/Vancouver (Vancouver below) follows British Columbia law: the "holiday" of the Interpretation Act (RSBC 1996, c. 238) (see Vancouver)
 			// America/Edmonton (Edmonton below) follows Alberta law: the "holiday" of the Interpretation Act (RSA 2000, c. I-8) (see Edmonton)
 			// America/Winnipeg (Winnipeg below) follows Manitoba law: the "holiday" of the Interpretation Act (C.C.S.M. c. I80) (see Winnipeg)
+			// America/Moncton (Moncton below) follows New Brunswick law: the "holiday" of the Interpretation Act (RSNB 1973, c. I-13) (see Moncton)
 			// (a province is named by its city, as Australia/Sydney is for New South Wales and America/New_York for the State of New York, consistent with tzdata;
 			// tzdata names a zone by its most populous location, not its capital - "Use the most populous among locations in a region" (https://data.iana.org/time-zones/theory.html) -
 			// so e.g. Vancouver rather than Victoria; when a province has no tzdata name of its own we can use a name beyond tzdata, as for Australia/Canberra;
@@ -1430,6 +1431,89 @@ namespace gregorian
 			}
 
 
+			namespace Moncton // New Brunswick (the province, named by its largest city, a tzdata zone - Fredericton, the capital and the FpML city (CAFR), is not a tzdata name)
+			{
+
+				// from the Interpretation Act (RSNB 1973, c. I-13), section 38 - "holiday" in every New Brunswick Act, read from the copies of https://laws.gnb.ca/en/ShowPdf/cs/I-13.pdf
+				// on the Wayback Machine of June 10, 2017 and March 7, 2026 (laws.gnb.ca turns away automated browsers):
+				// "holiday" includes Sunday, New Year's Day, Family Day as defined in the Employment Standards Act, Good Friday, Easter Monday, Canada Day, Christmas Day,
+				// the birthday or the day appointed for the celebration of the birth of the reigning Sovereign, Victoria Day, New Brunswick Day, Labour Day, and any day appointed
+				// by any Statute in force in the Province or by Proclamation of the Governor-General or of the Lieutenant-Governor as a general holiday within the Province,
+				// and whenever a holiday other than Sunday falls on a Sunday, the expression "holiday" includes the following day
+				// the same in both copies, apart from Family Day (added by An Act Respecting Family Day, 2017, c. 38, assented to May 5, 2017 - "the third Monday in February"
+				// in the Employment Standards Act, so from 2018)
+				//
+				// - Remembrance Day is included, as a day appointed by a Statute in force in the Province as a general holiday: the Holidays Act (Canada) makes November 11
+				//   a "legal holiday" throughout Canada (a reading of the definition - Remembrance Day is not named in it)
+				// - Thanksgiving Day is not included: the proclamation of 1957 (see Federal above) appoints it as a day of thanksgiving, not "as a general holiday within the Province"
+				//   (unlike the federal Interpretation Act, which names days of thanksgiving) - a reading of the definition
+				// - Boxing Day is not included: nothing appoints it as a general holiday (it is a "prescribed day of rest" of the Days of Rest Act, for the closing of businesses)
+				// - (the Provincial Court Act's own "holiday", the Employment Standards Act's public holidays and the Government's statutory holidays for its employees are other lists)
+				// - New Brunswick Day is the first Monday in August, Victoria Day as in the Holidays Act (see Federal above)
+				// - a holiday on a Sunday adds the following day (e.g. Canada Day on a Sunday gives July 2, Christmas Day on a Sunday gives December 26); a holiday on a Saturday is not moved
+				// - no day has been appointed as a general holiday since 2012 that we know of (September 19, 2022 was not one)
+				// - Moncton adds no holidays of its own by law
+				//
+				// there is no known part: the Government's employment standards pages name the public holidays, but do not give their dates (and gnb.ca turns away automated browsers);
+				// if dates published by the Government of New Brunswick are found, a known part could be added here, as for Vancouver - contributions welcome
+				//
+				// to be added later (as separate calendars): the public holidays of the Employment Standards Act and the prescribed days of rest of the Days of Rest Act
+
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - Family Day (from 2018) - An Act Respecting Family Day was assented to on May 5, 2017
+
+				constexpr auto _FamilyDay = weekday_indexed_holiday{ February / Monday[3] };
+				constexpr auto _NewBrunswickDay = weekday_indexed_holiday{ August / Monday[1] };
+				constexpr auto _July1 = named_holiday{ July / 1d }; // Canada Day
+
+				// a holiday on a Sunday adds the following day (the following one which is not a holiday)
+				static auto _make_schedule(util::years_period period, annual_holiday_storage rules) -> schedule
+				{
+					auto cal = calendar{
+						SaturdaySundayWeekend,
+						make_holiday_schedule(period, rules)
+					};
+					cal.add_substitutes(SundayFollowing);
+
+					return cal.get_schedule();
+				}
+
+				// 0 - before Family Day
+				static auto _make_generated_schedule_0(util::years_period period) -> schedule
+				{
+					return _make_schedule(period, annual_holiday_storage{
+						&NewYearsDay,
+						&GoodFriday,
+						&EasterMonday,
+						&_VictoriaDay, // also the Sovereign's birthday
+						&_July1,
+						&_NewBrunswickDay,
+						&_LabourDay,
+						&_RemembranceDay,
+						&ChristmasDay,
+					});
+				}
+
+				// 1 - with Family Day (from 2018)
+				static auto _make_generated_schedule_1(util::years_period period) -> schedule
+				{
+					return _make_schedule(period, annual_holiday_storage{
+						&NewYearsDay,
+						&_FamilyDay,
+						&GoodFriday,
+						&EasterMonday,
+						&_VictoriaDay, // also the Sovereign's birthday
+						&_July1,
+						&_NewBrunswickDay,
+						&_LabourDay,
+						&_RemembranceDay,
+						&ChristmasDay,
+					});
+				}
+
+			}
+
+
 			auto make_Canada_calendar_versions() -> calendar_versions // should it be called National? (like in https://www.bankofcanada.ca/press/upcoming-events/bank-of-canada-holiday-schedule/)
 			{
 				auto cal0 = calendar{
@@ -1541,6 +1625,33 @@ namespace gregorian
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
 					{ 2023y / December / 7d, std::move(cal1) }, // the Orange Shirt Day Act assented to
+				};
+			}
+
+
+			// New Brunswick law (see Moncton above), from 2012
+			// (there are no known dates, so each version has the rules of its time for all the years, the earlier rules for the years before a change)
+			auto make_Moncton_calendar_versions() -> calendar_versions
+			{
+				using util::years_period;
+
+				const auto from = Epoch.get_from().year();
+				const auto until = Epoch.get_until().year();
+
+				auto cal0 = calendar{
+					SaturdaySundayWeekend,
+					Moncton::_make_generated_schedule_0(years_period{ from, until })
+				};
+
+				auto cal1 = calendar{
+					SaturdaySundayWeekend,
+					Moncton::_make_generated_schedule_0(years_period{ from, 2017y }) +
+					Moncton::_make_generated_schedule_1(years_period{ 2018y, until })
+				};
+
+				return {
+					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+					{ 2017y / May / 5d, std::move(cal1) }, // An Act Respecting Family Day assented to
 				};
 			}
 
