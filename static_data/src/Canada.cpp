@@ -198,6 +198,12 @@ namespace gregorian
 				//   are commemorative (with no proclamation in 2024), and the day is not a holiday of the holiday shopping by-law (Toronto Municipal Code, Chapter 510);
 				//   the City's "Designated & Statutory Holidays" (https://www.toronto.ca/home/contact-us/statutory-holidays) are for the Toronto Public Service (an employer's list)
 				//
+				// there is no known part: the Ontario Government names the public holidays of the Employment Standards Act, 2000, but does not publish their dates
+				// (https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays, and the Ministry of Labour's earlier page
+				// http://www.labour.gov.on.ca/english/es/pubs/guide/publicholidays.php from the Wayback Machine, 2009 to 2017), unlike British Columbia (see Vancouver below);
+				// the dated lists found are employers' lists (e.g. the City of Toronto's, above), so they are not used; if dates published by the Ontario Government are found,
+				// a known part could be added here, as for Vancouver - contributions welcome
+				//
 				// to be added later (as separate calendars): the public holidays of the Employment Standards Act, 2000 (no Easter Monday, no Remembrance Day),
 				// and the holidays of the Retail Business Holidays Act (shops)
 
@@ -274,6 +280,13 @@ namespace gregorian
 				// - Montreal adds no holidays of its own by law (the Interpretation Act has no municipal days)
 				// - no day has been fixed by proclamation or order of the Government as a public holiday since 2012 that we know of (searched, not a full sweep of the Gazette officielle du Québec):
 				//   September 19, 2022 was proclaimed a "Jour de deuil" (day of mourning) for Queen Elizabeth II, not a public holiday (the Premier: a day of commemoration, not a holiday)
+				//
+				// there is no known part: no dated list of these holidays published by the Government of Quebec was found - the dated lists found are employers' lists
+				// (e.g. for the public service, https://www.quebec.ca/gouvernement/travailler-gouvernement/remuneration-avantages-sociaux/conditions-travail/jours-feries,
+				// or the office closures of Revenu Quebec, https://www.revenuquebec.ca/fr/nous-joindre/liste-des-jours-feries/), so they are not used; the page of the CNESST
+				// on the statutory holidays of the labour standards (https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/jours-feries-chomes-payes) could not be read
+				// (it turns away automated browsers, and the Wayback Machine has no captures of it) - if it, or another Government source, gives the dates,
+				// a known part could be added here, as for Vancouver - contributions welcome
 				//
 				// to be added later (as separate calendars): the statutory holidays of the Act respecting labour standards and the National Holiday Act (employees),
 				// e.g. National Patriots' Day (the Monday preceding May 25, the same day as Victoria Day), 25 June when 24 June is a Sunday, and Good Friday or Easter Monday at the employer's option
