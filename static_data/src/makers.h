@@ -110,6 +110,7 @@ namespace gregorian
 			[[nodiscard]] auto make_Montreal_calendar_versions() -> calendar_versions;
 			[[nodiscard]] auto make_Vancouver_calendar_versions() -> calendar_versions;
 			[[nodiscard]] auto make_Edmonton_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Winnipeg_calendar_versions() -> calendar_versions;
 
 		}
 
