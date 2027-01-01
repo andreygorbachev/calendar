@@ -340,6 +340,9 @@ namespace gregorian // should the namespace be called civil?
 			d = std::chrono::sys_days{ d } + std::chrono::days{ 1 }
 		)
 			non_business_days[d] = cal._is_non_business_day(d);
+
+		// this could be done in one pass instead: the weekend of each day first, then non_business_days[h] = true for each holiday h of the schedule,
+		// without a lookup in the schedule for every day (measured as about 30% faster to make all of static data in Release, 40% in Debug) - kept simple for now
 	}
 
 

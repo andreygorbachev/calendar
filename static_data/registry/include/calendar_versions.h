@@ -54,7 +54,12 @@ namespace gregorian
 			// (this would not change the make_..._calendar_versions functions or locate_calendar - see also remove_duplicate_versions below,
 			// which only removes the versions equal to the previous version)
 
-			using calendar_registry = std::map<std::string_view, calendar_versions>;
+			// gives the versions of a calendar (see make_once below)
+			using calendar_versions_getter = auto (*)() -> const calendar_versions&;
+
+			// a registry has a getter for each calendar, not the calendar itself, so only the calendars which are used are made, when they are first used
+			// (the calendars are not made at compile time yet, and making all of them takes a while - more with each calendar added)
+			using calendar_registry = std::map<std::string_view, calendar_versions_getter>;
 			// should it be string rather than string_view?
 			// is map a correct data structure for this?
 
@@ -79,6 +84,23 @@ namespace gregorian
 			}
 
 
+			// the getter of the versions made by make_calendar_versions (a function with no parameters, which gives calendar_versions), without the duplicate versions:
+			// they are made the first time it is called, and the same ones are given after that
+			// (it is thread safe without a mutex: a static local variable is initialised only once, and the other threads which call it at the same time wait for it)
+			template<auto make_calendar_versions>
+			[[nodiscard]] auto make_once() -> const calendar_versions&
+			{
+				static const auto versions = []
+				{
+					auto v = make_calendar_versions();
+					remove_duplicate_versions(v);
+					return v;
+				}();
+
+				return versions;
+			}
+
+
 			// all the versions of the calendar
 			[[nodiscard]] inline auto locate_calendar_versions(
 				const calendar_registry& registry,
@@ -89,7 +111,7 @@ namespace gregorian
 				if (it == registry.cend())
 					throw std::runtime_error{ std::format("unknown calendar: {}", name) };
 
-				const auto& versions = it->second;
+				const auto& versions = it->second();
 				assert(!versions.empty());
 
 				return versions;

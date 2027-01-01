@@ -44,16 +44,22 @@ namespace gregorian
 		namespace _registry
 		{
 
-			// a registry with one calendar, which has 2 versions
-			static auto _make_test_registry() -> calendar_registry
+			// a calendar with 2 versions
+			static auto _make_foo_calendar_versions() -> calendar_versions
 			{
 				const auto period = util::days_period{ 2024y / FirstDayOfJanuary, 2024y / LastDayOfDecember };
 
 				return {
-					{ "foo", {
-						{ 2024y / January / 1d, calendar{ SaturdaySundayWeekend, schedule{ period, schedule::dates{ 2024y / December / 25d } } } },
-						{ 2024y / June / 3d, calendar{ SaturdaySundayWeekend, schedule{ period, schedule::dates{ 2024y / December / 25d, 2024y / December / 26d } } } }
-					} }
+					{ 2024y / January / 1d, calendar{ SaturdaySundayWeekend, schedule{ period, schedule::dates{ 2024y / December / 25d } } } },
+					{ 2024y / June / 3d, calendar{ SaturdaySundayWeekend, schedule{ period, schedule::dates{ 2024y / December / 25d, 2024y / December / 26d } } } }
+				};
+			}
+
+			// a registry with that calendar
+			static auto _make_test_registry() -> calendar_registry
+			{
+				return {
+					{ "foo", &make_once<_make_foo_calendar_versions> }
 				};
 			}
 
@@ -81,11 +87,31 @@ namespace gregorian
 			}
 
 
+			// a calendar with a duplicate version
+			static auto _make_bar_calendar_versions() -> calendar_versions
+			{
+				const auto period = util::days_period{ 2024y / FirstDayOfJanuary, 2024y / LastDayOfDecember };
+				const auto cal = calendar{ SaturdaySundayWeekend, schedule{ period, schedule::dates{ 2024y / December / 25d } } };
+
+				return {
+					{ 2024y / January / 1d, cal },
+					{ 2024y / June / 3d, cal } // the same as the previous version
+				};
+			}
+
+			TEST(make_once, make_once_1)
+			{
+				const auto& versions = make_once<_make_bar_calendar_versions>();
+				EXPECT_EQ(1uz, versions.size()); // without the duplicate version
+				EXPECT_EQ(&versions, &make_once<_make_bar_calendar_versions>()); // made only once
+			}
+
+
 			TEST(locate_calendar_versions, locate_calendar_versions_1)
 			{
 				const auto registry = _make_test_registry();
 
-				EXPECT_EQ(&registry.at("foo"), &locate_calendar_versions(registry, "foo"));
+				EXPECT_EQ(&registry.at("foo")(), &locate_calendar_versions(registry, "foo"));
 				EXPECT_THROW(static_cast<void>(locate_calendar_versions(registry, "bar")), std::runtime_error); // no such calendar
 			}
 
@@ -93,7 +119,7 @@ namespace gregorian
 			TEST(locate_calendar, version)
 			{
 				const auto registry = _make_test_registry();
-				const auto& versions = registry.at("foo");
+				const auto& versions = registry.at("foo")();
 				const auto& first = versions.at(2024y / January / 1d);
 				const auto& second = versions.at(2024y / June / 3d);
 
