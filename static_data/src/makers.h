@@ -132,6 +132,7 @@ namespace gregorian
 			[[nodiscard]] auto make_Melbourne_calendar_versions() -> calendar_versions;
 			[[nodiscard]] auto make_Brisbane_calendar_versions() -> calendar_versions;
 			[[nodiscard]] auto make_Adelaide_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_Perth_calendar_versions() -> calendar_versions;
 
 		}
 
