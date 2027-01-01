@@ -67,6 +67,10 @@ namespace gregorian
 			// America/Regina (Regina below) follows Saskatchewan law: the "holiday" of The Interpretation Act, 1995 (SS 1995, c. I-11.2) (see Regina)
 			// America/Halifax (Halifax below) follows Nova Scotia law: the "holiday" of the Interpretation Act (R.S.N.S. 1989, c. 235) (see Halifax)
 			// America/Charlottetown (Charlottetown below) follows Prince Edward Island law: the "holiday" of the Interpretation Act (RSPEI 1988, c. I-8.1) (see Charlottetown)
+			// America/St_Johns (St_Johns below) follows Newfoundland and Labrador law: the "holiday" of the Interpretation Act (RSNL 1990, c. I-19), with the St. John's Regatta (see St_Johns)
+			//
+			// to be added later: the three territories - Yukon (America/Whitehorse), the Northwest Territories (America/Yellowknife - now a link to America/Edmonton in tzdata,
+			// but the name of the place) and Nunavut (America/Iqaluit), each by the "holiday" of its Interpretation Act
 			// (a province is named by its city, as Australia/Sydney is for New South Wales and America/New_York for the State of New York, consistent with tzdata;
 			// tzdata names a zone by its most populous location, not its capital - "Use the most populous among locations in a region" (https://data.iana.org/time-zones/theory.html) -
 			// so e.g. Vancouver rather than Victoria; when a province has no tzdata name of its own we can use a name beyond tzdata, as for Australia/Canberra;
@@ -2263,6 +2267,164 @@ namespace gregorian
 			}
 
 
+			namespace St_Johns // Newfoundland and Labrador (the province, named by its capital and largest city, a tzdata zone - America/St_Johns is the island of Newfoundland;
+			                   // most of Labrador keeps the time of America/Goose_Bay or America/Halifax, but the holidays are the same by provincial law)
+			{
+
+				// from the Interpretation Act (RSNL 1990, c. I-19), paragraph 27(1)(l) - "holiday" in every Newfoundland and Labrador enactment
+				// (https://www.assembly.nl.ca/legislation/sr/statutes/i19.htm, as amended to 2019 c11):
+				// "holiday" means (i) every Sunday, (ii) New Year's Day, Good Friday, Victoria Day, Memorial Day or Canada Day, Labour Day, Thanksgiving Day, Remembrance Day,
+				// Christmas Day and Boxing Day, (iii) the birthday or the day fixed by proclamation for the celebration of the birth of the reigning Sovereign, (iv) a day appointed
+				// by an Act of the Parliament of Canada or by proclamation of the Governor General or of the Lieutenant-Governor for day of a general prayer or mourning or day of
+				// public rejoicing or thanksgiving or a public holiday, (v) in a particular municipality, other than the City of St. John's and the Town of Harbour Grace, 1 day
+				// in each year, which the council of that municipality may fix as a public holiday, (vi) in the City of St. John's, the day in each year ultimately determined,
+				// in the manner prescribed by custom, for the St. John's Annual Regatta, and (vii) in the Town of Harbour Grace, the day ... for the Harbour Grace Annual Regatta
+				// 27(1.1) "where a holiday, other than a holiday referenced in subparagraph (1)(l)(i), falls on a Sunday the term "holiday" includes the following day"
+				// (both from An Act to Amend the Interpretation Act, SNL 2019, c. 11 - assented to April 2, 2019,
+				// https://www.assembly.nl.ca/legislation/sr/annualstatutes/2019/1911.chp.htm)
+				//
+				// before it (the consolidation on the Wayback Machine, https://web.archive.org/web/20180319004203/http://www.assembly.nl.ca/legislation/sr/statutes/i19.htm,
+				// the same as in 2012): "holiday" includes Sunday, New Year's Day, Good Friday, Easter Monday, Victoria Day, the birthday or the day appointed for the celebration
+				// of the birth of the reigning Sovereign, Labour Day, Remembrance Day, Armistice Day, Christmas Day, and a day appointed by an Act of the Parliament of Canada
+				// or by proclamation of the Governor General or of the Lieutenant-Governor for day of a general prayer or mourning or day of public rejoicing or thanksgiving
+				// or a public holiday, and whenever a holiday falls on a Sunday the expression "holiday" includes the following day
+				// - so the Act of 2019 removed Easter Monday and added Boxing Day and the Regatta (and named Memorial Day or Canada Day and Thanksgiving Day)
+				//
+				// - before 2019, Canada Day is included as a day appointed by an Act of the Parliament of Canada as a public holiday (the Holidays Act makes July 1 a "legal holiday",
+				//   July 2 when July 1 is a Sunday - see Federal above; as for Remembrance Day in Moncton) and Thanksgiving Day as a day of thanksgiving appointed by proclamation
+				//   of the Governor General (as proclaimed in 1957, see Federal above) - a reading of the definition; Armistice Day is Remembrance Day
+				// - Victoria Day as in the Holidays Act (see Federal above), which is also the day for the celebration of the birth of the Sovereign;
+				//   Memorial Day is July 1 in Newfoundland and Labrador, the same day as Canada Day
+				// - a holiday on a Sunday adds the following day (e.g. Canada Day on a Sunday gives July 2, Boxing Day on a Sunday gives December 27), and only the following day:
+				//   Christmas Day on a Sunday gives December 26, which is Boxing Day anyway (from 2019); a holiday on a Saturday is not moved
+				// - the St. John's Annual Regatta (the Royal St. John's Regatta on Quidi Vidi Lake) is included from 2019, as America/St_Johns is named by the city
+				//   (as the Ekka for Australia/Brisbane): the first Wednesday in August, or the next suitable day when the Regatta Committee postpones it for the weather, so the known days
+				//   are listed below and the later years are generated on the first Wednesday in August (they can change on the day); before 2019 Regatta Day was a civic holiday of
+				//   St. John's, but not a holiday of the Interpretation Act; the municipal days of (v) and the Harbour Grace Regatta of (vii) are not included
+				// - not included: National Day for Truth and Reconciliation (a federal holiday only), and the days the Government gives its employees (St. Patrick's Day,
+				//   St. George's Day, Discovery Day, Orangemen's Day, in its collective agreements) - they are not in the definition
+				// - September 19, 2022 (the funeral of Queen Elizabeth II) is not included: the Government declared it "a day to honour the memory" of the Queen and closed its offices
+				//   and schools (https://www.gov.nl.ca/releases/2022/exec/0913n11/), but we found no proclamation of it as a day of mourning or a public holiday
+				//   (the federal proclamation of that day was not one of this kind, see Federal above)
+				//
+				// there is no known part for the provincial days: the Government's calendars are of the holidays of its public service (with the days of its collective agreements),
+				// not of the Interpretation Act; if dates published by the Government of Newfoundland and Labrador are found, a known part could be added here, as for Vancouver -
+				// contributions welcome
+				//
+				// to be added later (as separate calendars): the holidays of the Labour Standards Act, of the Shops' Closing Act and of the provincial public service
+
+				// the announcements (numbered in their order, 0 is before any of them, see static_data.h):
+				// 1 - An Act to Amend the Interpretation Act (from 2019: without Easter Monday, with Boxing Day and the Regatta) - assented to April 2, 2019
+				//
+				// the known part (the Regatta days) has all the years published so far; the later years are generated by the rules of the version
+
+				// the days of the St. John's Annual Regatta (a holiday of the City of St. John's, see above)
+
+				const auto _2019 = schedule::dates
+				{
+					2019y / August / 7d, // "It's a go for the 201st Royal St. John's Regatta" (VOCM, August 7, 2019, https://vocm.com/?p=9531)
+				};
+
+				const auto _2020 = schedule::dates
+				{
+					2020y / August / 3d, // no Regatta (cancelled for COVID-19): "the holiday ... shall be observed in the year 2020 on Monday, August 3" (the St. John's Regatta Day Holiday,
+					                     // 2020 Regulations, NLR 45/20, under the Shops' Closing Act, https://assembly.nl.ca/Legislation/sr/regulations/rc200045.htm) - a reading of (vi)
+				};
+
+				const auto _2021 = schedule::dates
+				{
+					2021y / August / 5d, // postponed from August 4 for high winds, "The 203rd Royal St. John's Regatta is a go today" (VOCM, August 5, 2021, https://vocm.com/?p=140431)
+				};
+
+				const auto _2022 = schedule::dates
+				{
+					2022y / August / 4d, // postponed from August 3 for high winds, the 204th Regatta on Thursday (CBC, https://ca.news.yahoo.com/day-delay-204th-royal-st-080951975.html)
+				};
+
+				const auto _2023 = schedule::dates
+				{
+					2023y / August / 2d, // "It's a go" for the 205th Regatta (NTV, August 2, 2023, https://ntv.ca/?p=205485)
+				};
+
+				const auto _2024 = schedule::dates
+				{
+					2024y / August / 7d, // the 206th Regatta a "go" on August 7, 2024 (CTV, https://prd.ctvnews.ca/canada/article/regatta-a-go-bringing-thousands-to-quidi-vidi-lake-in-st-johns)
+				};
+
+				const auto _2025 = schedule::dates
+				{
+					2025y / July / 30d, // moved to July 30 for the 2025 Canada Games (https://stjohnsregatta.ca/2024/01/15/date-of-2025-royal-st-johns-regatta-rescheduled-to-accommodate-canada-games/),
+					                    // the 207th Regatta held that day (https://vocm.com/?p=275690)
+				};
+
+				const auto _2026 = schedule::dates
+				{
+					2026y / August / 5d, // "It's a go! 208th Royal St. John's Regatta is on" (CBC, August 5, 2026, https://ca.news.yahoo.com/208th-royal-st-johns-regatta-082359704.html)
+				};
+
+				constexpr auto _July1 = named_holiday{ July / 1d }; // Memorial Day or Canada Day
+				constexpr auto _RegattaDay = weekday_indexed_holiday{ August / Wednesday[1] }; // as scheduled - the Regatta Committee can postpone it on the day
+
+				// a holiday on a Sunday includes the following day (only the following day, even when it is a holiday anyway)
+				static auto _make_with_following_days(util::years_period period, annual_holiday_storage rules) -> schedule
+				{
+					auto cal = calendar{
+						SaturdaySundayWeekend,
+						make_holiday_schedule(period, rules)
+					};
+					cal.add_substitutes(SundayFollowing); // the rules do not have two holidays on following days, so this is the following day
+
+					return cal.get_schedule();
+				}
+
+				// 0 - before the Act of 2019
+				static auto _make_generated_schedule_0(util::years_period period) -> schedule
+				{
+					return _make_with_following_days(period, annual_holiday_storage{
+						&NewYearsDay,
+						&GoodFriday,
+						&EasterMonday,
+						&_VictoriaDay, // also the Sovereign's birthday
+						&_July1, // Canada Day (the Holidays Act)
+						&_LabourDay,
+						&_ThanksgivingDay,
+						&_RemembranceDay, // also Armistice Day
+						&ChristmasDay,
+					});
+				}
+
+				// 1 - the Act of 2019 (without the Regatta)
+				static auto _make_generated_schedule_1(util::years_period period) -> schedule
+				{
+					// Boxing Day on its own: Christmas Day on a Sunday gives December 26 (Boxing Day anyway), not December 27
+					return _make_with_following_days(period, annual_holiday_storage{
+						&NewYearsDay,
+						&GoodFriday,
+						&_VictoriaDay, // also the Sovereign's birthday
+						&_July1, // Memorial Day or Canada Day
+						&_LabourDay,
+						&_ThanksgivingDay,
+						&_RemembranceDay,
+						&ChristmasDay,
+					}) | _make_with_following_days(period, annual_holiday_storage{ &BoxingDay });
+				}
+
+				// the Regatta on the day it is scheduled (a Wednesday, so never moved from a Sunday)
+				static auto _make_generated_regatta_schedule(util::years_period period) -> schedule
+				{
+					return make_holiday_schedule(period, annual_holiday_storage{ &_RegattaDay });
+				}
+
+				static auto _make_known_regatta_schedule() -> schedule
+				{
+					return make_known_schedule({
+						_2019, _2020, _2021, _2022, _2023, _2024, _2025, _2026,
+					});
+				}
+
+			}
+
+
 
 			auto make_Canada_calendar_versions() -> calendar_versions // should it be called National? (like in https://www.bankofcanada.ca/press/upcoming-events/bank-of-canada-holiday-schedule/)
 			{
@@ -2462,6 +2624,38 @@ namespace gregorian
 
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+				};
+			}
+
+
+			// Newfoundland and Labrador law, with the St. John's Regatta (see St_Johns above), from 2012
+			// (there are no known dates for the provincial days, so each version has the rules of its time for them, the earlier rules for the years before a change)
+			auto make_St_Johns_calendar_versions() -> calendar_versions
+			{
+				using util::years_period;
+
+				const auto from = Epoch.get_from().year();
+				const auto until = Epoch.get_until().year();
+
+				auto cal0 = calendar{
+					SaturdaySundayWeekend,
+					St_Johns::_make_generated_schedule_0(years_period{ from, until })
+				};
+
+				auto cal1 = calendar{
+					SaturdaySundayWeekend,
+					(
+						St_Johns::_make_generated_schedule_0(years_period{ from, 2018y }) +
+						St_Johns::_make_generated_schedule_1(years_period{ 2019y, until })
+					) | (
+						St_Johns::_make_known_regatta_schedule() +
+						St_Johns::_make_generated_regatta_schedule(years_period{ 2027y, until })
+					)
+				};
+
+				return {
+					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
+					{ 2019y / April / 2d, std::move(cal1) }, // An Act to Amend the Interpretation Act assented to
 				};
 			}
 

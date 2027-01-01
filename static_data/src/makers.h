@@ -115,6 +115,7 @@ namespace gregorian
 			[[nodiscard]] auto make_Regina_calendar_versions() -> calendar_versions;
 			[[nodiscard]] auto make_Halifax_calendar_versions() -> calendar_versions;
 			[[nodiscard]] auto make_Charlottetown_calendar_versions() -> calendar_versions;
+			[[nodiscard]] auto make_St_Johns_calendar_versions() -> calendar_versions;
 
 		}
 
