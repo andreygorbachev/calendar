@@ -66,6 +66,7 @@ namespace gregorian
 			// America/Moncton (Moncton below) follows New Brunswick law: the "holiday" of the Interpretation Act (RSNB 1973, c. I-13) (see Moncton)
 			// America/Regina (Regina below) follows Saskatchewan law: the "holiday" of The Interpretation Act, 1995 (SS 1995, c. I-11.2) (see Regina)
 			// America/Halifax (Halifax below) follows Nova Scotia law: the "holiday" of the Interpretation Act (R.S.N.S. 1989, c. 235) (see Halifax)
+			// America/Charlottetown (Charlottetown below) follows Prince Edward Island law: the "holiday" of the Interpretation Act (RSPEI 1988, c. I-8.1) (see Charlottetown)
 			// (a province is named by its city, as Australia/Sydney is for New South Wales and America/New_York for the State of New York, consistent with tzdata;
 			// tzdata names a zone by its most populous location, not its capital - "Use the most populous among locations in a region" (https://data.iana.org/time-zones/theory.html) -
 			// so e.g. Vancouver rather than Victoria; when a province has no tzdata name of its own we can use a name beyond tzdata, as for Australia/Canberra;
@@ -2195,6 +2196,73 @@ namespace gregorian
 			}
 
 
+			namespace Charlottetown // Prince Edward Island (the province, named by its capital and largest city - not a tzdata name: the Island keeps the time of America/Halifax,
+			                        // and tzdata does not need a name for every region - "There is no requirement that every country or national capital must have a timezone name"
+			                        // (https://data.iana.org/time-zones/theory.html); a name beyond tzdata, as Australia/Canberra)
+			{
+
+				// from the Interpretation Act (RSPEI 1988, c. I-8.1), clause 1(w) of its Schedule (S.P.E.I. 2021, c. 10) - "holiday" in every Prince Edward Island enactment
+				// (https://www.princeedwardisland.ca/sites/default/files/legislation/i-08-1-interpretation_act.pdf, current to May 16, 2025):
+				// "holiday" means (i) Sunday, Christmas Day, Good Friday and Easter Monday, (ii) New Year's Day, Victoria Day, Canada Day, Labour Day, Remembrance Day and Boxing Day,
+				// and (iii) a day fixed by the Parliament of Canada or by the Legislature, or appointed by proclamation of the Governor General or the Lieutenant Governor,
+				// to be observed (A) as a day of general prayer or mourning, (B) as a day of public rejoicing or thanksgiving, (C) as a day for celebrating the birth of the reigning
+				// Sovereign, or (D) as a public holiday
+				// the same days in the earlier Interpretation Act (RSPEI 1988, c. I-8, clause 1(w), with Dominion Day for Canada Day - the consolidation current to March 13, 2010,
+				// https://web.archive.org/web/20120303193251/http://www.gov.pe.ca/law/statutes/pdf/i-08.pdf), which the Act of 2021 replaced
+				// (the same wording as in British Columbia, see Vancouver above)
+				//
+				// - Islander Day is included, as a day fixed by the Legislature as a public holiday: the Islander Day Act (RSPEI 1988, c. I-10.01) - "the third Monday in February
+				//   in each year shall be a public holiday", from 2009, before the Epoch
+				// - Thanksgiving Day is a "day of public rejoicing or thanksgiving" appointed by proclamation of the Governor General, as proclaimed in 1957 (see Federal above),
+				//   and the Sovereign's birthday is celebrated on Victoria Day (see Federal above)
+				// - Victoria Day, Canada Day and Remembrance Day as in the Holidays Act (see Federal above), so Canada Day is July 2 when July 1 is a Sunday
+				// - no other holidays are moved: e.g. Christmas Day, Boxing Day and New Year's Day on a weekend stay (a day off in lieu is an employment matter)
+				// - National Day for Truth and Reconciliation is not included: since November 17, 2021 it is a "paid holiday" of the Employment Standards Act (clause 1(n)),
+				//   which is not a day fixed "to be observed ... as a public holiday", and the federal Act of 2021 (see Federal above) made it a holiday of federal enactments only -
+				//   a reading of the definition (unlike British Columbia, whose Act of 2023 made it "a public holiday", see Vancouver above)
+				// - September 19, 2022 (the funeral of Queen Elizabeth II) is not included: Cabinet made it a paid holiday of the Employment Standards Act by regulation
+				//   (https://www.princeedwardisland.ca/en/news/day-of-mourning-to-be-marked-as-statutory-holiday-on-prince-edward-island), not by proclamation - a reading
+				//   of the definition, as for National Day for Truth and Reconciliation; the federal proclamation of that day was not one of this kind (see Federal above)
+				// - not included: Natal Day or Gold Cup Parade Day (the first Monday or the third Friday in August, civic holidays)
+				// - Charlottetown adds no holidays of its own by law
+				//
+				// there is no known part: the Government's employment standards pages name the paid holidays, but do not give their dates; if dates published by
+				// the Government of Prince Edward Island are found, a known part could be added here, as for Vancouver - contributions welcome
+				//
+				// to be added later (as a separate calendar): the paid holidays of the Employment Standards Act (with National Day for Truth and Reconciliation and September 19, 2022)
+
+				constexpr auto _IslanderDay = weekday_indexed_holiday{ February / Monday[3] };
+
+				static auto _make_generated_schedule(util::years_period period) -> schedule
+				{
+					const auto rules_not_moved = annual_holiday_storage{
+						&NewYearsDay,
+						&_IslanderDay,
+						&GoodFriday,
+						&EasterMonday,
+						&_VictoriaDay, // also the Sovereign's birthday
+						&_LabourDay,
+						&_ThanksgivingDay,
+						&_RemembranceDay,
+						&ChristmasDay,
+						&BoxingDay,
+					};
+
+					const auto s1 = make_holiday_schedule(period, rules_not_moved);
+
+					// Canada Day moves from a Sunday to July 2, but not from a Saturday (the Holidays Act)
+					auto cal2 = calendar{
+						SaturdaySundayWeekend,
+						make_holiday_schedule(period, annual_holiday_storage{ &_CanadaDay })
+					};
+					cal2.substitute(SundayFollowing);
+
+					return s1 | cal2.get_schedule();
+				}
+
+			}
+
+
 
 			auto make_Canada_calendar_versions() -> calendar_versions // should it be called National? (like in https://www.bankofcanada.ca/press/upcoming-events/bank-of-canada-holiday-schedule/)
 			{
@@ -2377,6 +2445,23 @@ namespace gregorian
 				return {
 					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
 					{ 2013y / December / 12d, std::move(cal1) }, // the February Holiday Act assented to
+				};
+			}
+
+
+			// Prince Edward Island law (see Charlottetown above), from 2012
+			// (there are no known dates, so the version has the rules for all the years)
+			auto make_Charlottetown_calendar_versions() -> calendar_versions
+			{
+				using util::years_period;
+
+				auto cal0 = calendar{
+					SaturdaySundayWeekend,
+					Charlottetown::_make_generated_schedule(years_period{ Epoch.get_from().year(), Epoch.get_until().year() })
+				};
+
+				return {
+					{ cal0.get_schedule().get_period().get_from(), std::move(cal0) },
 				};
 			}
 

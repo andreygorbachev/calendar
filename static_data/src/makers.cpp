@@ -82,6 +82,7 @@ namespace gregorian
 				{ "America/Moncton", &make_once<Canada::make_Moncton_calendar_versions> }, // New Brunswick holidays by law (the Interpretation Act, RSNB 1973 c. I-13), from 2012 - the province named by its largest city (Fredericton is the capital)
 				{ "America/Regina", &make_once<Canada::make_Regina_calendar_versions> }, // Saskatchewan holidays by law (The Interpretation Act, 1995, SS 1995 c. I-11.2), from 2012 - the province named by its capital (Saskatoon, the largest city, has no tzdata name)
 				{ "America/Halifax", &make_once<Canada::make_Halifax_calendar_versions> }, // Nova Scotia holidays by law (the Interpretation Act, R.S.N.S. 1989 c. 235), from 2012 - the province named by its capital and largest city
+				{ "America/Charlottetown", &make_once<Canada::make_Charlottetown_calendar_versions> }, // Prince Edward Island holidays by law (the Interpretation Act, RSPEI 1988 c. I-8.1), from 2012 - the province named by its capital and largest city (a name beyond tzdata, the Island keeps the time of America/Halifax)
 
 				{ "Asia/Tokyo", &make_once<Japan::make_Tokyo_calendar_versions> },
 
