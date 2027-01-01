@@ -87,7 +87,8 @@ namespace gregorian
 				{ "Australia/Adelaide", &make_once<Australia::make_Adelaide_calendar_versions> }, // South Australia - Australia/South is a link to Australia/Adelaide in tzdata
 				{ "Australia/Perth", &make_once<Australia::make_Perth_calendar_versions> }, // Western Australia (except for some regional areas) - Australia/West is a link to Australia/Perth in tzdata
 				{ "Australia/Canberra", &make_once<Australia::make_Canberra_calendar_versions> }, // Australian Capital Territory - Australia/Canberra and Australia/ACT are links to Australia/Sydney in tzdata, but the Territory has its own holidays
-				// to be added later: Australia/Hobart and Australia/Darwin
+				{ "Australia/Darwin", &make_once<Australia::make_Darwin_calendar_versions> }, // Northern Territory (Darwin, with its show day) - Australia/North is a link to Australia/Darwin in tzdata
+				// to be added later: Australia/Hobart
 
 				{ "Pacific/New_Zealand", &make_once<New_Zealand::make_New_Zealand_calendar_versions> }, // national public holidays, not a tzdata zone (NZ is a link to Pacific/Auckland in tzdata)
 				{ "Pacific/Wellington", &make_once<New_Zealand::make_Wellington_calendar_versions> }, // national public holidays and Wellington Anniversary Day, not a tzdata zone
